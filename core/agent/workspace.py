@@ -126,7 +126,11 @@ class WorkspaceManager:
 
         `rel` defaults to the source file name.
         """
-        source = Path(source).expanduser()
+        source = Path(source).expanduser().resolve()
+        if source.is_relative_to(self.scope.home) and not (
+            self.scope.managed and source.is_relative_to(self.workspace_path)
+        ):
+            raise FileAccessError("The LUNA home directory is reserved")
         if not source.is_file():
             raise FileMissingError(f"No such file: {source}")
         # Checked against `stat`, so an oversized file is never read into memory.

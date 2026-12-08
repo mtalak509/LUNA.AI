@@ -74,3 +74,76 @@ def test_session_attachment_keeps_its_original_and_project_namesake(tmp_path: Pa
     assert not second.scope.resolve_read(address).exists()
     with pytest.raises(FileAccessError):
         first.scope.resolve_write(address)
+
+
+def test_paths_cannot_enter_reserved_home_then_return_to_project(tmp_path: Path) -> None:
+    project = tmp_path / "project"
+    home = project / ".luna"
+    home.mkdir(parents=True)
+    (home / "back").symlink_to(project, target_is_directory=True)
+    (project / "alias").symlink_to(home, target_is_directory=True)
+    scope = PathScope(
+        agent_scope="main", workspace_path=project, session_root=home / "sessions/a", home=home
+    )
+    for name in [".luna/back/report", "alias/back/report"]:
+        with pytest.raises(FileAccessError):
+            scope.resolve_read(name)
+
+
+def test_host_upload_cannot_import_another_sessions_data(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from core.agent.workspace import WorkspaceManager
+
+    home = tmp_path / ".luna"
+    monkeypatch.setattr("core.agent.tools.fs_paths.LUNA_HOME", home)
+    project = tmp_path / "project"
+    project.mkdir()
+    first = WorkspaceManager(workspace_path=project, session_root=home / "sessions/a")
+    second = WorkspaceManager(workspace_path=project, session_root=home / "sessions/b")
+    first.attach("notes", b"private")
+    with pytest.raises(FileAccessError):
+        second.attach_from_host(first.open_attachment("notes"))
+    assert second.list_attachments() == []
+
+
+async def test_follow_real_spill_and_artifact_addresses(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from types import SimpleNamespace
+
+    from core.agent.tools import files_tools, tool_output
+    from core.agent.tools.delegation_tools import _list_artifacts
+
+    project = tmp_path / "project"
+    project.mkdir()
+    home = project / ".luna"
+    monkeypatch.setattr("core.agent.tools.fs_paths.LUNA_HOME", home)
+    session = home / "sessions/a"
+    worker = session / "subagents/abc"
+    (worker / "artifacts").mkdir(parents=True)
+    (worker / "artifacts/result").write_text("deliverable")
+    context = SimpleNamespace(
+        workspace_path=project, session_root=session, agent_scope="main", subagent_path=None
+    )
+    runtime = SimpleNamespace(context=context)
+    monkeypatch.setattr(files_tools, "get_runtime", lambda: runtime)
+    monkeypatch.setattr(tool_output, "get_runtime", lambda: runtime)
+    for directory in ("attachments", "outputs", "subagents"):
+        (project / directory).mkdir()
+        (project / directory / "marker").write_text(directory)
+        assert await files_tools.read.ainvoke({"path": f"{directory}/marker"}) == directory
+    source = project / "source"
+    source.write_text("".join(f"match {i}\n" for i in range(2300)))
+    result = await files_tools.grep.ainvoke({"pattern": "match", "path": "source"})
+    address = next(word for word in result.split() if word.startswith("luna://outputs/"))
+    page = await files_tools.read.ainvoke({"path": address, "offset": 2251, "limit": 1})
+    assert "source:2251: match 2250" in page
+    (artifact,) = _list_artifacts(worker, session)
+    assert await files_tools.read.ainvoke({"path": artifact}) == "deliverable"
+    context.agent_scope = "subagent"
+    context.subagent_path = worker
+    with pytest.raises(FileAccessError):
+        await files_tools.read.ainvoke({"path": address})
+    with pytest.raises(FileAccessError):
+        await files_tools.read.ainvoke({"path": artifact})

@@ -128,6 +128,12 @@ class PathScope:
         if root == self.workspace_path and not self.managed:
             if target.is_relative_to(self.home):
                 raise FileAccessError("The LUNA home directory is reserved")
+            if self.home.is_relative_to(root):
+                current = root
+                for segment in PurePosixPath(rel.replace("\\", "/")).parts:
+                    current = current / segment
+                    if current.resolve().is_relative_to(self.home):
+                        raise FileAccessError("The LUNA home directory is reserved")
         return target
 
     def resolve_write(self, rel: str) -> Path:
