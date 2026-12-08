@@ -1,5 +1,5 @@
 """
-Раннер `AgentSession` + реестр сессий `SessionManager` 
+Раннер `AgentSession` + реестр сессий `SessionManager`
 
 `AgentSession` — развязывает ход агента и потребителя событий. Ход MainAgent крутится
 как `asyncio.Task` (`_pump`), события льются в `asyncio.Queue`;
@@ -13,17 +13,17 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Callable, Iterator
 from contextlib import contextmanager, nullcontext
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
-from core.agent.ownership import Lease, Ownership
-from core.agent.messages import MessageStore
-from core.agent.catalog import Catalog, CatalogEntry
 from core.agent.base import StreamEvent
 from core.agent.bootstrap import SessionAgent
+from core.agent.catalog import Catalog, CatalogEntry
+from core.agent.messages import MessageStore
+from core.agent.ownership import Lease, Ownership
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools._hitl import get_hitl_registry
 
@@ -41,7 +41,7 @@ class AgentSession:
         profile: str,
         permission_mode: str,
         decision_mode: str,
-        ) -> None:
+    ) -> None:
 
         self._owner: SessionManager | None = None
         self._binding: str | None = None
@@ -53,7 +53,7 @@ class AgentSession:
         self._decision_mode = decision_mode
         self._queue: asyncio.Queue[StreamEvent] = asyncio.Queue()
         self._turn_task: asyncio.Task[None] | None = None
-        self._last_activity: datetime = datetime.now(timezone.utc)
+        self._last_activity: datetime = datetime.now(UTC)
         self._turn_counter = 0
         self._closing = False
         self._closed = False
@@ -101,7 +101,10 @@ class AgentSession:
             record = catalog.read(self.session_id)
             changed = {
                 key: value
-                for key, value in (("permission_mode", permission_mode), ("decision_mode", decision_mode))
+                for key, value in (
+                    ("permission_mode", permission_mode),
+                    ("decision_mode", decision_mode),
+                )
                 if value is not None and value != getattr(record, key)
             }
             self._read_modes(catalog.update(record, **changed) if changed else record)
@@ -121,7 +124,7 @@ class AgentSession:
         return self._last_activity.isoformat()
 
     def _update_last_activity(self) -> None:
-        self._last_activity = datetime.now(timezone.utc)
+        self._last_activity = datetime.now(UTC)
 
     def run_turn(self, text: str) -> str:
         """Запустить ход как фоновый Task; НЕ блокирует. Возвращает turn_id.
@@ -141,7 +144,9 @@ class AgentSession:
         try:
             assert self._agent is not None
             stream = self._agent.run_stream(
-                text, permission_mode=self.permission_mode, decision_mode=self.decision_mode,
+                text,
+                permission_mode=self.permission_mode,
+                decision_mode=self.decision_mode,
                 session_id=self.session_id,
             )
             self._turn_task = asyncio.create_task(self._pump(turn_id, stream))
@@ -162,11 +167,13 @@ class AgentSession:
                 catalog.update(record, turn_status=status)
             except Exception:
                 _logger.exception("Unable to persist the final state of %s", turn_id)
-                self._queue.put_nowait(StreamEvent(
-                    namespace="main",
-                    mode="error",
-                    data={"turn_id": turn_id, "error": "Unable to save the final turn state"},
-                ))
+                self._queue.put_nowait(
+                    StreamEvent(
+                        namespace="main",
+                        mode="error",
+                        data={"turn_id": turn_id, "error": "Unable to save the final turn state"},
+                    )
+                )
             finally:
                 self._lease.close()
                 self._lease = None
@@ -175,7 +182,9 @@ class AgentSession:
         if task.cancelled():
             self._finish(turn_id, "cancelled")
             for kind in ("turn_cancelled", "turn_done"):
-                self._queue.put_nowait(StreamEvent("main", "control", {"type": kind, "turn_id": turn_id}))
+                self._queue.put_nowait(
+                    StreamEvent("main", "control", {"type": kind, "turn_id": turn_id})
+                )
 
     async def _pump(self, turn_id: str, stream: AsyncIterator[StreamEvent]) -> None:
         """Внутренний ход MainAgent: парсит вход, запускает LLM, эмитит события."""
@@ -189,30 +198,36 @@ class AgentSession:
         except asyncio.CancelledError:
             status = "cancelled"
             _logger.info(f"Turn {turn_id} cancelled")
-            self._queue.put_nowait(StreamEvent(
-                namespace="main",
-                mode="control",
-                data={
-                    "type": "turn_cancelled",
-                    "turn_id": turn_id,
-                }),
+            self._queue.put_nowait(
+                StreamEvent(
+                    namespace="main",
+                    mode="control",
+                    data={
+                        "type": "turn_cancelled",
+                        "turn_id": turn_id,
+                    },
+                ),
             )
         except Exception as e:
             status = "failed"
             _logger.exception(f"Turn {turn_id} failed", exc_info=True)
-            self._queue.put_nowait(StreamEvent(
-                namespace="main",
-                mode="error",
-                data={
-                    "error": str(e),
-                    "turn_id": turn_id,
-                }),
+            self._queue.put_nowait(
+                StreamEvent(
+                    namespace="main",
+                    mode="error",
+                    data={
+                        "error": str(e),
+                        "turn_id": turn_id,
+                    },
+                ),
             )
         finally:
             self._finish(turn_id, status)
             self._queue.put_nowait(
-                  StreamEvent(namespace="main", mode="control", data={"type": "turn_done", "turn_id": turn_id})
-              )
+                StreamEvent(
+                    namespace="main", mode="control", data={"type": "turn_done", "turn_id": turn_id}
+                )
+            )
             self._update_last_activity()
 
     def cancel_turn(self) -> bool:
@@ -278,10 +293,13 @@ class AgentSession:
 
 # --- SessionManager ----------------------------------------------------------------------------
 
+
 class SessionManager:
     """Durable session catalog and the runners owned by this process."""
 
-    def __init__(self, root_path: Path, agent_factories: dict[str, Callable[..., SessionAgent]]) -> None:
+    def __init__(
+        self, root_path: Path, agent_factories: dict[str, Callable[..., SessionAgent]]
+    ) -> None:
         self.catalog = Catalog(root_path)
         self.ownership = Ownership(self.catalog)
         self._agent_factories = agent_factories
@@ -291,15 +309,20 @@ class SessionManager:
         self._close_task: asyncio.Task[None] | None = None
 
     def create_session(
-        self, profile: str, project: Path | None = None, *,
-        permission_mode: str = "act", decision_mode: str = "confirm",
+        self,
+        profile: str,
+        project: Path | None = None,
+        *,
+        permission_mode: str = "act",
+        decision_mode: str = "confirm",
     ) -> tuple[str, AgentSession]:
         if self._closing:
             raise RuntimeError("Session manager is closing")
         if profile not in self._agent_factories:
             raise ValueError(f"Invalid profile: {profile}")
-        record = self.catalog.create(profile, project, permission_mode=permission_mode,
-                                     decision_mode=decision_mode)
+        record = self.catalog.create(
+            profile, project, permission_mode=permission_mode, decision_mode=decision_mode
+        )
         with self.mutation(record.session_id):
             try:
                 return record.session_id, self._open(record, activate=True)
@@ -312,8 +335,13 @@ class SessionManager:
         if existing is not None:
             return existing
         agent = self._build_agent(record) if activate else None
-        session = AgentSession(agent, session_id=record.session_id, profile=record.profile,
-                               permission_mode=record.permission_mode, decision_mode=record.decision_mode)
+        session = AgentSession(
+            agent,
+            session_id=record.session_id,
+            profile=record.profile,
+            permission_mode=record.permission_mode,
+            decision_mode=record.decision_mode,
+        )
         session._owner = self
         session._binding = record.project
         self._wire_jobs(session)
@@ -369,12 +397,20 @@ class SessionManager:
 
     def list_sessions(self, project: Path | None = None) -> list[dict[str, Any]]:
         return [
-            dict(session_id=r.session_id, profile=r.profile, created_at=r.created_at,
-                 last_activity=r.last_activity, revision=r.revision, turn_status=r.turn_status,
-                 workspace_path=str(r.workspace), workspace_kind="external" if r.project else "managed",
-                 available=r.workspace.is_dir(),
-                 is_busy=r.turn_status == "running",
-                 permission_mode=r.permission_mode, decision_mode=r.decision_mode)
+            dict(
+                session_id=r.session_id,
+                profile=r.profile,
+                created_at=r.created_at,
+                last_activity=r.last_activity,
+                revision=r.revision,
+                turn_status=r.turn_status,
+                workspace_path=str(r.workspace),
+                workspace_kind="external" if r.project else "managed",
+                available=r.workspace.is_dir(),
+                is_busy=r.turn_status == "running",
+                permission_mode=r.permission_mode,
+                decision_mode=r.decision_mode,
+            )
             for snapshot in self.catalog.list(project)
             if (r := self._observable(snapshot.session_id))
         ]
