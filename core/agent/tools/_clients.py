@@ -1,15 +1,10 @@
-"""
-  Холдер процессных клиентов/сервисов для пула тулов.
-
-  «Розетка» для тулов в обход графа: тулы достают живые клиенты одним
-  `get_clients()`, не засоряя per-turn `AgentRuntimeContext`.
-
-  Инициализируется один раз на старте процесса (`set_clients`): прод — `lifespan`
-  агентского сервера; дев — `devfront/session.py` / REPL.
-  """
+"""RAG services bound to the current turn and inherited by delegated tasks."""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 
 from langchain_core.tools import ToolException
@@ -32,23 +27,30 @@ class Clients:
 
     rag: RAGService | None = None
 
-_clients: Clients | None = None
+_clients: ContextVar[Clients | None] = ContextVar("clients", default=None)
 
 
-def set_clients(clients: Clients) -> None:
-    """Установить холдер. Зовётся один раз на старте процесса (lifespan / дев-вход)."""
-    global _clients
-    _clients = clients
+def set_clients(value: Clients) -> None:
+    """Bind an explicit dependency in the current execution context."""
+    _clients.set(value)
+
+
+@contextmanager
+def bind_clients(value: Clients) -> Iterator[None]:
+    token = _clients.set(value)
+    try:
+        yield
+    finally:
+        _clients.reset(token)
 
 
 def get_clients() -> Clients:
-    """Получить холдер. Зовётся каждый раз при использовании тул.
-    При отсутствии — выбрасывает `ToolException`."""
-    if _clients is None:
+    value = _clients.get()
+    if value is None:
         raise ToolException(
             "Клиенты не инициализированы: set_clients(...) не был вызван на старте процесса"
         )
-    return _clients
+    return value
 
 
 def from_config(config: InfraConfig) -> Clients:
@@ -77,6 +79,7 @@ def from_config(config: InfraConfig) -> Clients:
         AsyncQdrantClient(
             url=f"{scheme}://{config.qdrant.host}:{config.qdrant.port}",
             prefix=config.qdrant.prefix or None,
+            check_compatibility=False,
         )
     )
 

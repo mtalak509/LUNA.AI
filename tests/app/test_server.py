@@ -394,7 +394,7 @@ async def test_root_path_from_config(monkeypatch):
     from types import SimpleNamespace
 
     monkeypatch.setattr(
-        server, "get_config",
+        server, "ProcessSettings",
         lambda: SimpleNamespace(
             server=SimpleNamespace(root_path="/agent", allowed_origins=["*"])
         ),
@@ -433,7 +433,7 @@ async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
     (stale / "workspace").mkdir(parents=True)
 
     monkeypatch.setattr(
-        server, "get_config",
+        server, "ProcessSettings",
         lambda: SimpleNamespace(
             server=SimpleNamespace(
                 session_root=str(tmp_path), root_path="", allowed_origins=["*"]

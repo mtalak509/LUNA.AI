@@ -258,7 +258,7 @@ async def test_http_lifespan_stops_sessions_on_normal_and_exceptional_exit(
     root = tmp_path / "server"
     monkeypatch.setattr(
         server,
-        "get_config",
+        "ProcessSettings",
         lambda: SimpleNamespace(
             server=SimpleNamespace(session_root=str(root)),
         ),

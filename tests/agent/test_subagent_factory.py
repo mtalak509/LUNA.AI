@@ -29,9 +29,9 @@ from core.config import get_config
 @pytest.fixture(autouse=True)
 def reset_holder():
     """Изолирует процессный синглтон: сброс до и после каждого теста."""
-    holder._factory = None
+    token = holder._factory.set(None)
     yield
-    holder._factory = None
+    holder._factory.reset(token)
 
 
 # --- тулы-маркеры для проверки вычитания main_only ----------------------------

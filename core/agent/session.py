@@ -21,7 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from core.agent.base import BaseAgent, StreamEvent
+from core.agent.base import StreamEvent
+from core.agent.bootstrap import SessionAgent
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools._hitl import get_hitl_registry
 
@@ -33,7 +34,7 @@ class AgentSession:
 
     def __init__(
         self,
-        agent: BaseAgent,
+        agent: SessionAgent,
         *,
         session_id: str,
         profile: str,
@@ -207,7 +208,7 @@ class SessionManager:
     def __init__(
         self,
         root_path: Path,
-        agent_factories: dict[str, Callable[[Path], BaseAgent]]
+        agent_factories: dict[str, Callable[[Path], SessionAgent]]
         ) -> None:
         self._root_path = root_path
         self._agent_factories = agent_factories

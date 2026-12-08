@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.app.routes import dev, sessions, shell, turn, workspace
 from core.agent.session import SessionManager
-from core.config import get_config
+from core.config import ProcessSettings
 
 _logger = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     `init_process` — один раз на процесс (материализация процедур, холдеры);
     сборка агента — per-session, через фабрику, замкнувшую общий procedures_root.
     """
-    config = get_config()
+    config = ProcessSettings()
     session_root = Path(config.server.session_root)
     _wipe_stale_sessions(session_root)
     procedures_root = init_process(session_root)
@@ -70,7 +70,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
-    config = get_config()
+    config = ProcessSettings()
     app = FastAPI(
         title="luna-agent",
         lifespan=lifespan,
@@ -116,7 +116,7 @@ def run() -> None:
     """
     import uvicorn
 
-    config = get_config()
+    config = ProcessSettings()
     uvicorn.run(
         "core.app.server:create_app",
         factory=True,

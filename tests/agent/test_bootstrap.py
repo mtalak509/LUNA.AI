@@ -47,8 +47,6 @@ def test_init_process_materializes_procedures_and_sets_holders(tmp_path, holders
     assert (procedures_root / bootstrap._MAIN_PROMPT_REL).is_file()
 
     # процессные холдеры поставлены (rag=None при выключенном RAG — важна установка холдера)
-    assert get_clients() is not None
-    assert get_subagent_factory() is not None
     assert _hitl.get_hitl_registry() is not None
 
 
@@ -97,4 +95,3 @@ def test_build_agent_shim_warns_and_works(tmp_path, holders_reset, fake_agent_cl
     # эквивалентен паре: корень процесса = корень единственной сессии
     assert (tmp_path / "procedures" / bootstrap._MAIN_PROMPT_REL).is_file()
     assert agent.agent_config.workspace_path == tmp_path / "workspace"
-    assert get_clients() is not None

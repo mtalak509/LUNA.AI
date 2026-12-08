@@ -38,7 +38,7 @@ are plain code, two ask an LLM judge.
   steps. This is where meaning lives: the answer is honest, nothing is invented, the edit was
   targeted.
 
-The judge is a separate model on OpenRouter, set by `EVAL_JUDGE_MODEL` in `.env`. There is no
+The judge is a separate model on OpenRouter, set by `EVAL_JUDGE_MODEL` in the process environment or `~/.luna/.env`. There is no
 default: without it a scenario fails at once, before the agent runs. It must not be the agent's
 own model, or the agent ends up grading itself. The judge is not trusted blindly:
 Claude reads its reasons next to the run artifacts and flags verdicts that don't match them, and
@@ -77,7 +77,7 @@ resulting workspace. Claude reads it next to the judge's reasons when overseeing
 
 ## Running
 
-Scenarios need a live LLM endpoint (configured in `.env`, same as the CLI) and the `eval` extra:
+Scenarios need a live LLM endpoint (configured in the process environment or `~/.luna/.env`, same as the CLI) and the `eval` extra:
 
 ```powershell
 pip install -e .[dev,eval]

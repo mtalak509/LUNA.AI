@@ -18,7 +18,7 @@ from langchain_openai import ChatOpenAI
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.agent.tools.fs_paths import HIDDEN_DIRS
-from core.config import get_config
+from core.config import LUNA_HOME, get_config
 
 
 class JudgeSettings(BaseSettings):
@@ -27,7 +27,7 @@ class JudgeSettings(BaseSettings):
     No default on purpose: which model grades the agent is a deliberate choice, never implicit.
     """
 
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="EVAL_JUDGE_", extra="ignore")
+    model_config = SettingsConfigDict(env_file=LUNA_HOME / ".env", env_prefix="EVAL_JUDGE_", extra="ignore")
 
     model: str = ""
 
@@ -101,7 +101,7 @@ def judge() -> OpenRouterJudge:
     model = JudgeSettings().model.strip()
     if not model:
         raise RuntimeError(
-            "EVAL_JUDGE_MODEL is not set: add it to .env (see .env.example). "
+            "EVAL_JUDGE_MODEL is not set: set it in the process environment or ~/.luna/.env. "
             "It must be a different model from the agent's."
         )
     return OpenRouterJudge(model)

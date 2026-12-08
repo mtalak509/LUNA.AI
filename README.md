@@ -35,13 +35,14 @@ and `/shell stop <task_id>`, including in Plan. Closing the session stops its ta
 
 ## How to run
 
-You need **Python 3.11** and a reachable LLM provider (configured in `.env`). From the repo root:
+You need **Python 3.11** and a reachable LLM provider. From the repo root:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
-copy .env.example .env    # then fill in your LLM endpoint
+# Supply a credential for this shell or edit ~/.luna/.env after first launch
+$env:OPENROUTER_API_KEY = "<your key>"
 ```
 
 Then pick an interface:
@@ -65,7 +66,23 @@ cd docker && docker compose up --build    # web UI on localhost:8000
 
 ## Choosing an LLM provider
 
-LUNA talks to any OpenAI-compatible model, picked with the `LLM_PROVIDER` variable in `.env`:
+The CLI and server read `~/.luna/config.toml` at the start of each turn. For example:
+
+```toml
+llm_provider = "openrouter"
+rag_enabled = false
+
+[openrouter]
+llm_model = "qwen/qwen3-235b-a22b"
+```
+
+An optional top-level `enabled_tools` array selects tool names. By default the agent uses
+the full pool allowed by its scope and enabled integrations. Provider keys such as
+`OPENROUTER_API_KEY` belong in `~/.luna/.env`. On POSIX the credentials file must be
+owner-only (mode 0600). Process environment variables take precedence, including
+`LLM_PROVIDER`, `OPENROUTER_LLM_MODEL`, and provider keys.
+
+Available providers:
 
 - `openrouter` — a public gateway to many models under one key
 - `gpustack` — vLLM served through GPUStack (Responses API)

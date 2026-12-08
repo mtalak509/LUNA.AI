@@ -1,21 +1,17 @@
-"""
-Инфраструктурный конфиг: читается из переменных окружения / `.env` один раз на старте
-процесса и дальше read-only.
-"""
+"""Process startup settings and the user configuration snapshot for a turn."""
 
-from functools import lru_cache
+from __future__ import annotations
+
+import os
+import stat
+import tomllib
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BeforeValidator, Field
+from dotenv import dotenv_values
+from pydantic import AfterValidator, BeforeValidator, Field, ValidationError
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-# Путь к .env вычисляем от расположения config.py (корень репо = на уровень выше core/),
-# а не относительно CWD — иначе запуск из другой папки молча уводит конфиг на дефолты.
-# Файл лежит в корне репо (.env).
-_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
-
-# URL без хвостового слэша — чтобы `base_url + "/path"` не давал "//path".
 BaseUrl = Annotated[str, AfterValidator(lambda v: v.rstrip("/"))]
 
 
@@ -32,7 +28,7 @@ CsvList = Annotated[list[str], NoDecode, BeforeValidator(_split_csv)]
 
 # Общие настройки чтения окружения для всех групп.
 _ENV = SettingsConfigDict(
-    env_file=_ENV_FILE,
+    env_file=None,
     env_file_encoding="utf-8",
     extra="ignore",  # лишние переменные окружения не валят старт
     case_sensitive=False,
@@ -44,11 +40,6 @@ _ENV = SettingsConfigDict(
 # `Path.home()` resolves it per-OS (Windows → %USERPROFILE%, *nix → $HOME), keeping OS
 # differences in stdlib with no platform branching.
 LUNA_HOME = Path.home() / ".luna"
-
-# WEB session root — a dedicated `sessions/` subdir, never `~/.luna/` itself: start-up
-# cleanup (`_wipe_stale_sessions` drops every session_root subdirectory) must not touch
-# the CLI's state or future config/logs sharing the home.
-_SESSION_ROOT = LUNA_HOME / "sessions"
 
 
 class ServerSettings(BaseSettings):
@@ -65,7 +56,7 @@ class ServerSettings(BaseSettings):
     @property
     def session_root(self) -> str:
         """Fixed session root (`~/.luna/sessions`); by design not read from env."""
-        return str(_SESSION_ROOT)
+        return str(LUNA_HOME / "sessions")
 
 
 class LoggingSettings(BaseSettings):
@@ -82,7 +73,7 @@ class GPUStackSettings(BaseSettings):
     model_config = SettingsConfigDict(**_ENV, env_prefix="GPUSTACK_")
 
     base_url: BaseUrl = "http://localhost:8080/v1"
-    api_key: str = ""
+    api_key: str = Field(default="", repr=False)
     llm_model: str = "qwen3.6-35b-a3b-awq-4bit"
 
     timeout: int = 120
@@ -99,7 +90,7 @@ class OpenRouterSettings(BaseSettings):
     model_config = SettingsConfigDict(**_ENV, env_prefix="OPENROUTER_")
 
     base_url: BaseUrl = "https://openrouter.ai/api/v1"
-    api_key: str = ""
+    api_key: str = Field(default="", repr=False)
     llm_model: str = "qwen/qwen3-235b-a22b"
 
     timeout: int = 120
@@ -116,7 +107,7 @@ class EmbeddingSettings(BaseSettings):
     model_config = SettingsConfigDict(**_ENV, env_prefix="EMBEDDING_")
 
     base_url: BaseUrl = "http://localhost:8080/v1"  # ← EMBEDDING_BASE_URL
-    api_key: str = ""  # ← EMBEDDING_API_KEY
+    api_key: str = Field(default="", repr=False)  # ← EMBEDDING_API_KEY
     model: str = "nomic-embed-text-v2-moe:latest"  # ← EMBEDDING_MODEL
 
 
@@ -126,7 +117,7 @@ class OllamaSettings(BaseSettings):
     model_config = SettingsConfigDict(**_ENV, env_prefix="OLLAMA_")
 
     base_url: BaseUrl = "http://localhost:11434"
-    api_key: str = ""
+    api_key: str = Field(default="", repr=False)
     llm_model: str = "qwen3.6-35b-a3b-awq-4bit"
     embedding_model: str = "nomic-embed-text-v2-moe:latest"
     timeout: int = 60
@@ -165,8 +156,6 @@ class InfraConfig(BaseSettings):
 
     model_config = _ENV
 
-    server: ServerSettings = Field(default_factory=ServerSettings)
-    logging: LoggingSettings = Field(default_factory=LoggingSettings)
     gpustack: GPUStackSettings = Field(default_factory=GPUStackSettings)
     openrouter: OpenRouterSettings = Field(default_factory=OpenRouterSettings)
     embedding: EmbeddingSettings = Field(default_factory=EmbeddingSettings)
@@ -182,6 +171,7 @@ class InfraConfig(BaseSettings):
 
     # Feature-флаги отключаемых подсистем (проводка сохранена, активация гейтится флагом).
     rag_enabled: bool = Field(default=False, validation_alias="RAG_ENABLED")
+    enabled_tools: list[str] | None = None
 
     @property
     def disabled_features(self) -> set[str]:
@@ -192,7 +182,82 @@ class InfraConfig(BaseSettings):
         return disabled
 
 
-@lru_cache
+class ProcessSettings(BaseSettings):
+    """Values consumed by the HTTP process before any conversation starts."""
+
+    server: ServerSettings = Field(default_factory=ServerSettings)
+    logging: LoggingSettings = Field(default_factory=LoggingSettings)
+
+
+_TURN_GROUPS = {
+    "gpustack": GPUStackSettings,
+    "openrouter": OpenRouterSettings,
+    "ollama": OllamaSettings,
+    "qdrant": QdrantSettings,
+    "embedding": EmbeddingSettings,
+    "http": HTTPSettings,
+}
+
+
+def _credentials(home: Path) -> dict[str, str]:
+    home.mkdir(parents=True, exist_ok=True, mode=0o700)
+    path = home / ".env"
+    flags = os.O_RDONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    with os.fdopen(os.open(path, flags, 0o600), encoding="utf-8") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError(f"{path} must be a regular file")
+        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+            raise ValueError(f"{path} must belong to the current user with mode 0600")
+        return {
+            k.upper(): v
+            for k, v in dotenv_values(stream=stream, interpolate=False).items()
+            if v is not None
+        }
+
+
+def _preferences(home: Path) -> dict[str, Any]:
+    path = home / "config.toml"
+    try:
+        with path.open("rb") as stream:
+            return tomllib.load(stream)
+    except FileNotFoundError:
+        return {}
+    except (tomllib.TOMLDecodeError, UnicodeError):
+        raise ValueError(f"Invalid TOML in {path}") from None
+
+
 def get_config() -> InfraConfig:
-    """Единый кэшированный инстанс — env читается один раз на процесс."""
-    return InfraConfig()
+    """Read turn settings once, without mutating the environment or reading the CWD."""
+    prefs = _preferences(LUNA_HOME)
+    credentials = _credentials(LUNA_HOME)
+    env = {key.upper(): value for key, value in os.environ.items()}
+    scalar_keys = {"llm_provider", "rag_enabled"}
+    if prefs.keys() - (_TURN_GROUPS.keys() | scalar_keys | {"enabled_tools"}):
+        raise ValueError("Unknown section in ~/.luna/config.toml")
+    settings = {
+        key.upper(): env.get(key.upper(), prefs[key]) for key in scalar_keys if key in prefs
+    }
+    if "enabled_tools" in prefs:
+        settings["enabled_tools"] = prefs["enabled_tools"]
+    try:
+        for name, group in _TURN_GROUPS.items():
+            section = prefs.get(name, {})
+            if not isinstance(section, dict) or section.keys() - group.model_fields.keys():
+                raise ValueError(f"Invalid [{name}] section in ~/.luna/config.toml")
+            if "api_key" in section:
+                raise ValueError(f"Store {name.upper()}_API_KEY in ~/.luna/.env")
+            values = dict(section)
+            for field in group.model_fields:
+                variable = f"{name}_{field}".upper()
+                if variable in env:
+                    values[field] = env[variable]
+                elif field == "api_key" and variable in credentials:
+                    values[field] = credentials[variable]
+            settings[name] = group(**values)
+        return InfraConfig(**settings)
+    except ValidationError as error:
+        field_name = ".".join(str(part) for part in error.errors()[0]["loc"]).lower()
+        raise ValueError(
+            f"Invalid user setting for {field_name}; check config.toml and environment"
+        ) from None

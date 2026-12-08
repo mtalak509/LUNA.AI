@@ -45,6 +45,12 @@ class RAGService:
         self._qdrant = qdrant
         self._default_top_k = default_top_k
 
+    async def aclose(self) -> None:
+        try:
+            await self._embeddings.aclose()
+        finally:
+            await self._qdrant.aclose()
+
     async def search(
         self,
         query: str,
