@@ -169,3 +169,39 @@ def test_failed_session_creation_drops_only_session_data(tmp_path):
         manager.create_session("standalone", project)
     assert project.exists()
     assert manager.list_sessions() == []
+
+
+@pytest.mark.parametrize("outcome", ["cancelled", "raised", "error_event"])
+async def test_unfinished_turn_closes_pending_calls_before_releasing_session(tmp_path, outcome):
+    from langchain_core.messages import AIMessage, ToolMessage
+
+    from core.agent.messages import MessageStore
+
+    awaiting_confirmation = asyncio.Event()
+
+    async def pending(text):
+        requested = {"name": "write", "args": {}, "id": "call-1"}
+        store.append([AIMessage(content="", tool_calls=[requested])])
+        awaiting_confirmation.set()
+        if outcome == "cancelled":
+            await asyncio.Event().wait()
+        elif outcome == "raised":
+            raise RuntimeError("agent failed")
+        else:
+            yield StreamEvent("main", "error", {"code": "model_unavailable"})
+
+    manager = _manager(tmp_path, pending)
+    session_id, runner = manager.create_session("standalone")
+    store = MessageStore(tmp_path / session_id)
+    runner.run_turn("update the report")
+    await asyncio.wait_for(awaiting_confirmation.wait(), timeout=3)
+    if outcome == "cancelled":
+        runner.cancel_turn()
+    await runner.wait_turn()
+
+    expected_status = "cancelled" if outcome == "cancelled" else "failed"
+    assert manager.catalog.read(session_id).turn_status == expected_status
+    messages = store.load()
+    assert len(messages) == 2
+    assert isinstance(messages[-1], ToolMessage)
+    assert messages[-1].tool_call_id == "call-1"

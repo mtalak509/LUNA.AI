@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from core.agent.ownership import Lease, Ownership
+from core.agent.messages import MessageStore
 from core.agent.catalog import Catalog, CatalogEntry
 from core.agent.base import StreamEvent
 from core.agent.bootstrap import SessionAgent
@@ -155,7 +156,10 @@ class AgentSession:
             try:
                 assert self._owner is not None
                 catalog = self._owner.catalog
-                catalog.update(catalog.read(self.session_id), turn_status=status)
+                record = catalog.read(self.session_id)
+                if status in ("failed", "cancelled"):
+                    MessageStore(record.root).recover_tail()
+                catalog.update(record, turn_status=status)
             finally:
                 self._lease.close()
                 self._lease = None
@@ -171,6 +175,8 @@ class AgentSession:
         status = "completed"
         try:
             async for event in stream:
+                if event.namespace == "main" and event.mode == "error":
+                    status = "failed"
                 self._queue.put_nowait(event)
                 self._update_last_activity()
         except asyncio.CancelledError:
