@@ -39,6 +39,7 @@ def make_main_config(**overrides) -> AgentConfig:
         tool_pool=[],
         namespace="main",
         workspace_path=Path("/session/workspace"),
+        session_root=Path("/session"),
         agent_scope="main",
     )
     params.update(overrides)
@@ -89,6 +90,7 @@ def test_runtime_context_holds_modes_and_static() -> None:
         decision_mode="confirm",
         namespace="main",
         workspace_path=Path("/session/workspace"),
+        session_root=Path("/session"),
         agent_scope="main",
         session_id="s1",
     )
@@ -107,6 +109,7 @@ def test_runtime_context_is_mutable() -> None:
         decision_mode="confirm",
         namespace="main",
         workspace_path=Path("/session/workspace"),
+        session_root=Path("/session"),
         agent_scope="main",
         session_id="s1",
     )
@@ -211,6 +214,7 @@ def make_agent(tmp_path, *, is_subagent=False, namespace="main", events=None, ra
         tool_pool=[],
         namespace=namespace,
         workspace_path=tmp_path,
+        session_root=tmp_path,
         agent_scope="subagent" if is_subagent else "main",
         is_subagent=is_subagent,
     )

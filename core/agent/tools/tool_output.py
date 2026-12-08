@@ -18,7 +18,7 @@ from uuid import uuid4
 
 from langgraph.runtime import get_runtime
 
-from core.agent.tools.fs_paths import SPILL_DIR, PathScope
+from core.agent.tools.fs_paths import PathScope
 
 _logger = logging.getLogger(__name__)
 
@@ -101,7 +101,7 @@ def truncate_output(
 
     Order: `@agent_tool(...)` outside, `@truncate_output(...)` closer to the function.
 
-    The full output is saved to `<zone>/.truncated_outputs/<tool>-<id>.txt` and the note gives
+    The full output is saved to `luna://outputs/<tool>-<id>.txt` and the note gives
     that path. Tool errors pass through untouched. `read` does not use this decorator: its
     source is already a file, so it cuts its own window with `cut_window`.
     """
@@ -160,7 +160,7 @@ def _with_newline(text: str) -> str:
 
 
 def _spill_hint(full: str, tool: str) -> str:
-    """Save the full output in the agent's zone; the hint names its zone-relative path.
+    """Save the output under its session owner and return its resource address.
 
     A failed save does not fail the tool: the cut result is still useful.
     """
@@ -172,4 +172,4 @@ def _spill_hint(full: str, tool: str) -> str:
     except OSError as e:
         _logger.warning("truncated output of %s not saved: %s", tool, e)
         return "Полный вывод сохранить не удалось — сузь запрос."
-    return f"Полный вывод: {SPILL_DIR}/{name} — читай его через read с offset/limit."
+    return f"Полный вывод: luna://outputs/{name} — читай его через read с offset/limit."

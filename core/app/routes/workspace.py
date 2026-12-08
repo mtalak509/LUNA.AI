@@ -25,7 +25,7 @@ from core.agent.workspace import (
     WorkspaceManager,
 )
 
-from ._deps import get_session, session_workspace_path
+from ._deps import get_session, session_paths
 
 router = APIRouter()
 
@@ -33,17 +33,17 @@ router = APIRouter()
 
 
 @router.get("/sessions/{session_id}/history")
-async def get_history(workspace_path: Path = Depends(session_workspace_path)) -> dict:
+async def get_history(paths: tuple[Path, Path] = Depends(session_paths)) -> dict:
     """Получить историю сессии в формате `messages_to_dict` (`{type, data}`)."""
-    return MessageStore(workspace_path).load_ui_messages()
+    return MessageStore(paths[1]).load_ui_messages()
 
 
 # --- Attachments ---
 
 
-def get_workspace(workspace_path: Path = Depends(session_workspace_path)) -> WorkspaceManager:
-    """Manager for the session's zone. Depends on `session_workspace_path`: registry first, path after."""
-    return WorkspaceManager(workspace_path=workspace_path)
+def get_workspace(paths: tuple[Path, Path] = Depends(session_paths)) -> WorkspaceManager:
+    """Manager for the session's zone. Depends on `session_paths`: registry first, path after."""
+    return WorkspaceManager(workspace_path=paths[0], session_root=paths[1])
 
 
 @contextmanager
@@ -93,7 +93,7 @@ async def list_attachments(workspace: WorkspaceManager = Depends(get_workspace))
     """Flat listing of `attachments/` — the same set the agent sees in its context."""
     return {
         "files": [
-            {"path": f.path, "size": f.size, "mtime": f.mtime.isoformat()}
+            {"path": f.path, "uri": f"luna://attachments/{f.path}", "size": f.size, "mtime": f.mtime.isoformat()}
             for f in workspace.list_attachments()
         ]
     }

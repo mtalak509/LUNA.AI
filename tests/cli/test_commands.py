@@ -17,7 +17,7 @@ def cli_zone(tmp_path, monkeypatch):
     session_dir = tmp_path / "session"
     (session_dir / "workspace").mkdir(parents=True)
     monkeypatch.setattr(commands, "SESSION_DIR", session_dir)
-    return session_dir / "workspace" / "attachments", session_dir / "checkpoints"
+    return session_dir / "attachments", session_dir / "checkpoints"
 
 
 def test_attach_copies_file_without_snapshots(cli_zone, tmp_path, capsys):
@@ -29,7 +29,7 @@ def test_attach_copies_file_without_snapshots(cli_zone, tmp_path, capsys):
 
     out = capsys.readouterr().out
     assert (attachments / "report.json").read_bytes() == b'{"a": 1}'
-    assert "attached: attachments/report.json" in out
+    assert "attached: luna://attachments/report.json" in out
     assert not checkpoints.exists()
     assert "checkpoint" not in out
 
@@ -55,7 +55,7 @@ def test_attach_handles_paths_with_spaces_and_quotes(cli_zone, tmp_path, capsys)
     commands._attach(f'"{source}"')
 
     assert (attachments / "my big report.json").is_file()
-    assert "attached: attachments/my big report.json" in capsys.readouterr().out
+    assert "attached: luna://attachments/my big report.json" in capsys.readouterr().out
 
 
 def test_attach_refuses_duplicate_until_overwrite(cli_zone, tmp_path, capsys):

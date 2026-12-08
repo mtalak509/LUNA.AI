@@ -38,6 +38,7 @@ def _patch(
     ctx = SimpleNamespace(
         agent_scope=agent_scope,
         workspace_path=workspace,
+        session_root=workspace.parent,
         subagent_path=subagent,
     )
     rt = SimpleNamespace(context=ctx)
@@ -245,7 +246,7 @@ async def test_subagent_find_in_workspace_view(env, monkeypatch) -> None:
         subagent=subagent,
     )
     _tree(workspace)
-    assert await ft.find.ainvoke({"pattern": "*.md", "path": "workspace/notes"}) == "a.md"
+    assert await ft.find.ainvoke({"pattern": "*.md", "path": "luna://workspace/notes"}) == "a.md"
 
 
 # --- grep ----------------------------------------------------------------------------
@@ -401,7 +402,7 @@ async def test_subagent_cannot_write_workspace(env, monkeypatch) -> None:
         subagent=subagent,
     )
     with pytest.raises(FileAccessError):
-        await ft.write.ainvoke({"path": "workspace/notes/x.md", "content": "x"})
+        await ft.write.ainvoke({"path": "luna://workspace/notes/x.md", "content": "x"})
 
 
 async def test_subagent_reads_workspace_readonly(env, monkeypatch) -> None:
@@ -413,7 +414,7 @@ async def test_subagent_reads_workspace_readonly(env, monkeypatch) -> None:
         subagent=subagent,
     )
     (workspace / "notes" / "decisions.md").write_text("RO", encoding="utf-8")
-    out = await ft.read.ainvoke({"path": "workspace/notes/decisions.md"})
+    out = await ft.read.ainvoke({"path": "luna://workspace/notes/decisions.md"})
     assert out == "RO"
 
 
@@ -435,7 +436,7 @@ async def test_grep_large_output_is_cut_and_spilled(env, monkeypatch) -> None:
     assert out.splitlines()[0] == "app.log:1: 1 ERROR boom"
     # grep lines are long enough that the 50 KB limit bites before the line limit.
     assert "из 3000 строк, 50 КБ из" in out.splitlines()[-1]
-    spills = list((workspace / SPILL_DIR).iterdir())
+    spills = list((workspace.parent / SPILL_DIR / "main").iterdir())
     assert len(spills) == 1 and spills[0].name.startswith("grep-")
 
 
@@ -446,7 +447,7 @@ async def test_read_large_file_is_cut_without_spill(env, monkeypatch) -> None:
 
     out = await ft.read.ainvoke({"path": "app.log"})
     assert "offset=2001" in out.splitlines()[-1]
-    assert not (workspace / SPILL_DIR).exists()
+    assert not (workspace.parent / SPILL_DIR / "main").exists()
 
 
 async def test_read_window_cut_does_not_lose_a_line(env, monkeypatch) -> None:
@@ -464,10 +465,10 @@ async def test_read_window_cut_does_not_lose_a_line(env, monkeypatch) -> None:
 async def test_spill_is_readable_but_hidden_from_ls_find_grep(env, monkeypatch) -> None:
     workspace, _ = env
     _patch(monkeypatch, workspace=workspace)
-    (workspace / SPILL_DIR).mkdir()
-    (workspace / SPILL_DIR / "grep-1.txt").write_text("needle", encoding="utf-8")
+    (workspace.parent / SPILL_DIR / "main").mkdir(parents=True)
+    (workspace.parent / SPILL_DIR / "main" / "grep-1.txt").write_text("needle", encoding="utf-8")
 
-    assert await ft.read.ainvoke({"path": f"{SPILL_DIR}/grep-1.txt"}) == "needle"
+    assert await ft.read.ainvoke({"path": "luna://outputs/grep-1.txt"}) == "needle"
     assert SPILL_DIR not in await ft.ls.ainvoke({"path": "."})
     assert await ft.find.ainvoke({"pattern": "**/*.txt"}) == "(ничего не найдено)"
     assert await ft.grep.ainvoke({"pattern": "needle"}) == "(ничего не найдено)"
@@ -476,17 +477,17 @@ async def test_spill_is_readable_but_hidden_from_ls_find_grep(env, monkeypatch) 
 async def test_spill_cannot_be_written_edited_or_removed(env, monkeypatch) -> None:
     workspace, _ = env
     _patch(monkeypatch, workspace=workspace)
-    (workspace / SPILL_DIR).mkdir()
-    spill = workspace / SPILL_DIR / "grep-1.txt"
+    (workspace.parent / SPILL_DIR / "main").mkdir(parents=True)
+    spill = workspace.parent / SPILL_DIR / "main" / "grep-1.txt"
     spill.write_text("needle", encoding="utf-8")
 
     calls = [
-        (ft.write, {"path": f"{SPILL_DIR}/summary.md", "content": "x"}),
-        (ft.edit, {"path": f"{SPILL_DIR}/grep-1.txt", "old_string": "needle", "new_string": "y"}),
-        (ft.rm, {"path": f"{SPILL_DIR}/grep-1.txt"}),
+        (ft.write, {"path": "luna://outputs/summary.md", "content": "x"}),
+        (ft.edit, {"path": "luna://outputs/grep-1.txt", "old_string": "needle", "new_string": "y"}),
+        (ft.rm, {"path": "luna://outputs/grep-1.txt"}),
     ]
     for tool, args in calls:
-        with pytest.raises(FileAccessError, match="только на чтение"):
+        with pytest.raises(FileAccessError, match="Read-only"):
             await tool.ainvoke(args)
     assert spill.read_text(encoding="utf-8") == "needle"
-    assert not (workspace / SPILL_DIR / "summary.md").exists()
+    assert not (workspace.parent / SPILL_DIR / "main" / "summary.md").exists()

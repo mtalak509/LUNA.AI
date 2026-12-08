@@ -33,7 +33,7 @@ class ContextProvider(Protocol):
 
 
 class AttachmentsContextProvider(ContextProvider):
-    """Файлы, прикреплённые пользователем — содержимое `workspace/attachments/` СЕЙЧАС.
+    """Файлы, прикреплённые пользователем — содержимое `luna://attachments/` СЕЙЧАС.
 
     Блок — листинг каталога на момент вызова модели, а не журнал событий: удалённый файл
     просто не попадает в листинг, и протухать нечему. Выделенный каталог даёт и различение
@@ -48,20 +48,20 @@ class AttachmentsContextProvider(ContextProvider):
     tag = "attachments"
 
     async def block(self, ctx) -> str | None:
-        workspace_path = Path(ctx.workspace_path)
-        if not (workspace_path / ATTACHMENTS_DIRNAME).is_dir():
+        session_root = Path(ctx.session_root)
+        if not (session_root / ATTACHMENTS_DIRNAME).is_dir():
             return None  # каталога нет — пользователь ничего не прикреплял за сессию
 
-        files = list_attachments(workspace_path)
+        files = list_attachments(session_root)
         if not files:
             return (
-                f"Каталог `{ATTACHMENTS_DIRNAME}/` пуст: прикреплённых файлов сейчас нет. "
+                f"Каталог `luna://{ATTACHMENTS_DIRNAME}/` пуст: прикреплённых файлов сейчас нет. "
                 "Если в истории диалога упоминались прикреплённые файлы — их больше нет."
             )
-        listing = "\n".join(f"- `{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} байт)" for f in files)
+        listing = "\n".join(f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} байт)" for f in files)
         return (
-            f"Пользователь прикрепил эти файлы (содержимое `{ATTACHMENTS_DIRNAME}/` на "
-            "текущий момент). Пути относительные — передавай их файловым инструментам как "
+            f"Пользователь прикрепил эти файлы (содержимое `luna://{ATTACHMENTS_DIRNAME}/` на "
+            "текущий момент). Передавай адреса файловым инструментам как "
             "есть. Содержимое читай инструментами только когда оно нужно для текущей "
             "задачи: список сообщает о наличии файла, а не заменяет его чтение.\n"
             f"{listing}"

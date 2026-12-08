@@ -26,7 +26,7 @@ from core.agent.middleware.context_inject import (
 @dataclass
 class _FakeCtx:
     agent_scope: str = "main"
-    workspace_path: Path = field(default_factory=lambda: Path("."))
+    session_root: Path = field(default_factory=lambda: Path("."))
 
 
 @dataclass
@@ -73,7 +73,7 @@ async def test_decision_notes_are_ordinary_user_files(tmp_path) -> None:
     notes = tmp_path / "notes" / "decisions.md"
     notes.parent.mkdir()
     notes.write_text("user-authored content", encoding="utf-8")
-    request = _FakeModelRequest(SystemMessage(content="base"), _FakeCtx(workspace_path=tmp_path))
+    request = _FakeModelRequest(SystemMessage(content="base"), _FakeCtx(session_root=tmp_path))
     handler, captured = _make_handler()
 
     await ContextInjectMiddleware().awrap_model_call(request, handler)
@@ -95,21 +95,21 @@ async def test_attachments_provider_lists_relative_paths(tmp_path) -> None:
     """Пути относительные — агент копирует их прямо в файловые тулы."""
     _attach(tmp_path, "inputs/report.json")
 
-    text = await AttachmentsContextProvider().block(_FakeCtx(workspace_path=tmp_path))
+    text = await AttachmentsContextProvider().block(_FakeCtx(session_root=tmp_path))
 
-    assert "`attachments/inputs/report.json`" in text
+    assert "`luna://attachments/inputs/report.json`" in text
     assert str(tmp_path) not in text
 
 
 async def test_attachments_provider_no_directory_returns_none(tmp_path) -> None:
     """Каталога нет — пользователь ничего не прикреплял, секции быть не должно."""
-    assert await AttachmentsContextProvider().block(_FakeCtx(workspace_path=tmp_path)) is None
+    assert await AttachmentsContextProvider().block(_FakeCtx(session_root=tmp_path)) is None
 
 
 async def test_attachments_provider_reflects_a_deletion(tmp_path) -> None:
     """Никакого протухания: блок — состояние каталога, а не история загрузок."""
     _attach(tmp_path, "report.json")
-    ctx = _FakeCtx(workspace_path=tmp_path)
+    ctx = _FakeCtx(session_root=tmp_path)
     assert "report.json" in await AttachmentsContextProvider().block(ctx)
 
     (tmp_path / "attachments" / "report.json").unlink()
@@ -125,7 +125,7 @@ async def test_attachments_provider_ignores_the_rest_of_the_zone(tmp_path) -> No
     (tmp_path / "artifacts").mkdir()
     (tmp_path / "artifacts" / "agent-made.json").write_bytes(b"{}")
 
-    text = await AttachmentsContextProvider().block(_FakeCtx(workspace_path=tmp_path))
+    text = await AttachmentsContextProvider().block(_FakeCtx(session_root=tmp_path))
 
     assert "attached.json" in text
     assert "agent-made.json" not in text
@@ -136,7 +136,7 @@ async def test_attachments_section_appears_in_the_envelope(tmp_path) -> None:
     mw = ContextInjectMiddleware(providers=[AttachmentsContextProvider()])
     handler, captured = _make_handler()
     request = _FakeModelRequest(
-        SystemMessage(content="BASE"), _FakeCtx(workspace_path=tmp_path), messages=[]
+        SystemMessage(content="BASE"), _FakeCtx(session_root=tmp_path), messages=[]
     )
 
     await mw.awrap_model_call(request, handler)
@@ -152,7 +152,7 @@ async def test_empty_directory_still_injects_the_section(tmp_path) -> None:
     mw = ContextInjectMiddleware(providers=[AttachmentsContextProvider()])
     handler, captured = _make_handler()
     request = _FakeModelRequest(
-        SystemMessage(content="BASE"), _FakeCtx(workspace_path=tmp_path), messages=[]
+        SystemMessage(content="BASE"), _FakeCtx(session_root=tmp_path), messages=[]
     )
 
     await mw.awrap_model_call(request, handler)
@@ -166,7 +166,7 @@ async def test_no_attachments_directory_injects_no_section(tmp_path) -> None:
     mw = ContextInjectMiddleware(providers=[AttachmentsContextProvider()])
     handler, captured = _make_handler()
     request = _FakeModelRequest(
-        SystemMessage(content="BASE"), _FakeCtx(workspace_path=tmp_path), messages=[]
+        SystemMessage(content="BASE"), _FakeCtx(session_root=tmp_path), messages=[]
     )
 
     await mw.awrap_model_call(request, handler)

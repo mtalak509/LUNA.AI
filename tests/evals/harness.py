@@ -76,7 +76,7 @@ class ScenarioRunner:
         )
         errors = asyncio.run(self._play_turn(session, golden.input))
 
-        messages = MessageStore(workspace).load()
+        messages = MessageStore(session_root).load()
         run = ScenarioRun(
             input=golden.input,
             final_text=_final_text(messages),

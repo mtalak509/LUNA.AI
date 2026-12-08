@@ -34,6 +34,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
 def _workspace() -> WorkspaceManager:
     return WorkspaceManager(
         workspace_path=SESSION_DIR / "workspace",
+        session_root=SESSION_DIR,
     )
 
 
@@ -54,7 +55,7 @@ def _attach(arg: str) -> None:
     except (WorkspaceError, FileAccessError, OSError) as e:
         print(f"error: {e}")
         return
-    print(f"attached: attachments/{saved.path} ({saved.size} bytes)")
+    print(f"attached: luna://attachments/{saved.path} ({saved.size} bytes)")
 
 
 def _print_tree(root: Path, prefix: str = "") -> None:

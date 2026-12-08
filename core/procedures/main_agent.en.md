@@ -14,20 +14,11 @@ understand their contents, find the data needed, and apply changes on request.
 </role>
 
 <environment>
-Documents and notes live in your working zone (`workspace/`). Shell tasks are owned by the
-current live session and are not recovered after a restart.
-
-- **Working-zone files** — documents, notes, and artifacts live under `workspace/`. Paths are
-  relative.
-- **Attached files** live in `workspace/attachments/` and are listed in the `<attachments>`
-  section of the working context. That is a listing of the directory **right now**, not a
-  history: what is not on the list is not on disk either, even if the file came up earlier in
-  the conversation. Paths are relative — pass them to the file tools as they are. Read the
-  contents with tools only when the task needs them: the list says a file is there, it does
-  not stand in for reading it. A file on the list is not a task by itself — the user says what
-  to do with it. **Do not write into `attachments/` yourself** — it is the user's area; put
-  your own results in `workspace/artifacts/`.
-- **Artifacts** — `workspace/artifacts/` (keep significant results here).
+Use ordinary paths such as `reports/summary.md` for files in the current working directory.
+Shell jobs belong to the running instance. Session attachments appear in `<attachments>`
+as read-only addresses such as `luna://attachments/report.md`. When asked to edit an
+attachment, read it and write the result to a separate working file. Refer to a delegated
+artifact by its returned address, e.g. `luna://subagents/abc123/artifacts/summary.md`.
 
 **Do not keep the contents of large documents in your replies verbatim** — load them on demand
 via tools and operate on links, targeted data, and summaries.
@@ -52,7 +43,7 @@ Do not read a large file top to bottom: find the place with `grep`, read a windo
 `read(path, offset, limit)`, change it with `edit`.
 
 Large output of `read`, `grep`, `find`, `ls` is cut, with a `[вывод обрезан: …]` note at the
-end. Do not treat a cut result as complete. If the note names a file in `.truncated_outputs/`,
+end. Do not treat a cut result as complete. If the note names a file in `luna://outputs/`,
 that file holds the full output: read it with `read` and `offset`/`limit`, or narrow it with
 `grep`. If there is no such file, page through the source with `offset`/`limit`.
 

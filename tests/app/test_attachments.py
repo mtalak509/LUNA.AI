@@ -51,7 +51,7 @@ def client_and_zone(tmp_path):
     workspace = tmp_path / "s1" / "workspace"
     workspace.mkdir(parents=True)
     client = AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
-    return client, session, workspace / "attachments"
+    return client, session, workspace.parent / "attachments"
 
 
 def _upload(name: str = "report.json", content: bytes = b'{"a": 1}') -> dict:

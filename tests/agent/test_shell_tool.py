@@ -45,6 +45,7 @@ async def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         decision_mode="accept_all",
         namespace="main",
         workspace_path=workspace,
+        session_root=workspace,
         agent_scope="main",
         session_id="session",
         shell_manager=manager,
@@ -306,6 +307,7 @@ async def test_parallel_calls_keep_their_agent_context(env, monkeypatch) -> None
                 replace(
                     env.context,
                     workspace_path=path,
+                    session_root=path,
                     namespace=name,
                     decision_mode="confirm",
                 ),

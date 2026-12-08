@@ -31,7 +31,7 @@ def zone(tmp_path: Path) -> tuple[WorkspaceManager, Path]:
     """Manager over a fresh session layout: (manager, workspace)."""
     workspace = tmp_path / "session" / "workspace"
     workspace.mkdir(parents=True)
-    manager = WorkspaceManager(workspace_path=workspace)
+    manager = WorkspaceManager(workspace_path=workspace, session_root=workspace.parent)
     return manager, workspace
 
 
@@ -43,7 +43,7 @@ def test_save_lands_in_the_attachments_directory(zone):
     manager, workspace = zone
     saved = manager.attach("report.json", b'{"a": 1}')
 
-    assert (workspace / "attachments" / "report.json").read_bytes() == b'{"a": 1}'
+    assert (workspace.parent / "attachments" / "report.json").read_bytes() == b'{"a": 1}'
     assert saved.path == "report.json"  # reported relative to attachments/
     assert saved.size == 8
 
@@ -52,7 +52,7 @@ def test_save_creates_parent_directories(zone):
     manager, workspace = zone
     saved = manager.attach("in/deep/nested/report.json", b"{}")
 
-    assert (workspace / "attachments" / "in" / "deep" / "nested" / "report.json").is_file()
+    assert (workspace.parent / "attachments" / "in" / "deep" / "nested" / "report.json").is_file()
     assert saved.path == "in/deep/nested/report.json"
 
 
@@ -79,7 +79,7 @@ def test_save_rejects_oversized_content(zone):
     with pytest.raises(FileTooLargeError):
         manager.attach("big.bin", b"x" * (MAX_UPLOAD_BYTES + 1))
 
-    assert not (workspace / "attachments").exists()
+    assert not (workspace.parent / "attachments").exists()
 
 
 def test_save_at_the_cap_is_allowed(monkeypatch, zone):
@@ -111,7 +111,7 @@ def test_copy_from_host_defaults_to_source_name(tmp_path, zone):
     saved = manager.attach_from_host(source)
 
     assert saved.path == "my report.json"
-    assert (workspace / "attachments" / "my report.json").read_bytes() == b"{}"
+    assert (workspace.parent / "attachments" / "my report.json").read_bytes() == b"{}"
 
 
 def test_copy_from_host_accepts_a_target_path(tmp_path, zone):
@@ -122,7 +122,7 @@ def test_copy_from_host_accepts_a_target_path(tmp_path, zone):
     saved = manager.attach_from_host(source, "inputs/data.json")
 
     assert saved.path == "inputs/data.json"
-    assert (workspace / "attachments" / "inputs" / "data.json").is_file()
+    assert (workspace.parent / "attachments" / "inputs" / "data.json").is_file()
 
 
 def test_copy_from_host_missing_source(tmp_path, zone):
@@ -150,7 +150,7 @@ def test_copy_from_host_checks_size_before_reading(monkeypatch, tmp_path, zone):
     )
     with pytest.raises(FileTooLargeError):
         manager.attach_from_host(source)
-    assert not (workspace / "attachments").exists()
+    assert not (workspace.parent / "attachments").exists()
 
 
 # --- delete / read ----------------------------------------------------------------
@@ -162,7 +162,7 @@ def test_delete_removes_file(zone):
 
     manager.delete_attachment("report.json")
 
-    assert not (workspace / "attachments" / "report.json").exists()
+    assert not (workspace.parent / "attachments" / "report.json").exists()
 
 
 def test_delete_drops_the_file_out_of_the_listing(zone):
@@ -182,10 +182,10 @@ def test_delete_missing_file(zone):
 
 def test_delete_refuses_a_directory(zone):
     manager, workspace = zone
-    (workspace / "attachments" / "adir").mkdir(parents=True)
+    (workspace.parent / "attachments" / "adir").mkdir(parents=True)
     with pytest.raises(FileMissingError):
         manager.delete_attachment("adir")
-    assert (workspace / "attachments" / "adir").is_dir()
+    assert (workspace.parent / "attachments" / "adir").is_dir()
 
 
 def test_open_for_read_returns_absolute_path(zone):
@@ -194,7 +194,7 @@ def test_open_for_read_returns_absolute_path(zone):
 
     target = manager.open_attachment("nested/report.json")
 
-    assert target == workspace / "attachments" / "nested" / "report.json"
+    assert target == workspace.parent / "attachments" / "nested" / "report.json"
 
 
 def test_open_for_read_missing_file(zone):
@@ -233,7 +233,7 @@ def test_list_empty_and_missing_directory(zone, tmp_path):
     manager, workspace = zone
     assert manager.list_attachments() == []  # attachments/ not created yet
 
-    (workspace / "attachments").mkdir()
+    (workspace.parent / "attachments").mkdir()
     assert manager.list_attachments() == []  # created but empty
 
     assert list_attachments(tmp_path / "gone" / "workspace") == []
@@ -283,7 +283,7 @@ def test_resolve_normalizes_windows_separators(zone):
     manager, workspace = zone
     assert (
         manager.resolve_attachment(r"inputs\report.json")
-        == workspace / "attachments" / "inputs" / "report.json"
+        == workspace.parent / "attachments" / "inputs" / "report.json"
     )
 
 
@@ -324,10 +324,10 @@ def test_zone_read_delete_and_list(zone):
 
     assert manager.open_for_read("report.json") == workspace / "report.json"
     # The zone listing sees everything the user put there, attachments included.
-    assert [f.path for f in manager.list()] == ["attachments/attached.json", "report.json"]
+    assert [f.path for f in manager.list()] == ["report.json"]
 
     manager.delete("report.json")
-    assert [f.path for f in manager.list()] == ["attachments/attached.json"]
+    assert [f.path for f in manager.list()] == []
     with pytest.raises(FileMissingError):
         manager.delete("report.json")
 
@@ -353,7 +353,7 @@ _REJECTED_ZONE_PATHS = [
     r"\\server\share\f.json",
     ".runtime/messages.jsonl",  # blocked by PathScope for tools, and here too
     "a/../.runtime/messages.jsonl",
-    "subagents/uid/result.json",  # granted to the main agent for promotion, not for uploads
+    "luna://subagents/uid/artifacts/result.json",
     ".hidden",
     "",
 ]

@@ -21,10 +21,11 @@ def get_session(session_id: str, request: Request) -> AgentSession:
     return session
 
 
-def session_workspace_path(
+def session_paths(
     session_id: str,
     request: Request,
     _session: AgentSession = Depends(get_session),
-) -> Path:
-    """Return a workspace only after validating the session in the registry."""
-    return request.app.state.session_root / session_id / "workspace"
+) -> tuple[Path, Path]:
+    """Return trusted workspace and storage locations only after validating the session in the registry."""
+    session_root = request.app.state.session_root / session_id
+    return session_root / "workspace", session_root

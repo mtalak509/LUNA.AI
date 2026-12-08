@@ -59,7 +59,7 @@ async def ask_user(
         },
         namespace=runtime_context.namespace,
         session_id=runtime_context.session_id,
-        workspace_path=runtime_context.workspace_path,
+        session_root=runtime_context.session_root,
         write_marker=(runtime_context.agent_scope == "main"),
         )
         return {"value": answer, "source": "user"}
@@ -119,7 +119,7 @@ async def select_from_options(
         },
         namespace=runtime_context.namespace,
         session_id=runtime_context.session_id,
-        workspace_path=runtime_context.workspace_path,
+        session_root=runtime_context.session_root,
         write_marker=(runtime_context.agent_scope == "main"),
         )
     if not isinstance(response, dict):

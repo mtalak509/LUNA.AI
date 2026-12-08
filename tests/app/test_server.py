@@ -294,7 +294,7 @@ async def test_history_returns_canonical_shape(client_and_session, tmp_path):
     from core.agent.messages import MessageStore
 
     client, _ = client_and_session
-    store = MessageStore(tmp_path / "s1" / "workspace")
+    store = MessageStore(tmp_path / "s1")
     store.append([
         HumanMessage("сделай патч"),
         AIMessage(
@@ -323,7 +323,7 @@ async def test_history_with_compaction_summary(client_and_session, tmp_path):
     from core.agent.messages import MessageStore
 
     client, _ = client_and_session
-    store = MessageStore(tmp_path / "s1" / "workspace")
+    store = MessageStore(tmp_path / "s1")
     store.append([HumanMessage(f"m{i}") for i in range(3)])
     store.append_summary(HumanMessage("[Сводка предыдущего диалога]\n..."), head=2)
 
@@ -339,7 +339,7 @@ async def test_history_readable_while_busy(client_and_session, tmp_path):
     from core.agent.messages import MessageStore
 
     client, session = client_and_session
-    MessageStore(tmp_path / "s1" / "workspace").append([HumanMessage("в полёте")])
+    MessageStore(tmp_path / "s1").append([HumanMessage("в полёте")])
     session.is_busy = True
 
     async with client:
@@ -714,8 +714,7 @@ async def test_fs_tree_lists_workspace_files(client_dev_endpoints, tmp_path):
         r = await client.get("/sessions/s1/fs/tree")
     assert r.status_code == 200
     tree = r.json()
-    ws = next(n for n in tree if n["name"] == "workspace")
-    names = [c["name"] for c in ws["children"]]
+    names = [c["name"] for c in tree]
     assert "notes.txt" in names
     assert all(n["name"] != "checkpoints" for n in tree)
 
@@ -728,8 +727,7 @@ async def test_fs_tree_after_write(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get("/sessions/s1/fs/tree")
     assert r.status_code == 200
-    ws = next(n for n in r.json() if n["name"] == "workspace")
-    assert any(c["name"] == "doc.json" for c in ws["children"])
+    assert any(c["name"] == "doc.json" for c in r.json())
 
 
 async def test_fs_file_reads_text(client_dev_endpoints, tmp_path):
@@ -741,7 +739,7 @@ async def test_fs_file_reads_text(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/readme.md"},
+            params={"path": "readme.md"},
         )
     assert r.status_code == 200
     body = r.json()
@@ -749,7 +747,7 @@ async def test_fs_file_reads_text(client_dev_endpoints, tmp_path):
     assert body["size"] == 4
 
 
-async def test_fs_file_allows_runtime(client_dev_endpoints, tmp_path):
+async def test_fs_file_protects_runtime(client_dev_endpoints, tmp_path):
     client, _ = client_dev_endpoints
     runtime = tmp_path / "s1" / "workspace" / ".runtime" / "messages.jsonl"
     runtime.parent.mkdir(parents=True, exist_ok=True)
@@ -758,10 +756,9 @@ async def test_fs_file_allows_runtime(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/.runtime/messages.jsonl"},
+            params={"path": ".runtime/messages.jsonl"},
         )
-    assert r.status_code == 200
-    assert "x" in r.json()["content"]
+    assert r.status_code == 403
 
 
 async def test_fs_file_path_traversal_blocked(client_dev_endpoints, tmp_path):
@@ -787,7 +784,7 @@ async def test_fs_file_binary_415(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/blob.bin"},
+            params={"path": "blob.bin"},
         )
     assert r.status_code == 415
 
@@ -803,7 +800,7 @@ async def test_fs_file_oversize_413(client_dev_endpoints, tmp_path, monkeypatch)
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/big.txt"},
+            params={"path": "big.txt"},
         )
     assert r.status_code == 413
 
@@ -817,7 +814,7 @@ async def test_fs_download_returns_bytes(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/notes.txt"},
+            params={"path": "notes.txt"},
         )
     assert r.status_code == 200
     assert r.content == b"hello"
@@ -833,7 +830,7 @@ async def test_fs_download_binary_ok(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/blob.bin"},
+            params={"path": "blob.bin"},
         )
     assert r.status_code == 200
     assert r.content == b"\xff\xfe"
@@ -846,7 +843,7 @@ async def test_fs_download_missing_404(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/nope.txt"},
+            params={"path": "nope.txt"},
         )
     assert r.status_code == 404
 
@@ -858,7 +855,7 @@ async def test_fs_download_directory_404(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/subdir"},
+            params={"path": "subdir"},
         )
     assert r.status_code == 404
 

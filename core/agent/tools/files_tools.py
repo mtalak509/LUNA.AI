@@ -11,13 +11,12 @@ subagent (its own zone + a read-only view of workspace).
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from langgraph.runtime import get_runtime
 
 from core.agent.tools import agent_tool
-from core.agent.tools.fs_paths import HIDDEN_DIRS, FileAccessError, PathScope
+from core.agent.tools.fs_paths import FileAccessError, PathScope
 from core.agent.tools.tool_output import cut_window, truncate_output
 
 _NOTHING_FOUND = "(ничего не найдено)"
@@ -35,26 +34,6 @@ def _read_text(p: Path, path: str) -> str:
         raise FileAccessError(f"не текстовый файл или неверная кодировка: {path!r}") from e
     except OSError as e:
         raise FileAccessError(f"не удалось прочитать {path!r}: {e}") from e
-
-
-def _zone_files(root: Path, select: Callable[[Path], Iterator[Path]]) -> list[Path]:
-    """Files picked by `select(root)`, sorted, inside `root` and outside hidden directories.
-
-    A glob pattern may climb out of `root` with `..`, so every hit is checked after resolving.
-    """
-    base = root.resolve()
-    files = []
-    for f in select(root):
-        if not f.is_file():
-            continue
-        try:
-            rel = f.resolve().relative_to(base)
-        except ValueError:
-            continue
-        if HIDDEN_DIRS.intersection(rel.parts):
-            continue
-        files.append(f.resolve())
-    return sorted(set(files))
 
 
 def _rel(f: Path, root: Path) -> str:
@@ -106,8 +85,7 @@ async def ls(path: str = ".") -> str:
     # Directories first, then files; service directories (.runtime/, spilled output) hidden.
     entries = [
         child.name + ("/" if child.is_dir() else "")
-        for child in sorted(d.iterdir(), key=lambda c: (c.is_file(), c.name))
-        if child.name not in HIDDEN_DIRS
+        for child in _scope().entries(path)
     ]
     return "\n".join(entries) if entries else "(пусто)"
 
@@ -123,7 +101,7 @@ async def find(pattern: str, path: str = ".") -> str:
     if not root.is_dir():
         raise FileAccessError(f"не каталог: {path!r}")
     try:
-        files = _zone_files(root, lambda r: r.glob(pattern))
+        files = sorted(set(_scope().files(path, pattern)))
     except (NotImplementedError, ValueError) as e:
         raise FileAccessError(f"неверный шаблон {pattern!r}: {e}") from e
     return "\n".join(_rel(f, root) for f in files) if files else _NOTHING_FOUND
@@ -150,7 +128,7 @@ async def grep(
         files = [target.resolve()]
     elif target.is_dir():
         root = target
-        files = _zone_files(root, lambda r: r.rglob(glob or "*"))
+        files = sorted(set(_scope().files(path, "**/" + (glob or "*"))))
     else:
         raise FileAccessError(f"не найдено: {path!r}")
 

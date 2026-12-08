@@ -53,6 +53,7 @@ class AgentConfig:
     tool_pool: list
     namespace: str
     workspace_path: Path
+    session_root: Path
     agent_scope: str
     is_subagent: bool = False
     response_format: Any = None
@@ -66,6 +67,7 @@ class AgentRuntimeContext:
     decision_mode: str
     namespace: str      # из AgentConfig, дублируется в runtime для тулов/mw
     workspace_path: Path
+    session_root: Path
     agent_scope: str
     session_id: str     # скоуп HITL-записей; субагент наследует от хода main
     subagent_path: Path | None = None
@@ -230,7 +232,7 @@ class BaseAgent:
 
         self._log = _NamespaceLogAdapter(_logger, {"namespace": agent_config.namespace})
 
-        self._store = None if agent_config.is_subagent else MessageStore(agent_config.workspace_path)
+        self._store = None if agent_config.is_subagent else MessageStore(agent_config.session_root)
         self._messages = self._store.load() if self._store else []
         # Компакция истории — только у MainAgent (субагент эфемерен).
         self._compactor = None if self._store is None else HistoryCompactor(
@@ -311,6 +313,7 @@ class BaseAgent:
             decision_mode=decision_mode,
             namespace=namespace,
             workspace_path=self.agent_config.workspace_path,
+            session_root=self.agent_config.session_root,
             agent_scope=self.agent_config.agent_scope,
             session_id=session_id,
             subagent_path=self.agent_config.subagent_path,

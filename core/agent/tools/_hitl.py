@@ -104,7 +104,7 @@ async def request_human(
     *,
     namespace: str,
     session_id: str,
-    workspace_path,
+    session_root,
     write_marker: bool
 ) -> Any:
     """Общий механизм HITL: зарегистрировать future, эмитнуть событие, припарковаться.
@@ -123,7 +123,7 @@ async def request_human(
 
     marker_path = None
     if write_marker:
-        marker_path = workspace_path / _MARKER_REL
+        marker_path = session_root / _MARKER_REL
         marker_path.parent.mkdir(parents=True, exist_ok=True)
         marker_path.write_text(
             json.dumps({

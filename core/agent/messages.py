@@ -38,8 +38,8 @@ _MAX_INLINE_CHARS = 8192
 class MessageStore:
     """Durable-журнал диалога MainAgent на ФС (`messages.jsonl`). Принадлежит и пишет только MainAgent."""
 
-    def __init__(self, workspace_path: Path) -> None:
-        runtime_dir = Path(workspace_path) / ".runtime"
+    def __init__(self, session_root: Path) -> None:
+        runtime_dir = Path(session_root) / ".runtime"
         self._path = runtime_dir / "messages.jsonl"
         self._blobs_dir = runtime_dir / "blobs"
         self._message_count = 0     # Счётчик сообщений для вычисления head при компакции

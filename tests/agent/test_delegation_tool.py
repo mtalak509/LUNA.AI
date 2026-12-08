@@ -63,7 +63,7 @@ class _StubFactory:
                 p.write_text("# stub", encoding="utf-8")
         return p
 
-    def build(self, *, subagent_type, uid, workspace_path, zone, shell_manager=None):
+    def build(self, *, subagent_type, uid, workspace_path, session_root, zone, shell_manager=None):
         self.build_uid = uid
         self.build_args = dict(
             subagent_type=subagent_type, uid=uid, workspace_path=workspace_path, zone=zone,
@@ -81,7 +81,7 @@ def wired(tmp_path, monkeypatch):
     Возвращает SimpleNamespace с ручками для настройки субагента и проверок.
     """
     session_root = tmp_path / "session"
-    workspace = session_root / "workspace"
+    workspace = tmp_path / "project"
     workspace.mkdir(parents=True)
     subagents_root = session_root / "subagents"  # тул выводит её из ctx.workspace_path.parent
     procedures_root = tmp_path / "procedures"    # process-level, вне сессии
@@ -90,6 +90,7 @@ def wired(tmp_path, monkeypatch):
 
     ctx = SimpleNamespace(
         workspace_path=workspace,
+        session_root=session_root,
         permission_mode="act",
         decision_mode="confirm",  # Наследуется субагентом для всех инструментов.
         agent_scope="main",
@@ -223,7 +224,7 @@ async def test_contract_summary_and_artifacts_from_fs(wired):
 
     uid = wired.factory.build_uid
     assert result["summary"] == "посчитал до 10"
-    assert result["artifacts"] == [f"subagents/{uid}/artifacts/count.md"]
+    assert result["artifacts"] == [f"luna://subagents/{uid}/artifacts/count.md"]
 
 
 async def test_empty_artifacts_when_nothing_written(wired):

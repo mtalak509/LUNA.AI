@@ -12,6 +12,7 @@ from typing import Callable
 from core.config import get_config
 from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prompt
 from core.agent.pool import FULL_POOL
+from core.agent.tools.fs_paths import validate_project_root
 from core.agent.tools import assemble_pool
 from core.agent.tools._clients import from_config, bind_clients
 from core.agent.tools._subagents import (
@@ -83,15 +84,21 @@ class SessionAgent:
                 await clients.rag.aclose()
 
 
-def build_session_agent(session_root: Path, procedures_root: Path) -> SessionAgent:
-    """Build the session resources shared by successive turns."""
-    workspace_path = session_root / "workspace"
-    workspace_path.mkdir(parents=True, exist_ok=True)
+def build_session_agent(
+    session_root: Path, procedures_root: Path, *, workspace_path: Path | None = None
+) -> SessionAgent:
+    """Build the main agent with session storage independent of its working zone."""
+    if workspace_path is None:
+        workspace_path = session_root / "workspace"
+        workspace_path.mkdir(parents=True, exist_ok=True)
+    else:
+        workspace_path = validate_project_root(workspace_path)
     agent_config = AgentConfig(
         agent_md=load_agent_prompt(procedures_root, _MAIN_PROMPT_REL),
         tool_pool=[],
         namespace="main",
         workspace_path=workspace_path,
+        session_root=session_root,
         agent_scope="main",
         is_subagent=False,
         subagent_path=None,
@@ -105,9 +112,8 @@ def build_agent_factory(procedures_root: Path) -> dict[str, Callable[[Path], Ses
 
     Собирает фабрики агентов по профилю (Состав middleware, tools, начальное состояние workspace)
     """
-
-    def _build(session_root: Path) -> SessionAgent:
-        return build_session_agent(session_root, procedures_root)
+    def _build(session_root: Path, *, workspace_path: Path | None = None) -> SessionAgent:
+        return build_session_agent(session_root, procedures_root, workspace_path=workspace_path)
 
     return {"standalone": _build}
 

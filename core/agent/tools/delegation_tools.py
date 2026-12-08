@@ -23,6 +23,8 @@ from langchain_core.tools import ToolException
 from langgraph.config import get_stream_writer
 from langgraph.runtime import get_runtime
 
+from core.agent.tools.fs_paths import session_directory
+
 from core.agent.tools import agent_tool
 from core.agent.tools._subagents import get_subagent_factory
 
@@ -59,18 +61,14 @@ def _emit(writer: Callable[[dict], Any] | None, payload: dict) -> None:
 
 
 def _list_artifacts(zone: Path, session_root: Path) -> list[str]:
-    """Листинг файлов зоны субагента `artifacts/**` — ground truth контракта, НЕ self-report.
-
-    Пути относительны от корня СВОЕЙ сессии (напр. `subagents/<uid>/artifacts/count.md`),
-    чтобы MainAgent адресовал их своими тулами для промоута. Устраняет галлюцинированные пути.
-    """
-    artifacts_dir = zone / _ARTIFACTS_DIR
+    """Publish readable artifact addresses from this delegation. """
+    artifacts_dir = session_directory(session_root, f"subagents/{zone.name}/{_ARTIFACTS_DIR}")
     if not artifacts_dir.is_dir():
         return []
     return sorted(
-        str(p.relative_to(session_root).as_posix())
+        "luna://" + p.relative_to(session_root).as_posix()
         for p in artifacts_dir.rglob("*")
-        if p.is_file()
+        if p.is_file() and p.resolve().is_relative_to(artifacts_dir)
     )
 
 
@@ -95,8 +93,8 @@ async def delegate_to_subagent(
     factory = get_subagent_factory()
     ctx = get_runtime().context
 
-    session_root = ctx.workspace_path.parent
-    subagents_root = session_root / "subagents"
+    session_root = ctx.session_root
+    subagents_root = session_directory(session_root, "subagents")
 
     # Validate the type before creating its working directory.
     if not factory.resolve_agent_md(subagent_type).is_file():
@@ -129,6 +127,7 @@ async def delegate_to_subagent(
             subagent_type=subagent_type,
             uid=uid,
             workspace_path=ctx.workspace_path,
+            session_root=session_root,
             zone=zone,
             shell_manager=ctx.shell_manager,
         )

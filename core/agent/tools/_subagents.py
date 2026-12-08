@@ -44,6 +44,7 @@ class SubagentFactory:
         subagent_type: str,
         uid: str,
         workspace_path: Path,
+        session_root: Path,
         zone: Path,
         shell_manager: ShellManager | None = None,
     ) -> BaseAgent:
@@ -66,6 +67,7 @@ class SubagentFactory:
             ),
             namespace=f"subagent.{subagent_type}.{uid[:6]}",
             workspace_path=workspace_path,
+            session_root=session_root,
             agent_scope="subagent",
             is_subagent=True,
             subagent_path=zone,

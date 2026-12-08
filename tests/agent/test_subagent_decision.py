@@ -27,7 +27,7 @@ async def test_subagent_write_obeys_shared_decision_mode(
         agent_scope="subagent",
         namespace="subagent.worker.abc",
         session_id="session",
-        workspace_path=tmp_path,
+        session_root=tmp_path,
     )
     request = SimpleNamespace(
         tool=SimpleNamespace(metadata={"is_write": True}),
