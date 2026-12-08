@@ -82,7 +82,11 @@ _ENVLOPE_MESSAGE = (
 
 
 class ContextInjectMiddleware(AgentMiddleware):
-    """Подмешивает рабочий контекст MainAgent в системный промпт."""
+    """Appends the main agent's live working context as the last `HumanMessage` of the request.
+
+    Collects blocks from the providers, wraps them in a single `<working_context>` envelope
+    and appends it to `request.messages`. Subagents pass through untouched.
+    """
 
     def __init__(self, providers: list[ContextProvider] | None = None) -> None:
         self.providers = [AttachmentsContextProvider()] if providers is None else providers
