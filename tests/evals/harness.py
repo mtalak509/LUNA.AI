@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import json
 import shutil
 from dataclasses import dataclass, field
@@ -10,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from deepeval.dataset import Golden
+from deepeval.utils import get_or_create_event_loop
 from deepeval.test_case import LLMTestCase, ToolCall
 from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 
@@ -86,7 +86,9 @@ class ScenarioRunner:
             permission_mode=self.permission_mode,
             decision_mode=self.decision_mode,
         )
-        errors = asyncio.run(self._play_turn(session, golden.input))
+        # Both model clients reuse asynchronous HTTP connections across scenarios.
+        loop = get_or_create_event_loop()
+        errors = loop.run_until_complete(self._play_turn(session, golden.input))
 
         messages = MessageStore(session_root).load()
         run = ScenarioRun(
