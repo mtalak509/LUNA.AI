@@ -12,7 +12,7 @@ from cli.config import state
 from cli.session import projects
 from core.agent.shell.models import ShellError
 from core.agent.tools.fs_paths import FileAccessError
-from core.agent.workspace import MAX_UPLOAD_BYTES, WorkspaceError, WorkspaceManager
+from core.agent.workspace import WorkspaceError
 
 # Name → (arguments, description). One list for /help and prompt completion.
 COMMANDS: dict[str, tuple[str, str]] = {
@@ -37,29 +37,16 @@ def _attach(arg: str) -> None:
 
     The CLI and HTTP uploads use the same path policy and size limit.
     """
-    tokens = arg.split()
-    overwrite = "--overwrite" in tokens
-    # The path is the rest of the line, not the first token: Windows paths contain spaces.
-    source = " ".join(t for t in tokens if t != "--overwrite").strip().strip("\"'")
+    source = arg.strip()
+    overwrite = source.startswith("--overwrite ") or source.endswith(" --overwrite")
+    if overwrite:
+        source = source.removeprefix("--overwrite ").removesuffix(" --overwrite").strip()
+    source = source.strip("\"'")
     if not source:
         print("usage: /attach <path> [--overwrite]")
         return
     try:
-        current = projects()
-        host = Path(source).expanduser()
-        if host.resolve().is_relative_to(current.manager.catalog.root.parent.resolve()):
-            raise WorkspaceError("Select an attachment source outside the LUNA home")
-        if not host.is_file() or not host.name.strip() or host.name.startswith("."):
-            raise WorkspaceError(f"Invalid attachment source: {host}")
-        with host.open("rb") as stream:
-            data = stream.read(MAX_UPLOAD_BYTES + 1)
-        if len(data) > MAX_UPLOAD_BYTES:
-            raise WorkspaceError(f"File exceeds {MAX_UPLOAD_BYTES} bytes")
-        session = current.runner()
-        with current.manager.attachment_mutation(session.session_id):
-            entry = current.manager.catalog.read(session.session_id)
-            workspace = WorkspaceManager(workspace_path=entry.workspace, session_root=entry.root)
-            saved = workspace.attach(host.name, data, overwrite=overwrite)
+        saved = projects().attach(Path(source), overwrite=overwrite)
     except (WorkspaceError, FileAccessError, OSError) as e:
         print(f"error: {e}")
         return

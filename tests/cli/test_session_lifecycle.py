@@ -152,3 +152,38 @@ async def test_fs_and_completion_prune_service_directory_and_its_symlink(client,
     assert "home/" not in paths
     assert "alias/" not in paths
     assert "project/" in paths
+
+
+async def test_switch_then_reset_keeps_the_selected_project_as_the_new_binding(client, tmp_path):
+    other = tmp_path / "other"
+    other.mkdir()
+    source = other / "two  spaces.txt"
+    source.write_text("other project", encoding="utf-8")
+    session_id, _ = client.manager.create_session("standalone", project=other)
+
+    await commands.handle_command(f"/sessions --all {session_id}")
+    await commands.handle_command("/reset")
+    assert client.selected is None
+    assert client.workspace == other
+    assert len(client.manager.list_sessions()) == 1
+    await commands.handle_command('/attach "two  spaces.txt"')
+    assert client.selected != session_id
+    assert (client.entry.root / "attachments" / source.name).read_text() == "other project"
+    assert len(client.manager.list_sessions(project=other)) == 2
+
+
+async def test_busy_selection_can_show_history_and_does_not_modify_attachments(client, tmp_path):
+    from core.agent.ownership import SessionBusy
+
+    session_id = client.runner().session_id
+    marker = tmp_path / "incoming.txt"
+    marker.write_text("pending", encoding="utf-8")
+    MessageStore(client.entry.root).append([HumanMessage(content="previous turn")])
+    client.new_session()
+    with client.manager.mutation(session_id):
+        await commands.handle_command(f"/sessions {session_id}")
+        assert client.selected == session_id
+        with pytest.raises(SessionBusy):
+            client.attach(marker, overwrite=False)
+        assert not (client.entry.root / "attachments").exists()
+        assert MessageStore(client.entry.root).load()[0].content == "previous turn"

@@ -10,6 +10,7 @@ from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession, SessionManager
 from core.agent.tools.fs_paths import PathScope
+from core.agent.workspace import WorkspaceError, WorkspaceManager, SavedFile
 from core.config import LUNA_HOME
 
 
@@ -46,9 +47,28 @@ class ProjectSessions:
             entry = self.entry
         except KeyError:
             entry = None
-        if entry is not None:
-            self.project = entry.workspace if entry.project else self.launch_project
+        if entry and entry.project and entry.workspace.is_dir():
+            self.project = entry.workspace
+        elif entry or self.selected is not None:
+            self.project = self.launch_project
         self.selected = None
+
+    def attach(self, source: Path, *, overwrite: bool) -> SavedFile:
+        def save(entry: CatalogEntry) -> SavedFile:
+            host = entry.workspace / source.expanduser()
+            if host.resolve().is_relative_to(self.manager.catalog.root.parent.resolve()):
+                raise WorkspaceError("Select an attachment source outside the LUNA home")
+            workspace = WorkspaceManager(workspace_path=entry.workspace, session_root=entry.root)
+            return workspace.attach_from_host(host, overwrite=overwrite)
+
+        if self.selected is None:
+            with self.manager.catalog.creating("standalone", self.project) as entry:
+                saved = save(entry)
+            self.selected = entry.session_id
+            return saved
+
+        with self.manager.attachment_mutation(self.selected):
+            return save(self.manager.catalog.read(self.selected))
 
     def runner(self) -> AgentSession:
         if self.selected is None:

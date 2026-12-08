@@ -105,3 +105,18 @@ def test_attach_rejects_other_session_storage_before_creating_session(client):
     source.write_text("private", encoding="utf-8")
     commands._attach(str(source))
     assert client.selected is None
+
+
+def test_failed_first_attachment_never_publishes_empty_session(client, tmp_path, monkeypatch):
+    source = tmp_path / "input.txt"
+    source.write_text("initial content", encoding="utf-8")
+
+    def fail(self, *args, **kwargs):
+        assert client.manager.list_sessions() == []
+        raise OSError("upload failed")
+
+    monkeypatch.setattr(WorkspaceManager, "attach", fail)
+    commands._attach(str(source))
+    assert client.selected is None
+    assert client.manager.list_sessions() == []
+    assert not list(client.manager.catalog.root.glob(".creating-*"))

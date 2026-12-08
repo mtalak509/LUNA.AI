@@ -8,6 +8,8 @@ import re
 import shutil
 import tempfile
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -106,6 +108,13 @@ class Catalog:
             temp.unlink(missing_ok=True)
 
     def create(self, profile: str, project: Path | None = None) -> CatalogEntry:
+        with self.creating(profile, project) as entry:
+            session_id = entry.session_id
+        return replace(entry, root=self.root / session_id)
+
+    @contextmanager
+    def creating(self, profile: str, project: Path | None = None) -> Iterator[CatalogEntry]:
+        """Publish the complete session after successful initialization of its staging area."""
         binding = str(self.validate_project(project)) if project is not None else None
         session_id = uuid.uuid4().hex
         root = self.root / session_id
@@ -114,16 +123,16 @@ class Catalog:
             raise FileExistsError(root)
         staging = Path(tempfile.mkdtemp(prefix=".creating-", dir=self.root))
         timestamp = now()
-        entry = CatalogEntry(session_id, profile, binding, timestamp, timestamp, root=root)
+        entry = CatalogEntry(session_id, profile, binding, timestamp, timestamp, root=staging)
         try:
-            self._write(staging, entry)
             if binding is None:
-                (staging / "workspace").mkdir()
+                entry.workspace.mkdir()
+            yield entry
+            self._write(staging, entry)
             staging.rename(root)
         except BaseException:
             shutil.rmtree(staging)
             raise
-        return entry
 
     def update(self, entry: CatalogEntry, **changes: object) -> CatalogEntry:
         updated = replace(entry, **changes, revision=entry.revision + 1, last_activity=now())
