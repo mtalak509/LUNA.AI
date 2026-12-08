@@ -12,7 +12,6 @@ option number without one.
 from __future__ import annotations
 
 import asyncio
-import os
 import sys
 from collections.abc import Iterable, Sequence
 from pathlib import Path
@@ -29,9 +28,11 @@ from prompt_toolkit.shortcuts.choice_input import ChoiceInput
 from prompt_toolkit.styles import Style
 
 from cli.commands import COMMANDS
-from cli.config import SESSION_DIR, SESSION_ROOT, state
+from cli.config import CLI_ROOT, state
+from cli.session import projects
+from core.agent.tools.fs_paths import FileAccessError, PathScope
 
-HISTORY_FILE = SESSION_ROOT / "history"
+HISTORY_FILE = CLI_ROOT / "history"
 MAX_WORKSPACE_FILES = 2000  # cap on the workspace walk for @-completion
 
 STYLE = Style.from_dict(
@@ -62,21 +63,31 @@ def model_label() -> str:
 # --- completion -------------------------------------------------------------------------------
 
 
-def workspace_files(root: Path, limit: int = MAX_WORKSPACE_FILES) -> list[str]:
-    """Workspace file and directory paths relative to the root, excluding `.runtime`."""
+def workspace_files(
+    scope: PathScope, limit: int = MAX_WORKSPACE_FILES, *, directory: str = "."
+) -> list[str]:
+    """List visible project files with a bounded walk and no symlink recursion."""
+    if directory.startswith("luna://"):
+        raise FileAccessError("Select a directory within the project")
+    start = scope.resolve_read(directory)
+    if not start.is_relative_to(scope.workspace_path):
+        raise FileAccessError("Select a directory within the project")
+    if not start.is_dir():
+        return []
     found: list[str] = []
-    if not root.is_dir():
-        return found
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d != ".runtime")
-        rel = Path(dirpath).relative_to(root)
-        for d in dirnames:
-            found.append((rel / d).as_posix() + "/")
-        for f in sorted(filenames):
-            found.append((rel / f).as_posix())
-        if len(found) >= limit:
-            break
-    return found[:limit]
+    pending = [directory]
+    while pending and len(found) < limit:
+        folders = []
+        address = pending.pop()
+        for child in scope.entries(address):
+            rel = child.relative_to(scope.workspace_path).as_posix()
+            found.append(rel + "/" if child.is_dir() else rel)
+            if len(found) == limit:
+                break
+            if child.is_dir() and not child.is_symlink():
+                folders.append(rel)
+        pending.extend(reversed(folders))
+    return found
 
 
 class LunaCompleter(Completer):
@@ -85,10 +96,6 @@ class LunaCompleter(Completer):
     def __init__(self, workspace: Path | None = None) -> None:
         self._workspace = workspace
         self._host_paths = PathCompleter(expanduser=True)
-
-    @property
-    def workspace(self) -> Path:
-        return self._workspace or SESSION_DIR / "workspace"
 
     def get_completions(self, document: Document, complete_event: Any) -> Iterable[Completion]:
         text = document.text_before_cursor
@@ -114,13 +121,25 @@ class LunaCompleter(Completer):
 
     def _paths(self, typed: str, *, prefix: str, dirs_only: bool = False) -> Iterable[Completion]:
         needle = typed.lower()
-        for rel in workspace_files(self.workspace):
+        try:
+            scope = (
+                projects().scope()
+                if self._workspace is None
+                else PathScope(
+                    agent_scope="main", workspace_path=self._workspace, session_root=CLI_ROOT
+                )
+            )
+            paths = workspace_files(scope)
+        except (FileAccessError, KeyError, OSError):
+            return
+        for rel in paths:
             if dirs_only and not rel.endswith("/"):
                 continue
             if needle in rel.lower():
                 yield Completion(
                     prefix + rel, start_position=-(len(typed) + len(prefix)), display=rel
                 )
+
 
 # --- prompt -----------------------------------------------------------------------------------
 

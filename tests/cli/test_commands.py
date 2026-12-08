@@ -5,61 +5,48 @@ The CLI and HTTP API share the same path policy and size limits.
 
 from __future__ import annotations
 
-import pytest
-
 from cli import commands
-from core.agent.workspace import list_attachments
+from core.agent.workspace import WorkspaceManager
 
 
-@pytest.fixture
-def cli_zone(tmp_path, monkeypatch):
-    """Point the CLI at a throwaway session. Returns (attachments dir, checkpoints)."""
-    session_dir = tmp_path / "session"
-    (session_dir / "workspace").mkdir(parents=True)
-    monkeypatch.setattr(commands, "SESSION_DIR", session_dir)
-    return session_dir / "attachments", session_dir / "checkpoints"
-
-
-def test_attach_copies_file_without_snapshots(cli_zone, tmp_path, capsys):
-    attachments, checkpoints = cli_zone
+def test_attach_copies_file_without_snapshots(client, tmp_path, capsys):
     source = tmp_path / "report.json"
     source.write_bytes(b'{"a": 1}')
 
     commands._attach(str(source))
 
     out = capsys.readouterr().out
-    assert (attachments / "report.json").read_bytes() == b'{"a": 1}'
+    assert (client.entry.root / "attachments" / "report.json").read_bytes() == b'{"a": 1}'
     assert "attached: luna://attachments/report.json" in out
-    assert not checkpoints.exists()
+    assert not (client.entry.root / "checkpoints").exists()
     assert "checkpoint" not in out
 
 
-def test_attach_lands_where_the_agent_looks(cli_zone, tmp_path):
+def test_attach_lands_where_the_agent_looks(client, tmp_path):
     """Parity with the HTTP upload: the REPL puts the file in the same one directory."""
-    attachments, _ = cli_zone
     source = tmp_path / "report.json"
     source.write_bytes(b"{}")
 
     commands._attach(str(source))
 
-    (listed,) = list_attachments(attachments.parent)
+    (listed,) = WorkspaceManager(
+        workspace_path=client.workspace, session_root=client.entry.root
+    ).list_attachments()
     assert listed.path == "report.json"
 
 
-def test_attach_handles_paths_with_spaces_and_quotes(cli_zone, tmp_path, capsys):
+def test_attach_handles_paths_with_spaces_and_quotes(client, tmp_path, capsys):
     """Windows paths contain spaces; the REPL takes the rest of the line as one path."""
-    attachments, _ = cli_zone
     source = tmp_path / "my big report.json"
     source.write_bytes(b"{}")
 
     commands._attach(f'"{source}"')
 
-    assert (attachments / "my big report.json").is_file()
+    assert (client.entry.root / "attachments" / "my big report.json").is_file()
     assert "attached: luna://attachments/my big report.json" in capsys.readouterr().out
 
 
-def test_attach_refuses_duplicate_until_overwrite(cli_zone, tmp_path, capsys):
-    attachments, _ = cli_zone
+def test_attach_refuses_duplicate_until_overwrite(client, tmp_path, capsys):
     source = tmp_path / "report.json"
     source.write_bytes(b"first")
     commands._attach(str(source))
@@ -67,15 +54,14 @@ def test_attach_refuses_duplicate_until_overwrite(cli_zone, tmp_path, capsys):
     source.write_bytes(b"second")
     commands._attach(str(source))
     assert "error:" in capsys.readouterr().out
-    assert (attachments / "report.json").read_bytes() == b"first"
+    assert (client.entry.root / "attachments" / "report.json").read_bytes() == b"first"
 
     commands._attach(f"{source} --overwrite")
-    assert (attachments / "report.json").read_bytes() == b"second"
+    assert (client.entry.root / "attachments" / "report.json").read_bytes() == b"second"
 
 
-def test_attach_overwrite_flag_may_lead(cli_zone, tmp_path):
+def test_attach_overwrite_flag_may_lead(client, tmp_path):
     """The flag is matched as a token, so its position on the line does not matter."""
-    attachments, _ = cli_zone
     source = tmp_path / "report.json"
     source.write_bytes(b"first")
     commands._attach(str(source))
@@ -83,34 +69,39 @@ def test_attach_overwrite_flag_may_lead(cli_zone, tmp_path):
     source.write_bytes(b"second")
     commands._attach(f"--overwrite {source}")
 
-    assert (attachments / "report.json").read_bytes() == b"second"
+    assert (client.entry.root / "attachments" / "report.json").read_bytes() == b"second"
 
 
-def test_attach_without_argument_prints_usage(cli_zone, capsys):
-    attachments, _ = cli_zone
+def test_attach_without_argument_prints_usage(client, capsys):
     commands._attach("   ")
     assert "usage: /attach" in capsys.readouterr().out
-    assert list(attachments.rglob("*")) == []
+    assert client.manager.list_sessions() == []
 
 
-def test_attach_missing_source_reports_error(cli_zone, tmp_path, capsys):
-    attachments, _ = cli_zone
+def test_attach_missing_source_reports_error(client, tmp_path, capsys):
     commands._attach(str(tmp_path / "nope.json"))
     assert "error:" in capsys.readouterr().out
-    assert list(attachments.rglob("*")) == []
+    assert client.manager.list_sessions() == []
 
 
-async def test_attach_is_dispatched_by_handle_command(cli_zone, tmp_path, capsys):
-    attachments, _ = cli_zone
+async def test_attach_is_dispatched_by_handle_command(client, tmp_path, capsys):
     source = tmp_path / "report.json"
     source.write_bytes(b"{}")
 
     assert await commands.handle_command(f"/attach {source}") is True
 
-    assert (attachments / "report.json").is_file()
+    assert (client.entry.root / "attachments" / "report.json").is_file()
     assert "attached:" in capsys.readouterr().out
 
 
 async def test_help_lists_attach(capsys):
     await commands.handle_command("/help")
     assert "/attach" in capsys.readouterr().out
+
+
+def test_attach_rejects_other_session_storage_before_creating_session(client):
+    source = client.manager.catalog.root / "other" / "attachments" / "private.txt"
+    source.parent.mkdir(parents=True)
+    source.write_text("private", encoding="utf-8")
+    commands._attach(str(source))
+    assert client.selected is None

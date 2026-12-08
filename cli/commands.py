@@ -6,15 +6,13 @@ the loop should continue.
 
 from __future__ import annotations
 
-import asyncio
-import shutil
 from pathlib import Path
 
-from cli.config import SESSION_DIR, state
-from cli.session import new_session
+from cli.config import state
+from cli.session import projects
 from core.agent.shell.models import ShellError
 from core.agent.tools.fs_paths import FileAccessError
-from core.agent.workspace import WorkspaceError, WorkspaceManager
+from core.agent.workspace import MAX_UPLOAD_BYTES, WorkspaceError, WorkspaceManager
 
 # Name → (arguments, description). One list for /help and prompt completion.
 COMMANDS: dict[str, tuple[str, str]] = {
@@ -25,17 +23,13 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/attach": ("<path> [--overwrite]", "copy a file from disk into attachments/"),
     "/fs": ("[path]", "workspace file tree"),
     "/shell": ("tasks | stop <task_id>", "list or stop shell tasks, including in Plan"),
-    "/reset": ("", "start a new empty session"),
+    "/sessions": ("[--all] [uuid]", "open a saved conversation"),
+    "/history": ("", "show the saved conversation"),
+    "/rebind": ("[directory]", "confirm a new project directory"),
+    "/reset": ("", "start a fresh conversation and keep saved history"),
     "/help": ("", "this help"),
     "/quit": ("", "quit"),
 }
-
-
-def _workspace() -> WorkspaceManager:
-    return WorkspaceManager(
-        workspace_path=SESSION_DIR / "workspace",
-        session_root=SESSION_DIR,
-    )
 
 
 def _attach(arg: str) -> None:
@@ -51,44 +45,98 @@ def _attach(arg: str) -> None:
         print("usage: /attach <path> [--overwrite]")
         return
     try:
-        saved = _workspace().attach_from_host(Path(source), overwrite=overwrite)
+        current = projects()
+        host = Path(source).expanduser()
+        if host.resolve().is_relative_to(current.manager.catalog.root.parent.resolve()):
+            raise WorkspaceError("Select an attachment source outside the LUNA home")
+        if not host.is_file() or not host.name.strip() or host.name.startswith("."):
+            raise WorkspaceError(f"Invalid attachment source: {host}")
+        with host.open("rb") as stream:
+            data = stream.read(MAX_UPLOAD_BYTES + 1)
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise WorkspaceError(f"File exceeds {MAX_UPLOAD_BYTES} bytes")
+        session = current.runner()
+        with current.manager.attachment_mutation(session.session_id):
+            entry = current.manager.catalog.read(session.session_id)
+            workspace = WorkspaceManager(workspace_path=entry.workspace, session_root=entry.root)
+            saved = workspace.attach(host.name, data, overwrite=overwrite)
     except (WorkspaceError, FileAccessError, OSError) as e:
         print(f"error: {e}")
         return
     print(f"attached: luna://attachments/{saved.path} ({saved.size} bytes)")
 
 
-def _print_tree(root: Path, prefix: str = "") -> None:
-    try:
-        if not root.exists():
-            print("(empty)")
-            return
-        for child in sorted(root.iterdir(), key=lambda c: (c.is_file(), c.name)):
-            if child.name == ".runtime":
-                continue
-            print(f"{prefix}{child.name}{'/' if child.is_dir() else ''}")
-            if child.is_dir():
-                _print_tree(child, prefix + "  ")
-    except OSError as e:
-        print(f"could not list the tree: {e}")
+async def _sessions(arg: str) -> None:
+    from cli.prompt import ask_choice
 
-
-def _wipe_session(session_root: Path) -> None:
-    """Delete the session contents (SESSION_DIR) for a fresh start.
-
-    repl.log lives one level up (in the process root SESSION_ROOT), so it is not deleted —
-    but the walk skips it anyway, in case an old layout left the log inside the session
-    (WinError 32 on an open file).
-    """
-    if not session_root.exists():
+    current = projects()
+    args = arg.split()
+    all_projects = "--all" in args
+    ids = [part for part in args if part != "--all"]
+    if len(ids) > 1 or any(part.startswith("-") for part in ids):
+        print("usage: /sessions [--all] [uuid]")
         return
-    for child in session_root.iterdir():
-        if child.name == "repl.log":
-            continue
-        if child.is_dir():
-            shutil.rmtree(child)
-        else:
-            child.unlink()
+    if all_projects:
+        rows = current.manager.list_sessions()
+    else:
+        rows = current.manager.list_sessions(project=current.workspace)
+    if not rows:
+        print("(no saved conversations)")
+        return
+    options = [
+        (
+            row["session_id"],
+            f"{row['last_activity']}  {row['session_id']}  {row['workspace_path']}"
+            + (" (unavailable)" if not row["available"] else "")
+            + (" (busy)" if row["is_busy"] else ""),
+        )
+        for row in rows
+    ]
+    if ids:
+        session_id = ids[0]
+        if session_id not in {key for key, _ in options}:
+            print("No matching session. Use /sessions --all to search all projects.")
+            return
+    else:
+        session_id = await ask_choice("Open a conversation", [(None, "Cancel"), *options])
+    if session_id is not None:
+        current.select(session_id)
+        current.print_history()
+        if not current.workspace.is_dir():
+            await ensure_workspace()
+
+
+async def _rebind(arg: str) -> bool:
+    from cli.prompt import ask_choice, ask_text
+
+    current = projects()
+    entry = current.entry
+    if entry is None or entry.project is None:
+        print("Select a saved project conversation to rebind.")
+        return False
+    print(f"Saved project: {entry.workspace}")
+    target = arg or await ask_text("New project directory (empty to cancel)")
+    if not target:
+        return False
+    path = current.manager.catalog.validate_project(Path(target))
+    confirmed = await ask_choice(
+        f"Rebind {entry.session_id} from {entry.workspace} to {path}?",
+        [(False, "Cancel"), (True, "Rebind")],
+    )
+    if confirmed:
+        await current.manager.rebind(entry.session_id, path)
+        print(f"Project: {path}")
+    return bool(confirmed)
+
+
+async def ensure_workspace() -> bool:
+    current = projects()
+    if current.workspace.is_dir():
+        return True
+    if current.selected is None:
+        print(f"Project directory unavailable: {current.workspace}")
+        return False
+    return await _rebind("")
 
 
 async def _shell(arg: str) -> None:
@@ -96,7 +144,8 @@ async def _shell(arg: str) -> None:
     if tokens != ["tasks"] and not (len(tokens) == 2 and tokens[0] == "stop"):
         print("usage: /shell tasks | /shell stop <task_id>")
         return
-    session = state["session"]
+    current = projects()
+    session = current.manager.get_session(current.selected) if current.selected else None
     manager = session.shell_manager if session is not None else None
     if manager is None:
         print("error: shell manager unavailable")
@@ -118,10 +167,7 @@ async def _shell(arg: str) -> None:
 
 
 async def handle_command(line: str) -> bool:
-    """Handle a slash command. True — keep the loop going, False — quit.
-
-    The current session is read and replaced in `state["session"]`.
-    """
+    """Handle a slash command. True — keep the loop going, False — quit."""
     cmd, *rest = line.split(maxsplit=1)
     arg = rest[0].strip() if rest else ""
 
@@ -136,14 +182,20 @@ async def handle_command(line: str) -> bool:
     elif cmd == "/shell":
         await _shell(arg)
     elif cmd == "/fs":
-        _print_tree(SESSION_DIR / "workspace" / arg if arg else SESSION_DIR / "workspace")
+        from cli.prompt import workspace_files
+
+        scope = projects().scope()
+        for item in workspace_files(scope, directory=arg or "."):
+            print(item)
+    elif cmd == "/sessions":
+        await _sessions(arg)
+    elif cmd == "/rebind":
+        await _rebind(arg)
+    elif cmd == "/history":
+        projects().print_history()
     elif cmd == "/reset":
-        session = state["session"]
-        if session is not None:
-            await session.close()
-        await asyncio.to_thread(_wipe_session, SESSION_DIR)
-        state["session"] = new_session()
-        print("session reset")
+        projects().new_session()
+        print("New conversation")
     elif cmd in ("/help", "/?"):
         width = max(len(f"{name} {args}".strip()) for name, (args, _) in COMMANDS.items())
         print("commands:")

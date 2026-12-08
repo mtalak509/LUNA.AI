@@ -59,3 +59,7 @@ async def test_help_lists_every_command(capsys):
     out = capsys.readouterr().out
     for name in COMMANDS:
         assert name in out
+
+
+def test_current_project_listing_includes_session_picker(tmp_path):
+    assert "/sessions" in _complete(prompt.LunaCompleter(tmp_path), "/ses")
