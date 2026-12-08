@@ -11,9 +11,10 @@ services:
               "--host", "0.0.0.0", "--port", "8000"]
     ports:
       - "8000:8000"
-    # Конфиг в образ не запекается — подаём рабочий .env файлом (gitignored).
+    # Supply provider credentials from the same user home as the host CLI.
     env_file:
-      - ../.env
+      - path: "${HOME:-${USERPROFILE}}/.luna/.env"
+        required: false
     # Sessions live inside the container (~/.luna/sessions, under appuser home) and die
     # with it — as in prod. The root is fixed in code, not env-configurable.
     # Inspect session files via the dev-front file viewer (host bind mount removed).

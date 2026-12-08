@@ -25,6 +25,8 @@ dependencies = [
     "pydantic-settings>=2.0",     
     "python-dotenv>=1.2.2",         
 
+    "pywin32>=306; sys_platform == 'win32'",
+
     # CLI (prompt_toolkit: ввод и меню HITL; rich: рендер стрима)
     "prompt_toolkit>=3.0.52",
     "rich>=14.0",

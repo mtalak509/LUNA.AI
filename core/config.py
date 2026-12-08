@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import os
-import stat
 import tomllib
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from dotenv import dotenv_values
 from pydantic import AfterValidator, BeforeValidator, Field, ValidationError
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+from core.credentials import read_credentials
 
 BaseUrl = Annotated[str, AfterValidator(lambda v: v.rstrip("/"))]
 
@@ -199,23 +199,6 @@ _TURN_GROUPS = {
 }
 
 
-def _credentials(home: Path) -> dict[str, str]:
-    home.mkdir(parents=True, exist_ok=True, mode=0o700)
-    path = home / ".env"
-    flags = os.O_RDONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    with os.fdopen(os.open(path, flags, 0o600), encoding="utf-8") as stream:
-        info = os.fstat(stream.fileno())
-        if not stat.S_ISREG(info.st_mode):
-            raise ValueError(f"{path} must be a regular file")
-        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
-            raise ValueError(f"{path} must belong to the current user with mode 0600")
-        return {
-            k.upper(): v
-            for k, v in dotenv_values(stream=stream, interpolate=False).items()
-            if v is not None
-        }
-
-
 def _preferences(home: Path) -> dict[str, Any]:
     path = home / "config.toml"
     try:
@@ -230,7 +213,7 @@ def _preferences(home: Path) -> dict[str, Any]:
 def get_config() -> InfraConfig:
     """Read turn settings once, without mutating the environment or reading the CWD."""
     prefs = _preferences(LUNA_HOME)
-    credentials = _credentials(LUNA_HOME)
+    credentials = read_credentials(LUNA_HOME)
     env = {key.upper(): value for key, value in os.environ.items()}
     scalar_keys = {"llm_provider", "rag_enabled"}
     if prefs.keys() - (_TURN_GROUPS.keys() | scalar_keys | {"enabled_tools"}):

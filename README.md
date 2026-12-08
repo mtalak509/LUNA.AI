@@ -79,7 +79,7 @@ llm_model = "qwen/qwen3-235b-a22b"
 An optional top-level `enabled_tools` array selects tool names. By default the agent uses
 the full pool allowed by its scope and enabled integrations. Provider keys such as
 `OPENROUTER_API_KEY` belong in `~/.luna/.env`. On POSIX the credentials file must be
-owner-only (mode 0600). Process environment variables take precedence, including
+owner-only (mode 0600). On Windows, grant access only to the current user. Process environment variables take precedence, including
 `LLM_PROVIDER`, `OPENROUTER_LLM_MODEL`, and provider keys.
 
 Available providers:

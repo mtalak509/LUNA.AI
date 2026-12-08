@@ -86,3 +86,22 @@ async def test_open_session_refreshes_on_turn_only(user_home, tmp_path, monkeypa
     with pytest.raises(ValueError, match="llm_provider") as error:
         await anext(agent.run_stream("bad", **modes))
     assert "sensitive-invalid-value" not in str(error.value)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows credential ACL")
+def test_windows_credential_file_only_grants_access_to_current_user(user_home):
+    import win32api
+    import win32con
+    import win32security
+
+    config.get_config()
+    token = win32security.OpenProcessToken(win32api.GetCurrentProcess(), win32con.TOKEN_QUERY)
+    user, _ = win32security.GetTokenInformation(token, win32security.TokenUser)
+    descriptor = win32security.GetFileSecurity(
+        str(user_home / ".env"),
+        win32security.OWNER_SECURITY_INFORMATION | win32security.DACL_SECURITY_INFORMATION,
+    )
+    assert descriptor.GetSecurityDescriptorOwner() == user
+    acl = descriptor.GetSecurityDescriptorDacl()
+    assert acl.GetAceCount() == 1
+    assert acl.GetAce(0)[2] == user
