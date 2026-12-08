@@ -5,3 +5,5 @@ tech-debt/
 docs/tech-debt.md
 .env
 .mcp.json
+CLAUDE.md
+AGENTS.md
