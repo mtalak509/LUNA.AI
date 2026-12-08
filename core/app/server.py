@@ -9,7 +9,6 @@ CLI-команде `luna`.
 from __future__ import annotations
 
 import logging
-import shutil
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -26,22 +25,6 @@ from core.config import ProcessSettings
 _logger = logging.getLogger(__name__)
 
 
-def _wipe_stale_sessions(session_root: Path) -> None:
-    """Зачистить директории сессий прошлого процесса на старте.
-
-    Реестр сессий — in-memory и рестарт не переживает,
-    а корень сессий пережить может (хостовый том compose) — без зачистки на диске
-    копились бы «сироты», невидимые для GET /sessions. Сносим только директории
-    (включая `procedures/` — её тут же пересоздаст init_process, потому зачистка
-    обязана идти ДО него); файлы в корне не трогаем.
-    """
-    if not session_root.is_dir():
-        return
-    for child in session_root.iterdir():
-        if child.is_dir():
-            shutil.rmtree(child, ignore_errors=True)
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Lifespan-события FastAPI: зачистка stale-сессий + процессная инициализация
@@ -52,7 +35,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """
     config = ProcessSettings()
     session_root = Path(config.server.session_root)
-    _wipe_stale_sessions(session_root)
     procedures_root = init_process(session_root)
 
     app.state.session_root = session_root

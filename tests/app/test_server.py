@@ -405,25 +405,7 @@ async def test_root_path_from_config(monkeypatch):
 
 # --- зачистка stale-сессий на старте -----------------------------------------------------
 
-def test_wipe_stale_sessions_removes_dirs_keeps_files(tmp_path):
-    """Directories of a previous process (sessions, procedures) are removed; root files stay."""
-    (tmp_path / "deadbeef01" / "workspace").mkdir(parents=True)
-    (tmp_path / "procedures").mkdir()
-    stray = tmp_path / "stray.log"
-    stray.write_text("x", encoding="utf-8")
-
-    server._wipe_stale_sessions(tmp_path)
-
-    assert not (tmp_path / "deadbeef01").exists()
-    assert not (tmp_path / "procedures").exists()
-    assert stray.exists()
-
-
-def test_wipe_stale_sessions_missing_root_is_noop(tmp_path):
-    server._wipe_stale_sessions(tmp_path / "nope")  # не существует → тихий no-op
-
-
-async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
+async def test_lifespan_preserves_unknown_directories(tmp_path, monkeypatch):
     """Regression (devfront): after a restart, orphan sessions stayed on disk,
     invisible to GET /sessions. The lifespan must clean the disk BEFORE init_process
     (which puts procedures/ into the same root)."""
@@ -443,7 +425,7 @@ async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
 
     def fake_init_process(root):
         # На момент init_process мусор уже зачищен — порядок вызовов верный.
-        assert not stale.exists()
+        assert stale.exists()
         procedures_root = root / "procedures"
         procedures_root.mkdir()
         return procedures_root
@@ -452,7 +434,7 @@ async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
 
     app = create_app()
     async with server.lifespan(app):
-        assert not stale.exists()
+        assert stale.exists()
         assert isinstance(app.state.sessions, SessionManager)
 
 
@@ -481,7 +463,7 @@ def client_real_manager(tmp_path):
 
     def factory(session_root):
         # как build_session_agent: workspace обязан существовать до первого хода
-        (session_root / "workspace").mkdir(parents=True)
+        (session_root / "workspace").mkdir(parents=True, exist_ok=True)
         return FakeAgent(_hang_forever_gen)
 
     app.state.sessions = SessionManager(

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from core.agent import session as session_module
+from core.agent import catalog as session_module
 from core.agent.base import StreamEvent
 from core.agent.session import AgentSession, SessionManager
 from core.agent.shell.models import PreparedRun, ShellError

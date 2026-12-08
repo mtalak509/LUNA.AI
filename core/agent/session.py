@@ -13,14 +13,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import shutil
-import uuid
 from collections.abc import AsyncIterator
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from core.agent.catalog import Catalog, CatalogEntry
 from core.agent.base import StreamEvent
 from core.agent.bootstrap import SessionAgent
 from core.agent.shell.shell_manager import ShellManager
@@ -188,92 +186,70 @@ class AgentSession:
 
 # --- SessionManager ----------------------------------------------------------------------------
 
-#Defaults
-_DEFAULT_PERMISSION_MODE = "act"
-_DEFAULT_DECISION_MODE = "confirm"
-
-
-@dataclass
-class _SessionRecord:
-    session: AgentSession
-    created_at: str  # ISO-8601
-
-
 class SessionManager:
-    """Реестр сессий процесса и корня `/session/` на диске.
+    """Durable session catalog and the runners owned by this process."""
 
-    `session_id` — имя поддиректории в `/session/` (uuid4.hex - гарантировано уникальное)
-    """
-
-    def __init__(
-        self,
-        root_path: Path,
-        agent_factories: dict[str, Callable[[Path], SessionAgent]]
-        ) -> None:
-        self._root_path = root_path
+    def __init__(self, root_path: Path, agent_factories: dict[str, Callable[..., SessionAgent]]) -> None:
+        self.catalog = Catalog(root_path)
         self._agent_factories = agent_factories
-        self._records: dict[str, _SessionRecord] = {}
+        self._sessions: dict[str, AgentSession] = {}
         self._closing = False
         self._closed = False
         self._close_task: asyncio.Task[None] | None = None
 
-    def create_session(self, profile: str) -> tuple[str, AgentSession]:
-        """Создать сессию: минт id, директория на диске, сборка агента.
-
-        `exist_ok=False` — paranoia-check от коллизии uuid и от затирания живой
-        директории
-        """
+    def create_session(self, profile: str, project: Path | None = None) -> tuple[str, AgentSession]:
         if self._closing:
             raise RuntimeError("Session manager is closing")
-        try:
-            agent_factory = self._agent_factories[profile]
-        except KeyError:
-            raise ValueError(f"Invalid profile: {profile}") from None
-        session_id = uuid.uuid4().hex
-        session_root = self._root_path / session_id
-        session_root.mkdir(parents=True, exist_ok=False)
-        agent = agent_factory(session_root)
-        session = AgentSession(
-            agent=agent,
-            session_id=session_id,
-            profile=profile,
-            permission_mode=_DEFAULT_PERMISSION_MODE,
-            decision_mode=_DEFAULT_DECISION_MODE,
-        )
+        if profile not in self._agent_factories:
+            raise ValueError(f"Invalid profile: {profile}")
+        record = self.catalog.create(profile, project)
+        return record.session_id, self._open(record)
 
-        self._records[session_id] = _SessionRecord(
-            session=session,
-            created_at=datetime.now(timezone.utc).isoformat(),
-        )
-        return session_id, session
+    def _open(self, record: CatalogEntry) -> AgentSession:
+        existing = self._sessions.get(record.session_id)
+        if existing is not None:
+            return existing
+        factory = self._agent_factories[record.profile]
+        agent = (factory(record.root) if record.project is None
+                 else factory(record.root, workspace_path=self.catalog.validate_project(record.workspace)))
+        session = AgentSession(agent, session_id=record.session_id, profile=record.profile,
+                               permission_mode=record.permission_mode, decision_mode=record.decision_mode)
+        self._sessions[record.session_id] = session
+        return session
 
     def get_session(self, session_id: str) -> AgentSession | None:
-        """Получить сессию по id."""
-        record = self._records.get(session_id)
-        return record.session if record is not None else None
+        try:
+            record = self.catalog.read(session_id)
+        except KeyError:
+            return None
+        return self._open(record)
 
-    def list_sessions(self) -> list[dict[str, Any]]:
-        """Перечень сессий для GET `/sessions`и переключения сессий на фронте"""
-
+    def list_sessions(self, project: Path | None = None) -> list[dict[str, Any]]:
         return [
-            {
-                'session_id': session_id,
-                'profile': record.session.profile,
-                'is_busy': record.session.is_busy,
-                'created_at': record.created_at,
-                'last_activity': record.session.last_activity,
-                'decision_mode': record.session.decision_mode,
-                'permission_mode': record.session.permission_mode,
-            }
-            for session_id, record in self._records.items()
+            dict(session_id=r.session_id, profile=r.profile, created_at=r.created_at,
+                 last_activity=r.last_activity, revision=r.revision, turn_status=r.turn_status,
+                 workspace_path=str(r.workspace), workspace_kind="external" if r.project else "managed",
+                 available=r.workspace.is_dir(),
+                 is_busy=bool((runner := self._sessions.get(r.session_id)) and runner.is_busy),
+                 permission_mode=runner.permission_mode if runner else r.permission_mode,
+                 decision_mode=runner.decision_mode if runner else r.decision_mode)
+            for r in self.catalog.list(project)
         ]
 
+    async def rebind(self, session_id: str, path: Path) -> CatalogEntry:
+        record = self.catalog.rebind(session_id, path)
+        session = self._sessions.pop(session_id, None)
+        if session:
+            await session.close()
+        return record
+
     async def delete_session(self, session_id: str) -> None:
-        """Убить сессию: погасить ход, убрать из реестра и стереть диск"""
-        record = self._records[session_id]
-        await record.session.close()
-        await asyncio.to_thread(shutil.rmtree, self._root_path / session_id, ignore_errors=True)
-        del self._records[session_id]
+        self.catalog.read(session_id)
+        session = self._sessions.get(session_id)
+        if session:
+            await session.close()
+        self.catalog.delete(session_id)
+        self._sessions.pop(session_id, None)
 
     async def close(self) -> None:
         """Close every session without removing its files; failed cleanup can retry."""
@@ -289,7 +265,7 @@ class SessionManager:
             raise
 
     async def _close_all(self) -> None:
-        sessions = tuple(record.session for record in self._records.values())
+        sessions = tuple(self._sessions.values())
         results = await asyncio.gather(
             *(session.close() for session in sessions), return_exceptions=True
         )

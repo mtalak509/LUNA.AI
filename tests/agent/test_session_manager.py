@@ -90,7 +90,7 @@ def test_create_refuses_to_reuse_existing_dir(tmp_path, monkeypatch):
     """Paranoia-check: коллизия id с живой директорией → ошибка, а не молчаливое затирание."""
     manager = _manager(tmp_path)
     fixed = uuid.uuid4()
-    monkeypatch.setattr("core.agent.session.uuid.uuid4", lambda: fixed)
+    monkeypatch.setattr("core.agent.catalog.uuid.uuid4", lambda: fixed)
     (tmp_path / fixed.hex).mkdir()
     with pytest.raises(FileExistsError):
         manager.create_session("standalone")
