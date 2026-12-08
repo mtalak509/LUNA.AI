@@ -10,7 +10,7 @@ from core.app.sse import _sse_stream
 from core.agent.tools._hitl import HitlError
 from core.models import HitlRespondRequest, ModeRequest, ModeResponse, TurnRequest
 
-from ._deps import get_session
+from ._deps import get_event_owner, get_session
 
 router = APIRouter()
 
@@ -20,14 +20,16 @@ async def turn(body: TurnRequest, session: AgentSession = Depends(get_session)) 
     """Запустить ход агента в фоне; вывод — через GET /events. 409 если сессия занята."""
     try:
         turn_id = session.run_turn(body.text)
-    except RuntimeError as e:
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail="Unknown session_id") from e
+    except (RuntimeError, ValueError) as e:
         raise HTTPException(status_code=409, detail=str(e)) from e
     return {"turn_id": turn_id}
 
 
 @router.post("/sessions/{session_id}/hitl/respond")
 async def hitl_respond(
-    body: HitlRespondRequest, session: AgentSession = Depends(get_session)
+    body: HitlRespondRequest, session: AgentSession = Depends(get_event_owner)
 ) -> dict:
     """Ответить на висящий HITL-вопрос; разблокирует припаркованный тул хода."""
     try:
@@ -38,7 +40,7 @@ async def hitl_respond(
 
 
 @router.post("/sessions/{session_id}/stop")
-async def stop(session: AgentSession = Depends(get_session)) -> dict:
+async def stop(session: AgentSession = Depends(get_event_owner)) -> dict:
     """Отменить активный ход сессии (включая субагента)."""
     return {"cancelled": session.cancel_turn()}
 
@@ -72,7 +74,7 @@ async def set_mode(
 
 
 @router.get("/sessions/{session_id}/events")
-async def events(session: AgentSession = Depends(get_session)) -> StreamingResponse:
+async def events(session: AgentSession = Depends(get_event_owner)) -> StreamingResponse:
     """SSE-стрим событий сессии: один поток на весь сеанс, переживает много ходов."""
     return StreamingResponse(
         _sse_stream(session),

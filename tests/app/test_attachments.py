@@ -16,6 +16,7 @@ from httpx import ASGITransport, AsyncClient
 
 from core.agent import workspace as workspace_module
 from core.app.server import create_app
+from tests.app.session_fakes import CatalogView
 
 
 class FakeSession:
@@ -26,7 +27,7 @@ class FakeSession:
         self.profile = "standalone"
 
 
-class FakeSessionManager:
+class FakeSessionManager(CatalogView):
     def __init__(self, session: FakeSession) -> None:
         self.sessions = {"s1": session}
 
@@ -47,6 +48,7 @@ def client_and_zone(tmp_path):
     app = create_app()
     session = FakeSession()
     app.state.sessions = FakeSessionManager(session)
+    app.state.sessions.root = tmp_path
     app.state.session_root = tmp_path
     workspace = tmp_path / "s1" / "workspace"
     workspace.mkdir(parents=True)

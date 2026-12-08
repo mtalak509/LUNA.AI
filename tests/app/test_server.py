@@ -22,6 +22,7 @@ from core.agent.session import SessionManager
 from core.app import server, sse
 from core.app.routes import dev as dev_routes
 from core.app.server import create_app
+from tests.app.session_fakes import CatalogView
 from core.app.sse import _sse_frame, _sse_stream
 from core.agent.tools._hitl import HitlError
 
@@ -60,7 +61,7 @@ class FakeSession:
             yield await self._events.get()
 
 
-class FakeSessionManager:
+class FakeSessionManager(CatalogView):
     """Stand-in for SessionManager: a dict registry, does not touch disk (except a stub listing)."""
 
     def __init__(self) -> None:
@@ -68,7 +69,7 @@ class FakeSessionManager:
         self.deleted: list[str] = []
         self._counter = 0
 
-    def create_session(self, profile: str):
+    def create_session(self, profile: str, *, project=None):
         self._counter += 1
         session_id = f"fake-{self._counter}"
         session = FakeSession(profile=profile)
@@ -99,6 +100,7 @@ def client_and_session(tmp_path):
     session = FakeSession()
     manager.sessions["s1"] = session
     # Подменяем всё, что в проде поставил бы lifespan (ASGITransport lifespan не гоняет).
+    manager.root = tmp_path
     app.state.sessions = manager
     app.state.session_root = tmp_path
     (tmp_path / "s1" / "workspace").mkdir(parents=True)
@@ -285,7 +287,9 @@ async def test_history_empty_session(client_and_session):
     async with client:
         r = await client.get("/sessions/s1/history")
     assert r.status_code == 200
-    assert r.json() == {"summary": None, "messages": []}
+    body = r.json()
+    assert body["summary"] is None and body["messages"] == []
+    assert body["turn_status"] == "idle" and body["available"]
 
 
 async def test_history_returns_canonical_shape(client_and_session, tmp_path):
@@ -682,6 +686,7 @@ def client_dev_endpoints(tmp_path):
     manager = FakeSessionManager()
     session = FakeSession()
     manager.sessions["s1"] = session
+    manager.root = tmp_path
     app.state.sessions = manager
     app.state.session_root = tmp_path
     (tmp_path / "s1" / "workspace").mkdir(parents=True)

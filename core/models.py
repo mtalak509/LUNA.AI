@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel
@@ -57,3 +58,9 @@ class ModeResponse(BaseModel):
 
 class SessionCreateRequest(BaseModel):
     profile: SessionProfile
+    project: Path | None = None
+
+
+class WorkspaceRebindRequest(BaseModel):
+    path: Path
+    confirmed: Literal[True]
