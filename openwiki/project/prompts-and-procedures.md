@@ -18,109 +18,30 @@ sources:
     resource: repo://core/procedures/main_agent.en.md
   - id: openwiki-source-11ae840fe50156aa29722dff
     resource: repo://core/procedures/main_agent.ru.md
-generated: { by: "codex", at: "2026-11-09T20:45:41.933Z" }
+generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T15:59:57.425Z
+    at: 2026-12-08T16:09:08.305Z
 ---
 
 # Agent prompts (procedures)
 
-In LUNA a "specialist" is a prompt, not a class. The main agent and every subagent run the same
-`BaseAgent` code; what differs is the instruction file they are started with. Those files are
-called **procedures** and live in the repository under `core/procedures/`:
+Procedures hold the persistent instructions that the agent receives before the user’s working context. Their materialized directory is shared by the main agent and its delegated specialists.
 
-```
-core/procedures/
-├── main_agent.ru.md                 the main agent's prompt — the one the runtime loads
-├── main_agent.en.md                 an English copy (stale, see below)
-└── agents/
-    └── default-subagent/
-        └── agent.md                 the only subagent type shipped today
-```
+## Loading a procedure
 
-## From repository to agent
+init_process copies the repository's core/procedures into <root>/procedures with dirs_exist_ok on every start, so prompt edits take effect after a restart. load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.
 
-1. **Materialize.** `init_process(root)` copies `core/procedures/` into `<root>/procedures/`
-   (`~/.luna/sessions/procedures/` for the server, `~/.luna/cli/procedures/` for the CLI). The copy
-   is refreshed on every process start, so editing a prompt in the repository takes effect after a
-   restart, not live.
-2. **Load.** `load_agent_prompt(procedures_root, rel_path)` reads the file and strips YAML front
-   matter (`---` … `---`). The front matter carries machine fields (`name`, `description`) that
-   are not sent to the model. The resulting text becomes `system_prompt` for `create_agent`.
-3. **Pick the file.** The main agent always loads `main_agent.ru.md` (the constant
-   `_MAIN_PROMPT_REL` in `core/agent/bootstrap.py`). A subagent of type `<type>` loads
-   `agents/<type>/agent.md`.
+The main agent always loads main_agent.ru.md, while a subagent of a given type loads agents/<type>/agent.md from the same procedures root. Delegating to a subagent type with no agent.md file raises a DelegationError telling the model to use types listed in its prompt.
 
-Main agent and subagents load from the **same** materialized folder, through the same function.
+## Working with files
 
-## Subagent types are folders
+The Russian main prompt is organized in XML sections role, environment, tools, delegation, working_method, constraints and response_style, while the English copy lacks the delegation section.
 
-There is no registry of subagent types. `delegate_to_subagent(subagent_type=...)` checks whether
-`agents/<subagent_type>/agent.md` exists; if not, it returns a self-correctable
-`DelegationError` ("unknown subagent type… available types are listed in your prompt"). Adding a
-specialization therefore means adding a folder with an `agent.md` and listing it in the main
-prompt's `<delegation>` section so the model knows it exists. See
-[delegation](../workflows/delegation-and-subagents.md).
+For reading text, including the tail of a log, the prompts direct the agent to use `read` and follow the indicated offset when output is truncated. Shell is for running a program or an explicitly requested command.
 
-## Prompt structure
+The main prompt designates default-subagent as a technical placeholder. It asks the main agent to read the returned artifact, review it, and author the final edit. Delegated instructions must specify what changes are permitted through shell. default-subagent's prompt gives it cold context, notes/artifacts folders and read-only main workspace access through file tools, explicitly explains shell's broader access and asks for a short final summary.
 
-Prompts are written as XML-tagged sections, not Markdown headings. The main prompt has:
+## Shell behavior
 
-- `<role>` — the only conversation partner of the user, deciding every next step itself;
-- `<environment>` — files in `workspace/`, notes in `notes/decisions.md` (append-only), the
-  `<working_context>` block delivered before each step, attachments as a current listing that
-  the agent must not write into, results in `artifacts/`;
-- `<tools>` — each tool and the grep → windowed read → edit pattern, how to treat truncation
-  notes, the two-step RAG pattern, how to write a self-contained `task_text`;
-- `<delegation>` — the available subagent types and three separate decisions about a subagent's
-  result: read the artifact, author any edit yourself against the current file, and promote
-  files worth keeping into `workspace/artifacts/` (subagent zones are not checkpointed);
-- `<working_method>`, `<constraints>`, `<response_style>` — read before editing, prefer `edit`
-  over `write`, treat tool errors as feedback, read large files in windows, don't write in Plan
-  mode, don't invent identifiers, answer briefly in Russian.
-
-The working-context block injected by middleware uses the same XML-section format
-(`<working_context>`, `<project_decisions>`, `<attachments>`), so the model sees one consistent
-document (see [middleware](../architecture/middleware.md)).
-
-The subagent prompt `default-subagent/agent.md` describes a cold context (only the task text),
-its own `notes/` and `artifacts/`, read-only access to the main workspace through the
-`workspace/` prefix for file tools, and asks for a short summary as the last message. It also
-explains that shell can leave the zone and instructs the helper to respect the delegated scope.
-
-## Shell instructions
-
-Both main prompt copies and the subagent prompt describe all four shell actions, foreground
-and background execution, the 120-second foreground default, byte-offset pagination, the
-eight-task limit and 50 MiB log cap. They tell agents to keep task IDs, inspect exit codes and
-poll when needed rather than expect completion notifications. They distinguish Plan's complete
-shell block from direct user list/stop controls, and explain that background tasks survive
-answers and Plan transitions until the session closes.
-
-The Russian delegation section now makes advisor behavior a task instruction rather than a
-technical guarantee: file tools enforce the zone, but shell can change shared files. The main
-agent must state the permitted scope in `task_text`. Runtime permissions and inherited Confirm
-mode remain enforced by code; see [host shell](../tools/host-shell.md) and
-[delegation](../workflows/delegation-and-subagents.md).
-
-## Known drift
-
-- **`main_agent.en.md` is not used** by the runtime and lacks the `<delegation>` section the
-  Russian prompt has.
-- **The only subagent describes itself as a stub.** `default-subagent` calls itself a technical
-  placeholder for testing delegation, and the main prompt repeats that it "will be replaced by
-  domain specialists". LUNA has no domain schema, so this is in practice the only helper the
-  main agent has.
-- **Some file guidance still exceeds the tool contract.** Notes are described as append-only,
-  although `write` overwrites; artifact promotion mentions `workspace/artifacts/` although
-  main-agent file paths already start inside the workspace. Explicit `grep` on a spill file
-  works even though directory searches hide service output. Cards 009 and 011 track
-  prompt/notes follow-ups; the code and [file tools](../tools/file-tools.md) define actual behavior.
-
-Idea card `planning/ideas/006-general-purpose-subagent.md` proposes renaming it to
-`general-purpose`, rewriting it as a real worker, and refreshing both main prompts (see
-[planning and direction](planning-and-direction.md)).
-
-The Docker image additionally copies `core/procedures/` to `/procedures/`, but the runtime does
-not read that copy; it materializes from the package as described above.
+Both main prompt copies and the default subagent prompt teach shell actions, task lifecycle, pagination, limits and mode behavior including user task controls in Plan.

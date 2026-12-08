@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2e9d39d91696d905a914acc2322ea25c67188a3fcdb126078bcd07b51df9d362",
+  "pageVersion": "sha256:bb655756539a9ca8bc8da6727934c360e97e6bbe6a7d7bf8fa8bfc9e3606c0d1",
   "claims": [
     {
       "id": "claim_940dc48d798a4d44bd192dd963e5de60",
@@ -38,15 +38,15 @@
     },
     {
       "id": "claim_5e5bc1f4f8d24bc9866404ff4a3088f0",
-      "statement": "Main agents and subagents are assembled with disabled_features from config and no permission mode, leaving per-turn Plan filtering to the middleware.",
+      "statement": "When a turn starts, `SessionAgent` applies the user's optional `enabled_tools` list, validates configured names and assembles the main pool from current feature settings. Delegated agents inherit that turn’s factory; Plan filtering runs in middleware.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L73-L89",
-          "version": "repo-lines-v1:sha256:71a31733d665444924c2ca37ab25e895ca9e970df6f2387d3a318555a4baa0c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDhiZjk3MjQxMWI3YzlkYTY3MTc4ZWQ5MmVmMTQxYzAyNzc4MjYzZWQxNzdhMzNkYmM0MjdiMmU5ZGQ0MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YjYyYWFmNzRmODAwZjYwMjcwYzllMWJmOGY2NzU5M2Y3NWQ5NzkxMzg5Njg5ZGE5ZDJmZGE5NWE5MWQ5N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjY2MzYTdkZDM3MjNlMTc2ZWJmY2NhODIwOTc2YjY0YzgwMWMxODRjYmFiZjNjYmRlNWZkNzljZDA5MTE0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkOWM1ZWQ1NzZiNWE2MDE2MTYxNDU1ZTJhMWNmNDBkZjBlNDNiOGVhNTc4MmY2YTQ3YjZlNGEwOTdmZTdhMjYifQ"
+          "resource": "repo://core/agent/bootstrap.py#L64-L90",
+          "version": "repo-lines-v1:sha256:a057a18d4b61a0384da196242a824313b37f9e1162befc7e7ff2ec3390104134:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNTk4Mzc4MmMzOTgxMTEzNDI1ODZmMjIxYWMzZjE5NTgzMTJjODMxZDQyZTk3MjhkNGM5MDNlODZiMmM1ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNTJiODZkN2RjMGMyNjc2MTg3NDA1NzdjYzBkYTQ5NTczNmIxMDY2NzQ2MmY0MGJkNWI1MjY3YThjYTBjMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODdjMDcwZjQyYmJlMzE0ZmU4MTk1NGUyMGFiOTcyNzQwZWM2MzVjMWZhYzIzOGE2YzU4YTgyNDc5MjhkZDEifQ"
         },
         {
-          "resource": "repo://core/agent/tools/_subagents.py#L70-L86",
-          "version": "repo-lines-v1:sha256:a91f6e3f38d6a42a25416cb85ca3f257461131a9e668fbd3eef1e80d9610d55f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMDJiYzc5ZmIwYWJkNDQyNjUzZmE4ZTI3NmE0N2UyYjMwNzFiZTM1ZTIxMWFhNDlkZTJkMzdiZjBiMjUxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYjA5YzcwYzYzZmU0ZmI0ZjAwNDI3MjQ3ODE3NTA3OTA3YmU2OGY3YjE4NTlhZGFmYWMxMjk0NDgzNTYwODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZmU0NTVhNjQwYTM2ODZlZjZmYzM0NGEzMjIyMjc4ZDFhYWVmYjcwNTA4MzA5ODg1MjYxYWRkY2E4YzQ4YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1OWY0YWNmMWQzNzFiMGU4MTY0MDdmNDE2OTI0MGFjYmNmZDFiMDZiM2UxMjg5MjljOTI4MWVjOTRlNzk3NzMifQ"
+          "resource": "repo://core/agent/tools/_subagents.py#L55-L74",
+          "version": "repo-lines-v1:sha256:8755421eb828cdc97b933f3e6b45bea197f6252ee0ece499169103fb4aaf0836:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzQwOThmYmRhMjZiNTI4MWMwZGMwOWZlZTViYmNmNzFmNGQwOGE5NDQxNDdiYWI0MzBmZDhmOTFlZWZkNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYWQwZDQyYjhlNmZkMjY3NmUyZmVmN2JlOWIzY2RlYmZhZDQyYzc1MjE0ZmM2Y2JhZTY1YTliOTg3N2VkNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNjM2ODI3NjA1NDkxZTc5N2M4ODMwZjA5M2RmNWE0ZTFhY2IzNDJiNjI1YWJiZTQzMDllZTZhNWM3MmMzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNmZlNTVkYzZiMjMyYzkxNzg4NjdhMGFmNWY0YzNhY2QxYjFiYjc4Nzg4ZmFhZmJlNmQ2NGFlNzkyZjdlNjEifQ"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "statement": "delegate_to_subagent is main_only, and the RAG tools carry feature rag.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L98-L98",
+          "resource": "repo://core/agent/tools/delegation_tools.py#L75-L75",
           "version": "repo-lines-v1:sha256:1d1eded52743046e0664b5180e4379558d3156c9ac2aaf051a1cc637f3228be3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQxZWRlZDUyNzQzMDQ2ZTA2NjRiNTE4MGU0Mzc5NTU4ZDMxNTZjOWFjMmFhZjA1MWExY2M2MzdmMzIyOGJlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQxZWRlZDUyNzQzMDQ2ZTA2NjRiNTE4MGU0Mzc5NTU4ZDMxNTZjOWFjMmFhZjA1MWExY2M2MzdmMzIyOGJlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI2MTU3MjU3YjFhMjcwZDU0MzgxMWFmOGEwM2RmYTdhNTRhZWRiMTAwOTM4ODc0YTIxZDViMTYxMGZiMzhkMSJ9"
         },
         {
@@ -76,29 +76,37 @@
     },
     {
       "id": "claim_36e51b8d56ab44a2b3ba27a4c0a1f7fc",
-      "statement": "disabled_features contains rag unless RAG_ENABLED is true.",
+      "statement": "RAG is disabled unless configured on. Its tools are removed during assembly and the disabled subsystem creates no RAG clients.",
       "evidence": [
         {
-          "resource": "repo://core/config.py#L183-L192",
-          "version": "repo-lines-v1:sha256:b5e05b17610d694033a1871a894e2f63cd72ec50d82ffeb37a59ab0ab174e2bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYmQzMzU3OTE2Y2JhODUzNjAyM2Q1MGZlZTY5ZTAxMGM3ZjZmNTQ0N2I1YzU1M2M5NWY2NjQ5MDI4ODA2ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOTI1OTU5MjVkNDZlNzM1Njc0ZmQ0YjFkNGM5NTg4MDI2MmNmYzEzZmI3YzE0YTRmOGRjMGI4MGUyZmRjYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZTAwMTJmYzJmZWRmNjM5MzJmNjAzNjkwNmViMDYzYmI5YzYzOWI4YmY0MDI3MTVhNDM2Y2I1OTRhODZkYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZjhjMGE5ZDVmZDlmOTM1ZmVkNWE0MmIxYzliNDBjNDY0YTEwOTYwOWJiMTAyZGEzNGZlZWJmZDg0YWI3ZjAifQ"
+          "resource": "repo://core/agent/tools/_clients.py#L55-L70",
+          "version": "repo-lines-v1:sha256:f17f0216c9d0cdbcc12458f0402acf9dd6886b464f3e7f3fa35983cd36ff4d47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZDY3NTA5OWZhZmU1NDViZDMwNjM5MDMzNWMxNzliODkyYzE0NzZjZDU1MTJiZmQxYTlhMTE5ZTIwZjc4YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMjNlNDg4MDc5YjU0NWQ3ZTlmM2IxOTEwMTg0YmQ0NTc2ZjM1OGQxMzhmMTU4MzY4NzFhNmMwMzc0ODhkN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2IwMzI4NzliNjJjY2UwYjM4MTUwOWM3NDM2ZTlmOWJmOTYwZjU4M2QwY2ZjY2ExOTJmZGZmN2VhZTJmZDIifQ"
+        },
+        {
+          "resource": "repo://core/config.py#L148-L183",
+          "version": "repo-lines-v1:sha256:c60efd1f3c6e41d8aa7cb535785bc996935a185a757b726900be7a4d48cbf4cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Mzg5YjA2YjViNTA5OGMyNjNlM2U2YWVmYzViNjI4OTU0MDBmMzk2ZTg2ZjRhMjQyNTIxMmVjZWIzNTE3MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZDcwZDBjMzgyNjk2NDc1OGU2N2JmMzdlNWMzZDA2OTdmYjIyMzQyYWRhZWY2NzE3YjFlYWI1YWMwMWExZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZDc4YTYwMDRiOWJlM2ZlNTU4MmZjZmQ3ZDk3NThlZjRjM2ZlNjkyNTk0Mzg3NjAxMTE1YWNhMmQ3ZTgzZTcifQ"
         }
       ]
     },
     {
       "id": "claim_ebe09f8f70064d43bdfb810c22f1736b",
-      "statement": "Process-level holders for clients, the subagent factory and the HITL registry raise ToolException when used before initialization.",
+      "statement": "RAG clients and the delegated-agent factory are bound through context variables for each turn. The HITL registry is initialized for the process. Accessing a missing dependency raises ToolException.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/_clients.py#L38-L51",
-          "version": "repo-lines-v1:sha256:e9266fbd72209c1380280c8c9d9af7bce08d4c246f65a8156710865b5dc59361:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWZiZjBlNzhjYTYyZDM5NjNlNzkyNWVlZDdkZDczNzhiNmI1Y2IyZGFjYTExNmVhMWMwMzNmODU0ODdhZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4M2ZiMjhkM2U1Y2E4M2ViZGI3OTZkMjk5OGE3Mzc1NzIzZmY5NjcyYjRmY2E4NzkzZDcxMGIxOTJlZWU0MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYTBiMzRjYjIyMzUzZjlkNmM1MTU2YzliYWJjNTdhZjNjMjgxYmMwNThlMTE3OGJkOWRiMTYyZWFlOTkyYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MjM5NzFmZGNhYjYxNGY1ZGIyOWMzYjkwMzk2ZGY1ZmFkNGIxZWRkYzY5ODRiYzBiY2FmYzg3Y2M4MGYzZDUifQ"
+          "resource": "repo://core/agent/bootstrap.py#L45-L88",
+          "version": "repo-lines-v1:sha256:37dbf0f0b2f13b1e3186d24d61e8f6cba656c98abd196e2857f9c67787b64454:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNDVjN2UxYmM4OTdjNjU1OTNjYTc4NmMyYjhmNmFmYTE1ZTI2M2U5Y2MwMWI1YzJiMzNlODE5N2JkYzhkMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZTU2MzgxYTk1MTFhOGIzN2Q2MGQ3MmVmYmYxNjAwNmVhODI5NWMyOGE2ODk4Mzc0YTI1OWJkN2E3Mzc3NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NmVlYjg3ZjBiNDcwZTRmNDQ0ODBkM2VkM2NjYmU2NmYyOTI1YTYyYmJkZjI0Y2E2MTBiYTk0ZmNkYmY1OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MmMxZTVkYjYwYTE4MWFkOGY1ZTlkZDU4MmRkNjQ0Y2I3NDI4NzA5MDY0ZGNkZTc3NDA3NGNiYzc2MDdlZDEifQ"
         },
         {
-          "resource": "repo://core/agent/tools/_hitl.py#L72-L87",
-          "version": "repo-lines-v1:sha256:062c43124a713284a7d64a1418b617d4284f35fdcfbab9f5579832ab9fecf88d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YjJjZTQ4NWZhMmExZDQ5Yjc5YTkyZDM3NDBmZjg4MjMzNGI4NDZiMTNlOGYyN2Q1Y2UyZDQ5M2I1MTYxMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZDY0ZWM3NTJlMGI5OWY1NGUzZDc4YTRkMzYzYTY0YTdmY2U1NDZjYTcwYjJlMTkzMWM4MjI1ZGQzNTc1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYTIxNTU5MWUyOGU3MzM3ZDAyNWQ0MTkyMDhkNmFhY2ZjNGRmODBlNzVkODFlOGJkMGQxY2JhYTU5NDRiNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NzRmNDc1YTBhYjUzZTBmMTEwYTA5ZDY2MjNiMjQ5NGRlZDQxMWI3ZGRmY2YwYjc5OGJkYWMzYWFjMDlmOTUifQ"
+          "resource": "repo://core/agent/tools/_clients.py#L29-L55",
+          "version": "repo-lines-v1:sha256:f05abfd7d06494ec3bfb61b5ae50e56dd565704caa1c27d7552dad707bae8dda:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MzE5YThkZWVmNmEzMDdkN2M0N2RjMzIyN2NkODFkMTBiZjgwNzEyMDM3NDBlNDM2OGQ3YzkxYzJmZmIyNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4Njk2YzEzMTlmZTkwZDZkMDgzYWYyOGYyNzUyZGNlYzMyYWIxODYyMjEwMDZkOGNlMTBhZTJhYzkxYzRkZTMifQ"
         },
         {
-          "resource": "repo://core/agent/tools/_subagents.py#L88-L105",
-          "version": "repo-lines-v1:sha256:8aaca1d31e9411c60eb90e73bbdf90643c4b2c1bc7ab6d0e07d02c3263c52bec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlNmZlNTVkYzZiMjMyYzkxNzg4NjdhMGFmNWY0YzNhY2QxYjFiYjc4Nzg4ZmFhZmJlNmQ2NGFlNzkyZjdlNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGViNTcyZWNjZWYxZmQwZjIwNDU1NmMwM2FjM2Q3ZjhiNGNjMzM1ODA4Y2ExN2U5OTdjYjEzZjY2YTlkNGYifQ"
+          "resource": "repo://core/agent/tools/_hitl.py",
+          "version": "repo-file-v1:sha256:52e8bf678d3c86ace2f9cb7e75c9c35a871be8c3d8766aff0dab054fc9a1f694"
+        },
+        {
+          "resource": "repo://core/agent/tools/_subagents.py#L79-L103",
+          "version": "repo-lines-v1:sha256:98ef69cbb36a6ceacbb2c31e32b2165d831716f39a6228386927fa53d0ae1bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZDMzNWEyYzdhNDQzNGM3YzQ3NWE2ZTJmNDM0OTc2YTgzOTcwZDhjYmI3MzA0MjIzZjBjZGI0YzVkY2UzMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5M2ExMzA2MmYxMGVlNGYxMjE4ZDkzZTM3YTZmODFkMzQ2ZmYxMWVjN2U1NWRkNTQyZTJkMmQyZWYwNzExZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZGQ1NTM2ZDNhMWU5OWY2M2MwZjBiNWFhMTliNDgyN2ZiYjE4NzNiN2QyMWFlODYwZWVjZTI3MDBhZTg5MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNjNkNDM2NTE0MDNkNzAyZGNlM2UzZTNjZTk3YTA5MDExODRiY2U2N2Y1MzUxOTM3NjkzYTFlYmI0MTMwNmMifQ"
         }
       ]
     },
@@ -107,22 +115,22 @@
       "statement": "The shell manager is session-owned infrastructure injected through AgentConfig and each turn's runtime context, and delegation passes the same manager to subagents rather than using a process-global holder.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L323-L334",
-          "version": "repo-lines-v1:sha256:470520ab699b9f4199b4cbed5ac003d106ffa1f778e206eaa860881762b1824b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMWNhOWEyNzAyOTA5NzgzNDUzZDlkMmJjNTEwMmMyZTI1MGMwZTgyZGM1MmRhZmFjMjA0YjgwNTkwNDljYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZDExNGNiYjhkYjViYWYxYWFlYjEwYzM3OTZjZmU4MjQ0ZWFlY2EwNGViZWUyY2U1ZDJjZWQ1NjBiYjAxZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMjU0MmIwMzVkZWExZDQ0Y2MwMmViYTMxMzE2YzY5NTYwOTk0MjhiNjg5MDdhMjViZjBkZWM3OTU4NDJlMjAifQ"
+          "resource": "repo://core/agent/base.py",
+          "version": "repo-file-v1:sha256:62edd669e5e3ae2f0d3d448e229312f68a9931842fae04c7e987ad7ed7b76992"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py#L73-L89",
-          "version": "repo-lines-v1:sha256:71a31733d665444924c2ca37ab25e895ca9e970df6f2387d3a318555a4baa0c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDhiZjk3MjQxMWI3YzlkYTY3MTc4ZWQ5MmVmMTQxYzAyNzc4MjYzZWQxNzdhMzNkYmM0MjdiMmU5ZGQ0MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YjYyYWFmNzRmODAwZjYwMjcwYzllMWJmOGY2NzU5M2Y3NWQ5NzkxMzg5Njg5ZGE5ZDJmZGE5NWE5MWQ5N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjY2MzYTdkZDM3MjNlMTc2ZWJmY2NhODIwOTc2YjY0YzgwMWMxODRjYmFiZjNjYmRlNWZkNzljZDA5MTE0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkOWM1ZWQ1NzZiNWE2MDE2MTYxNDU1ZTJhMWNmNDBkZjBlNDNiOGVhNTc4MmY2YTQ3YjZlNGEwOTdmZTdhMjYifQ"
+          "resource": "repo://core/agent/bootstrap.py#L91-L112",
+          "version": "repo-lines-v1:sha256:020c8bd357fe5d7438b93c3141858915ddc1941133f52154ae860c83b17496bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
         },
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L153-L169",
-          "version": "repo-lines-v1:sha256:0ca10d1be2eae5d004af8244df456a1edcdf1af862b75b8d31e82adfc98e3b65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NzU3NDNkNzg3NmIxNTFhZjNlY2NmZmJkOTRkNDQ3ZGFiOTkzNmI2NGNiNDE0OWU4MTNmNzdiNDkwZWYwNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNzcwMDY5NGYxZTY3NTlhYjVmOWU1MWYzMDdlYzYxY2FjNmU4OTkzNzM4NTlkYTQwNzM4MjY1YTE4Mzg4MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3YmZmZWM5NWEyMGUwOTJiYzNkMzBkYzIwMDExZWM3M2IzZjdmNzRjMWFiYjEwYzY0ZjYyOTFiNDhjMmEyNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMWIyNGEyMzU2ZTUzYzBhOTEwYzkzZGE2NTY5MTA2NWY5NmI4OWZjN2QxN2E5NjFiZmMyMDY0OGMyNjI2M2IifQ"
+          "resource": "repo://core/agent/tools/delegation_tools.py",
+          "version": "repo-file-v1:sha256:b7caec8826d4b5ecbac2225e5d276fe08e3d3d29e88c2a46cdeee998c7cdb933"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:38:09.193Z"
+    "at": "2026-12-08T16:01:42.415Z"
   }
 }

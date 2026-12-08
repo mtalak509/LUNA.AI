@@ -22,10 +22,10 @@ sources:
     resource: repo://core/app/routes/shell.py
   - id: openwiki-source-4a9e014667c5d2fd5ea34178
     resource: repo://core/app/routes/turn.py
-generated: { by: "codex", at: "2026-11-09T20:38:09.193Z" }
+generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-09T20:38:09.193Z
+    at: 2026-12-08T16:01:42.415Z
 ---
 
 # Permission and decision modes, human-in-the-loop
@@ -51,8 +51,7 @@ because models sometimes skipped it. Details on [middleware](../architecture/mid
 **Defaults.** The HTTP server creates sessions in `act` / `confirm`; the CLI starts in `act` /
 `accept_all` for a frictionless dev loop. The eval harness uses `act` / `accept_all`.
 
-**Changing them.** Modes are attributes of the `AgentSession` runner, copied into the runtime
-context when a turn starts. A change made while a turn runs — `POST /sessions/{id}/mode`, or
+**Changing them.** Modes are stored in the session record and copied into the runtime context when a turn starts. A mode update from a competing process returns 409 while the active owner holds the session. A change made while a turn runs — `POST /sessions/{id}/mode`, or
 `/plan`, `/act`, `/confirm`, `/accept`, Shift+Tab in the CLI — applies from the **next** turn. The
 one exception is the CLI's "yes, and don't ask again" answer, which also auto-approves the rest
 of the current turn's confirmations on the CLI side.
@@ -93,7 +92,7 @@ to the user, and the answer is always tagged `source: "user"`.
 
 1. **Register** a new `hitl_id` (uuid hex) and a future in the process-wide `HitlRegistry`,
    tagged with the current `session_id`.
-2. **Write a marker** `workspace/.runtime/hitl_pending.json` with the id, kind, payload and time —
+2. **Write a marker** `<session-root>/.runtime/hitl_pending.json` with the id, kind, payload and time —
    only when the main agent asks. Nothing in the code reads it back yet; it records that a
    question was open if the process died.
 3. **Emit** a `custom` event through the stream writer: `hitl_confirm` for confirmations,

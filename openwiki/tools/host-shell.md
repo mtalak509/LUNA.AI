@@ -8,12 +8,10 @@ sources:
     resource: repo://cli/app.py
   - id: openwiki-source-0999e357957975c8879ee999
     resource: repo://cli/commands.py
+  - id: openwiki-source-7d64ce77652175af9c727d3b
+    resource: repo://cli/session.py
   - id: openwiki-source-9cae2963ffbc49ec962d3395
     resource: repo://core/agent/bootstrap.py
-  - id: openwiki-source-d23fb6387169d3d01a2355f0
-    resource: repo://core/agent/middleware/decision.py
-  - id: openwiki-source-c1be0e08be41c4473bf84742
-    resource: repo://core/agent/middleware/permission.py
   - id: openwiki-source-07e76361ddee296c51381ff5
     resource: repo://core/agent/session.py
   - id: openwiki-source-72e508b5f32e77d8c194baa9
@@ -38,12 +36,10 @@ sources:
     resource: repo://core/app/routes/_deps.py
   - id: openwiki-source-23777f9174e92ec97c2941a7
     resource: repo://core/app/routes/shell.py
-  - id: openwiki-source-3a88e4d15da7c9e7b69e7b29
-    resource: repo://core/app/server.py
-generated: { by: "codex", at: "2026-11-09T20:38:09.193Z" }
+generated: { by: "codex", at: "2026-12-08T16:09:08.305Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T15:59:57.425Z
+    at: 2026-12-08T16:09:08.305Z
 ---
 
 # Host shell and session tasks
@@ -59,6 +55,8 @@ helper returns. Different sessions have different task registries. The manager o
 and their logs, rather than delegating ownership to the coroutine that happens to call it.
 
 ## Actions and arguments
+
+Use the scoped file tools to inspect existing file contents. The shell tool’s description directs text inspection to `read` or `grep`, including log tails.
 
 All actions use the same tool and return a JSON string. The argument model forbids unknown
 fields and rejects fields that do not belong to the selected action, even when supplied with
@@ -167,9 +165,9 @@ character, past the captured end or below zero is rejected. A very long line can
 by byte offset without dropping its remainder. This differs from the line-based `read` tool;
 see [file tools](file-tools.md).
 
-## Modes, user controls and undo
+## Modes and user controls
 
-`shell` is one `is_write=True` tool with no checkpoint decorator. **Plan hides and blocks all
+`shell` is one `is_write=True` tool. **Plan hides and blocks all
 four actions**, including inspection and stopping. `execute_shell` also checks Act before
 dispatch. **Confirm requests approval for every invocation**, including `status`, `output`
 and `stop`; Accept-all proceeds without the gate. A subagent inherits both modes from the
@@ -187,15 +185,13 @@ launch a command. Stop on a terminal task is idempotent. Unknown HTTP sessions/t
 404; a session without a manager gives 503. See [CLI](../interfaces/cli.md) and
 [HTTP API](../interfaces/http-api.md).
 
-Shell creates no automatic checkpoints, and undo does not revert host side effects, task state
-or logs. Background work can keep modifying files while no agent turn is active. Stop relevant
-tasks before restoring files they use; see [checkpoints](../concepts/checkpoints-and-undo.md).
+Background work can keep modifying files while no agent turn is active. A running shell task blocks project rebinding.
 
 ## Ownership and shutdown
 
 Cancelling an awaited foreground call stops its task with `turn_cancelled`. Background tasks
 survive caller cancellation, an answer, subagent completion and a switch to Plan. They stop on
-explicit task stop or session closure: CLI exit/reset, HTTP session deletion and server lifespan
+explicit task stop or session closure: CLI exit, HTTP session deletion and server lifespan
 shutdown all await session cleanup.
 
 POSIX launches each task in a new session/process group, sends SIGTERM to the group and allows
@@ -205,7 +201,7 @@ until cleanup finishes before publishing terminal state.
 
 Cleanup is shielded against caller cancellation. If OS cleanup fails, the task retains its
 running slot and records an error; a later stop retries cleanup rather than declaring a process
-gone. Session deletion/reset waits for successful close before removing or replacing state.
+gone. Session deletion waits for successful close before removing or replacing state.
 Registry shutdown attempts all sessions and can be retried. These are orderly-close guarantees,
 not restart recovery or a promise of cleanup after an uncatchable process crash.
 

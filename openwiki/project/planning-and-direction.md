@@ -14,10 +14,10 @@ sources:
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-12-08T15:59:57.425Z" }
+generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T15:59:57.425Z
+    at: 2026-12-08T16:01:42.415Z
 ---
 
 # Planning, digests and design rules
@@ -62,13 +62,15 @@ At the time of writing the index lists:
 | 004 | CLI on prompt_toolkit and rich | building |
 | 005 | Agent Client Protocol adapter for Zed | shaped |
 | 006 | General-purpose subagent and a prompt refresh | shaped |
-| 007 | Run the CLI from any directory | seed |
+| 007 | Run the CLI from any directory | building |
 | 008 | Honest file tool errors and directory removal | shaped |
 | 009 | Align the prompt with the tool set: append and artifact promotion | shaped |
 | 010 | Fewer round trips in grep, edit and ls | seed |
 | 011 | Only verified facts go into decisions.md | seed |
 | 012 | Read PDF, DOCX and XLSX | seed |
 | 013 | Choose how much tool activity the CLI shows | shaped |
+| 014 | Sandboxed shell via bubblewrap | shaped |
+| 015 | Build the luna-web browser client | shaped |
 
 A card earns its place when it makes LUNA easier to understand, extend or run locally. Card 006
 is a good example of the kind of drift cards record: the only shipped subagent is still a

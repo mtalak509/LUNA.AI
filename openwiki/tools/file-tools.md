@@ -1,144 +1,39 @@
 ---
 type: tool reference
 title: File tools and output truncation
-description: The seven general-purpose file tools (read, write, edit, ls, find, grep, rm), their exact semantics and errors, and how large tool output is cut and spilled to .truncated_outputs/ so one call cannot flood the context.
+description: "Read, search and edit scoped files and retrieve complete tool output through luna://outputs/."
 tags: [tools, files, truncation, editing, search]
 sources:
   - id: openwiki-source-e1f3d5a721b9517f9aa6ba09
     resource: repo://core/agent/tools/files_tools.py
+  - id: openwiki-source-bc779d44eeaa18d27c90f893
+    resource: repo://core/agent/tools/fs_paths.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-generated: { by: "codex", at: "2026-11-09T20:38:09.193Z" }
+generated: { by: "codex", at: "2026-12-08T16:09:08.305Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-09T20:38:09.193Z
+    at: 2026-12-08T16:09:08.305Z
 ---
 
 # File tools and output truncation
 
-LUNA works with the user's files by path. Seven ordinary tools cover that work
-(`core/agent/tools/files_tools.py`). They mirror the Read/Write/Edit/Glob/Grep tools of coding
-agents, so models already know them, but they are real tools rather than shell commands. That is
-what lets LUNA attach zone checks, checkpoints and output limits to each one. There is no special
-document format: a JSON or CSV file is just another text file.
+Start with `ls` or `find`, use `grep` to locate the text, and `read` the relevant window before editing. Ordinary paths are relative to the agent’s working directory. Session-owned inputs such as attachments have explicit read-only addresses.
 
-All paths are relative. Each tool builds a `PathScope` from the runtime context, so the same tool
-works in the main agent's `workspace/` or in a subagent's zone (see
-[zones and PathScope](../concepts/zones-and-path-scope.md)). Files are read and written as UTF-8.
+## Reading and finding text
 
-## The tools
+To inspect the end of a log, start with `read(path)`. If the result is truncated, it reports the total line count N. Use `read(path, offset=N, limit=1)` for its final line.
 
-| Tool | Writes | Behaviour |
-|---|---|---|
-| `read(path, offset?, limit?)` | no | Whole file without a window. With `offset` (first line, from 1) and/or `limit` (line count) returns that window headed `[строки X–Y из N]`. |
-| `write(path, content)` | yes | Create or overwrite a whole file; parent folders are created. Returns `Записано: <path> (<n> символов)`. |
-| `edit(path, old_string, new_string, replace_all=False)` | yes | Replace text in an existing file. `old_string` must occur **exactly once** unless `replace_all=True`. |
-| `ls(path=".")` | no | One directory level: folders first (with `/`), then files; `(пусто)` when empty. |
-| `find(pattern, path=".")` | no | Files by glob (`*.md`, `**/*.md`, `*report*`), sorted, relative to `path`. |
-| `grep(pattern, path=".", glob?, ignore_case=False)` | no | Lines matching a Python regex, as `path:line_number: text`. `path` may be a file or a folder; `glob` narrows the files. |
-| `rm(path)` | yes | Delete one file. Folders are not deleted. |
+read returns the whole file without a window, or the requested offset/limit line window headed with the shown line range, and rejects offset/limit below 1 or an offset past the end of the file. grep matches lines with a Python regex over a file or folder, optionally narrowed by a glob, reports path:line: text, and silently skips undecodable files.
 
-`find` and `grep` print `(ничего не найдено)` when nothing matches.
+Directory listings and searches prune hidden or unauthorized entries. Recursive searches avoid linked directories. A readable file address, including a spill file, can be passed directly to `grep`.
 
-### Errors the model sees
+## Editing files
 
-Every expected problem raises `FileAccessError` (a `ToolException`), which the tool-error
-middleware returns to the model as an error result to correct from. Error texts are Russian.
-Examples:
+edit requires old_string to occur exactly once unless replace_all is true, and write creates parent directories before overwriting the whole file. `write`, `edit`, and `rm` declare `is_write=True` and resolve their targets through the writable working zone. `read`, `ls`, `find`, and `grep` are read-only.
 
-- missing file or folder, or a folder passed where a file is expected;
-- a non-UTF-8 or binary file in `read` / `edit`;
-- `offset`/`limit` below 1, or `offset` past the end of the file (the message gives the line
-  count);
-- `edit` whose `old_string` is not found, or found several times without `replace_all` (the
-  message says how many and suggests adding context);
-- an invalid regex in `grep` or an invalid glob in `find`;
-- any path refused by `PathScope`.
+## Handling large results
 
-`grep` silently skips files it cannot decode, so a search over a mixed folder does not fail on a
-binary file.
+Tool output is limited to 2000 lines or 50 KB; OutputTruncator cuts on line boundaries and only byte-cuts a single oversized line without splitting characters. ls, find and grep all declare the head truncation strategy.
 
-### Search never sees service folders
-
-`find` and `grep` collect files through `_zone_files`, which keeps only files that resolve inside
-the search root (a glob containing `..` cannot climb out) and drops anything under `.runtime/`
-or `.truncated_outputs/`. `ls` hides those two names too. Directory searches therefore do not
-rediscover earlier spilled output. An explicit `grep(path=".truncated_outputs/<file>", ...)`
-is allowed: the single-file branch bypasses directory filtering. `.runtime/` remains blocked
-by PathScope.
-
-### Writes leave checkpoints
-
-`write`, `edit` and `rm` are declared `is_write=True` and wrapped in `@with_checkpoint()`. Being
-write tools, they are hidden and blocked in Plan mode, need approval in Confirm mode, and take a
-workspace snapshot after each success (see [middleware](../architecture/middleware.md) and
-[checkpoints](../concepts/checkpoints-and-undo.md)). None of the three may touch
-`.truncated_outputs/`.
-
-## The intended working pattern
-
-Large files never need to enter the context whole:
-
-1. `grep` for the place you need — it reports line numbers;
-2. `read(path, offset=<line>, limit=<n>)` a window around it;
-3. `edit` exactly that piece.
-
-The main prompt teaches this pattern, and the live `text_editing` scenario checks that a
-targeted change uses `edit` rather than rewriting the file with `write`.
-
-## Output truncation
-
-A single tool result is capped at **2000 lines or 50 KB (UTF-8 bytes), whichever comes first**
-(`core/agent/tools/tool_output.py`).
-
-### `@truncate_output` for `ls`, `find`, `grep`
-
-Each tool declares its cut with a decorator placed inside `@agent_tool`:
-
-- `head` keeps the beginning — right for search results and listings (used by all three today);
-- `tail` keeps the end — meant for commands whose last lines matter most.
-
-The strategy is explicit on the tool, never inferred from its name, so a new tool cannot silently
-get the wrong cut. `OutputTruncator` cuts on line boundaries; only when a single line alone is
-over the byte limit is it cut by bytes, and never inside a multi-byte character.
-
-When output is cut, the **full** text is saved to
-`<agent zone>/.truncated_outputs/<tool>-<12 hex>.txt` (the location comes from
-`PathScope.spill_dir`), and a note is added — after the text for `head`, before it for `tail`:
-
-```
-[вывод обрезан: показано 2000 из 9184 строк, 81 КБ из 377 КБ.
- Полный вывод: .truncated_outputs/grep-1a2b3c4d5e6f.txt — читай его через read с offset/limit.]
-```
-
-The agent continues with `read` and `offset`/`limit` on that file, or narrows it with another
-`grep`. If saving fails, the note says so and suggests narrowing the query; the tool still
-returns the cut result. Errors raised by the tool pass through untouched.
-
-### `read` cuts itself
-
-`read` does not use the decorator, because its source is already a file and saving a copy would
-be pointless. It selects the requested lines first, then `cut_window` cuts *those* lines and only
-afterwards writes the header and the note. Both therefore name the lines actually shown, and the
-note gives the exact `offset` to continue from:
-
-```
-[строки 1–2000 из 9184]
-...
-[вывод обрезан: показаны строки 1–2000 из 9184. Продолжай с offset=2001.]
-```
-
-A whole-file read that fits the limits is returned as is, with no header.
-
-File `read` offsets count lines. [Shell output](host-shell.md) instead uses byte offsets into
-the combined process log and returns `next_offset` for lossless continuation, including long
-lines. Shell does not use the spill decorator and does not create checkpoints.
-
-The live `truncation` scenarios check that the agent actually follows these notes instead of
-answering from the partial output (see [tests and evals](../testing/tests-and-live-evals.md)).
-
-## History
-
-These tools replaced an earlier JSON-document tool layer and older names (`read_file`,
-`write_file`, `edit_file`, `list_files`, `search_files`, `delete_file`); `search_files` was split
-into `find` (names) and `grep` (content). See idea cards 001 and 002 in `planning/`.
+When `ls`, `find`, or `grep` exceeds its output budget, the tool writes the complete result under the session-owned, agent-specific output directory and returns a `luna://outputs/<name>` address. A failed spill asks the caller to narrow the query. read does not spill; cut_window cuts the selected lines first and then builds the header and note naming the shown lines and the exact offset to continue from.
