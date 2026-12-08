@@ -24,10 +24,10 @@ sources:
     resource: repo://core/models.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T16:01:42.415Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # HTTP server, API and SSE stream
@@ -46,7 +46,7 @@ Session filesystem routes look up the durable catalog record before resolving th
 
 ## Turns and events
 
-`POST /sessions/{id}/turn` starts a background turn and returns 202 with a turn ID, or 409 on conflict. Events, stop and HITL responses must reach the process owning an active turn; foreign ownership returns 409.
+`POST /sessions/{id}/turn` starts a background turn and returns 202 with a turn ID, or 409 if the session is busy. An unavailable project or invalid turn configuration returns 422. Events, stop and HITL responses must reach the process owning an active turn; foreign ownership returns 409.
 
 The SSE stream emits one frame per event with namespace, mode and normalized data, and sends a ping comment after 30 seconds without events. SSE normalization converts model chunks to text/reasoning/tool_call_chunks, serializes update messages with message_to_dict, normalizes nested subagent_event payloads, and falls back to the original data if normalization fails.
 

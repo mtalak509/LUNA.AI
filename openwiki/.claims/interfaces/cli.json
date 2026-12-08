@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:89ffc0bd05a310cfeb4a4c0d9a9f8dc6b1cdfb013ed043abc42a286cfcd8b05b",
+  "pageVersion": "sha256:a4943b9b769e284729a7173105ca87a337d75d685c0378e6c757724f7b859008",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
@@ -25,8 +25,8 @@
           "version": "repo-file-v1:sha256:ad805ef55c21bd3e746225b75c0c6ceb999dffbcb704f2e83fa386280ba03bd5"
         },
         {
-          "resource": "repo://cli/session.py#L24-L104",
-          "version": "repo-lines-v1:sha256:ae6ff0aea275db7bb189e50aeb9a1afcb1a41046e65afd5aa28a387d85824341:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZDgzMDBmYjU1YzQ2NmUyMDg1YTdlNmMxNzNhYmYyYjI1YTY3NjE2ZWRiZmJjMDQyOTA1YTEwMGU1Yjk5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZDczMGYyZmM3Y2I4Y2ZkYTNlZjRhYzRiMTJkYzM4OTVkOTgyODRmZjA0MjA1NDZkZjg4NjczYjU4YmRkOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwM2I0ZTY3NGQzYjY4YjAxNTk1ZDE5NTdlZDA2YzY1MzVhZWJhZDI4ODFiM2MyYmEyNTdjNDhhY2JhOWU2OTMifQ"
+          "resource": "repo://cli/session.py",
+          "version": "repo-file-v1:sha256:ec567e351394811d59def81a42521fda9eca139281814518708bcc154dfcba3a"
         }
       ]
     },
@@ -146,15 +146,15 @@
     },
     {
       "id": "claim_0b37aea9028f46e78afefa6f7917ee06",
-      "statement": "`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` shows it again.",
+      "statement": "`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` observes the selected session, repairs its journal after an owner exits and prints its current turn status.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L55-L94",
-          "version": "repo-lines-v1:sha256:a7b01655bb49edbc2383308e9f3bebad812c26025177f6ff6c82c67f70346508:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjBiYjc0NzExMmUxMzQzNGEwOGQzYzlmYjQ5NmI1YWUzZTkzYmU0ZGZjZDAwNGVhOWE4MjIyYjgwMjA3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExMjUyMTY4YmEzZWU3YjdjYzgzZWViOTNkNGM0OWY4ODc5YjQ3NDIyY2E2MWI5Njk2NDhiMzgwMGUwYzk5ZTEifQ"
+          "resource": "repo://cli/commands.py",
+          "version": "repo-file-v1:sha256:2cf1222928a95ee2774c77e0da9a76b7de36cbfa7901ae70d8e6b850001c6c56"
         },
         {
-          "resource": "repo://cli/session.py#L95-L119",
-          "version": "repo-lines-v1:sha256:484e866a5329feec43ec61de60e7842b197baf941c34f1ae2101ac123eb44e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjY4MDg3ZGUyOGUwODE0ZmFiMWMxMzg0NTEwZWIzYzg4MjFhM2JiNjM5ODVlN2E5YzRjNmQ5OTI5NWM2ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmN2ZiNjliYjkxMzgwODc3MGRlNzNkMjI2ZjgyNmZkYmE3NmNmZWQ2Mjc2NmEzODhiNGU5MDljNzc1Njc4MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNWFiNGE5Y2RhYzQ0NzhmMjM2MzBiNjFjMjFkZTg3NDMzNTY5Yzc2N2FkNzIxZjBhNmNlMGY4YjEwMzEzODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5NTlhYTJlNzAyOGIxMTNiYzUzNjU3MTAzZjg1NmM3YTIzYWJhNGNlNDJjZjliMGE0ZWUyNjAyOTFhNzY0YjAifQ"
+          "resource": "repo://cli/session.py",
+          "version": "repo-file-v1:sha256:ec567e351394811d59def81a42521fda9eca139281814518708bcc154dfcba3a"
         }
       ]
     },
@@ -171,6 +171,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:09:08.305Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

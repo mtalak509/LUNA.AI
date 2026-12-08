@@ -14,10 +14,10 @@ sources:
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T16:01:42.415Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # Planning, digests and design rules
@@ -62,7 +62,7 @@ At the time of writing the index lists:
 | 004 | CLI on prompt_toolkit and rich | building |
 | 005 | Agent Client Protocol adapter for Zed | shaped |
 | 006 | General-purpose subagent and a prompt refresh | shaped |
-| 007 | Run the CLI from any directory | building |
+| 007 | Run the CLI from any directory | done |
 | 008 | Honest file tool errors and directory removal | shaped |
 | 009 | Align the prompt with the tool set: append and artifact promotion | shaped |
 | 010 | Fewer round trips in grep, edit and ls | seed |

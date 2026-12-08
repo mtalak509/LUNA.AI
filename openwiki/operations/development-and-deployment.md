@@ -28,10 +28,10 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T16:01:42.415Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # Development setup, tooling and deployment
@@ -52,7 +52,7 @@ Building and starting the API requires no browser assets. A native server mounts
 
 ## Upgrading
 
-When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files.
+When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all CLI and server processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.
 
 ## Documentation and releases
 

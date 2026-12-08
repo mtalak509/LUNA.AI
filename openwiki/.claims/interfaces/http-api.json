@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:38e78603d6030cc8b86af5a51466a4e7d71bebc3147db29961b48c84764e37aa",
+  "pageVersion": "sha256:3bbe6af44deb77f5162a0455f0d711380e218c4fc76219baa145837ad84d5b18",
   "claims": [
     {
       "id": "claim_f7f2868ff990478cbff10ac2e0f39e9f",
@@ -42,19 +42,15 @@
     },
     {
       "id": "claim_bdad0e2dd50444d4ae187fda5a95b248",
-      "statement": "`POST /sessions/{id}/turn` starts a background turn and returns 202 with a turn ID, or 409 on conflict. Events, stop and HITL responses must reach the process owning an active turn; foreign ownership returns 409.",
+      "statement": "`POST /sessions/{id}/turn` starts a background turn and returns 202 with a turn ID, or 409 if the session is busy. An unavailable project or invalid turn configuration returns 422. Events, stop and HITL responses must reach the process owning an active turn; foreign ownership returns 409.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/_deps.py#L42-L47",
-          "version": "repo-lines-v1:sha256:983eea4fdd59f8e24416712d870bdda7801ad32b2d838b9ec901a2c494733f66:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyZTFmMzRiNDMzNmUwZWYwOWViNDI5MTkzNTZhODZkNDQ2YTcwZmJkYWNjMDFmOWQxZmJmMTYzMGQwYWNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmNDM3MzQ0MGI3OTkwYjg2YmEyMjQzMDQ4NjgyMzFkYTJhMTZlZjgwYmU3MzJiN2VlOGZiZWE1YzlhYmQ0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5NDdhZDlmMWY5NzdiMGU4YjIxMDNlYzMyZjA0MzA0YWU2MGE3OWFmOTY5NTQwNmE1ZWZkOWE0NTFhYWI2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://core/app/routes/_deps.py",
+          "version": "repo-file-v1:sha256:d2713a1edaab975d2be635516a1579134de8adf46062659b10c3d3d6d7659026"
         },
         {
-          "resource": "repo://core/app/routes/turn.py#L19-L46",
-          "version": "repo-lines-v1:sha256:f40c07d48a8f7319129152cc4407599c33a6e233026d6e49f3bb0d5fcc45d0c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OWNhYmU5Y2JiYmM5ODk4YWYxZGExNTlkOTVhMjU4NjU2ZDI5ZWY2NzRjZTU0NTU4OTI0MjI4ZjNkOGM3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMDc0Y2IxZjI2Njc0NDI0MmUzNjAwMTJkY2Q1OTEwYzAzNTI3MWZhZjhhMDhkMWVmYjg1ZGJlNDZlMzMwYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyY2M5NDgzNWM1MDViYjA5MjkyYmRiYzBiYjkxY2ZhNmNkNzA3ZDBiMzcwNmUzM2MyZDQ4ODQ1YThjODM2N2EifQ"
-        },
-        {
-          "resource": "repo://core/app/routes/turn.py#L83-L89",
-          "version": "repo-lines-v1:sha256:f08e0f89b8a064cd91db78039731483a1071a3786f271d98261e26d9109b424f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZmMTBiOGMzM2NlNTNmYTBiZDlkZDNiYWJkMzdkNGRjMDkwZjhhZDkxMjNmOTE3MmQyNDk1MjRlZmYyOWY0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M3YmIzNTljYzI1NGE5YTZiMWFlMzJkNjgxZjIzYTM5ZjI1MjFjMDk4Mjc1Zjc5MzRmNGY1ODQxNDU4MTI0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyJ9"
+          "resource": "repo://core/app/routes/turn.py",
+          "version": "repo-file-v1:sha256:57475085bc53bf7f557dd416a3cdd101ad2f0cbcd285e40ff80107f3d3e16078"
         }
       ]
     },
@@ -111,8 +107,8 @@
       "statement": "TurnRequest declares an attachments field that the turn route does not use.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/turn.py#L19-L28",
-          "version": "repo-lines-v1:sha256:34660dfa79a3612d9e8a675fd553e500c3b5a297318f936b29bb825f8750e453:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OWNhYmU5Y2JiYmM5ODk4YWYxZGExNTlkOTVhMjU4NjU2ZDI5ZWY2NzRjZTU0NTU4OTI0MjI4ZjNkOGM3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmY0MGRhOGU2NGZmOTZkNDIwYTNiYTllMDUwMjJlNzZjNWU2OThhZjAxOWQ1ODE1ZWMwNzM0NjIxYmI5ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MzRhNzRmMTIwOTA0OGJiNjI3YzAxYjYxMGFjMDFhMDM5ZjRjN2MwNjYyYjU3MzcwNDVkZjYxY2E4MjY2ZTcifQ"
+          "resource": "repo://core/app/routes/turn.py#L19-L30",
+          "version": "repo-lines-v1:sha256:84e2345770f8af1f03b7f0cc7c1c811f46cda4008474a7184dcb17164ea34fa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OWNhYmU5Y2JiYmM5ODk4YWYxZGExNTlkOTVhMjU4NjU2ZDI5ZWY2NzRjZTU0NTU4OTI0MjI4ZjNkOGM3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmY0MGRhOGU2NGZmOTZkNDIwYTNiYTllMDUwMjJlNzZjNWU2OThhZjAxOWQ1ODE1ZWMwNzM0NjIxYmI5ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MzRhNzRmMTIwOTA0OGJiNjI3YzAxYjYxMGFjMDFhMDM5ZjRjN2MwNjYyYjU3MzcwNDVkZjYxY2E4MjY2ZTcifQ"
         },
         {
           "resource": "repo://core/models.py#L37-L39",
@@ -143,6 +139,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:01:42.415Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

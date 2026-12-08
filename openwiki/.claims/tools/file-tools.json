@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f3ce3e1c747b653c41ba4b29bc452dc884f2327f5fa98544b7a227d99887522e",
+  "pageVersion": "sha256:840bd6ccf93139b42dc29281eb977977277d490dc06190013e0f9069e84f7eff",
   "claims": [
     {
       "id": "claim_09c728e79cfe46f38f016e5ba3a7631b",
@@ -35,7 +35,7 @@
           "version": "repo-lines-v1:sha256:4d9118c6b6b5ad9a446b0c53654eb26923a79f1969889c1f94fe63017616cf43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiODk2YjdlNzVmYTJmMTY1OGM5MjYwMDFlMWM5MjMxZjlmOTI2OGQ1OTU1MjFmNjMxOTViYjk3OTA0NmQwZWE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0YTQzMGJiNzU0ZmIxODlhZjcyYzM2NjQxOTBlYmZmYjJlNjM2NGNjMzU0NDg2YzgxZWZiNTAxMzM0MDhlYWRlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZTYyYzY3ZTU4NDA2NzcxNWVmYzM1MjRiNGFiNjU4MDFmN2ExMWVhMmZkNjc1ZjAwYzg5ZTY4Nzg3NTU4ODIzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L139-L148",
+          "resource": "repo://core/agent/tools/fs_paths.py#L141-L150",
           "version": "repo-lines-v1:sha256:7ad52ae0b56d50c21655f31525fa5dc50da10266bb8452af751222bccf4e9d93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YTlkZjFkMzc4ZGUxYTk3ZjQwYmY0OTIwOGM0NGFmN2NiNjY2ZmI3Y2I3MTY4ZWE3YWE1MWI0NjYzYjExZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OGEyYTU2ODUwODJlODg5NzQ2MDg5MGUxOTBkNjQ0ZTE5ZTQ4NmQ0OGZjNGYxNGYxZGRhMzkzYTkzMzg3OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhOTk3ODlhNDFlMzFkYzMxMDU3YTMwYWFlMmJmNWYxODUxN2FhMTY0YzM4ZjUyZWQxMGEwN2ZkODZkM2ExNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwOGY5NDBlN2VjNGJhMmU1ZDQxNjgzNGMzODgwZmY4ODk5MjBiYThkZTZiOGFjNWZmYTRjMDlhMmQzODcwZDcifQ"
         }
       ]
@@ -59,7 +59,7 @@
           "version": "repo-lines-v1:sha256:ee4a2315ff1ee4fffa0a50f0c75cd08624e96b82225f15efb4c0b2f8a716cbed:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OTZiN2U3NWZhMmYxNjU4YzkyNjAwMWUxYzkyMzFmOWY5MjY4ZDU5NTUyMWY2MzE5NWJiOTc5MDQ2ZDBlYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NGFkMDM1ZTI2MjI2ZmViYWUxZjNmYzI5NWE2MjVlZTUxOGQ4NTU5MjgxZGM4MTc4ZmNmODJiY2U3MGUzYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMjVmYTg4ZWU4MTA4ODcxMjQ2MDA1YTcxMmVhYWQyNThlZGYxNzRlYmJhMTkxMTY1ZGYyOTY1MGIzODQ3MDEifQ"
         },
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L145-L186",
+          "resource": "repo://core/agent/tools/fs_paths.py#L147-L188",
           "version": "repo-lines-v1:sha256:f9ee3b81bbeca60657cdd551d7cd19c4146b063b73cecc5e5d1c8928d41d3aa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTEyYmVhODgwZmJhMTQzZTZjZWUwYTU2NmI5MjBiY2IwYzdlZTBmMWEyNDY2NWZjNDEwMzgwZmVkYmRmNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjUyZTJkYzVmZTA4NTZkMjJlNTRkM2ZhZGEwYjdhNjc5ODcyMDJkNmQyNDkyYTkzZjY2OTEyOGIyNTU3ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MTFlOGE4ZGIwZTNkNzE0MzM2ODU3MzBmOWYxNTgxNDRmZTU1N2YzMzc4MjIyY2RlZWI0NTY4NWQ3ZjA4MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -79,7 +79,7 @@
       "statement": "When `ls`, `find`, or `grep` exceeds its output budget, the tool writes the complete result under the session-owned, agent-specific output directory and returns a `luna://outputs/<name>` address. A failed spill asks the caller to narrow the query.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L98-L114",
+          "resource": "repo://core/agent/tools/fs_paths.py#L100-L116",
           "version": "repo-lines-v1:sha256:b13b49141ffcf472620e1b07523a34a779e50b9d02de511c8816b6e25e12e380:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDAwY2YyNzA5NjRkNDRhMTNkZmFjODc1MmIwOWZjYzQzNWIwZjE5YjMxNmFiY2Y4MWE3YWE2NGJiMTIyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZGQ5YjcwMzI3NDFlZTY0ODUyMTlkYTdmN2Q4ODA3ZWQyYmZjMTRjZWYxOThjOGFiOGI5NWU0ZGM0YWE5MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYzdkMDA0ZTUzZWQ4ZWNlNjRkOTZlNmYyYzg5MmEyYjU5M2Y5NDI5ZGZhNDcxZGFmODc4OWUzNDI2ZTU0ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMmMyYjk2Nzc1ZGE5OWMyYjQ2YTRiZmY5NzQ0NWY5YzFjNzI5NzBjZWRmNzE4MzI2NmFmMjU5YjUxNDZlODkifQ"
         },
         {
@@ -129,6 +129,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:09:08.305Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

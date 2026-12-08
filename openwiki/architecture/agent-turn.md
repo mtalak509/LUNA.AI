@@ -5,7 +5,7 @@ description: How BaseAgent.run_stream runs one turn of the think-act loop — hi
 tags: [runtime, agent, streaming, history, langgraph]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T16:01:42.415Z
+    at: 2026-12-08T18:36:43.944Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
@@ -15,7 +15,7 @@ sources:
     resource: repo://core/agent/session.py
   - id: openwiki-source-4c191222105a52799537e04a
     resource: repo://core/agent/shell/shell_manager.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
 ---
 
 # A turn inside BaseAgent
@@ -24,7 +24,7 @@ A turn begins when the CLI or HTTP adapter admits a request for one conversation
 
 ## Admission and graph construction
 
-AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner writes the final status and releases the lease on completion, failure or cancellation.
+AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner records the terminal status before releasing the lease. If replacing the session record fails, it attempts to leave a turn-specific outcome marker for recovery.
 
 SessionAgent reads the current user configuration and builds a fresh main graph for each admitted turn. BaseAgent loads the main conversation from the session journal. Subagents start with an empty message list. The turn context supplies modes, session identity and directory, workspace, agent role, subagent zone and the shell manager.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a1f875995a7ddce0c7ec343f919c5eded4eaa3b1f7217ea3919222b3b8d50dd3",
+  "pageVersion": "sha256:13f856fc9d05fffc2f4bc6d4e6df9f019cdc551e17082d85a90513a49970591c",
   "claims": [
     {
       "id": "claim_e26660a374514b8fac3d65e2aba4d016",
@@ -84,15 +84,19 @@
     },
     {
       "id": "claim_e918c6504738495fb981d500ef5a8068",
-      "statement": "AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner writes the final status and releases the lease on completion, failure or cancellation.",
+      "statement": "AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner records the terminal status before releasing the lease. If replacing the session record fails, it attempts to leave a turn-specific outcome marker for recovery.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L129-L233",
-          "version": "repo-lines-v1:sha256:c2c0665520c0e2005f5681d9ad160c82d15a063ba36ea6b6e5ce761db1595bf3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZmYzODQ4MzQ5M2QzMDdmOGM0M2VhNDJjZWU2NWIxZGE2OTVjNjg2NmE4YjA1YTgyYjBhMTAzMTk5NWJmYzRkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2OTI3ZThmNjRhOTQzNDFjNGNjZWZmYmUzZjhhNWVmZDQyYjVkMTA2ZDViNjYwZTc1YTVkZTU4ODkyNDg1M2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxY2QzMWQ3MDgyNTE3ZmZjMWZlZGYzMzQ0NTZjMjg2ZWIxNWUyNTdjNGZmMmU1YzBhYTlmYTk3NTYwYTdkMjhlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1YjhlMWUxMGQxNWFhYTk0NDhiNDIwYzZkNjQ1MjMxNzNiZTc2YzQ4OTkyN2RlNzFiMTgyMjc1ZjBkNmVmNzkwIn0"
+          "resource": "repo://core/agent/session.py",
+          "version": "repo-file-v1:sha256:0a235f4e15a3261eda967e1394fe35378a5f3eea2fa029a530f410ca1e79c285"
+        },
+        {
+          "resource": "repo://core/agent/session.py#L159-L185",
+          "version": "repo-lines-v1:sha256:b2ef23c7abf8201ac91456a750d9e9bea9648c1bf591c7304cd51f7b30356373:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTVkMDkyYjZiMzkwYjRkMTlmMDkyODc1NTk3NDk5Mjg3MzRhNDExN2FlMjU3NWQ5YWI4OTlkNGU3YjU5NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTBmMjExYzBkYmNlNWQxM2EyNGZiMDRkMDFhOWE5OGRiNWVmNDJkZjExMDUwOTI2NjE5OTQzNjA4MzA1YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOTQ1NjY0MzczM2JmNzFhMzVkMzRjODY1M2E2YWUyYzk4Yjk1OWExNWU1Zjk0NGZlMmFiZDU1MDNlNTYzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMDAwN2ViNWRlYWI2YWI3NWU0NTFkZjQ5ZTJmYTJkNmJmOGJmZDhkMmFiMzNhYjk3YzI3NzA0NzRlNTIyNzUifQ"
         },
         {
           "resource": "repo://core/agent/session.py#L362-L390",
-          "version": "repo-lines-v1:sha256:7084913c95932d84a7c7705c345420cba2999f6b20959357a752bdea49be4c5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YjFlOTY0NGFkNWZiZmExN2JiMjdlNTc1NzllMTM0NGEyMzZmY2Y4ZTg2OWIxZGQ5MmY0YWZmNGNmY2VlYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZGFmOGNmZmM5ODAyZmQyNjFjNDY1ZGJmYTIxNGViMzQyMTM3OTExN2I4ZDE1ZjYwMmI2NmUzNmU3ZThmNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZWNlYTgxOWIyN2M1NmQyZjgxMDk1Mjk5Y2FjZTAxYjA4NTgzNTVjNGEyNGYzMDhmMGE4NWFlNTlhYTJmMDgifQ"
+          "version": "repo-lines-v1:sha256:803fe3984fe392bd95b73147a83e0ff0c5b25191ec5ba740a85a0ba61c6b94c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNjM0MDY2YzQ4ZTNkYWNmMGI5YjU0Y2YzZGVmYWQ3NTQ4NDZmYTBhOGI4Yjg4YjIzZjRlNjFmMzNmZjI5YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Y2U3NDJkOGJmOWQ4ODIyYzEyYjkzNGI1ZjBmOTRmNjM1NjE0OGIyZGU2OWNmOTY3NTc3NTIyZDkwYTI2NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MTU3MDIwMjBiZjc5Y2YwYWUwNDgxMTA0YjhkODhjZTQ2NDJkMWUxMjRjYzg4ODVjMTgyMTU1M2Q1MzU1NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2OTU5ZmI2YjM3OTI4NTU5NjkxYmVhYWQ4YjYzMzYzYzU1NDY0NmVhYjBlZjdlODQ4MDlmZTM2MDRjM2FjYjAifQ"
         }
       ]
     },
@@ -101,7 +105,7 @@
       "statement": "Foreground shell calls stop their task when the awaiting turn is cancelled, while background tasks remain session-owned until explicitly stopped or the session closes.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L269-L293",
+          "resource": "repo://core/agent/session.py#L273-L297",
           "version": "repo-lines-v1:sha256:113a8e09a7bb6d8f55013164c29fee0b3f825605b40cb5d5e01b0ba07a077992:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyOGYyNTMzMWU2YTc3NDlhMGQ5YzcxOTIzNjE5OWU2MjM1NjIxODYxMzFlYmEyZWI4YTIyN2Q4ZWE5ZTFiMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MjdmZDkzZjQ0MmFmYWE1NWY4ZTE0ZTJmOTc0MWQ1ZWM2OWY4NTM5YjdjYjk5M2ExODk2Zjc3ZGY4OWI3MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzYWI2NzA3MzcwMDlhNTY0MDhjMzQwMTRkMzZkNzE1YzY1OTE3MzRjMjJkZTNlMTA3ZDYxODQ5YjQwZTNkNmQifQ"
         },
         {
@@ -113,6 +117,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:01:42.415Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

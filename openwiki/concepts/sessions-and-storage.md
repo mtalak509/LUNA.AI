@@ -22,10 +22,10 @@ sources:
     resource: repo://core/app/server.py
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T16:01:42.415Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # Sessions, process bootstrap and on-disk layout
@@ -44,4 +44,4 @@ CLI and HTTP use the same catalog and UUIDs. The CLI binds a new conversation to
 
 Process startup installs the HITL registry and copies the shipped procedures to the user home. Agent graphs, clients and delegation configuration are assembled for each turn. AgentSession.events is an endless generator over the session queue that does not stop at turn_done, so one consumer can follow many turns.
 
-Session shutdown cancels and awaits its turn, then closes locally owned shell processes. Manager shutdown closes all locally opened sessions, including conversations the CLI previously selected. An interprocess lease keyed by UUID covers admission, confirmations and final persistence. Project rebind and deletion also check background shell ownership; an abandoned running turn is marked interrupted once its owner is gone.
+Session shutdown cancels and awaits its turn, then closes locally owned shell processes. Manager shutdown closes all locally opened sessions, including conversations the CLI previously selected. An interprocess lease keyed by UUID covers admission, confirmations and final persistence. Project rebind and deletion also check background shell ownership; recovery restores a saved terminal outcome when available and otherwise marks the abandoned turn interrupted.

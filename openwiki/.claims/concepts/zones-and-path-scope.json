@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f4731ea49a3d39cb9406fe66725129ce591d06912e4cf79a37bb5e8608418e09",
+  "pageVersion": "sha256:af566e6b121d70a556a6d60c53675a60de7236fcbef8c437c14532fce0d53bc8",
   "claims": [
     {
       "id": "claim_a8f095be6f7246a4bfcd7c11ae948446",
       "statement": "Main-agent relative paths use the project or managed workspace. Subagents use their own writable zone and read shared project content through `luna://workspace/path`. Main agents may read delegated `luna://subagents/<id>/artifacts/<name>` results.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L61-L141",
-          "version": "repo-lines-v1:sha256:80608852dadac190503d865a01b1e063c12a8429098a6fa7649aec9d2eff6735:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGJiM2YyYjUzM2Q4OGM0MWI4ZTkzMzJiYmIxOTMwYWU0YjQzNzE5M2M3YzljM2E2ODc0YmI0MDk1ZTM4YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNmE1NGJlNTk5MmFjMWVjOGI2YmFhY2I4MTgyZTBmZDkyYTQzODBjNDk1YTM0Y2FmZDhjNjQ1MTdkNWJhMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MTFlOGE4ZGIwZTNkNzE0MzM2ODU3MzBmOWYxNTgxNDRmZTU1N2YzMzc4MjIyY2RlZWI0NTY4NWQ3ZjA4MDkifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L61-L143",
+          "version": "repo-lines-v1:sha256:0fea2fa06a68906e566bbd62f32272fbf52e7e389f96a04c1206a4434f85504c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGJiM2YyYjUzM2Q4OGM0MWI4ZTkzMzJiYmIxOTMwYWU0YjQzNzE5M2M3YzljM2E2ODc0YmI0MDk1ZTM4YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNmE1NGJlNTk5MmFjMWVjOGI2YmFhY2I4MTgyZTBmZDkyYTQzODBjNDk1YTM0Y2FmZDhjNjQ1MTdkNWJhMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MTFlOGE4ZGIwZTNkNzE0MzM2ODU3MzBmOWYxNTgxNDRmZTU1N2YzMzc4MjIyY2RlZWI0NTY4NWQ3ZjA4MDkifQ"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "Path resolution rejects empty names, absolute or drive-qualified paths, parent traversal, runtime files and symlink escapes. External projects cannot reside under the reserved LUNA home.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L120-L150",
+          "resource": "repo://core/agent/tools/fs_paths.py#L122-L152",
           "version": "repo-lines-v1:sha256:c0bbb057cc2fff96ba972ef030ff70e52d7f89ed33e158fa7694aacc150c280e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWY1MTRlMjBkMzgxNjFhZDA3NWRiZWY4MWY0ZGI1YmQwODBjZTk1OTA1OTEwYjJkNWQ3NTU4MjQ4NmE4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNWY1YjM5NjM5YjMxYzFmNzAyNTk1NDFkMjRkNTk0OGNiMjI4MTkxN2EwOTYxMjRjNmNiZTRmMWU5NDQwNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNGZiODcxM2IxZDI3OGEyMTFjYzcxMGMzNDI2ZTgzMGZlMjBkOTg0NWRiMzNlMmYyNjZhOTZiMmM3NTNjN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NjBlY2FhMWE2OTQ5NGIzMzFlODcwMzdkZjFkYzEzYmNhMWNjYmFjYzM0NzQ1NjRkNWQ1NDU4YjY4YzI2Y2MifQ"
         },
         {
@@ -45,7 +45,7 @@
       "statement": "Service addresses grant read access. The agent writes a separate working file to produce an edited version of an attachment.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L97-L147",
+          "resource": "repo://core/agent/tools/fs_paths.py#L99-L149",
           "version": "repo-lines-v1:sha256:00162b3c0dda0db974885b34acfbf511f1c95e65e01d9de4a3a16ff3b87a283d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZjg1YmUwODc4NTdlNmZjZDBiOWVhNDczYzdhMjFjMDE2NjFkNDhlNGZkOGE5Y2FhNjhlZmZmYjdmN2EzMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MmFhNjhlMzlmNmVmNThjYzM1MjQ5YWEwNGI0ZmYwYTg0ZGU3NDM5Y2E3YjUzNDI3YzYwM2EwMDU0NDY3MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYzk2NTFiN2EyNWNmODk4NDJiOTNkZDIyNDM1NWU0ZDc2NmUxNjY1NGVjNzFkNmVkZDE1Mzk5OGQ2ODI5NGUifQ"
         },
         {
@@ -59,7 +59,7 @@
       "statement": "Full outputs live in the session's outputs directory under the caller's identity. Tools return `luna://outputs/<name>` for subsequent reads.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L94-L122",
+          "resource": "repo://core/agent/tools/fs_paths.py#L96-L124",
           "version": "repo-lines-v1:sha256:0642167e74a067a4b77df512a7e3054e941321b642ea167e82cf4aedb6a4d272:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMzk2ZDc0MTIzZDhmOGVmZWI2MDBlNGIwYmNhOWViZmIyZDU0ZDNkNDI2NTY5Y2NhYTY0NmI3OTE3NWNlZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5N2I0N2JiODFjZTkzY2JhNjdhZmMwODY5OGE4MGNmYTA5M2E4NjY3ZTljOWY5NjUzMzc4MThkNjU3OGQxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMWUwNzVhNzhjZWI1NmIzNGFkNGYyOGE4M2Q4YWE2YjZjZDFlYWY2YWUzMTA1MTEyMGVhNDJiN2E4Y2MxODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ZDA1ZDIwMGUzOGQzMGExYWUxZTFjMDQ3MzAxNmZjNmUzODYyNjY2NmRiOWVjMWMyYWI5YjBjOGNkYmM1NDAifQ"
         },
         {
@@ -105,8 +105,8 @@
           "version": "repo-lines-v1:sha256:cca77cb24ca319bdf6c1e381f4c3c378d559c08aacf91099495fbfb04847f1d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YmM2ZDU5YzlmNzNhYjA0MjZhN2M0OTMzMzU3M2Y4NmY5Nzk1ODI0ZjRjMmJlNzllMjA1YTU5ZDI5ODhlMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWY5NGE3NzQzMzc2YzE4MWFkOTNlM2Y0M2JhMGQ4MmU4YjM3N2FlY2VjZmZhZjc4NGYzODlmZWI1NTZmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZGUzZWY2NTllYWZmNWJkMjQ2ZDU2MGQ2YTlkZjMyYmZkMjRmNGQyZGFkZDUwMDU5NzAyYmM2MjYwMjcxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWI1NGY4ZmQ4ODk1MTU4NDQzNDk5OGFmODkxNzM4MjliOTFhNDFhYzU2NzA1NjBjZWJmNjRkZDFmNGE2ODUifQ"
         },
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L85-L99",
-          "version": "repo-lines-v1:sha256:f1240c98a5df66b9dd0dd1a50eb710a07511d0936999985881121bcfa49aad24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYjczODhkZWJjMTZkNTVjMTYzZTI4MzlhZGQ3ZmE5NzMzOGVmZjA4ODU0ZTI3ZjQ3NjUxY2EwNGEzZjMxN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMmY3ZTVkNmI0MDEwOWYwZjhkZDk5OTg4Y2UzNTg2YmVhMGQ0MDQxMGNiMTg0ZmRlZjdiMTViYTFiOTYzNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NGQ1OWJiOGQwMjM0M2MwYzA4MDQ4MWIxMjk3YTlkMzVkODMxYjljOTlkNDAzYjZlNTFlZjk4ZjRjNjhlMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZDdhOTNmMjAyYTFjNzgxMTNhNGQxOWQ5YjViOWRiNTA2NzU0NDcyNTgzMmEzNDM1NmYxZDZhMmM2NjcwZGQifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L87-L101",
+          "version": "repo-lines-v1:sha256:2f29ec91bac324211d3d91cd7c20fdc0751a897c8823a6799036168db0073c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYzAzYTczYThjZjg1YmI2Yjk4NGNlNThmZGJmZmRlMzFhN2Y5MmNhODlmNjBmZmRkZTQ4ZjYxYjQxMWMyZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMmY3ZTVkNmI0MDEwOWYwZjhkZDk5OTg4Y2UzNTg2YmVhMGQ0MDQxMGNiMTg0ZmRlZjdiMTViYTFiOTYzNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NGQ1OWJiOGQwMjM0M2MwYzA4MDQ4MWIxMjk3YTlkMzVkODMxYjljOTlkNDAzYjZlNTFlZjk4ZjRjNjhlMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZDdhOTNmMjAyYTFjNzgxMTNhNGQxOWQ5YjViOWRiNTA2NzU0NDcyNTgzMmEzNDM1NmYxZDZhMmM2NjcwZGQifQ"
         }
       ]
     },
@@ -129,7 +129,7 @@
       "statement": "Listings and recursive searches prune inaccessible paths, including the reserved home when it lies inside the project. The resolver refuses mutations affecting that home through an ancestor.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L120-L180",
+          "resource": "repo://core/agent/tools/fs_paths.py#L122-L182",
           "version": "repo-lines-v1:sha256:fe138d59b05a7f1c3b8e8c749db9c41707a2eae1eb20f7807d010fb49239b429:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWY1MTRlMjBkMzgxNjFhZDA3NWRiZWY4MWY0ZGI1YmQwODBjZTk1OTA1OTEwYjJkNWQ3NTU4MjQ4NmE4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NGYxMGU2NDg5MjQxZGYwNzgwMjA2MmQ0ODU5MmM2ZmY4OWQxM2I4MWU0YmQxMWMyYTQyNDhiOWZmYmZiMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNGZiODcxM2IxZDI3OGEyMTFjYzcxMGMzNDI2ZTgzMGZlMjBkOTg0NWRiMzNlMmYyNjZhOTZiMmM3NTNjN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNGJjMWI4YTdiOWJlZTM2MTEzZTc4ZGVjODkyZjRkOGYxZWI0NDI5ZDM1NmRkYjg1YWVmMGJhZjU4M2Q3NDYifQ"
         }
       ]
@@ -137,6 +137,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:01:42.415Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

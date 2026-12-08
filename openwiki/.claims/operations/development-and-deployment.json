@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6dcb79351425ac37393d7f4f85c4751cf9a88d715efefe01e287155047427f88",
+  "pageVersion": "sha256:55b44e4fba3f851c907179a2a5fc3574a7f88e8aba069c5eb4da8471aa69b1e9",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -69,7 +69,7 @@
       "statement": "Compose publishes port 8000 on loopback, imports optional provider variables from the host user’s `~/.luna/.env`, and persists the container’s LUNA home in `luna-user-home`. External projects must be accessible at their saved paths inside the container.",
       "evidence": [
         {
-          "resource": "repo://README.md#L73-L86",
+          "resource": "repo://README.md#L76-L89",
           "version": "repo-lines-v1:sha256:08097755a9499067d83cbfa4318536cf192dcf56a338a433b2ddeddba384a288:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyODZmN2JlMjczYTA4Y2RkNmRlYTk2ZjA1OTEyMzcxMDFjMTEwNGMzNGM4ZDBlZjFmMTJkMjZjMmIwOGNmOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3Y2U2M2VkMzMzZmVhOWUxM2VhMWVhYjNjNGQ4MjBjYmU2MTI3N2RjYmUzZjMxNTIyZTNjZjhkYjIyMWMxMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNGQwOGM4YmExMDQzYmIwNDZiZDMzZjAwYTY5YzdlMmFmMjFhZTJhNmY4ZjBlYzFhZWQ5ZTlhZmU4N2U4YjMifQ"
         },
         {
@@ -97,7 +97,7 @@
           "version": "repo-file-v1:sha256:e904879d61de0098f666403e9eac86557b36d3c03ab96a5f21fd8e2b28afaadb"
         },
         {
-          "resource": "repo://README.md#L111-L114",
+          "resource": "repo://README.md#L114-L117",
           "version": "repo-lines-v1:sha256:37fe26ceec92554ab7f0bfa3c131ea5409f9cb46dbd77d6e983276050d58a42b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxMGI5YTk2NGYzOGMyNzFhMjBhYWMxMjc1MTFjMmY2ODdiOWQwOWYzZGMyODlhOTQ3MGJmM2IxNjA5ZGJiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2NGQwOWMyNjFhYzcyOWJjN2JiNzUxOTc5NzVjZGIzNjNlMzhiMmUyNTNlYjFjMDY1NTEzZWIxMThhMjEzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk0NmI1MWI4NmE3ZTg4ZDA2ZDlkY2YwODA4OWFjYjZhYTg0NDYwNTA4ZTI4ODliMzU3YmYwNDY1ODdiMTFjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -146,21 +146,21 @@
     },
     {
       "id": "claim_52fcff2ab40d41dba963ebd1200e351c",
-      "statement": "When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files.",
+      "statement": "When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all CLI and server processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.",
       "evidence": [
         {
-          "resource": "repo://README.md#L61-L72",
-          "version": "repo-lines-v1:sha256:b7c460732d20dd84c5d6a859fafddeeaac513a662e852b8c8cb5b17aa91f773e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMjJmMjdkMGIzZjExNGZjNjczMmE1ODY1NDQwODQ5NmUxZDY3N2NjNDEwYjFiNWMwNTM2MmE2OWVmYzFkNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNWNhYzE5YzdiZWE4NTJjYjk0M2U5YjU2YzUyMDdmODVkMThmNGY3NmQ1NWI0N2JiYTgxYWEzYmQ2NjUzNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NDA0ZGRkMGQ4Yjg4ZjY3OTA3Y2Y4ZWU0MzVmYzk0ODQ0NmYxZDY5YjczODIyY2E0ZTI3YTk5ODE2NWM5OGIifQ"
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:c0018e3dbf504820f1ec957855c51b4ee98b0fc1379ffd417f08c37087cdda53"
         },
         {
           "resource": "repo://core/agent/cutover.py",
-          "version": "repo-file-v1:sha256:10ec2f27c9b48b3bd0ec4acb9c2f22533ab646d473354d979d540bfb0f9253cf"
+          "version": "repo-file-v1:sha256:21a8a5d18a19464eaa8190dc54fbecdd9955fe2756d128de3a79d006df7bae54"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:01:42.415Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

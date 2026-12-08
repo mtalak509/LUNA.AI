@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9d3b48c0ee1044a6c1d5c103bbe2a39d937ce3b654c81b48db11eb7f1adbad6f",
+  "pageVersion": "sha256:fabd1c5fc3e199540e30324d91797bbe7fb77e31ce1395f2a6fa7c4b24d96fb0",
   "claims": [
     {
       "id": "claim_4a6c6a278f8948048cc61113cf17a04f",
@@ -14,11 +14,11 @@
     },
     {
       "id": "claim_7b0139967b3548fe9f46921dcddd3828",
-      "statement": "The planning index lists cards 001–015, including CLI project sessions (007), shell sandboxing (014), and a separately tracked browser client (015).",
+      "statement": "The planning index marks CLI project sessions (007) done and tracks the browser client in 015.",
       "evidence": [
         {
           "resource": "repo://planning/index.md",
-          "version": "repo-file-v1:sha256:6769d9d40eeff3f8feaba700003c71e2238b7ba5e8ba17d931278eece1947f89"
+          "version": "repo-file-v1:sha256:07a542bc4098005d808e44c01739d76ef8e4540e535ef972d534901b73942c18"
         }
       ]
     },
@@ -59,6 +59,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:01:42.415Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

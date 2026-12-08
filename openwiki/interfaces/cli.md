@@ -18,10 +18,10 @@ sources:
     resource: repo://cli/session.py
   - id: openwiki-source-f2e780a6899504a6a25fdf90
     resource: repo://cli/turn.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T16:09:08.305Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # CLI REPL
@@ -32,7 +32,7 @@ Run `luna` or `python -m cli` in the project directory. The CLI drives the agent
 
 The CLI logs to `~/.luna/cli/repl.log`, routes slash commands separately from turns, and closes its session manager on exit. A new conversation starts in the launch directory with transient mode state. Sending its first prompt or successfully attaching its first file creates its catalog record.
 
-`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` shows it again.
+`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` observes the selected session, repairs its journal after an owner exits and prints its current turn status.
 
 An unavailable project can still have readable history. `/rebind [directory]` displays the old and new paths and asks for confirmation before updating the binding.
 

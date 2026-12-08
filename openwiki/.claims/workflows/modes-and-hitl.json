@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:14ff7ec1d0540f8fde72328bc3cbed0f3c0f60e6479aeb9f8cc6c13e0073bf79",
+  "pageVersion": "sha256:881976583ccc15542a1e78aecddc24b7a6d8cd16a7cc1def237abcdb5c42a6eb",
   "claims": [
     {
       "id": "claim_d89d297e7a614724a3b1640990499570",
@@ -62,10 +62,10 @@
       "evidence": [
         {
           "resource": "repo://core/agent/session.py",
-          "version": "repo-file-v1:sha256:708eacaee4303bf72ea15083ac771e1bc9088401b4d06d2dccd1838ed0e7cdd5"
+          "version": "repo-file-v1:sha256:0a235f4e15a3261eda967e1394fe35378a5f3eea2fa029a530f410ca1e79c285"
         },
         {
-          "resource": "repo://core/app/routes/turn.py#L31-L40",
+          "resource": "repo://core/app/routes/turn.py#L33-L42",
           "version": "repo-lines-v1:sha256:1458256bbb2ea0a561f6db8f34791558f5e8e8cebd0136c9e9e1e318e235a608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MmM5ZTQwYWMwMjQ5Zjc2YmI1ZmJiM2UwMzk2YWU5ZGU3NjdhNjM0N2Y3YzJhZTFhZDA4YzNmMGQ2YzQ3YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ODk1NjhhODhiMWNiMjczMDI1MDA2YzUzMmMwYzY0NzAzNTY0YTI5YjkwODU4MmYxYmM5YWZmMDI1M2E2ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYWJhYWJiN2QzNGU0YTUyYTAwMDlmZTk3NzdjNzNkMDMxZGYzNjY2Y2EzNmRhMTVmODY4NDkxODg1MGU2MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNGMxNWRjZDA3NjY3NjJiNDMyYWFiYmE2NmY1NWJlZDg0MjliODBlZTZkZDM4MTUwMzVlZDBhZmMyNzQyMmYifQ"
         }
       ]
@@ -75,7 +75,7 @@
       "statement": "HTTP sessions default to act and confirm. Mode changes persist in the catalog, and a competing process receives 409 if it cannot acquire the session. Turn-scoped execution retains the modes it started with.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L309-L333",
+          "resource": "repo://core/agent/session.py#L313-L337",
           "version": "repo-lines-v1:sha256:277533c9110549b9b5549316a5ec5613d0eb5cdca7e6ec23e32bf36627b677a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3OTBmODYzNjdkZGQ1NTM1YjA4OWU1MjYyMjUwNmRmYjY3NTRhNjFmNDg2MzdiNTdlM2I3MTEwNzM1ZTUyZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNWRiYTRhNTUxMTRmNmQ2NGY4Y2I2ZjZmMTg4NzEzNTFlZGZjMjA5ZjhkN2ZlZjIxM2YzZmQ1MzQ0MTg3MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1NTFmMDcwMGMxODZjYjhmNjRhMmUyMjRmYzIxYzg0ZTM1NDVkM2IwY2QwOTU2NTlkZjM5ZWE0ODA3ZmU5YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZmU4YzAzODI4MjcyY2NkMzk2ZTE4ZTMyOGQ4NTJmMDA3YjE2Yjk5Njg5NzJkNWMwZmNkMzkzNDQ1YzNkMmQifQ"
         },
         {
@@ -83,7 +83,7 @@
           "version": "repo-lines-v1:sha256:4b14fadfda085a574fce85df77f1edba7bf6de9dd909e71ad634256bb9965f26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTFkMjBhMDI3ZWI2ZTg5ZTM5NzI5MjA5N2Q5ZDMyOWJlM2NkNGY4ZjQyMzI3Yzc3MmU3MGI1ODc5MzEwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyOTYwODhlNDNlMzk5OTU0ZGIyNzAzY2JkODI0YTI0OTBhMDY1YzE2NWVlM2RjMDdlNTk0NDU5ZmY2MTZjMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMjZkYTJkM2VhNDlkODU1YWI5NWI0ZGYwZTc5YWYzN2U1N2Q2NjE1NmE4YTE5YmQyN2Q4ZWExMjljZjVjYmUifQ"
         },
         {
-          "resource": "repo://core/app/routes/turn.py#L62-L80",
+          "resource": "repo://core/app/routes/turn.py#L64-L82",
           "version": "repo-lines-v1:sha256:cf01cbfde48d102f07b6d50ce0110d97797fc8b3d7ddafa7e3242a19045de979:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZDZiMjFjMjEwYWMzMmExOTdkOTI3ZjFlM2Q5OWQxOGIxMWM1ZGZiMTUwYmUxN2RmMGUwYTc1MjA5N2JiOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZmJiZDllM2M4YmNlZDk4MDQ1MmJmMGViOTQyNTNhM2IxODkzNGI0NDkyOTM0MTc5YzhlOTBjOTM3NDM1YTIifQ"
         }
       ]
@@ -123,6 +123,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T16:01:42.415Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }
