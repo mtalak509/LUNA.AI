@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TypedDict, Unpack
 
 from core.agent.tools.fs_paths import FileAccessError, validate_project_root
 
@@ -45,6 +46,14 @@ class CatalogEntry(SessionRecord):
     @property
     def workspace(self) -> Path:
         return Path(self.project) if self.project is not None else self.root / "workspace"
+
+
+class RecordChanges(TypedDict, total=False):
+    permission_mode: str
+    decision_mode: str
+    turn_status: str
+    turn_id: str
+    project: str
 
 
 class Catalog:
@@ -107,18 +116,27 @@ class Catalog:
             temp.unlink(missing_ok=True)
 
     def create(
-        self, profile: str, project: Path | None = None, *,
-        permission_mode: str = "act", decision_mode: str = "confirm",
+        self,
+        profile: str,
+        project: Path | None = None,
+        *,
+        permission_mode: str = "act",
+        decision_mode: str = "confirm",
     ) -> CatalogEntry:
-        with self.creating(profile, project, permission_mode=permission_mode,
-                           decision_mode=decision_mode) as entry:
+        with self.creating(
+            profile, project, permission_mode=permission_mode, decision_mode=decision_mode
+        ) as entry:
             session_id = entry.session_id
         return replace(entry, root=self.root / session_id)
 
     @contextmanager
     def creating(
-        self, profile: str, project: Path | None = None, *,
-        permission_mode: str = "act", decision_mode: str = "confirm",
+        self,
+        profile: str,
+        project: Path | None = None,
+        *,
+        permission_mode: str = "act",
+        decision_mode: str = "confirm",
     ) -> Iterator[CatalogEntry]:
         """Publish the complete session after successful initialization of its staging area."""
         binding = str(self.validate_project(project)) if project is not None else None
@@ -129,8 +147,16 @@ class Catalog:
             raise FileExistsError(root)
         staging = Path(tempfile.mkdtemp(prefix=".creating-", dir=self.root))
         timestamp = now()
-        entry = CatalogEntry(session_id, profile, binding, timestamp, timestamp,
-                             permission_mode, decision_mode, root=staging)
+        entry = CatalogEntry(
+            session_id,
+            profile,
+            binding,
+            timestamp,
+            timestamp,
+            permission_mode,
+            decision_mode,
+            root=staging,
+        )
         try:
             if binding is None:
                 entry.workspace.mkdir()
@@ -141,7 +167,7 @@ class Catalog:
             shutil.rmtree(staging)
             raise
 
-    def update(self, entry: CatalogEntry, **changes: object) -> CatalogEntry:
+    def update(self, entry: CatalogEntry, **changes: Unpack[RecordChanges]) -> CatalogEntry:
         updated = replace(entry, **changes, revision=entry.revision + 1, last_activity=now())
         self._write(entry.root, updated)
         return updated
@@ -162,7 +188,7 @@ class Catalog:
 def cleanup_legacy(home: Path) -> None:
     """Retire only identifiable old session layouts after old writers have stopped."""
     sessions = home / "sessions"
-    candidates = []
+    candidates: list[Path] = []
     if sessions.is_dir() and not sessions.is_symlink():
         candidates.extend(p for p in sessions.iterdir() if _ID.fullmatch(p.name))
     if not (home / "cli").is_symlink():

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import os
+import sys
 import uuid
 from pathlib import Path
 from types import TracebackType
@@ -19,7 +19,7 @@ class Lease:
         path.parent.mkdir(parents=True, exist_ok=True)
         self._stream = path.open("a+b")
         try:
-            if os.name == "nt":
+            if sys.platform == "win32":
                 import msvcrt
 
                 self._stream.seek(0)

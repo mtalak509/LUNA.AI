@@ -156,3 +156,16 @@ async def test_delete_idle_session_is_clean(tmp_path):
     session_id, _ = manager.create_session("standalone")
     await asyncio.wait_for(manager.delete_session(session_id), timeout=1.0)
     assert manager.list_sessions() == []
+
+
+def test_failed_session_creation_drops_only_session_data(tmp_path):
+    def failed_factory(root, **kwargs):
+        raise ValueError("cannot construct session")
+
+    manager = SessionManager(tmp_path / "home/sessions", {"standalone": failed_factory})
+    project = tmp_path / "project"
+    project.mkdir()
+    with pytest.raises(ValueError, match="cannot construct"):
+        manager.create_session("standalone", project)
+    assert project.exists()
+    assert manager.list_sessions() == []

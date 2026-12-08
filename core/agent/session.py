@@ -287,7 +287,12 @@ class SessionManager:
             raise ValueError(f"Invalid profile: {profile}")
         record = self.catalog.create(profile, project, permission_mode=permission_mode,
                                      decision_mode=decision_mode)
-        return record.session_id, self._open(record, activate=True)
+        with self.mutation(record.session_id):
+            try:
+                return record.session_id, self._open(record, activate=True)
+            except BaseException:
+                self.catalog.delete(record.session_id)
+                raise
 
     def _open(self, record: CatalogEntry, *, activate: bool = False) -> AgentSession:
         existing = self._sessions.get(record.session_id)
