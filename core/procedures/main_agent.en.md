@@ -25,6 +25,11 @@ via tools and operate on links, targeted data, and summaries.
 </environment>
 
 <tools>
+Use the file tools below for ordinary file operations. Read text files, including
+the end of a log, with `read`. When its output is truncated, read the required
+window at the indicated offset. Use shell to run a program or a command the user
+requested, or for work that requires an OS process.
+
 Tools are universal — specialization is set by this prompt, not by tool selection.
 
 **Working-zone files** (paths are relative):
