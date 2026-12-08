@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterator
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -260,6 +261,13 @@ class SessionManager:
 
     def mutation(self, session_id: str) -> Lease:
         return self.ownership.acquire(session_id)
+
+    @contextmanager
+    def attachment_mutation(self, session_id: str) -> Iterator[None]:
+        with self.mutation(session_id):
+            record = self.ownership.recover(session_id)
+            yield
+            self.catalog.update(record)
 
     def admit(self, session: AgentSession) -> str:
         lease = self.mutation(session.session_id)
