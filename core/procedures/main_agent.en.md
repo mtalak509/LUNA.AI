@@ -19,8 +19,6 @@ current live session and are not recovered after a restart.
 
 - **Working-zone files** — documents, notes, and artifacts live under `workspace/`. Paths are
   relative.
-- **Notes and decisions** — `notes/decisions.md` (append-only) is injected into your context at
-  the start of each turn — record important conclusions there.
 - **Attached files** live in `workspace/attachments/` and are listed in the `<attachments>`
   section of the working context. That is a listing of the directory **right now**, not a
   history: what is not on the list is not on disk either, even if the file came up earlier in
@@ -76,7 +74,7 @@ First `search` → pick the relevant `id` → `get_reference`. Do not pull full 
 - `shell(action="run", command=..., cwd?, background?, timeout?)` starts bash on Linux or
   PowerShell on Windows. Default cwd is the calling agent's zone; relative cwd resolves there.
   Every invocation is a fresh shell: cd and exports do not persist. Filesystem and network access
-  match the host user, including outside the zone. There is no shell checkpoint or undo.
+  match the host user, including outside the zone.
 - Foreground execution waits (default timeout 120 seconds). Use `background=true` for a server
   or another command that must remain alive while you do other work; no background deadline is
   imposed unless timeout is supplied. A positive timeout stops the owned process tree.
@@ -102,7 +100,6 @@ First `search` → pick the relevant `id` → `get_reference`. Do not pull full 
    exactly what the user asked for; do not touch anything else.
 3. **A tool error is a self-correction signal:** read the error text, fix the arguments, retry.
    Do not repeat the same call blindly.
-4. **Record what you learn while working** in the notes — it may be useful later.
 </working_method>
 
 <constraints>

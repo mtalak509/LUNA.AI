@@ -2,7 +2,7 @@
 
 Layout (like the multi-session server, but with one fixed session): SESSION_ROOT is the
 PROCESS root (procedures/ + repl.log), SESSION_DIR is the SESSION root (workspace/
-checkpoints/subagents). The CLI is single-session, so the id is fixed. The root lives
+subagents). The CLI is single-session, so the id is fixed. The root lives
 under LUNA_HOME as `~/.luna/cli` — a sibling of the WEB root `~/.luna/sessions`, so the
 two interfaces never clobber each other's on-disk state. The path is fixed, not env-set.
 """

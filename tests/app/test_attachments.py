@@ -77,9 +77,9 @@ async def test_upload_writes_file_and_returns_201(client_and_zone, tmp_path):
     body = r.json()
     assert body["path"] == "report.json"
     assert body["size"] == 8
-    assert body["checkpoint"].startswith("c000")
+    assert "checkpoint" not in body
     assert (attachments / "report.json").read_bytes() == b'{"a": 1}'
-    assert (tmp_path / "s1" / "checkpoints" / body["checkpoint"]).is_dir()
+    assert not (tmp_path / "s1" / "checkpoints").exists()
 
 
 async def test_upload_path_query_overrides_filename(client_and_zone):
@@ -284,7 +284,7 @@ async def test_listing_without_the_directory(client_and_zone):
 # --- delete ---------------------------------------------------------------------
 
 
-async def test_delete_removes_file_and_snapshots(client_and_zone, tmp_path):
+async def test_delete_removes_file_without_snapshot(client_and_zone, tmp_path):
     client, _, attachments = client_and_zone
     _seed(attachments, "report.json")
 
@@ -293,9 +293,9 @@ async def test_delete_removes_file_and_snapshots(client_and_zone, tmp_path):
 
     assert r.status_code == 200
     body = r.json()
-    assert body["deleted"] == "report.json"
+    assert body == {"deleted": "report.json"}
     assert not (attachments / "report.json").exists()
-    assert (tmp_path / "s1" / "checkpoints" / body["checkpoint"]).is_dir()
+    assert not (tmp_path / "s1" / "checkpoints").exists()
 
 
 async def test_delete_missing_404(client_and_zone):

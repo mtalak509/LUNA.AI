@@ -3,7 +3,7 @@ MessageStore — durable-журнал диалога MainAgent на ФС (`messa
 
 Без checkpointer'а LangGraph граф между ходами stateless — историю держит рантайм
 (`BaseAgent.self._messages`, рабочая копия в памяти). MessageStore — её durable-зеркало:
-append-only лог, из которого копия поднимается при старте и после `/undo`.
+append-only лог, из которого копия поднимается при старте.
 
 Модель (паттерн Claude Code):
 - рабочая копия в памяти — primary, подаётся в astream каждый ход;
@@ -74,7 +74,7 @@ class MessageStore:
     def load(self) -> list[BaseMessage]:
         """Загрузить сообщения из лога от последнего маркера компакции.
 
-        Вызывается при старте процесса и после '/undo'.
+        Вызывается при старте процесса.
         """
         records = self._read()
         self._message_count = sum(1 for r in records if r["kind"] == _KIND_MESSAGE)
@@ -135,7 +135,7 @@ class MessageStore:
         """Рекурсивно вынести тяжёлые base64-строки в blob-файлы, оставив в логе ссылку.
 
         Детектируем по `data:`-URI + порог. На load ссылку НЕ инфлейтим обратно:
-        журнал — для undo/аудита, медиа подгружают тулы.
+        журнал — для аудита, медиа подгружают тулы.
         """
         def walk(node):
             if isinstance(node, str):

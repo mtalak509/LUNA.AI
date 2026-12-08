@@ -1,8 +1,7 @@
 """CLI slash-command handlers.
 
 `handle_command` mutates the shared `state` (modes, current session) and returns whether
-the loop should continue. The current runner lives in `state["session"]`, so /reset and
-/undo talk to it directly.
+the loop should continue.
 """
 
 from __future__ import annotations
@@ -13,7 +12,6 @@ from pathlib import Path
 
 from cli.config import SESSION_DIR, state
 from cli.session import new_session
-from core.agent.checkpoint import CheckpointManager
 from core.agent.shell.models import ShellError
 from core.agent.tools.fs_paths import FileAccessError
 from core.agent.workspace import WorkspaceError, WorkspaceManager
@@ -26,35 +24,23 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/accept": ("", "execute tools without confirmation"),
     "/attach": ("<path> [--overwrite]", "copy a file from disk into attachments/"),
     "/fs": ("[path]", "workspace file tree"),
-    "/cp": ("", "list checkpoints"),
     "/shell": ("tasks | stop <task_id>", "list or stop shell tasks, including in Plan"),
-    "/undo": ("<id>", "restore the workspace and history to a checkpoint"),
     "/reset": ("", "start a new empty session"),
     "/help": ("", "this help"),
     "/quit": ("", "quit"),
 }
 
 
-def checkpoint_manager() -> CheckpointManager:
-    return CheckpointManager(
-        workspace_path=SESSION_DIR / "workspace",
-        checkpoints_root=SESSION_DIR / "checkpoints",
-    )
-
-
 def _workspace() -> WorkspaceManager:
     return WorkspaceManager(
         workspace_path=SESSION_DIR / "workspace",
-        checkpoints_root=SESSION_DIR / "checkpoints",
     )
 
 
 def _attach(arg: str) -> None:
     """`/attach <path> [--overwrite]` — copy a host file into the session.
 
-    Goes through `WorkspaceManager` rather than writing the file itself: path policy, the
-    size cap, and the snapshot after the write must match the HTTP upload, or exercising
-    undo in the REPL says nothing about the server.
+    The CLI and HTTP uploads use the same path policy and size limit.
     """
     tokens = arg.split()
     overwrite = "--overwrite" in tokens
@@ -68,10 +54,7 @@ def _attach(arg: str) -> None:
     except (WorkspaceError, FileAccessError, OSError) as e:
         print(f"error: {e}")
         return
-    print(
-        f"attached: attachments/{saved.path} ({saved.size} bytes); "
-        f"checkpoint {saved.checkpoint or '(none)'}"
-    )
+    print(f"attached: attachments/{saved.path} ({saved.size} bytes)")
 
 
 def _print_tree(root: Path, prefix: str = "") -> None:
@@ -153,20 +136,6 @@ async def handle_command(line: str) -> bool:
         await _shell(arg)
     elif cmd == "/fs":
         _print_tree(SESSION_DIR / "workspace" / arg if arg else SESSION_DIR / "workspace")
-    elif cmd == "/cp":
-        snaps = checkpoint_manager().list()
-        print("\n".join(f"{c.id}  ({c.created_at:%H:%M:%S})" for c in snaps) or "(no snapshots)")
-    elif cmd == "/undo":
-        if not arg:
-            print("usage: /undo <checkpoint_id>")
-        else:
-            try:
-                checkpoint_manager().restore(arg)
-                agent = state["session"]._agent  # rehydrate: restore touches only the filesystem
-                agent._messages = agent._store.load()
-                print(f"restored to {arg}; history reloaded")
-            except ValueError as e:
-                print(f"error: {e}")
     elif cmd == "/reset":
         session = state["session"]
         if session is not None:

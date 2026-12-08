@@ -32,19 +32,6 @@ class ContextProvider(Protocol):
         """Вернуть текст блока или None/'' — если инжектить нечего."""
 
 
-class FileContextProvider(ContextProvider):
-    """notes/decisions.md из рабочей зоны MainAgent (append-only журнал решений)."""
-
-    tag = "project_decisions"
-
-    async def block(self, ctx) -> str | None:
-        path = Path(ctx.workspace_path) / "notes" / "decisions.md"
-        try:
-            return path.read_text(encoding="utf-8").strip() or None
-        except (FileNotFoundError, OSError):
-            return None
-
-
 class AttachmentsContextProvider(ContextProvider):
     """Файлы, прикреплённые пользователем — содержимое `workspace/attachments/` СЕЙЧАС.
 
@@ -98,14 +85,7 @@ class ContextInjectMiddleware(AgentMiddleware):
     """Подмешивает рабочий контекст MainAgent в системный промпт."""
 
     def __init__(self, providers: list[ContextProvider] | None = None) -> None:
-        self.providers = (
-            providers
-            if providers is not None
-            else [
-                FileContextProvider(),
-                AttachmentsContextProvider(),
-            ]
-        )
+        self.providers = [AttachmentsContextProvider()] if providers is None else providers
 
     async def awrap_model_call(
         self, request: ModelRequest, handler: Callable[[ModelRequest], Awaitable[ModelResponse]]

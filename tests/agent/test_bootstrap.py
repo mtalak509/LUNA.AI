@@ -67,11 +67,10 @@ def test_build_session_agent_layout_and_config(tmp_path, holders_reset, fake_age
 
     agent = bootstrap.build_session_agent(session_root, procedures_root)
 
-    # workspace создан (с notes/), config собран под корень СВОЕЙ сессии
-    assert (session_root / "workspace" / "notes").is_dir()
+    assert (session_root / "workspace").is_dir()
+    assert not (session_root / "workspace" / "notes" / "decisions.md").exists()
     cfg = agent.agent_config
     assert cfg.workspace_path == session_root / "workspace"
-    assert cfg.checkpoints_root == session_root / "checkpoints"
     assert cfg.namespace == "main"
     assert cfg.agent_scope == "main"
     assert cfg.is_subagent is False
@@ -81,12 +80,11 @@ def test_build_session_agent_layout_and_config(tmp_path, holders_reset, fake_age
 
 
 def test_build_session_agent_two_sessions_isolated_layout(tmp_path, holders_reset, fake_agent_cls):
-    """Две сессии от одного procedures_root — раздельные workspace/checkpoints."""
+    """Две сессии от одного procedures_root — раздельные workspace."""
     procedures_root = bootstrap.init_process(tmp_path)
     a1 = bootstrap.build_session_agent(tmp_path / "s1", procedures_root)
     a2 = bootstrap.build_session_agent(tmp_path / "s2", procedures_root)
     assert a1.agent_config.workspace_path != a2.agent_config.workspace_path
-    assert a1.agent_config.checkpoints_root != a2.agent_config.checkpoints_root
 
 
 # --- build_agent: DEPRECATED-шим ----------------------------------------------------

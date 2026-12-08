@@ -26,16 +26,6 @@ from core.app.sse import _sse_frame, _sse_stream
 from core.agent.tools._hitl import HitlError
 
 
-class FakeReloadAgent:
-    """Stand-in for BaseAgent: counts reload_history calls (re-hydration after restore)."""
-
-    def __init__(self) -> None:
-        self.reload_calls = 0
-
-    def reload_history(self) -> None:
-        self.reload_calls += 1
-
-
 class FakeSession:
     """Stand-in for AgentSession: records calls, raises errors on demand, yields events."""
 
@@ -50,7 +40,6 @@ class FakeSession:
         self.profile = profile
         self.permission_mode = "act"
         self.decision_mode = "confirm"
-        self._agent = FakeReloadAgent()
 
     def run_turn(self, text: str) -> str:
         if self.raise_on_run:
@@ -699,11 +688,11 @@ def test_sse_frame_malformed_messages_does_not_raise():
     _frame_data(frame)  # кадр всё равно валидный JSON (default=str)
 
 
-# --- fs / checkpoints -------
+# --- session files -------
 
 @pytest.fixture
 def client_dev_endpoints(tmp_path):
-    """Client for the file-viewer/checkpoint routes (always registered)."""
+    """Client for the file browsing routes (always registered)."""
     app = create_app()
     manager = FakeSessionManager()
     session = FakeSession()
@@ -888,95 +877,33 @@ async def test_fs_download_path_traversal_blocked(client_dev_endpoints, tmp_path
     assert r.status_code != 200
 
 
-async def test_checkpoints_list(client_dev_endpoints, tmp_path):
+async def test_rollback_routes_are_retired(client_dev_endpoints):
     client, _ = client_dev_endpoints
-    cp_dir = tmp_path / "s1" / "checkpoints" / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text("{}", encoding="utf-8")
     async with client:
-        r = await client.get("/sessions/s1/checkpoints")
-    assert r.status_code == 200
-    cps = r.json()
-    assert len(cps) >= 1
-    assert cps[0]["id"].startswith("c000")
-    assert "mtime" in cps[0]
-    assert "label" in cps[0]
-
-
-async def test_checkpoint_restore_busy_409(client_dev_endpoints, tmp_path):
-    client, session = client_dev_endpoints
-    workspace = tmp_path / "s1" / "workspace"
-    checkpoints = tmp_path / "s1" / "checkpoints"
-    workspace.mkdir(parents=True, exist_ok=True)
-    (workspace / "doc.json").write_text("{}", encoding="utf-8")
-    cp_dir = checkpoints / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text('{"restored":true}', encoding="utf-8")
-
-    session.is_busy = True
-    async with client:
-        r = await client.post("/sessions/s1/checkpoints/c000_init/restore")
-    assert r.status_code == 409
-
-
-async def test_checkpoint_restore_ok(client_dev_endpoints, tmp_path):
-    client, session = client_dev_endpoints
-    workspace = tmp_path / "s1" / "workspace"
-    checkpoints = tmp_path / "s1" / "checkpoints"
-    workspace.mkdir(parents=True, exist_ok=True)
-    (workspace / "doc.json").write_text('{"v":"live"}', encoding="utf-8")
-    cp_dir = checkpoints / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text('{"v":"snap"}', encoding="utf-8")
-
-    session.is_busy = False
-    async with client:
-        r = await client.post("/sessions/s1/checkpoints/c000_init/restore")
-    assert r.status_code == 200
-    assert r.json() == {"restored": "c000_init"}
-    assert json.loads((workspace / "doc.json").read_text(encoding="utf-8")) == {"v": "snap"}
-
-
-async def test_checkpoint_restore_reloads_agent_history(client_dev_endpoints, tmp_path):
-    """After a successful restore the live agent history is re-hydrated."""
-    client, session = client_dev_endpoints
-    workspace = tmp_path / "s1" / "workspace"
-    checkpoints = tmp_path / "s1" / "checkpoints"
-    workspace.mkdir(parents=True, exist_ok=True)
-    (workspace / "doc.json").write_text('{"v":"live"}', encoding="utf-8")
-    cp_dir = checkpoints / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text('{"v":"snap"}', encoding="utf-8")
-
-    session.is_busy = False
-    async with client:
-        r = await client.post("/sessions/s1/checkpoints/c000_init/restore")
-    assert r.status_code == 200
-    assert session._agent.reload_calls == 1
-
-
-async def test_checkpoint_restore_invalid_id(client_dev_endpoints):
-    """An invalid cp_id (malformed / '..') → 400, before any filesystem operation."""
-    client, session = client_dev_endpoints
-    session.is_busy = False
-    async with client:
-        r_malformed = await client.post("/sessions/s1/checkpoints/notacheckpoint/restore")
-        # `..` в имени (одиночный сегмент, не '/../' — клиент не нормализует его в путь) →
-        # ветка запрета traversal в _validate_checkpoint_id.
-        r_dotdot = await client.post("/sessions/s1/checkpoints/c001_../restore")
-    assert r_malformed.status_code == 400
-    assert r_dotdot.status_code == 400
-    assert session._agent.reload_calls == 0
+        routes = (await client.get("/openapi.json")).json()["paths"]
+    assert not any("checkpoints" in path for path in routes)
 
 
 # --- статика дев-фронта ------------------------------------------------------------------
 
-async def test_static_index_served_at_root(client_and_session):
-    client, _ = client_and_session
-    async with client:
-        r = await client.get("/")
-    assert r.status_code == 200
-    assert r.headers["content-type"].startswith("text/html")
+@pytest.mark.parametrize("present", [True, False])
+async def test_api_with_optional_browser_assets(tmp_path, monkeypatch, present):
+    from core.app import server
+
+    root = tmp_path / "install"
+    monkeypatch.setattr(server, "__file__", str(root / "core/app/server.py"))
+    if present:
+        static = root / "devfront/static"
+        static.mkdir(parents=True)
+        (static / "index.html").write_text("<html>fixture</html>", encoding="utf-8")
+    app = create_app()
+    app.state.sessions = FakeSessionManager()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        assert (await client.get("/health")).status_code == 200
+        index = await client.get("/")
+    assert index.status_code == (200 if present else 404)
+    if present:
+        assert index.text == "<html>fixture</html>"
 
 
 async def test_static_mount_does_not_shadow_api(client_and_session):

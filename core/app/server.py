@@ -79,7 +79,7 @@ def create_app() -> FastAPI:
             {"name": "sessions controller", "description": "Sessions controller"},
             {"name": "turns controller", "description": "Turns controller"},
             {"name": "workspace controller", "description": "Workspace controller"},
-            {"name": "file & checkpoint controller", "description": "File & checkpoint controller"},
+            {"name": "file browsing", "description": "File browsing"},
         ],
     )
     app.add_middleware(
@@ -92,7 +92,7 @@ def create_app() -> FastAPI:
     app.include_router(sessions.router, tags=["sessions controller"])
     app.include_router(turn.router, tags=["turns controller"])
     app.include_router(workspace.router, tags=["workspace controller"])
-    app.include_router(dev.router, tags=["file & checkpoint controller"])
+    app.include_router(dev.router, tags=["file browsing"])
     app.include_router(shell.router, tags=["shell controller"])
 
     # --- статика дев-фронта ------------------------------------------------------------

@@ -10,15 +10,7 @@ and the directory *is* that knowledge. Provenance comes from the location, so a 
 one directory at the moment of the model call is the whole story — no journal of past uploads
 that could disagree with the filesystem, and nothing to go stale when a file is deleted.
 
-The seam is shared by the HTTP routes (`core/app/routes/workspace.py`) and the CLI `/attach`.
-The transport differs on purpose — the web goes over HTTP, the CLI works on the filesystem
-in-process — but everything below it must not: the same path policy (`PathScope`, the one the
-agent's file tools obey), the same size cap, the same checkpoint. A divergence here means undo
-scenarios tried in the REPL say nothing about the server.
-
-The checkpoint is taken by hand because these writes bypass `@with_checkpoint`, which only
-wraps the agent's write tools. Without a snapshot the next `/undo` rolls the zone back to the
-state before the write and silently swallows the user's file.
+HTTP and CLI share these operations and their path policy and upload limits.
 """
 
 from __future__ import annotations
@@ -28,7 +20,6 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
-from core.agent.checkpoint import CheckpointManager
 from core.agent.tools.fs_paths import FileAccessError, PathScope
 
 _logger = logging.getLogger(__name__)
@@ -60,11 +51,10 @@ class FileMissingError(WorkspaceError):
 
 @dataclass(frozen=True)
 class SavedFile:
-    """A write: path (relative to the root the call worked in), byte size, checkpoint id."""
+    """Path relative to the operation root and size in bytes."""
 
     path: str
     size: int
-    checkpoint: str | None
 
 
 @dataclass(frozen=True)
@@ -109,9 +99,8 @@ class WorkspaceManager:
     Holds no state: every call re-derives paths from the roots it was constructed with.
     """
 
-    def __init__(self, *, workspace_path: Path, checkpoints_root: Path) -> None:
+    def __init__(self, *, workspace_path: Path) -> None:
         self.workspace_path = Path(workspace_path).resolve()
-        self.checkpoints_root = Path(checkpoints_root)
 
     # --- the zone: paths relative to workspace/ ---------------------------------------
 
@@ -119,9 +108,9 @@ class WorkspaceManager:
         """Write `content` to `rel` inside the zone, creating parent directories."""
         return self._write(self.resolve(rel), content, overwrite=overwrite, verb="write")
 
-    def delete(self, rel: str) -> str | None:
-        """Delete a file from the zone. Returns the checkpoint id."""
-        return self._unlink(self.resolve(rel), verb="delete")
+    def delete(self, rel: str) -> None:
+        """Delete a file from the zone."""
+        self._unlink(self.resolve(rel), verb="delete")
 
     def open_for_read(self, rel: str) -> Path:
         """Validated absolute path of an existing file — for streaming it to the client."""
@@ -179,8 +168,8 @@ class WorkspaceManager:
             raise FileTooLargeError(f"File exceeds {MAX_UPLOAD_BYTES} bytes")
         return self.attach(rel or source.name, source.read_bytes(), overwrite=overwrite)
 
-    def delete_attachment(self, rel: str) -> str | None:
-        return self._unlink(self.resolve_attachment(rel), verb="detach")
+    def delete_attachment(self, rel: str) -> None:
+        self._unlink(self.resolve_attachment(rel), verb="detach")
 
     def open_attachment(self, rel: str) -> Path:
         return self._existing_file(self.resolve_attachment(rel))
@@ -230,16 +219,13 @@ class WorkspaceManager:
 
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
-        checkpoint = self._snapshot(f"{verb} {target.name}")
         rel = self._relative(target)
-        _logger.info("%s %s (%d bytes, checkpoint %s)", verb, rel, len(content), checkpoint)
-        return SavedFile(path=rel, size=len(content), checkpoint=checkpoint)
+        _logger.info("%s %s (%d bytes)", verb, rel, len(content))
+        return SavedFile(path=rel, size=len(content))
 
-    def _unlink(self, target: Path, *, verb: str) -> str | None:
+    def _unlink(self, target: Path, *, verb: str) -> None:
         self._existing_file(target).unlink()
-        checkpoint = self._snapshot(f"{verb} {target.name}")
-        _logger.info("%s %s (checkpoint %s)", verb, self._relative(target), checkpoint)
-        return checkpoint
+        _logger.info("%s %s", verb, self._relative(target))
 
     def _existing_file(self, target: Path) -> Path:
         if not target.is_file():
@@ -253,19 +239,3 @@ class WorkspaceManager:
         """Zone-relative path → attachments-relative: what the attachments API speaks."""
         prefix = f"{ATTACHMENTS_DIRNAME}/"
         return rel[len(prefix) :] if rel.startswith(prefix) else rel
-
-    def _snapshot(self, label: str) -> str | None:
-        """Snapshot the zone after a write. A failed snapshot must not fail a done write.
-
-        Same trade-off as `checkpoint._try_snapshot`: the file is already on disk, so
-        reporting failure would invite a retry of a non-idempotent operation.
-        """
-        try:
-            manager = CheckpointManager(
-                workspace_path=self.workspace_path,
-                checkpoints_root=self.checkpoints_root,
-            )
-            return manager.snapshot(label=label).name
-        except Exception:
-            _logger.warning("checkpoint snapshot failed for label=%r", label, exc_info=True)
-            return None

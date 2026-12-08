@@ -28,7 +28,7 @@ from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.shortcuts.choice_input import ChoiceInput
 from prompt_toolkit.styles import Style
 
-from cli.commands import COMMANDS, checkpoint_manager
+from cli.commands import COMMANDS
 from cli.config import SESSION_DIR, SESSION_ROOT, state
 
 HISTORY_FILE = SESSION_ROOT / "history"
@@ -101,8 +101,6 @@ class LunaCompleter(Completer):
                 yield from self._host_paths.get_completions(sub, complete_event)
             elif cmd == "/fs":
                 yield from self._paths(arg, prefix="", dirs_only=True)
-            elif cmd == "/undo":
-                yield from self._checkpoints(arg)
             return
         word = document.get_word_before_cursor(WORD=True)
         if word.startswith("@"):
@@ -123,18 +121,6 @@ class LunaCompleter(Completer):
                 yield Completion(
                     prefix + rel, start_position=-(len(typed) + len(prefix)), display=rel
                 )
-
-    def _checkpoints(self, typed: str) -> Iterable[Completion]:
-        try:
-            snaps = checkpoint_manager().list()
-        except Exception:  # noqa: BLE001 — no checkpoint directory, so nothing to offer
-            return
-        for c in reversed(snaps):
-            if c.id.startswith(typed):
-                yield Completion(
-                    c.id, start_position=-len(typed), display_meta=f"{c.created_at:%H:%M:%S}"
-                )
-
 
 # --- prompt -----------------------------------------------------------------------------------
 

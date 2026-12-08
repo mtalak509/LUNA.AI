@@ -1,8 +1,6 @@
 """CLI `/attach` — the console counterpart of the HTTP upload.
 
-It must agree with the route on everything below the transport (path policy, size cap,
-checkpoint), which it gets by going through the same `WorkspaceManager`. What is tested
-here is what only the CLI owns: argument parsing and the printed outcome.
+The CLI and HTTP API share the same path policy and size limits.
 """
 
 from __future__ import annotations
@@ -22,7 +20,7 @@ def cli_zone(tmp_path, monkeypatch):
     return session_dir / "workspace" / "attachments", session_dir / "checkpoints"
 
 
-def test_attach_copies_file_and_snapshots(cli_zone, tmp_path, capsys):
+def test_attach_copies_file_without_snapshots(cli_zone, tmp_path, capsys):
     attachments, checkpoints = cli_zone
     source = tmp_path / "report.json"
     source.write_bytes(b'{"a": 1}')
@@ -32,10 +30,8 @@ def test_attach_copies_file_and_snapshots(cli_zone, tmp_path, capsys):
     out = capsys.readouterr().out
     assert (attachments / "report.json").read_bytes() == b'{"a": 1}'
     assert "attached: attachments/report.json" in out
-    # Same guarantee as the route: /undo after an attach must not swallow the file.
-    (snapshot,) = list(checkpoints.iterdir())
-    assert (snapshot / "attachments" / "report.json").is_file()
-    assert snapshot.name in out
+    assert not checkpoints.exists()
+    assert "checkpoint" not in out
 
 
 def test_attach_lands_where_the_agent_looks(cli_zone, tmp_path):

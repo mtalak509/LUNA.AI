@@ -25,7 +25,7 @@ from core.agent.workspace import (
     WorkspaceManager,
 )
 
-from ._deps import get_session, session_paths
+from ._deps import get_session, session_workspace_path
 
 router = APIRouter()
 
@@ -33,19 +33,17 @@ router = APIRouter()
 
 
 @router.get("/sessions/{session_id}/history")
-async def get_history(paths: tuple[Path, Path] = Depends(session_paths)) -> dict:
+async def get_history(workspace_path: Path = Depends(session_workspace_path)) -> dict:
     """Получить историю сессии в формате `messages_to_dict` (`{type, data}`)."""
-    workspace_path, _ = paths
     return MessageStore(workspace_path).load_ui_messages()
 
 
 # --- Attachments ---
 
 
-def get_workspace(paths: tuple[Path, Path] = Depends(session_paths)) -> WorkspaceManager:
-    """Manager for the session's zone. Depends on `session_paths`: registry first, path after."""
-    workspace_path, checkpoints_root = paths
-    return WorkspaceManager(workspace_path=workspace_path, checkpoints_root=checkpoints_root)
+def get_workspace(workspace_path: Path = Depends(session_workspace_path)) -> WorkspaceManager:
+    """Manager for the session's zone. Depends on `session_workspace_path`: registry first, path after."""
+    return WorkspaceManager(workspace_path=workspace_path)
 
 
 @contextmanager
@@ -87,7 +85,7 @@ async def upload_attachment(
     content = await file.read(MAX_UPLOAD_BYTES + 1)
     with _as_http_error():
         saved = workspace.attach(path or file.filename or "", content, overwrite=overwrite)
-    return {"path": saved.path, "size": saved.size, "checkpoint": saved.checkpoint}
+    return {"path": saved.path, "size": saved.size}
 
 
 @router.get("/sessions/{session_id}/attachments")
@@ -121,5 +119,5 @@ async def delete_attachment(
     """Delete one attachment. It leaves the agent's context on the next model call."""
     _require_idle(session)
     with _as_http_error():
-        checkpoint = workspace.delete_attachment(path)
-    return {"deleted": path, "checkpoint": checkpoint}
+        workspace.delete_attachment(path)
+    return {"deleted": path}

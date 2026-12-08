@@ -2,7 +2,7 @@
 File tools of the flat pool: read, write, edit, ls, find, grep, rm.
 
 They work on ordinary files of the agent's zone without a shell, so the tool itself enforces
-zone scoping, the checkpoint (@with_checkpoint), the `.runtime/` block and the output limit
+zone scoping, the `.runtime/` block and the output limit
 (@truncate_output). The zone comes from
 the runtime context (get_runtime), so the same tools serve the MainAgent (workspace/) and a
 subagent (its own zone + a read-only view of workspace).
@@ -16,7 +16,6 @@ from pathlib import Path
 
 from langgraph.runtime import get_runtime
 
-from core.agent.checkpoint import with_checkpoint
 from core.agent.tools import agent_tool
 from core.agent.tools.fs_paths import HIDDEN_DIRS, FileAccessError, PathScope
 from core.agent.tools.tool_output import cut_window, truncate_output
@@ -168,11 +167,10 @@ async def grep(
     return "\n".join(hits) if hits else _NOTHING_FOUND
 
 
-# --- writing (is_write=True, triggers a checkpoint) ----------------------------------
+# --- writing (is_write=True) ----------------------------------
 
 
 @agent_tool(is_write=True)
-@with_checkpoint()
 async def write(path: str, content: str) -> str:
     """Create or overwrite a file in the working zone (RW). The path is relative."""
     p = _scope().resolve_write(path)  # the resolver's FileAccessError passes through as is
@@ -185,7 +183,6 @@ async def write(path: str, content: str) -> str:
 
 
 @agent_tool(is_write=True)
-@with_checkpoint()
 async def edit(path: str, old_string: str, new_string: str, replace_all: bool = False) -> str:
     """Replace old_string with new_string in an existing file.
 
@@ -212,7 +209,6 @@ async def edit(path: str, old_string: str, new_string: str, replace_all: bool = 
 
 
 @agent_tool(is_write=True)
-@with_checkpoint()
 async def rm(path: str) -> str:
     """Delete a file from the working zone (RW). Directories are not deleted."""
     p = _scope().resolve_write(path)

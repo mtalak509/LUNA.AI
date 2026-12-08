@@ -1,14 +1,4 @@
-"""
-Тесты обработчика `delegate_to_subagent`.
-
-Без сети и без живого LLM: субагентская петля мокается — `get_subagent_factory()`
-подменяется на стаб, чей `build()` отдаёт фейкового субагента с заранее заданным
-`run_stream` (async-генератор `StreamEvent`) и `final_text`. Проверяем ОБВЯЗКУ
-(зона/чекпоинт-ПЕРЕД/мультиплекс/сборка контракта/краш-изоляция), не рассуждение модели.
-
-Рантайм-контекст (`get_runtime`), стрим-writer (`get_stream_writer`) и `CheckpointManager`
-монкипатчатся в модуле `delegation_tools` — реальный путь вызова тула через `.ainvoke`.
-"""
+"""Delegation lifecycle and its result contract with a stub child agent."""
 
 from __future__ import annotations
 
@@ -29,20 +19,17 @@ from core.agent.tools.delegation_tools import DelegationError, delegate_to_subag
 class _StubSub:
     """Фейковый субагент: отдаёт заданные события и (опционально) пишет файл в artifacts/."""
 
-    def __init__(self, *, events, final_text, artifacts_dir=None, write_file=None, raises=None, order=None):
+    def __init__(self, *, events, final_text, artifacts_dir=None, write_file=None, raises=None):
         self._events = events
         self.final_text = final_text
         self._artifacts_dir = artifacts_dir
         self._write_file = write_file
         self._raises = raises
-        self._order = order
         self.ran_with = None
 
     async def run_stream(
         self, task_text, *, permission_mode, decision_mode, session_id,
     ):
-        if self._order is not None:
-            self._order.append("run")
         self.ran_with = dict(
             task_text=task_text, permission_mode=permission_mode,
             decision_mode=decision_mode, session_id=session_id,
@@ -89,24 +76,20 @@ class _StubFactory:
 
 @pytest.fixture
 def wired(tmp_path, monkeypatch):
-    """Собирает session-дерево, монкипатчит runtime/writer/CheckpointManager/фабрику.
+    """Собирает session-дерево, монкипатчит runtime/writer/фабрику.
 
     Возвращает SimpleNamespace с ручками для настройки субагента и проверок.
     """
     session_root = tmp_path / "session"
     workspace = session_root / "workspace"
     workspace.mkdir(parents=True)
-    checkpoints_root = tmp_path / "checkpoints"
     subagents_root = session_root / "subagents"  # тул выводит её из ctx.workspace_path.parent
     procedures_root = tmp_path / "procedures"    # process-level, вне сессии
 
     events: list[dict] = []
-    order: list[str] = []
-    snapshots: list[str] = []
 
     ctx = SimpleNamespace(
         workspace_path=workspace,
-        checkpoints_root=checkpoints_root,
         permission_mode="act",
         decision_mode="confirm",  # Наследуется субагентом для всех инструментов.
         agent_scope="main",
@@ -117,30 +100,14 @@ def wired(tmp_path, monkeypatch):
     monkeypatch.setattr(dt, "get_runtime", lambda *a, **k: SimpleNamespace(context=ctx))
     monkeypatch.setattr(dt, "get_stream_writer", lambda *a, **k: events.append)
 
-    class _SpyCM:
-        def __init__(self, *, workspace_path, checkpoints_root):
-            self.workspace_path = workspace_path
-            self.checkpoints_root = checkpoints_root
-
-        def snapshot(self, label):
-            order.append("snapshot")
-            snapshots.append(label)
-            return self.checkpoints_root / label
-
-    monkeypatch.setattr(dt, "CheckpointManager", _SpyCM)
-
     state = SimpleNamespace(
         context=ctx,
         session_root=session_root,
         subagents_root=subagents_root,
         events=events,
-        order=order,
-        snapshots=snapshots,
-        order_list=order,
     )
 
     def install_sub(sub: _StubSub, *, known_type="counter-specialist"):
-        sub._order = order
         factory = _StubFactory(procedures_root=procedures_root, sub=sub, known_type=known_type)
         monkeypatch.setattr(dt, "get_subagent_factory", lambda: factory)
         state.factory = factory
@@ -190,18 +157,6 @@ async def test_creates_zone(wired):
     zone = wired.subagents_root / uid
     for subdir in ("notes", "artifacts", ".runtime"):
         assert (zone / subdir).is_dir()
-
-
-async def test_checkpoint_before_run(wired):
-    sub = _make_sub()
-    wired.install_sub(sub)
-
-    await delegate_to_subagent.ainvoke({"subagent_type": "counter-specialist", "task_text": "t"})
-
-    # Снимок снят ДО запуска субагента.
-    assert wired.order_list.index("snapshot") < wired.order_list.index("run")
-    uid6 = wired.factory.build_uid[:6]
-    assert wired.snapshots == [f"before_counter-specialist_{uid6}"]
 
 
 async def test_subagent_run_modes(wired):
@@ -298,26 +253,10 @@ async def test_subagent_crash_isolated(wired):
     assert wired.events[-1]["error"] == "boom"
 
 
-async def test_crash_after_checkpoint(wired):
-    """Чекпоинт ПЕРЕД снят даже если субагент падает (снимок «до»)."""
-    sub = _make_sub(raises=RuntimeError("boom"))
-    wired.install_sub(sub)
-
-    await delegate_to_subagent.ainvoke({"subagent_type": "counter-specialist", "task_text": "t"})
-
-    assert len(wired.snapshots) == 1
-
-
-# --- неизвестный тип ----------------------------------------------------------
-
-
 async def test_unknown_type_raises_delegation_error(wired):
-    """Нет agent.md → DelegationError (self-correctable), до создания зоны/чекпоинта."""
+    """Нет agent.md → DelegationError (self-correctable), до создания зоны."""
     sub = _make_sub()
     wired.install_sub(sub, known_type="counter-specialist")
 
     with pytest.raises(DelegationError, match="неизвестный тип"):
         await delegate_to_subagent.ainvoke({"subagent_type": "nope", "task_text": "t"})
-
-    # Чекпоинта нет — отказ случился до шага снимка.
-    assert wired.snapshots == []

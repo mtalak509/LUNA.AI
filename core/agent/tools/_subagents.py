@@ -79,7 +79,6 @@ class SubagentFactory:
             workspace_path=workspace_path,
             agent_scope="subagent",
             is_subagent=True,
-            checkpoints_root=None,         # зона субагента не чекпойнтится (вне workspace)
             subagent_path=zone,
             shell_manager=shell_manager,
         )

@@ -62,15 +62,10 @@ def init_process(root: Path) -> Path:
 
 
 def build_session_agent(session_root: Path, procedures_root: Path) -> BaseAgent:
-    """Собрать MainAgent под корень ОДНОЙ сессии (`/session/<id>/`).
-
-    Промпт main грузится из общего procedures_root процесса; workspace/checkpoints/
-    subagents — под session_root. Чекпоинты живут ВНУТРИ сессии — умирают вместе с ней
-    при DELETE (желаемое поведение ручной чистки, NB плана 15.1).
-    """
+    """Build the main agent for one session using the shared procedure directory."""
     cfg = get_config()
     workspace_path = session_root / "workspace"
-    (workspace_path / "notes").mkdir(parents=True, exist_ok=True)
+    workspace_path.mkdir(parents=True, exist_ok=True)
     agent_config = AgentConfig(
         agent_md=load_agent_prompt(procedures_root, _MAIN_PROMPT_REL),
         tool_pool=assemble_pool(
@@ -80,7 +75,6 @@ def build_session_agent(session_root: Path, procedures_root: Path) -> BaseAgent:
         workspace_path=workspace_path,
         agent_scope="main",
         is_subagent=False,
-        checkpoints_root=session_root / "checkpoints",
         subagent_path=None,
         shell_manager=ShellManager(session_root),
     )

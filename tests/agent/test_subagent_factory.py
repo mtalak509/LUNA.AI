@@ -117,7 +117,6 @@ def test_build_assembles_subagent_config(tmp_path):
     assert cfg.namespace == "subagent.counter-specialist.abcdef"  # uid[:6]
     assert cfg.workspace_path == ws  # общий workspace для RO-вида
     assert cfg.subagent_path == zone  # зона — аргументом, фабрика путей не хранит
-    assert cfg.checkpoints_root is None  # зона субагента не чекпойнтится
 
 
 def test_build_strips_frontmatter(tmp_path):

@@ -17,7 +17,7 @@ def _complete(completer: prompt.LunaCompleter, text: str) -> list[str]:
 def test_slash_completes_every_command(tmp_path):
     completer = prompt.LunaCompleter(tmp_path)
     assert _complete(completer, "/") == list(COMMANDS)
-    assert _complete(completer, "/c") == ["/confirm", "/cp"]
+    assert _complete(completer, "/c") == ["/confirm"]
 
 
 def test_at_completes_workspace_paths(tmp_path):
@@ -40,12 +40,10 @@ def test_fs_completes_directories_only(tmp_path):
     assert _complete(prompt.LunaCompleter(tmp_path), "/fs ") == ["attachments/"]
 
 
-def test_undo_completes_checkpoint_ids(tmp_path, monkeypatch):
-    session_dir = tmp_path / "session"
-    (session_dir / "checkpoints" / "c001_first").mkdir(parents=True)
-    (session_dir / "workspace").mkdir()
-    monkeypatch.setattr(commands, "SESSION_DIR", session_dir)
-    assert _complete(prompt.LunaCompleter(session_dir / "workspace"), "/undo c0") == ["c001_first"]
+def test_rollback_commands_are_retired(tmp_path):
+    assert "/undo" not in COMMANDS
+    assert "/cp" not in COMMANDS
+    assert _complete(prompt.LunaCompleter(tmp_path), "/undo ") == []
 
 
 def test_shift_tab_toggles_permission_mode(monkeypatch):

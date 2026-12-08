@@ -1,9 +1,4 @@
-"""
-Эндпоинты file-viewer'а / чекпоинт-панели (fs/tree, fs/file, fs/download, checkpoints, restore).
-
-Исторически «dev-слой» за флагом SERVER_DEV_ENDPOINTS; с промоутом devfront в
-продуктовый UI флаг упразднён — роутер регистрируется всегда.
-"""
+"""Session file browsing and downloads."""
 
 from __future__ import annotations
 
@@ -13,32 +8,14 @@ from pathlib import Path, PurePosixPath
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 
-from core.agent.checkpoint import CheckpointManager, _DIR_RE
 from core.agent.session import AgentSession
 
-from ._deps import get_session, session_paths
+from ._deps import get_session
 
 router = APIRouter()
 
 _MAX_DEV_FILE_BYTES = 1_048_576  # 1 MiB — лимит чтения файла через dev-эндпоинт
 _SKIP_FS_TREE_DIRS = frozenset({"checkpoints"})
-
-
-def _validate_checkpoint_id(cp_id: str) -> None:
-    """Отвергнуть cp_id, который не является именем снимка (`cNNN_label`).
-
-    URL-`cp_id` уходит в арифметику пути (`checkpoints_root / cp_id`), поэтому валидируем
-    как имя каталога: строгий шаблон `_DIR_RE` + запрет разделителей/`..` (защита от escape
-    вида `../../outside`, который иначе резолвится вне checkpoints_root — CR-02).
-    """
-    if (
-        not cp_id
-        or _DIR_RE.match(cp_id) is None
-        or ".." in cp_id
-        or "/" in cp_id
-        or "\\" in cp_id
-    ):
-        raise HTTPException(status_code=400, detail="Invalid checkpoint id")
 
 
 def _resolve_session_path(session_root: Path, session_id: str, rel_path: str) -> Path:
@@ -154,57 +131,3 @@ async def fs_download(
     if not target.is_file():
         raise HTTPException(status_code=404, detail="File not found")
     return FileResponse(path=target, filename=target.name)
-
-
-@router.get("/sessions/{session_id}/checkpoints")
-async def list_checkpoints(paths: tuple[Path, Path] = Depends(session_paths)) -> list[dict]:
-    """Список снимков workspace; новейший первым."""
-    workspace_path, checkpoints_root = paths
-    manager = CheckpointManager(
-        workspace_path=workspace_path,
-        checkpoints_root=checkpoints_root,
-    )
-    return [
-        {
-            "id": cp.id,
-            "label": cp.label,
-            "mtime": cp.created_at.isoformat(),
-        }
-        for cp in reversed(manager.list())
-    ]
-
-
-@router.post("/sessions/{session_id}/checkpoints/{cp_id}/restore")
-async def restore_checkpoint(
-    cp_id: str,
-    session: AgentSession = Depends(get_session),
-    paths: tuple[Path, Path] = Depends(session_paths),
-) -> dict:
-    """Откат workspace к снимку cp_id."""
-    if session.is_busy:
-        raise HTTPException(status_code=409, detail="Session is busy")
-
-    _validate_checkpoint_id(cp_id)
-    workspace_path, checkpoints_root = paths
-
-    # Belt-and-suspenders: даже после валидации имени убеждаемся, что резолв не увёл
-    # путь за пределы checkpoints_root, прежде чем менеджер тронет ФС (CR-02).
-    checkpoints_root = checkpoints_root.resolve()
-    src = (checkpoints_root / cp_id).resolve()
-    if src.parent != checkpoints_root or not src.is_dir():
-        raise HTTPException(status_code=404, detail="Unknown checkpoint")
-
-    manager = CheckpointManager(
-        workspace_path=workspace_path,
-        checkpoints_root=checkpoints_root,
-    )
-    try:
-        manager.restore(cp_id)
-    except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e)) from e
-
-    # Откат заменил .runtime/messages.jsonl на диске — ре-гидратируем живую историю
-    # агента, иначе он продолжит ход со stale in-memory сообщениями (HI-01). Безопасно:
-    # сессия не busy (проверено выше), конкурентного хода нет.
-    session._agent.reload_history()
-    return {"restored": cp_id}

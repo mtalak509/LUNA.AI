@@ -8,7 +8,7 @@ answer and calls `session.resolve_hitl(...)`, on esc/ctrl+c it calls
 `session.cancel_turn()`. No HTTP server; a running LLM provider (.env) is required.
 
 Run:     python -m cli   (or the `luna` console script)
-Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]  /cp  /undo <id>
+Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]
           /reset  /help  /quit
 Keys:    esc/ctrl+c — interrupt the turn; shift+tab — plan/act; alt+enter — new line;
          ctrl+c twice on an empty line, or ctrl+d — quit.

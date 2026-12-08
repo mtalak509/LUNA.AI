@@ -1,11 +1,4 @@
-"""
-Общие FastAPI-зависимости session-scoped маршрутов.
-
-`get_session` — единственная точка резолва session_id: неизвестный id → 404 ДО любой
-интерполяции в путь ФС (id минтит только бэкенд — path-safe по построению).
-`session_paths` зависит от `get_session`, поэтому порядок «сначала реестр, потом путь»
-гарантирован самим DI, а не дисциплиной вызывающего.
-"""
+"""FastAPI dependencies for session-scoped routes."""
 
 from __future__ import annotations
 
@@ -28,12 +21,10 @@ def get_session(session_id: str, request: Request) -> AgentSession:
     return session
 
 
-def session_paths(
+def session_workspace_path(
     session_id: str,
     request: Request,
     _session: AgentSession = Depends(get_session),
-) -> tuple[Path, Path]:
-    """(workspace, checkpoints) сессии. Зависимость от get_session гарантирует,
-    что id проверен по реестру до интерполяции в путь."""
-    session_dir = request.app.state.session_root / session_id
-    return session_dir / "workspace", session_dir / "checkpoints"
+) -> Path:
+    """Return a workspace only after validating the session in the registry."""
+    return request.app.state.session_root / session_id / "workspace"
