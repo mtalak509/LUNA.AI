@@ -29,9 +29,9 @@ from core.config import get_config
 @pytest.fixture(autouse=True)
 def reset_holder():
     """Изолирует процессный синглтон: сброс до и после каждого теста."""
-    holder._factory = None
+    token = holder._factory.set(None)
     yield
-    holder._factory = None
+    holder._factory.reset(token)
 
 
 # --- тулы-маркеры для проверки вычитания main_only ----------------------------
@@ -108,7 +108,7 @@ def test_build_assembles_subagent_config(tmp_path):
     zone = tmp_path / "session" / "subagents" / "abcdef1234567890"
 
     sub = factory.build(
-        subagent_type="counter-specialist", uid="abcdef1234567890", workspace_path=ws, zone=zone
+        subagent_type="counter-specialist", uid="abcdef1234567890", workspace_path=ws, session_root=ws.parent, zone=zone
     )
     cfg = sub.agent_config
 
@@ -117,13 +117,12 @@ def test_build_assembles_subagent_config(tmp_path):
     assert cfg.namespace == "subagent.counter-specialist.abcdef"  # uid[:6]
     assert cfg.workspace_path == ws  # общий workspace для RO-вида
     assert cfg.subagent_path == zone  # зона — аргументом, фабрика путей не хранит
-    assert cfg.checkpoints_root is None  # зона субагента не чекпойнтится
 
 
 def test_build_strips_frontmatter(tmp_path):
     factory = _factory_with_agent_md(tmp_path, body="# sub prompt")
     sub = factory.build(
-        subagent_type="counter-specialist", uid="abcdef", workspace_path=tmp_path,
+        subagent_type="counter-specialist", uid="abcdef", workspace_path=tmp_path, session_root=tmp_path,
         zone=tmp_path / "zone",
     )
     assert sub.agent_config.agent_md == "# sub prompt"
@@ -132,7 +131,7 @@ def test_build_strips_frontmatter(tmp_path):
 def test_build_subtracts_main_only_from_pool(tmp_path):
     factory = _factory_with_agent_md(tmp_path)
     sub = factory.build(
-        subagent_type="counter-specialist", uid="abcdef", workspace_path=tmp_path,
+        subagent_type="counter-specialist", uid="abcdef", workspace_path=tmp_path, session_root=tmp_path,
         zone=tmp_path / "zone",
     )
     names = {t.name for t in sub.agent_config.tool_pool}
@@ -145,7 +144,7 @@ def test_build_unknown_type_raises_filenotfound(tmp_path):
     factory = _factory_with_agent_md(tmp_path)
     with pytest.raises(FileNotFoundError):
         factory.build(
-            subagent_type="nope", uid="abcdef", workspace_path=tmp_path,
+            subagent_type="nope", uid="abcdef", workspace_path=tmp_path, session_root=tmp_path,
             zone=tmp_path / "zone",
         )
 

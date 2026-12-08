@@ -53,10 +53,10 @@ class AgentConfig:
     tool_pool: list
     namespace: str
     workspace_path: Path
+    session_root: Path
     agent_scope: str
     is_subagent: bool = False
     response_format: Any = None
-    checkpoints_root: Path | None = None
     subagent_path: Path | None = None
     shell_manager: ShellManager | None = None
 
@@ -67,9 +67,9 @@ class AgentRuntimeContext:
     decision_mode: str
     namespace: str      # из AgentConfig, дублируется в runtime для тулов/mw
     workspace_path: Path
+    session_root: Path
     agent_scope: str
     session_id: str     # скоуп HITL-записей; субагент наследует от хода main
-    checkpoints_root: Path | None = None  # читается @with_checkpoint через get_runtime()
     subagent_path: Path | None = None
     shell_manager: ShellManager | None = None
 
@@ -232,7 +232,7 @@ class BaseAgent:
 
         self._log = _NamespaceLogAdapter(_logger, {"namespace": agent_config.namespace})
 
-        self._store = None if agent_config.is_subagent else MessageStore(agent_config.workspace_path)
+        self._store = None if agent_config.is_subagent else MessageStore(agent_config.session_root)
         self._messages = self._store.load() if self._store else []
         # Компакция истории — только у MainAgent (субагент эфемерен).
         self._compactor = None if self._store is None else HistoryCompactor(
@@ -245,19 +245,6 @@ class BaseAgent:
             len(agent_config.tool_pool),
             len(self._messages),
         )
-
-    def reload_history(self) -> None:
-        """Ре-гидратировать рабочую копию истории из durable-журнала (`messages.jsonl`).
-
-        Зовётся после отката тома `workspace/` (restore чекпоинта): `CheckpointManager`
-        меняет только ФС, включая `.runtime/messages.jsonl`, а живая `self._messages`
-        осталась «в будущем». Без ре-гидратации агент продолжил бы ход со stale-историей,
-        расходящейся с восстановленными файлами. У субагента журнала нет (`self._store is
-        None`) — no-op.
-        """
-        if self._store is not None:
-            self._messages = self._store.load()
-            self._log.info("history reloaded from store: msgs=%d", len(self._messages))
 
     @property
     def final_text(self) -> str:
@@ -326,9 +313,9 @@ class BaseAgent:
             decision_mode=decision_mode,
             namespace=namespace,
             workspace_path=self.agent_config.workspace_path,
+            session_root=self.agent_config.session_root,
             agent_scope=self.agent_config.agent_scope,
             session_id=session_id,
-            checkpoints_root=self.agent_config.checkpoints_root,
             subagent_path=self.agent_config.subagent_path,
             shell_manager=self.agent_config.shell_manager,
         )

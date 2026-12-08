@@ -1,9 +1,4 @@
-"""Session workspace HTTP routes.
-
-The user's attachments (upload / download / delete / listing of `workspace/attachments/`) and
-the dialogue history materialized in the workspace. The handlers stay thin: the file
-operations live in the attachments facet of `WorkspaceManager`, shared with the CLI `/attach`.
-"""
+"""HTTP access to saved history and conversation-owned attachments."""
 
 from __future__ import annotations
 
@@ -14,8 +9,10 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
+from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
-from core.agent.session import AgentSession
+from core.agent.ownership import SessionBusy
+from core.agent.session import SessionManager
 from core.agent.tools.fs_paths import FileAccessError
 from core.agent.workspace import (
     MAX_UPLOAD_BYTES,
@@ -25,7 +22,7 @@ from core.agent.workspace import (
     WorkspaceManager,
 )
 
-from ._deps import get_session, session_paths
+from ._deps import get_record, get_session_manager, session_paths
 
 router = APIRouter()
 
@@ -33,10 +30,16 @@ router = APIRouter()
 
 
 @router.get("/sessions/{session_id}/history")
-async def get_history(paths: tuple[Path, Path] = Depends(session_paths)) -> dict:
-    """Получить историю сессии в формате `messages_to_dict` (`{type, data}`)."""
-    workspace_path, _ = paths
-    return MessageStore(workspace_path).load_ui_messages()
+async def get_history(record: CatalogEntry = Depends(get_record)) -> dict:
+    """Return saved messages and the revision clients can compare after polling."""
+    return {
+        **MessageStore(record.root).load_ui_messages(),
+        "revision": record.revision,
+        "turn_status": record.turn_status,
+        "is_busy": record.turn_status == "running",
+        "workspace_path": str(record.workspace),
+        "available": record.workspace.is_dir(),
+    }
 
 
 # --- Attachments ---
@@ -44,8 +47,7 @@ async def get_history(paths: tuple[Path, Path] = Depends(session_paths)) -> dict
 
 def get_workspace(paths: tuple[Path, Path] = Depends(session_paths)) -> WorkspaceManager:
     """Manager for the session's zone. Depends on `session_paths`: registry first, path after."""
-    workspace_path, checkpoints_root = paths
-    return WorkspaceManager(workspace_path=workspace_path, checkpoints_root=checkpoints_root)
+    return WorkspaceManager(workspace_path=paths[0], session_root=paths[1])
 
 
 @contextmanager
@@ -53,6 +55,10 @@ def _as_http_error() -> Iterator[None]:
     """Translate the manager's error taxonomy into status codes."""
     try:
         yield
+    except KeyError as e:
+        raise HTTPException(status_code=404, detail="Unknown session_id") from e
+    except SessionBusy as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e
     except FileAccessError as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
     except FileConflictError as e:
@@ -63,31 +69,22 @@ def _as_http_error() -> Iterator[None]:
         raise HTTPException(status_code=404, detail=str(e)) from e
 
 
-def _require_idle(session: AgentSession) -> None:
-    """Mutations wait for the agent — a write mid-turn races the turn's own writes.
-
-    Reads are deliberately not gated: the UI picker keeps working while the agent thinks.
-    """
-    if session.is_busy:
-        raise HTTPException(status_code=409, detail="Session is busy")
-
-
 @router.post("/sessions/{session_id}/attachments", status_code=201)
 async def upload_attachment(
+    session_id: str,
     file: UploadFile,
     path: str | None = None,
     overwrite: bool = False,
-    session: AgentSession = Depends(get_session),
+    sessions: SessionManager = Depends(get_session_manager),
     workspace: WorkspaceManager = Depends(get_workspace),
 ) -> dict:
     """Attach a file to the session. `path` is relative to `attachments/`."""
-    _require_idle(session)
 
     # read(cap + 1): never buffer beyond the cap — an oversized body is detected by length.
     content = await file.read(MAX_UPLOAD_BYTES + 1)
-    with _as_http_error():
+    with _as_http_error(), sessions.attachment_mutation(session_id):
         saved = workspace.attach(path or file.filename or "", content, overwrite=overwrite)
-    return {"path": saved.path, "size": saved.size, "checkpoint": saved.checkpoint}
+    return {"path": saved.path, "size": saved.size}
 
 
 @router.get("/sessions/{session_id}/attachments")
@@ -95,7 +92,12 @@ async def list_attachments(workspace: WorkspaceManager = Depends(get_workspace))
     """Flat listing of `attachments/` — the same set the agent sees in its context."""
     return {
         "files": [
-            {"path": f.path, "size": f.size, "mtime": f.mtime.isoformat()}
+            {
+                "path": f.path,
+                "uri": f"luna://attachments/{f.path}",
+                "size": f.size,
+                "mtime": f.mtime.isoformat(),
+            }
             for f in workspace.list_attachments()
         ]
     }
@@ -114,12 +116,12 @@ async def get_attachment(
 
 @router.delete("/sessions/{session_id}/attachments/{path:path}")
 async def delete_attachment(
+    session_id: str,
     path: str,
-    session: AgentSession = Depends(get_session),
+    sessions: SessionManager = Depends(get_session_manager),
     workspace: WorkspaceManager = Depends(get_workspace),
 ) -> dict:
     """Delete one attachment. It leaves the agent's context on the next model call."""
-    _require_idle(session)
-    with _as_http_error():
-        checkpoint = workspace.delete_attachment(path)
-    return {"deleted": path, "checkpoint": checkpoint}
+    with _as_http_error(), sessions.attachment_mutation(session_id):
+        workspace.delete_attachment(path)
+    return {"deleted": path}

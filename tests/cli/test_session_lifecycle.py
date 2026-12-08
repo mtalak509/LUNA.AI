@@ -1,128 +1,100 @@
-"""REPL reset and exit must finish shell cleanup before discarding sessions."""
+"""Exercise selection, persistence, rebinding, and shutdown through the REPL adapters."""
 
 import asyncio
 import os
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
+from langchain_core.messages import HumanMessage
 
-from cli import app, commands
-from core.agent.session import AgentSession
-from core.agent.shell.models import PreparedRun, ShellError
-from core.agent.shell.shell_manager import ShellManager
-
-
-@pytest.fixture
-async def sessions(tmp_path: Path):
-    created = []
-
-    def make(root: Path):
-        root.mkdir(parents=True, exist_ok=True)
-        shell = ShellManager(root)
-        agent = SimpleNamespace(agent_config=SimpleNamespace(shell_manager=shell))
-        session = AgentSession(
-            agent,
-            session_id="cli",
-            profile="standalone",
-            permission_mode="act",
-            decision_mode="confirm",
-        )
-        created.append(session)
-        return session
-
-    yield make
-    for session in created:
-        await asyncio.wait_for(session.close(), timeout=10)
+from cli import app, commands, prompt
+from cli.config import state
+from cli.session import ProjectSessions
+from core.agent.messages import MessageStore
+from core.agent.shell.models import PreparedRun
 
 
-async def background(session: AgentSession, root: Path):
-    command = "Start-Sleep -Seconds 300" if os.name == "nt" else "sleep 300"
-    return await session.shell_manager.run(PreparedRun(command, root, True, None, "main"))
+async def test_selecting_existing_session_creates_no_empty_record(client):
+    assert client.manager.list_sessions() == []
+    a = client.runner()
+    b = ProjectSessions(client.manager, Path.cwd()).runner()
+    parent, _ = client.manager.create_session("standalone", project=Path.cwd().parent)
+    new = ProjectSessions(client.manager, Path.cwd())
+    state["projects"] = new
+
+    assert a.session_id != b.session_id
+    assert len(client.manager.list_sessions(project=Path.cwd())) == 2
+    await commands.handle_command(f"/sessions {parent}")
+    assert new.selected is None
+    await commands.handle_command(f"/sessions {a.session_id}")
+    assert new.selected == a.session_id
+    assert new.workspace == Path.cwd()
+    assert len(client.manager.list_sessions()) == 3
 
 
-async def test_reset_closes_old_session_before_wiping_files(
-    tmp_path: Path,
-    sessions,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    root = tmp_path / "session"
-    old = sessions(root)
-    task = await background(old, root)
-    state = {"session": old}
-    monkeypatch.setattr(commands, "state", state)
-    monkeypatch.setattr(commands, "SESSION_DIR", root)
-    remove = commands._wipe_session
+async def test_rebind_missing_project_after_preview(client, tmp_path, monkeypatch, capsys):
+    a = client.runner()
+    b, _ = client.manager.create_session("standalone", project=client.workspace)
+    store = MessageStore(client.entry.root)
+    store.append([HumanMessage(content="recover this conversation")])
+    original = client.workspace
+    replacement = tmp_path / "moved"
+    monkeypatch.chdir(tmp_path)
+    original.rename(replacement)
+    state["projects"] = ProjectSessions(client.manager, replacement)
 
-    def guarded_wipe(path):
-        assert old.shell_manager.status(task.task_id).status == "stopped"
-        remove(path)
+    async def choose_path(_):
+        return str(replacement)
 
-    def replacement():
-        assert list(root.iterdir()) == []
-        return sessions(root)
+    async def cancel(*_):
+        return False
 
-    monkeypatch.setattr(commands, "_wipe_session", guarded_wipe)
-    monkeypatch.setattr(commands, "new_session", replacement)
-    assert await commands.handle_command("/reset") is True
-    assert state["session"] is not old
-    assert old.shell_manager.status(task.task_id).reason == "session_closed"
+    monkeypatch.setattr(prompt, "ask_text", choose_path)
+    monkeypatch.setattr(prompt, "ask_choice", cancel)
+    await commands.handle_command(f"/sessions --all {a.session_id}")
+    assert "recover this conversation" in capsys.readouterr().out
+    assert client.manager.catalog.read(a.session_id).workspace == original
+
+    async def confirm(*_):
+        return True
+
+    monkeypatch.setattr(prompt, "ask_choice", confirm)
+    await commands.handle_command(f"/rebind {replacement}")
+    assert client.manager.catalog.read(a.session_id).workspace == replacement
+    assert client.manager.catalog.read(b).workspace == original
 
 
-async def test_reset_failure_preserves_old_session_and_files(
-    tmp_path: Path,
-    sessions,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    root = tmp_path / "session"
-    old = sessions(root)
-    marker = root / "keep.txt"
+async def test_reset_preserves_project_and_history(client):
+    marker = client.workspace / "user.txt"
     marker.write_text("keep", encoding="utf-8")
-    state = {"session": old}
-    original_close = old.close
-
-    async def fail():
-        raise ShellError("cleanup failed")
-
-    def forbidden_replacement():
-        raise AssertionError("Must not replace a session after failed cleanup")
-
-    monkeypatch.setattr(commands, "state", state)
-    monkeypatch.setattr(commands, "SESSION_DIR", root)
-    monkeypatch.setattr(commands, "new_session", forbidden_replacement)
-    monkeypatch.setattr(old, "close", fail)
-    try:
-        with pytest.raises(ShellError):
-            await commands.handle_command("/reset")
-        assert state["session"] is old
-        assert marker.read_text(encoding="utf-8") == "keep"
-    finally:
-        monkeypatch.setattr(old, "close", original_close)
+    old = client.runner()
+    MessageStore(client.entry.root).append([HumanMessage(content="keep history")])
+    await commands.handle_command("/reset")
+    assert client.selected is None
+    assert len(client.manager.list_sessions()) == 1
+    assert marker.read_text(encoding="utf-8") == "keep"
+    assert (
+        MessageStore(client.manager.catalog.read(old.session_id).root).load()[0].content
+        == "keep history"
+    )
 
 
-@pytest.mark.parametrize("ending", ["quit", "eof", "cancel", "interrupt", "error", "init_error"])
-async def test_repl_closes_current_session_on_exit(
-    tmp_path: Path,
-    sessions,
-    monkeypatch: pytest.MonkeyPatch,
-    ending: str,
-) -> None:
-    root = tmp_path / "session"
-    session = sessions(root)
-    task = await background(session, root)
-    state = {"session": None, "perm": "act", "dec": "confirm"}
-    monkeypatch.setattr(app, "state", state)
-    monkeypatch.setattr(app, "SESSION_ROOT", tmp_path)
-    monkeypatch.setattr(app, "SESSION_DIR", root)
-    monkeypatch.setattr(app, "bootstrap_process", lambda: None)
-    monkeypatch.setattr(app, "new_session", lambda: session)
-    monkeypatch.setattr(commands, "state", state)
+@pytest.mark.parametrize("ending", ["quit", "eof", "cancel", "error", "init_error"])
+async def test_repl_cleans_up_jobs_from_previous_conversation(
+    client, tmp_path, monkeypatch, ending
+):
+    first = client.runner()
+    command = "Start-Sleep -Seconds 300" if os.name == "nt" else "sleep 300"
+    job = await first.shell_manager.run(PreparedRun(command, client.workspace, True, None, "main"))
+    client.new_session()
+    assert first.shell_manager.status(job.task_id).status == "running"
+    monkeypatch.setattr(app, "bootstrap_process", lambda: client)
+    monkeypatch.setattr(app, "CLI_ROOT", tmp_path)
 
     class Input:
         def __init__(self):
             if ending == "init_error":
                 raise ValueError("input initialization failed")
-            self.interrupted = False
 
         async def read(self):
             if ending == "quit":
@@ -131,11 +103,6 @@ async def test_repl_closes_current_session_on_exit(
                 raise EOFError
             if ending == "cancel":
                 raise asyncio.CancelledError
-            if ending == "interrupt":
-                if self.interrupted:
-                    return "/quit"
-                self.interrupted = True
-                raise KeyboardInterrupt
             raise ValueError("input failed")
 
     monkeypatch.setattr(app, "Prompter", Input)
@@ -144,5 +111,95 @@ async def test_repl_closes_current_session_on_exit(
             await app.main()
     else:
         await app.main()
-    assert session.shell_manager.status(task.task_id).status == "stopped"
-    assert session.shell_manager.status(task.task_id).reason == "session_closed"
+    assert first.shell_manager.status(job.task_id).reason == "session_closed"
+
+
+async def test_turn_materializes_exact_launch_directory_once(client, monkeypatch):
+    lines = iter(("first message", "second message", "/quit"))
+
+    class Input:
+        async def read(self):
+            return next(lines)
+
+    sessions = []
+
+    async def drive(session, text):
+        sessions.append(session.session_id)
+        entry = client.manager.catalog.read(session.session_id)
+        (entry.workspace / "marker.txt").write_text(text, encoding="utf-8")
+
+    monkeypatch.setattr(app, "Prompter", Input)
+    monkeypatch.setattr(app, "drive_turn", drive)
+    assert client.manager.list_sessions() == []
+    await app._run_repl()
+    assert sessions == [client.selected, client.selected]
+    assert (Path.cwd() / "marker.txt").read_text(encoding="utf-8") == "second message"
+    assert not (Path.cwd().parent / "marker.txt").exists()
+
+
+async def test_fs_and_completion_prune_service_directory_and_its_symlink(client, tmp_path):
+    from cli.prompt import workspace_files
+
+    state["projects"] = ProjectSessions(client.manager, tmp_path)
+    client.manager.catalog.root.mkdir(parents=True)
+    try:
+        (tmp_path / "alias").symlink_to(
+            client.manager.catalog.root.parent, target_is_directory=True
+        )
+    except OSError as exc:
+        pytest.skip(f"Directory symlinks unavailable: {exc}")
+    paths = workspace_files(state["projects"].scope())
+    assert "home/" not in paths
+    assert "alias/" not in paths
+    assert "project/" in paths
+
+
+async def test_switch_then_reset_keeps_the_selected_project_as_the_new_binding(client, tmp_path):
+    other = tmp_path / "other"
+    other.mkdir()
+    source = other / "two  spaces.txt"
+    source.write_text("other project", encoding="utf-8")
+    session_id, _ = client.manager.create_session("standalone", project=other)
+
+    await commands.handle_command(f"/sessions --all {session_id}")
+    await commands.handle_command("/reset")
+    assert client.selected is None
+    assert client.workspace == other
+    assert len(client.manager.list_sessions()) == 1
+    await commands.handle_command('/attach "two  spaces.txt"')
+    assert client.selected != session_id
+    assert (client.entry.root / "attachments" / source.name).read_text() == "other project"
+    assert len(client.manager.list_sessions(project=other)) == 2
+
+
+async def test_busy_selection_can_show_history_and_does_not_modify_attachments(client, tmp_path):
+    from core.agent.ownership import SessionBusy
+
+    session_id = client.runner().session_id
+    marker = tmp_path / "incoming.txt"
+    marker.write_text("pending", encoding="utf-8")
+    MessageStore(client.entry.root).append([HumanMessage(content="previous turn")])
+    client.new_session()
+    with client.manager.mutation(session_id):
+        await commands.handle_command(f"/sessions {session_id}")
+        assert client.selected == session_id
+        with pytest.raises(SessionBusy):
+            client.attach(marker, overwrite=False)
+        assert not (client.entry.root / "attachments").exists()
+        assert MessageStore(client.entry.root).load()[0].content == "previous turn"
+
+
+async def test_history_recovers_selected_session_after_owner_exits(client, capsys):
+    from langchain_core.messages import AIMessage, ToolMessage
+
+    session_id = client.runner().session_id
+    store = MessageStore(client.entry.root)
+    call = {"name": "read", "args": {}, "id": "pending"}
+    store.append([AIMessage(content="", tool_calls=[call])])
+    with client.manager.mutation(session_id):
+        client.manager.catalog.update(client.entry, turn_status="running")
+        await commands.handle_command("/history")
+        assert "(running)" in capsys.readouterr().out
+    await commands.handle_command("/history")
+    assert "(interrupted)" in capsys.readouterr().out
+    assert isinstance(store.load()[-1], ToolMessage)

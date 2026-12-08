@@ -90,7 +90,7 @@ def test_create_refuses_to_reuse_existing_dir(tmp_path, monkeypatch):
     """Paranoia-check: коллизия id с живой директорией → ошибка, а не молчаливое затирание."""
     manager = _manager(tmp_path)
     fixed = uuid.uuid4()
-    monkeypatch.setattr("core.agent.session.uuid.uuid4", lambda: fixed)
+    monkeypatch.setattr("core.agent.catalog.uuid.uuid4", lambda: fixed)
     (tmp_path / fixed.hex).mkdir()
     with pytest.raises(FileExistsError):
         manager.create_session("standalone")
@@ -139,24 +139,15 @@ async def test_delete_unknown_raises_keyerror(tmp_path):
         await _manager(tmp_path).delete_session("nope")
 
 
-async def test_delete_cancels_active_turn(tmp_path):
-    """delete при активном ходе: ход гасится, Task дожидается, диск чистится."""
+async def test_delete_conflicts_with_active_turn(tmp_path):
     manager = _manager(tmp_path, gen_factory=_hang_forever_gen)
     session_id, session = manager.create_session("standalone")
     session.run_turn("go")
-    assert session.is_busy
-
-    await asyncio.wait_for(manager.delete_session(session_id), timeout=1.0)
-
-    assert not session.is_busy  # Task хода завершён, не осиротел
+    with pytest.raises(RuntimeError, match="busy"):
+        await manager.delete_session(session_id)
+    await session.close()
+    await manager.delete_session(session_id)
     assert manager.get_session(session_id) is None
-    assert not (tmp_path / session_id).exists()
-    # finally-цепочка _pump отработала: события отмены дошли до очереди
-    events = session.events()
-    e1 = await asyncio.wait_for(anext(events), timeout=1.0)
-    assert e1.data["type"] == "turn_cancelled"
-    e2 = await asyncio.wait_for(anext(events), timeout=1.0)
-    assert e2.data["type"] == "turn_done"
 
 
 async def test_delete_idle_session_is_clean(tmp_path):
@@ -165,3 +156,79 @@ async def test_delete_idle_session_is_clean(tmp_path):
     session_id, _ = manager.create_session("standalone")
     await asyncio.wait_for(manager.delete_session(session_id), timeout=1.0)
     assert manager.list_sessions() == []
+
+
+def test_failed_session_creation_drops_only_session_data(tmp_path):
+    def failed_factory(root, **kwargs):
+        raise ValueError("cannot construct session")
+
+    manager = SessionManager(tmp_path / "home/sessions", {"standalone": failed_factory})
+    project = tmp_path / "project"
+    project.mkdir()
+    with pytest.raises(ValueError, match="cannot construct"):
+        manager.create_session("standalone", project)
+    assert project.exists()
+    assert manager.list_sessions() == []
+
+
+@pytest.mark.parametrize("outcome", ["cancelled", "raised", "error_event"])
+async def test_unfinished_turn_closes_pending_calls_before_releasing_session(tmp_path, outcome):
+    from langchain_core.messages import AIMessage, ToolMessage
+
+    from core.agent.messages import MessageStore
+
+    awaiting_confirmation = asyncio.Event()
+
+    async def pending(text):
+        requested = {"name": "write", "args": {}, "id": "call-1"}
+        store.append([AIMessage(content="", tool_calls=[requested])])
+        awaiting_confirmation.set()
+        if outcome == "cancelled":
+            await asyncio.Event().wait()
+        elif outcome == "raised":
+            raise RuntimeError("agent failed")
+        else:
+            yield StreamEvent("main", "error", {"code": "model_unavailable"})
+
+    manager = _manager(tmp_path, pending)
+    session_id, runner = manager.create_session("standalone")
+    store = MessageStore(tmp_path / session_id)
+    runner.run_turn("update the report")
+    await asyncio.wait_for(awaiting_confirmation.wait(), timeout=3)
+    if outcome == "cancelled":
+        runner.cancel_turn()
+    await runner.wait_turn()
+
+    expected_status = "cancelled" if outcome == "cancelled" else "failed"
+    assert manager.catalog.read(session_id).turn_status == expected_status
+    messages = store.load()
+    assert len(messages) == 2
+    assert isinstance(messages[-1], ToolMessage)
+    assert messages[-1].tool_call_id == "call-1"
+
+
+async def test_catalog_write_failure_still_ends_stream_and_releases_turn(tmp_path, monkeypatch):
+    manager = _manager(tmp_path)
+    session_id, session = manager.create_session("standalone")
+    update = manager.catalog.update
+
+    def no_space(record, **changes):
+        if changes.get("turn_status") == "completed":
+            raise OSError("out of space")
+        return update(record, **changes)
+
+    monkeypatch.setattr(manager.catalog, "update", no_space)
+    turn_id = session.run_turn("hello")
+    await session.wait_turn()
+
+    async def read_to_end():
+        events = []
+        async for event in session.events():
+            events.append(event)
+            if event.mode == "control" and event.data.get("type") == "turn_done":
+                return events
+
+    events = await asyncio.wait_for(read_to_end(), timeout=1)
+    assert any(event.mode == "error" and event.data.get("turn_id") == turn_id for event in events)
+    monkeypatch.setattr(manager.catalog, "update", update)
+    assert manager.ownership.observe(session_id).turn_status == "completed"

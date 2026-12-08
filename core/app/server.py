@@ -9,7 +9,6 @@ CLI-команде `luna`.
 from __future__ import annotations
 
 import logging
-import shutil
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -21,25 +20,9 @@ from fastapi.staticfiles import StaticFiles
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.app.routes import dev, sessions, shell, turn, workspace
 from core.agent.session import SessionManager
-from core.config import get_config
+from core.config import ProcessSettings
 
 _logger = logging.getLogger(__name__)
-
-
-def _wipe_stale_sessions(session_root: Path) -> None:
-    """Зачистить директории сессий прошлого процесса на старте.
-
-    Реестр сессий — in-memory и рестарт не переживает,
-    а корень сессий пережить может (хостовый том compose) — без зачистки на диске
-    копились бы «сироты», невидимые для GET /sessions. Сносим только директории
-    (включая `procedures/` — её тут же пересоздаст init_process, потому зачистка
-    обязана идти ДО него); файлы в корне не трогаем.
-    """
-    if not session_root.is_dir():
-        return
-    for child in session_root.iterdir():
-        if child.is_dir():
-            shutil.rmtree(child, ignore_errors=True)
 
 
 @asynccontextmanager
@@ -50,9 +33,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     `init_process` — один раз на процесс (материализация процедур, холдеры);
     сборка агента — per-session, через фабрику, замкнувшую общий procedures_root.
     """
-    config = get_config()
+    config = ProcessSettings()
     session_root = Path(config.server.session_root)
-    _wipe_stale_sessions(session_root)
     procedures_root = init_process(session_root)
 
     app.state.session_root = session_root
@@ -70,7 +52,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
-    config = get_config()
+    config = ProcessSettings()
     app = FastAPI(
         title="luna-agent",
         lifespan=lifespan,
@@ -79,7 +61,7 @@ def create_app() -> FastAPI:
             {"name": "sessions controller", "description": "Sessions controller"},
             {"name": "turns controller", "description": "Turns controller"},
             {"name": "workspace controller", "description": "Workspace controller"},
-            {"name": "file & checkpoint controller", "description": "File & checkpoint controller"},
+            {"name": "file browsing", "description": "File browsing"},
         ],
     )
     app.add_middleware(
@@ -92,7 +74,7 @@ def create_app() -> FastAPI:
     app.include_router(sessions.router, tags=["sessions controller"])
     app.include_router(turn.router, tags=["turns controller"])
     app.include_router(workspace.router, tags=["workspace controller"])
-    app.include_router(dev.router, tags=["file & checkpoint controller"])
+    app.include_router(dev.router, tags=["file browsing"])
     app.include_router(shell.router, tags=["shell controller"])
 
     # --- статика дев-фронта ------------------------------------------------------------
@@ -116,7 +98,7 @@ def run() -> None:
     """
     import uvicorn
 
-    config = get_config()
+    config = ProcessSettings()
     uvicorn.run(
         "core.app.server:create_app",
         factory=True,

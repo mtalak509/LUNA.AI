@@ -16,6 +16,7 @@ from httpx import ASGITransport, AsyncClient
 
 from core.agent import workspace as workspace_module
 from core.app.server import create_app
+from tests.app.session_fakes import CatalogView
 
 
 class FakeSession:
@@ -26,7 +27,7 @@ class FakeSession:
         self.profile = "standalone"
 
 
-class FakeSessionManager:
+class FakeSessionManager(CatalogView):
     def __init__(self, session: FakeSession) -> None:
         self.sessions = {"s1": session}
 
@@ -47,11 +48,12 @@ def client_and_zone(tmp_path):
     app = create_app()
     session = FakeSession()
     app.state.sessions = FakeSessionManager(session)
+    app.state.sessions.root = tmp_path
     app.state.session_root = tmp_path
     workspace = tmp_path / "s1" / "workspace"
     workspace.mkdir(parents=True)
     client = AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
-    return client, session, workspace / "attachments"
+    return client, session, workspace.parent / "attachments"
 
 
 def _upload(name: str = "report.json", content: bytes = b'{"a": 1}') -> dict:
@@ -77,9 +79,9 @@ async def test_upload_writes_file_and_returns_201(client_and_zone, tmp_path):
     body = r.json()
     assert body["path"] == "report.json"
     assert body["size"] == 8
-    assert body["checkpoint"].startswith("c000")
+    assert "checkpoint" not in body
     assert (attachments / "report.json").read_bytes() == b'{"a": 1}'
-    assert (tmp_path / "s1" / "checkpoints" / body["checkpoint"]).is_dir()
+    assert not (tmp_path / "s1" / "checkpoints").exists()
 
 
 async def test_upload_path_query_overrides_filename(client_and_zone):
@@ -284,7 +286,7 @@ async def test_listing_without_the_directory(client_and_zone):
 # --- delete ---------------------------------------------------------------------
 
 
-async def test_delete_removes_file_and_snapshots(client_and_zone, tmp_path):
+async def test_delete_removes_file_without_snapshot(client_and_zone, tmp_path):
     client, _, attachments = client_and_zone
     _seed(attachments, "report.json")
 
@@ -293,9 +295,9 @@ async def test_delete_removes_file_and_snapshots(client_and_zone, tmp_path):
 
     assert r.status_code == 200
     body = r.json()
-    assert body["deleted"] == "report.json"
+    assert body == {"deleted": "report.json"}
     assert not (attachments / "report.json").exists()
-    assert (tmp_path / "s1" / "checkpoints" / body["checkpoint"]).is_dir()
+    assert not (tmp_path / "s1" / "checkpoints").exists()
 
 
 async def test_delete_missing_404(client_and_zone):

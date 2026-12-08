@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import json
 import shutil
 from dataclasses import dataclass, field
@@ -10,12 +9,14 @@ from pathlib import Path
 from typing import Any
 
 from deepeval.dataset import Golden
+from deepeval.utils import get_or_create_event_loop
 from deepeval.test_case import LLMTestCase, ToolCall
 from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 
 from core.agent.bootstrap import build_session_agent, init_process
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession
+from core.agent.workspace import WorkspaceManager
 
 
 @dataclass
@@ -28,6 +29,7 @@ class ScenarioRun:
     errors: list[str]
     workspace: Path
     artifacts: Path
+    session_root: Path
 
     @property
     def tool_names(self) -> list[str]:
@@ -57,26 +59,38 @@ class ScenarioRunner:
     decision_mode: str = "accept_all"
     _session_id: str = field(default="eval", init=False)
 
-    def run(self, golden: Golden) -> ScenarioRun:
+    def run(
+        self, golden: Golden, *, external_project: bool = False, attachments: Path | None = None
+    ) -> ScenarioRun:
         metadata = golden.additional_metadata or {}
         scenario = metadata["scenario"]
         root = self.runs_root / scenario
         shutil.rmtree(root, ignore_errors=True)
         session_root = root / self._session_id
-        workspace = session_root / "workspace"
+        workspace = root / "project" if external_project else session_root / "workspace"
         shutil.copytree(self.workspaces_root / metadata["workspace"], workspace)
+
+        if attachments is not None:
+            uploads = WorkspaceManager(workspace_path=workspace, session_root=session_root)
+            for source in sorted(attachments.rglob("*")):
+                if source.is_file():
+                    uploads.attach_from_host(source, source.relative_to(attachments).as_posix())
 
         procedures_root = init_process(root)
         session = AgentSession(
-            build_session_agent(session_root, procedures_root),
+            build_session_agent(
+                session_root, procedures_root, workspace_path=workspace if external_project else None
+            ),
             session_id=self._session_id,
             profile="standalone",
             permission_mode=self.permission_mode,
             decision_mode=self.decision_mode,
         )
-        errors = asyncio.run(self._play_turn(session, golden.input))
+        # Both model clients reuse asynchronous HTTP connections across scenarios.
+        loop = get_or_create_event_loop()
+        errors = loop.run_until_complete(self._play_turn(session, golden.input))
 
-        messages = MessageStore(workspace).load()
+        messages = MessageStore(session_root).load()
         run = ScenarioRun(
             input=golden.input,
             final_text=_final_text(messages),
@@ -84,6 +98,7 @@ class ScenarioRunner:
             errors=errors,
             workspace=workspace,
             artifacts=root,
+            session_root=session_root,
         )
         self._save_transcript(run, metadata)
         return run

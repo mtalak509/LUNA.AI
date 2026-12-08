@@ -22,10 +22,10 @@ sources:
     resource: repo://core/agent/tools/shell_tools.py
   - id: openwiki-source-23777f9174e92ec97c2941a7
     resource: repo://core/app/routes/shell.py
-generated: { by: "codex", at: "2026-11-09T20:38:09.193Z" }
+generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-09T20:38:09.193Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # Middleware stack
@@ -83,7 +83,7 @@ not an `Exception`, so cancelling a turn passes straight through.
 ## PermissionMiddleware — Plan / Act
 
 In `plan` mode the agent may only read. The middleware enforces that in two layers, both
-evaluated per turn because the graph and its tool list are built once:
+evaluated per turn because the user's permission mode can change between turns:
 
 - **Hide** (`awrap_model_call`): write tools — those whose metadata has `is_write=True` — are
   removed from `request.tools`, so the model does not even see them.
@@ -125,17 +125,11 @@ as one extra `HumanMessage` at the very end of the request:
 (envelope: this is auto-generated state, not a user request; don't answer it;
  prefer it over stale history; system instructions and the current request still win)
 
-<project_decisions>…</project_decisions>
 <attachments>…</attachments>
 </working_context>
 ```
 
-Sections are XML tags, the same convention the agent prompts use. Two providers exist today:
-
-- **`FileContextProvider`** (`project_decisions`) — the stripped contents of
-  `workspace/notes/decisions.md`, or nothing if the file is missing or empty.
-- **`AttachmentsContextProvider`** (`attachments`) — a listing (path and size) of
-  `workspace/attachments/` *at this moment*. If the directory was never created, there is no
+Sections are XML tags, the same convention the agent prompts use. The default `AttachmentsContextProvider` lists names, sizes and `luna://attachments/` addresses in the active session at the time of the call. If the directory was never created, there is no
   section. If it exists but is empty, the section says so explicitly and adds that any
   previously mentioned attachments are gone. Silence would not correct the model's own earlier
   claims; an explicit "empty" does.

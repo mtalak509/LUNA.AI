@@ -1,7 +1,7 @@
 # 007. Run the CLI from any directory
 
 - id: 007
-- status: seed
+- status: done
 - source: own
 - value: high
 
@@ -18,8 +18,7 @@ developer uses a coding agent inside a repository.
 ## Decisions
 
 Remove filesystem checkpoints and rollback from LUNA, including their CLI and web
-controls. Idea 007 does not require a replacement undo mechanism. This records the
-decision; the current implementation still takes snapshots.
+controls. Idea 007 does not require a replacement undo mechanism. Completed file changes survive cancellation.
 
 CLI project sessions use the exact launch directory as the working zone and as
 the project for `/sessions`. Launching from a subdirectory selects that subdirectory
@@ -107,6 +106,9 @@ no copies of provider keys. Store non-secret user settings in `~/.luna/config.to
 shared by the CLI and local web across all projects. Project-level configuration
 and overrides are outside the scope of 007.
 
+Browser implementation and browser-level acceptance belong to [015](015-luna-web-frontend.md).
+For 007, verify web behaviour through the local HTTP and SSE endpoints alongside the CLI.
+
 ## Phase specifications
 
 The following drafts are ordered for delivery. Refine each contract against the preceding implementation before starting that phase.
@@ -119,12 +121,17 @@ The following drafts are ordered for delivery. Refine each contract against the 
 - [007.6 · Project sessions in the CLI](../../specs/007-cli-any-directory/06-cli-project-sessions.md)
 - [007.7 · Web sessions and CLI-to-web handoff](../../specs/007-cli-any-directory/07-web-handoff.md)
 
+## Acceptance across phases
+
+Run the full offline pytest suite after each phase. Prepare live scenarios and their
+expected results alongside the behaviour they cover. Run DeepEval only during final
+acceptance of 007. On the final revision, both the full offline suite and all existing
+and new live scenarios must pass.
+
 ## What changes
 
-Today the CLI paths are fixed in `cli/config.py` (`SESSION_ROOT`,
-`SESSION_ID`, `SESSION_DIR`). They sit under `LUNA_HOME` in `core/config.py`, which is
-deliberately not configurable. `.env` is read from the repository root, not from the
-current directory.
+The CLI uses its current directory as the project and stores conversation state in
+the shared user catalog. The HTTP API reads the same catalog between turns.
 
 ## Why this is LUNA
 

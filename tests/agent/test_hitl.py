@@ -108,7 +108,7 @@ async def test_request_human_registers_emits_and_awaits(registry, captured_event
             {"question": "Сколько?", "context_for_main": "ctx", "allow_main_dismissal": True},
             namespace="main",
             session_id="s1",
-            workspace_path=tmp_path,
+            session_root=tmp_path,
             write_marker=False,
         )
     )
@@ -137,7 +137,7 @@ async def test_request_human_confirm_emits_confirm_type(registry, captured_event
             {"action_description": "Применить патч?"},
             namespace="main",
             session_id="s1",
-            workspace_path=tmp_path,
+            session_root=tmp_path,
             write_marker=False,
         )
     )
@@ -153,7 +153,7 @@ async def test_marker_written_for_main_and_cleared(registry, captured_events, tm
     task = asyncio.create_task(
         request_human(
             "ask", {"question": "q"},
-            namespace="main", session_id="s1", workspace_path=tmp_path, write_marker=True,
+            namespace="main", session_id="s1", session_root=tmp_path, write_marker=True,
         )
     )
     await asyncio.sleep(0)
@@ -175,7 +175,7 @@ async def test_marker_not_written_for_subagent(registry, captured_events, tmp_pa
         request_human(
             "ask", {"question": "q"},
             namespace="subagent.default.abc123", session_id="s1",
-            workspace_path=tmp_path, write_marker=False,
+            session_root=tmp_path, write_marker=False,
         )
     )
     await asyncio.sleep(0)
@@ -189,7 +189,7 @@ async def test_request_human_cleans_up_on_cancel(registry, captured_events, tmp_
     task = asyncio.create_task(
         request_human(
             "ask", {"question": "q"},
-            namespace="main", session_id="s1", workspace_path=tmp_path, write_marker=True,
+            namespace="main", session_id="s1", session_root=tmp_path, write_marker=True,
         )
     )
     await asyncio.sleep(0)

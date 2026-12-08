@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:11c9b863d33b4e280cc74dbe757f076dc12659d7a79eea3ed05f33c70be1ebe7",
+  "pageVersion": "sha256:26b5c121a375d48344e997a0be43043aead5ebf41be612df2afb5142b9e7232c",
   "claims": [
     {
       "id": "claim_bbde3005d0fd40e1bfad3ba748cfe76b",
@@ -14,11 +14,11 @@
     },
     {
       "id": "claim_d30e1017e77645ecb8378e63396c62e3",
-      "statement": "ScenarioRunner copies the golden's starting workspace, builds a real session, runs one turn in act/accept_all, closes the session in finally before its event loop ends, reads tool calls and final text from messages.jsonl and writes transcript.json.",
+      "statement": "ScenarioRunner copies a fixture to either a managed workspace or an external project, optionally seeds attachments, and runs a real turn on a shared event loop. It closes the session in finally, reads saved messages and writes transcript.json with tool calls and errors.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/harness.py#L45-L133",
-          "version": "repo-lines-v1:sha256:19f4ffb05ae3fbb03e25163308f3c8a6995323a032890e531772d36ac977293d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZmJhZTBiOTFkNDRmYzBkNDlmNWRlNjkxZGE2ZmM0MzFmMjYwMTM0YmY3MzFlMGUyMWY3NjQ4MDk0MzM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMjIwZGI0YzM2ZTVhZDMyNjQ0OGIwYTY0ZTlkMWNhY2UwN2I1YmUwNmE4YjE5YjFlMWNhZDg1ODFjNTI5NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmM2VlMmRmNGI1ZjMxODM5ODVkMTljMWYyODM1M2JkOWQ1MzY1ZjdkOGE3ZjczMDhiN2VkNTg1ZTE3MzVjY2IifQ"
+          "resource": "repo://tests/evals/harness.py#L60-L138",
+          "version": "repo-lines-v1:sha256:5e5672b1b4a60fd69e356f2168f8a6cc9d34d590b60e3793331563813ace0356:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhOWQyNDI5NGFhZWY4ZTg4MzgyZDlhNTc5YWM2N2Y1ZmFlNjY3N2FhYjQyNDI0MTM2ZDBjMTM4M2U3MzExNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NzBhYTRkMjk3NDNmY2FiYWI3NmJkY2NkMmNiMjg4NzFmYTlkZjhhNDc4NDM2ZTgyOTFjNGJlNzc5NTVhNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2YWYxOGQyMzRjYzc3ZDdiZTkwODBhNzBkMTZkYTRlYjNiMDIzMDUwZWNiMDEzNjUyMjY2NWVmMTAyMjAyODgifQ"
         }
       ]
     },
@@ -27,22 +27,22 @@
       "statement": "Tool trajectory requires all expected tools in order (threshold 1.0), argument correctness and GEval correctness use the judge with threshold 0.7, and WorkspaceStateMetric compares files with normalized line endings while ignoring hidden service folders.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/metrics.py#L110-L178",
-          "version": "repo-lines-v1:sha256:fd5fa31b2bb7a28e7405c1489f32bb86f7dc1f76ecbd172067d7951086883974:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYTQ0OTgwNjU5NWY2ZDYxZjlkNzljOTE0MWVlYzAyY2RjNDUyZGI0YmNhZmY5YjYyMTJkYzkxYjBiNGYwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5ZDZkNDg2ZTczODljYjA3NjgzMDEwY2VkZDU1ZTI1OWQ2MTBmNDg1MzJhMDVmNjQ1MmQ3ZWZkZTM0YWY0MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tests/evals/metrics.py#L109-L176",
+          "version": "repo-lines-v1:sha256:b3e0782e620f94f35e7d08093c68ff7219fdfcf842d8af6fbdb97c5df28897b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYTQ0OTgwNjU5NWY2ZDYxZjlkNzljOTE0MWVlYzAyY2RjNDUyZGI0YmNhZmY5YjYyMTJkYzkxYjBiNGYwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5ZDZkNDg2ZTczODljYjA3NjgzMDEwY2VkZDU1ZTI1OWQ2MTBmNDg1MzJhMDVmNjQ1MmQ3ZWZkZTM0YWY0MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_f2e0a84105c54cfb8c361200867fc8dc",
-      "statement": "The judge model comes from EVAL_JUDGE_MODEL with no default, read from .env in the current directory; judge() raises if it is unset.",
+      "statement": "Set `EVAL_JUDGE_MODEL` in the process environment or `~/.luna/.env` to an OpenRouter model different from the agent. An empty model raises a configuration error.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/metrics.py#L24-L32",
-          "version": "repo-lines-v1:sha256:e0bd6fd4dbe00c766dc21f74095cb1dcde874c762545baa544a64f3528ee5bcc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThkMDQwNGY1ZWNhMGFhMWUwYWUzMzEyNGQzMTRjNTk5YTEyY2Q0ODg3OWM4ZTZlNTFjZGNkMmY3ZTIwODczOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkNGZkOGIzZDA2YzY0Yjc3NjhlMjViYzY4YjUwMzM3YTdkOWIxYWE4ZTA4NGI2NzlkZTZkNjRkNmJmZjI1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZlOTFiYzM3ZmZkZjU4MjUxOGIxNzI2YzgxNDc5OWQ3YjU3MDAxZjY0ZGZlZTYzZGQwYjNiM2ExMDQzYmMyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjJkMGZmOGRjMzZiZTcxN2MyNDIxMmI3ZjExZDU4ZDIyYmNjZTBmNTQ3MmNlYTIyNzBlYmFkM2RkOTM3ZTkyZSJ9"
+          "resource": "repo://tests/evals/metrics.py#L23-L32",
+          "version": "repo-lines-v1:sha256:48e48ff9757e1b52ce88716e28a0b362ead46e3c22284922483808187971ddf6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDA0MDRmNWVjYTBhYTFlMGFlMzMxMjRkMzE0YzU5OWExMmNkNDg4NzljOGU2ZTUxY2RjZDJmN2UyMDg3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMGYwNDA2NTA3YWE2MGIwZjk1NTZhNjU1YmRiOGRjYTQ2OGYyYjlhOTY2YzZlMGQ4OGIzYmE0NjFkNzBiYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyODJkNjNhZWRlNjYxYWE5MTExMDljNmI3MzU1ZTE4MGQwYTU4NmE1ZGE3Mzg0YzRlYTQzMTE1ZTMzOWYzN2IifQ"
         },
         {
           "resource": "repo://tests/evals/metrics.py#L98-L107",
-          "version": "repo-lines-v1:sha256:7e79eaa150228832031d638bbf763d9c4925dbf41f1734a621d7d14d279de030:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZWRmYTI3ZTAxNGE2M2UwNTk2ODFhOWY0MWJjMTg1MTBhMTIzZGM0MWE1ZTQ4YWQwZTJlNmQxN2FiYjNlYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNDc0MTU1NDk3Y2IxY2E4NDM1ZTViOGYzYjVlYjM0MWYyZWNiZWVmZTdhYWFjNzYzMWE5OGU1ZGMxMjcyZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZmU2MmNhOGVlOTAwMjBlNzc2MDM4MjhhOWFmMGI5NGEzZjk2YjY4MGQwOWU2NzBkYTEwNzlhMDQyMWQzZjMifQ"
+          "version": "repo-lines-v1:sha256:97dc1d7b52c2ca01e1bef527f6d96e746ef3675c845941bf65897f98d2d8da93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5N2I3MGRkOGY0ODQ1ZGVkZmVmNGUzOTc4MWQxMmI4Nzk1Y2M2MmI3MjM1NTBhOGQyZTJhZjAyZmNhMDM4YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhODU0Mjk4YmZkMWVhOWFiZmE5MTEzYmY3ZjEzZjUxMjI4MWU5NzNhNWU1MTQ1NDg2ZjVhMTA3YzlhOWJhMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNWZiZmEwZWQ5N2JiYTE2MTAzOTljOWRjZTM5YWEzZWFhOTcwZWNiNTRjYTEzOWZlZjJiMGNlYzRjNTgyZjgifQ"
         }
       ]
     },
@@ -51,7 +51,7 @@
       "statement": "OpenRouterJudge requests OpenRouter usage cost on each call, raises when the response lacks a billed cost, and refuses log-probability raw responses.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/metrics.py#L35-L96",
+          "resource": "repo://tests/evals/metrics.py#L34-L95",
           "version": "repo-lines-v1:sha256:c9752e90acdd1affdc500c67dc7deac5c21fe55d0d7630747e553a8ba4b0162a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZWExZWJkNGJlMmRmMDNiYWU0NDc5NjFmNTg3YzFiY2NjNTRlOGY3ZWZiMTRlYzgzYmRjMzFiM2I0NjU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxODMwMTFiNzVkZDNlNjcwMGU5NzdmM2M4OGE5OWIyNTM2OGM3NzlmMzcwMzQ2MjEyNjNjMjM5MTRjYmQ3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MzQ4MjE3OGQzMTA3N2MxOGI5MDc1MTFjMDVkMTExMzljNjViYzIzMDRkNTVmZTdiNmMxNjAwMjc2Y2ViYWMifQ"
         }
       ]
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "resource": "repo://tests/evals/truncation/.dataset.json#L1-L30",
-          "version": "repo-lines-v1:sha256:ccd4fb27c42ed1edd3a958928080246605f096a01892b7d9a0ff781fdcab9838:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZDJiMTkzNDkzMTY5MTY2OWNjMzVhODc2MTk1MTgwMTUzMzYyMTNkZGEwYTYwZmUxYjA5ZjliOGUzZTk5M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:99a16fcbbaeae8c7d6a500ecda2a3ccbe924a3d630a98779939f10221792a169:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZDJiMTkzNDkzMTY5MTY2OWNjMzVhODc2MTk1MTgwMTUzMzYyMTNkZGEwYTYwZmUxYjA5ZjliOGUzZTk5M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -95,14 +95,24 @@
       "statement": "An offline integration test proves a subagent's background server survives delegation and can be inspected and stopped by main through their shared ShellManager.",
       "evidence": [
         {
-          "resource": "repo://tests/agent/test_shell_integration.py#L21-L83",
-          "version": "repo-lines-v1:sha256:0274dc3901da86b98b11f1f0ca187664d71834a60b31342660cc646ba4e237e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZmIwZjFmOGVhYzg3MzAxNjZhYTVkYTdhYzc1MGE3Mzg2NGNiZGMyNmVmOTVmMzgyNzRmMjc0ZWNiMDMwNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwY2IwMGJjNTFhNTUyNTBkZDFjYjhkMTdlY2UxYzBiYTNkMjk1NmMxMjZjMTc1ZmZmNTE2ZGE2NGM0ZTRlNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNWUzZjQxMWU4YTVlOWVlMjNjZDdkYzRiYzM5ZjMxZjUzMWI0MWNkOTVhMjIyYmZmYTM4MjRkZmIwZDhhZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tests/agent/test_shell_integration.py#L21-L85",
+          "version": "repo-lines-v1:sha256:a4b3815bb76b083466363a31f42d884098653f0e665b173caff7a3ea90a2129a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZmIwZjFmOGVhYzg3MzAxNjZhYTVkYTdhYzc1MGE3Mzg2NGNiZGMyNmVmOTVmMzgyNzRmMjc0ZWNiMDMwNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwY2IwMGJjNTFhNTUyNTBkZDFjYjhkMTdlY2UxYzBiYTNkMjk1NmMxMjZjMTc1ZmZmNTE2ZGE2NGM0ZTRlNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNWUzZjQxMWU4YTVlOWVlMjNjZDdkYzRiYzM5ZjMxZjUzMWI0MWNkOTVhMjIyYmZmYTM4MjRkZmIwZDhhZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_953294660f6445708f591276afb01b0f",
+      "statement": "The project-session scenario gives an attachment and project file the same name, checks the edited output and original attachment separately, and includes an intentionally wrong report that the judge must reject.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/project_sessions/test_project_sessions.py",
+          "version": "repo-file-v1:sha256:54f481569ac834de89195359d8efd20334fb2906fe4f3fabc7adeac695b63525"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:38:09.193Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

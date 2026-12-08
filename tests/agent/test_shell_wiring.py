@@ -70,6 +70,7 @@ async def test_runtime_passes_shared_manager_and_current_decision_mode(
         tool_pool=[],
         namespace="main",
         workspace_path=tmp_path,
+        session_root=tmp_path,
         agent_scope="main",
         shell_manager=manager,
     )
@@ -106,6 +107,7 @@ async def test_subagent_factory_reuses_injected_manager(
             subagent_type="worker",
             uid="abc123",
             workspace_path=tmp_path / "workspace",
+            session_root=tmp_path / "workspace",
             zone=tmp_path / "session" / "subagents" / "abc123",
             shell_manager=manager,
         )

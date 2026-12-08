@@ -4,7 +4,7 @@
 Принцип П1: маршрут к субагенту возникает как tool call MainAgent, без супервайзора/графа-
 оркестратора. Субагент — та же `BaseAgent` с холодной конфигурацией (П2), запускается как
 `asyncio`-задача внутри процесса MainAgent (не отдельный ОС-процесс). Обработчик тула:
-создаёт зону субагента, снимает чекпоинт ПЕРЕД работой, запускает субагента, мультиплексирует
+создаёт зону субагента, запускает субагента, мультиплексирует
 его события в стрим MainAgent через `get_stream_writer()` и собирает контракт
 `{summary, artifacts}` (subagent-output-contract: чистый advisor, никаких машинных патчей).
 
@@ -23,7 +23,8 @@ from langchain_core.tools import ToolException
 from langgraph.config import get_stream_writer
 from langgraph.runtime import get_runtime
 
-from core.agent.checkpoint import CheckpointManager
+from core.agent.tools.fs_paths import session_directory
+
 from core.agent.tools import agent_tool
 from core.agent.tools._subagents import get_subagent_factory
 
@@ -59,39 +60,15 @@ def _emit(writer: Callable[[dict], Any] | None, payload: dict) -> None:
         _logger.debug("subagent event emit skipped", exc_info=True)
 
 
-def _snapshot_before(ctx: Any, label: str) -> None:
-    """Снимок workspace ПЕРЕД делегацией (best-effort, как checkpoint._try_snapshot).
-
-    НЕ `@with_checkpoint` (тот «после успеха»): делегации нужен снимок «до», чтобы `/undo`
-    откатывал к состоянию ПЕРЕД работой субагента. Зона субагента в снимок не входит (она
-    вне workspace). `checkpoints_root=None` → пропуск; сбой снимка → warning, не валит ход.
-    """
-    checkpoints_root = getattr(ctx, "checkpoints_root", None)
-    if checkpoints_root is None:
-        _logger.debug("checkpoint skipped: checkpoints_root не сконфигурирован")
-        return
-    try:
-        CheckpointManager(
-            workspace_path=ctx.workspace_path,
-            checkpoints_root=checkpoints_root,
-        ).snapshot(label)
-    except Exception:  # noqa: BLE001 — снимок safety-net, не маскируем делегацию его сбоем
-        _logger.warning("checkpoint before delegation failed: label=%r", label, exc_info=True)
-
-
 def _list_artifacts(zone: Path, session_root: Path) -> list[str]:
-    """Листинг файлов зоны субагента `artifacts/**` — ground truth контракта, НЕ self-report.
-
-    Пути относительны от корня СВОЕЙ сессии (напр. `subagents/<uid>/artifacts/count.md`),
-    чтобы MainAgent адресовал их своими тулами для промоута. Устраняет галлюцинированные пути.
-    """
-    artifacts_dir = zone / _ARTIFACTS_DIR
+    """Publish readable artifact addresses from this delegation. """
+    artifacts_dir = session_directory(session_root, f"subagents/{zone.name}/{_ARTIFACTS_DIR}")
     if not artifacts_dir.is_dir():
         return []
     return sorted(
-        str(p.relative_to(session_root).as_posix())
+        "luna://" + p.relative_to(session_root).as_posix()
         for p in artifacts_dir.rglob("*")
-        if p.is_file()
+        if p.is_file() and p.resolve().is_relative_to(artifacts_dir)
     )
 
 
@@ -116,12 +93,10 @@ async def delegate_to_subagent(
     factory = get_subagent_factory()
     ctx = get_runtime().context
 
-    # Корень СВОЕЙ сессии — из контекста хода, не из фабрики (15.2): родитель workspace =
-    # корень сессии — инвариант раскладки /session/<id>/{workspace,subagents,checkpoints}.
-    session_root = ctx.workspace_path.parent
-    subagents_root = session_root / "subagents"
+    session_root = ctx.session_root
+    subagents_root = session_directory(session_root, "subagents")
 
-    # 1. Неизвестный тип (нет agent.md) → self-correctable DelegationError (до зоны/чекпоинта).
+    # Validate the type before creating its working directory.
     if not factory.resolve_agent_md(subagent_type).is_file():
         raise DelegationError(
             f"неизвестный тип субагента: {subagent_type!r}. "
@@ -138,9 +113,6 @@ async def delegate_to_subagent(
     for subdir in _ZONE_SUBDIRS:
         (zone / subdir).mkdir(parents=True, exist_ok=True)
 
-    # 4. Чекпоинт ПЕРЕД работой субагента.
-    _snapshot_before(ctx, f"before_{subagent_type}_{uid6}")
-
     writer = _writer()
     _emit(writer, {
         "type": "namespace_open",
@@ -155,6 +127,7 @@ async def delegate_to_subagent(
             subagent_type=subagent_type,
             uid=uid,
             workspace_path=ctx.workspace_path,
+            session_root=session_root,
             zone=zone,
             shell_manager=ctx.shell_manager,
         )

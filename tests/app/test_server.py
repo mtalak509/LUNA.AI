@@ -18,22 +18,14 @@ from httpx import ASGITransport, AsyncClient
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
 
 from core.agent.base import StreamEvent
+from core.agent.ownership import SessionBusy
 from core.agent.session import SessionManager
 from core.app import server, sse
 from core.app.routes import dev as dev_routes
 from core.app.server import create_app
+from tests.app.session_fakes import CatalogView
 from core.app.sse import _sse_frame, _sse_stream
 from core.agent.tools._hitl import HitlError
-
-
-class FakeReloadAgent:
-    """Stand-in for BaseAgent: counts reload_history calls (re-hydration after restore)."""
-
-    def __init__(self) -> None:
-        self.reload_calls = 0
-
-    def reload_history(self) -> None:
-        self.reload_calls += 1
 
 
 class FakeSession:
@@ -50,7 +42,13 @@ class FakeSession:
         self.profile = profile
         self.permission_mode = "act"
         self.decision_mode = "confirm"
-        self._agent = FakeReloadAgent()
+
+    def refresh_modes(self):
+        pass
+
+    def set_modes(self, *, permission_mode=None, decision_mode=None):
+        self.permission_mode = permission_mode or self.permission_mode
+        self.decision_mode = decision_mode or self.decision_mode
 
     def run_turn(self, text: str) -> str:
         if self.raise_on_run:
@@ -71,7 +69,7 @@ class FakeSession:
             yield await self._events.get()
 
 
-class FakeSessionManager:
+class FakeSessionManager(CatalogView):
     """Stand-in for SessionManager: a dict registry, does not touch disk (except a stub listing)."""
 
     def __init__(self) -> None:
@@ -79,7 +77,7 @@ class FakeSessionManager:
         self.deleted: list[str] = []
         self._counter = 0
 
-    def create_session(self, profile: str):
+    def create_session(self, profile: str, *, project=None):
         self._counter += 1
         session_id = f"fake-{self._counter}"
         session = FakeSession(profile=profile)
@@ -110,6 +108,7 @@ def client_and_session(tmp_path):
     session = FakeSession()
     manager.sessions["s1"] = session
     # Подменяем всё, что в проде поставил бы lifespan (ASGITransport lifespan не гоняет).
+    manager.root = tmp_path
     app.state.sessions = manager
     app.state.session_root = tmp_path
     (tmp_path / "s1" / "workspace").mkdir(parents=True)
@@ -223,7 +222,7 @@ async def test_turn_accepts_and_starts(client_and_session):
 
 async def test_turn_conflict_when_busy(client_and_session):
     client, session = client_and_session
-    session.raise_on_run = RuntimeError("Another turn is already running")
+    session.raise_on_run = SessionBusy("Another turn is already running")
     async with client:
         r = await client.post("/sessions/s1/turn", json={"text": "x"})
     assert r.status_code == 409
@@ -296,7 +295,9 @@ async def test_history_empty_session(client_and_session):
     async with client:
         r = await client.get("/sessions/s1/history")
     assert r.status_code == 200
-    assert r.json() == {"summary": None, "messages": []}
+    body = r.json()
+    assert body["summary"] is None and body["messages"] == []
+    assert body["turn_status"] == "idle" and body["available"]
 
 
 async def test_history_returns_canonical_shape(client_and_session, tmp_path):
@@ -305,7 +306,7 @@ async def test_history_returns_canonical_shape(client_and_session, tmp_path):
     from core.agent.messages import MessageStore
 
     client, _ = client_and_session
-    store = MessageStore(tmp_path / "s1" / "workspace")
+    store = MessageStore(tmp_path / "s1")
     store.append([
         HumanMessage("сделай патч"),
         AIMessage(
@@ -334,7 +335,7 @@ async def test_history_with_compaction_summary(client_and_session, tmp_path):
     from core.agent.messages import MessageStore
 
     client, _ = client_and_session
-    store = MessageStore(tmp_path / "s1" / "workspace")
+    store = MessageStore(tmp_path / "s1")
     store.append([HumanMessage(f"m{i}") for i in range(3)])
     store.append_summary(HumanMessage("[Сводка предыдущего диалога]\n..."), head=2)
 
@@ -350,7 +351,7 @@ async def test_history_readable_while_busy(client_and_session, tmp_path):
     from core.agent.messages import MessageStore
 
     client, session = client_and_session
-    MessageStore(tmp_path / "s1" / "workspace").append([HumanMessage("в полёте")])
+    MessageStore(tmp_path / "s1").append([HumanMessage("в полёте")])
     session.is_busy = True
 
     async with client:
@@ -405,7 +406,7 @@ async def test_root_path_from_config(monkeypatch):
     from types import SimpleNamespace
 
     monkeypatch.setattr(
-        server, "get_config",
+        server, "ProcessSettings",
         lambda: SimpleNamespace(
             server=SimpleNamespace(root_path="/agent", allowed_origins=["*"])
         ),
@@ -416,25 +417,7 @@ async def test_root_path_from_config(monkeypatch):
 
 # --- зачистка stale-сессий на старте -----------------------------------------------------
 
-def test_wipe_stale_sessions_removes_dirs_keeps_files(tmp_path):
-    """Directories of a previous process (sessions, procedures) are removed; root files stay."""
-    (tmp_path / "deadbeef01" / "workspace").mkdir(parents=True)
-    (tmp_path / "procedures").mkdir()
-    stray = tmp_path / "stray.log"
-    stray.write_text("x", encoding="utf-8")
-
-    server._wipe_stale_sessions(tmp_path)
-
-    assert not (tmp_path / "deadbeef01").exists()
-    assert not (tmp_path / "procedures").exists()
-    assert stray.exists()
-
-
-def test_wipe_stale_sessions_missing_root_is_noop(tmp_path):
-    server._wipe_stale_sessions(tmp_path / "nope")  # не существует → тихий no-op
-
-
-async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
+async def test_lifespan_preserves_unknown_directories(tmp_path, monkeypatch):
     """Regression (devfront): after a restart, orphan sessions stayed on disk,
     invisible to GET /sessions. The lifespan must clean the disk BEFORE init_process
     (which puts procedures/ into the same root)."""
@@ -444,7 +427,7 @@ async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
     (stale / "workspace").mkdir(parents=True)
 
     monkeypatch.setattr(
-        server, "get_config",
+        server, "ProcessSettings",
         lambda: SimpleNamespace(
             server=SimpleNamespace(
                 session_root=str(tmp_path), root_path="", allowed_origins=["*"]
@@ -454,7 +437,7 @@ async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
 
     def fake_init_process(root):
         # На момент init_process мусор уже зачищен — порядок вызовов верный.
-        assert not stale.exists()
+        assert stale.exists()
         procedures_root = root / "procedures"
         procedures_root.mkdir()
         return procedures_root
@@ -463,7 +446,7 @@ async def test_lifespan_wipes_stale_sessions_before_init(tmp_path, monkeypatch):
 
     app = create_app()
     async with server.lifespan(app):
-        assert not stale.exists()
+        assert stale.exists()
         assert isinstance(app.state.sessions, SessionManager)
 
 
@@ -492,7 +475,7 @@ def client_real_manager(tmp_path):
 
     def factory(session_root):
         # как build_session_agent: workspace обязан существовать до первого хода
-        (session_root / "workspace").mkdir(parents=True)
+        (session_root / "workspace").mkdir(parents=True, exist_ok=True)
         return FakeAgent(_hang_forever_gen)
 
     app.state.sessions = SessionManager(
@@ -531,6 +514,9 @@ async def test_two_sessions_lifecycle(client_real_manager, tmp_path):
         assert (await client.post(f"/sessions/{s2}/turn", json={"text": "y"})).status_code == 202
 
         # delete busy-сессии: ход гасится, диск чистится, вторая живёт
+        assert (await client.delete(f"/sessions/{s1}")).status_code == 409
+        await client.post(f"/sessions/{s1}/stop")
+        await app_wait_idle(client, s1)
         assert (await client.delete(f"/sessions/{s1}")).status_code == 204
         assert not (tmp_path / s1).exists()
         health = (await client.get("/health")).json()
@@ -699,15 +685,16 @@ def test_sse_frame_malformed_messages_does_not_raise():
     _frame_data(frame)  # кадр всё равно валидный JSON (default=str)
 
 
-# --- fs / checkpoints -------
+# --- session files -------
 
 @pytest.fixture
 def client_dev_endpoints(tmp_path):
-    """Client for the file-viewer/checkpoint routes (always registered)."""
+    """Client for the file browsing routes (always registered)."""
     app = create_app()
     manager = FakeSessionManager()
     session = FakeSession()
     manager.sessions["s1"] = session
+    manager.root = tmp_path
     app.state.sessions = manager
     app.state.session_root = tmp_path
     (tmp_path / "s1" / "workspace").mkdir(parents=True)
@@ -725,8 +712,7 @@ async def test_fs_tree_lists_workspace_files(client_dev_endpoints, tmp_path):
         r = await client.get("/sessions/s1/fs/tree")
     assert r.status_code == 200
     tree = r.json()
-    ws = next(n for n in tree if n["name"] == "workspace")
-    names = [c["name"] for c in ws["children"]]
+    names = [c["name"] for c in tree]
     assert "notes.txt" in names
     assert all(n["name"] != "checkpoints" for n in tree)
 
@@ -739,8 +725,7 @@ async def test_fs_tree_after_write(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get("/sessions/s1/fs/tree")
     assert r.status_code == 200
-    ws = next(n for n in r.json() if n["name"] == "workspace")
-    assert any(c["name"] == "doc.json" for c in ws["children"])
+    assert any(c["name"] == "doc.json" for c in r.json())
 
 
 async def test_fs_file_reads_text(client_dev_endpoints, tmp_path):
@@ -752,7 +737,7 @@ async def test_fs_file_reads_text(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/readme.md"},
+            params={"path": "readme.md"},
         )
     assert r.status_code == 200
     body = r.json()
@@ -760,7 +745,7 @@ async def test_fs_file_reads_text(client_dev_endpoints, tmp_path):
     assert body["size"] == 4
 
 
-async def test_fs_file_allows_runtime(client_dev_endpoints, tmp_path):
+async def test_fs_file_protects_runtime(client_dev_endpoints, tmp_path):
     client, _ = client_dev_endpoints
     runtime = tmp_path / "s1" / "workspace" / ".runtime" / "messages.jsonl"
     runtime.parent.mkdir(parents=True, exist_ok=True)
@@ -769,10 +754,9 @@ async def test_fs_file_allows_runtime(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/.runtime/messages.jsonl"},
+            params={"path": ".runtime/messages.jsonl"},
         )
-    assert r.status_code == 200
-    assert "x" in r.json()["content"]
+    assert r.status_code == 403
 
 
 async def test_fs_file_path_traversal_blocked(client_dev_endpoints, tmp_path):
@@ -798,7 +782,7 @@ async def test_fs_file_binary_415(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/blob.bin"},
+            params={"path": "blob.bin"},
         )
     assert r.status_code == 415
 
@@ -814,7 +798,7 @@ async def test_fs_file_oversize_413(client_dev_endpoints, tmp_path, monkeypatch)
     async with client:
         r = await client.get(
             "/sessions/s1/fs/file",
-            params={"path": "workspace/big.txt"},
+            params={"path": "big.txt"},
         )
     assert r.status_code == 413
 
@@ -828,7 +812,7 @@ async def test_fs_download_returns_bytes(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/notes.txt"},
+            params={"path": "notes.txt"},
         )
     assert r.status_code == 200
     assert r.content == b"hello"
@@ -844,7 +828,7 @@ async def test_fs_download_binary_ok(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/blob.bin"},
+            params={"path": "blob.bin"},
         )
     assert r.status_code == 200
     assert r.content == b"\xff\xfe"
@@ -857,7 +841,7 @@ async def test_fs_download_missing_404(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/nope.txt"},
+            params={"path": "nope.txt"},
         )
     assert r.status_code == 404
 
@@ -869,7 +853,7 @@ async def test_fs_download_directory_404(client_dev_endpoints, tmp_path):
     async with client:
         r = await client.get(
             "/sessions/s1/fs/download",
-            params={"path": "workspace/subdir"},
+            params={"path": "subdir"},
         )
     assert r.status_code == 404
 
@@ -888,95 +872,33 @@ async def test_fs_download_path_traversal_blocked(client_dev_endpoints, tmp_path
     assert r.status_code != 200
 
 
-async def test_checkpoints_list(client_dev_endpoints, tmp_path):
+async def test_rollback_routes_are_retired(client_dev_endpoints):
     client, _ = client_dev_endpoints
-    cp_dir = tmp_path / "s1" / "checkpoints" / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text("{}", encoding="utf-8")
     async with client:
-        r = await client.get("/sessions/s1/checkpoints")
-    assert r.status_code == 200
-    cps = r.json()
-    assert len(cps) >= 1
-    assert cps[0]["id"].startswith("c000")
-    assert "mtime" in cps[0]
-    assert "label" in cps[0]
-
-
-async def test_checkpoint_restore_busy_409(client_dev_endpoints, tmp_path):
-    client, session = client_dev_endpoints
-    workspace = tmp_path / "s1" / "workspace"
-    checkpoints = tmp_path / "s1" / "checkpoints"
-    workspace.mkdir(parents=True, exist_ok=True)
-    (workspace / "doc.json").write_text("{}", encoding="utf-8")
-    cp_dir = checkpoints / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text('{"restored":true}', encoding="utf-8")
-
-    session.is_busy = True
-    async with client:
-        r = await client.post("/sessions/s1/checkpoints/c000_init/restore")
-    assert r.status_code == 409
-
-
-async def test_checkpoint_restore_ok(client_dev_endpoints, tmp_path):
-    client, session = client_dev_endpoints
-    workspace = tmp_path / "s1" / "workspace"
-    checkpoints = tmp_path / "s1" / "checkpoints"
-    workspace.mkdir(parents=True, exist_ok=True)
-    (workspace / "doc.json").write_text('{"v":"live"}', encoding="utf-8")
-    cp_dir = checkpoints / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text('{"v":"snap"}', encoding="utf-8")
-
-    session.is_busy = False
-    async with client:
-        r = await client.post("/sessions/s1/checkpoints/c000_init/restore")
-    assert r.status_code == 200
-    assert r.json() == {"restored": "c000_init"}
-    assert json.loads((workspace / "doc.json").read_text(encoding="utf-8")) == {"v": "snap"}
-
-
-async def test_checkpoint_restore_reloads_agent_history(client_dev_endpoints, tmp_path):
-    """After a successful restore the live agent history is re-hydrated."""
-    client, session = client_dev_endpoints
-    workspace = tmp_path / "s1" / "workspace"
-    checkpoints = tmp_path / "s1" / "checkpoints"
-    workspace.mkdir(parents=True, exist_ok=True)
-    (workspace / "doc.json").write_text('{"v":"live"}', encoding="utf-8")
-    cp_dir = checkpoints / "c000_init"
-    cp_dir.mkdir(parents=True)
-    (cp_dir / "doc.json").write_text('{"v":"snap"}', encoding="utf-8")
-
-    session.is_busy = False
-    async with client:
-        r = await client.post("/sessions/s1/checkpoints/c000_init/restore")
-    assert r.status_code == 200
-    assert session._agent.reload_calls == 1
-
-
-async def test_checkpoint_restore_invalid_id(client_dev_endpoints):
-    """An invalid cp_id (malformed / '..') → 400, before any filesystem operation."""
-    client, session = client_dev_endpoints
-    session.is_busy = False
-    async with client:
-        r_malformed = await client.post("/sessions/s1/checkpoints/notacheckpoint/restore")
-        # `..` в имени (одиночный сегмент, не '/../' — клиент не нормализует его в путь) →
-        # ветка запрета traversal в _validate_checkpoint_id.
-        r_dotdot = await client.post("/sessions/s1/checkpoints/c001_../restore")
-    assert r_malformed.status_code == 400
-    assert r_dotdot.status_code == 400
-    assert session._agent.reload_calls == 0
+        routes = (await client.get("/openapi.json")).json()["paths"]
+    assert not any("checkpoints" in path for path in routes)
 
 
 # --- статика дев-фронта ------------------------------------------------------------------
 
-async def test_static_index_served_at_root(client_and_session):
-    client, _ = client_and_session
-    async with client:
-        r = await client.get("/")
-    assert r.status_code == 200
-    assert r.headers["content-type"].startswith("text/html")
+@pytest.mark.parametrize("present", [True, False])
+async def test_api_with_optional_browser_assets(tmp_path, monkeypatch, present):
+    from core.app import server
+
+    root = tmp_path / "install"
+    monkeypatch.setattr(server, "__file__", str(root / "core/app/server.py"))
+    if present:
+        static = root / "devfront/static"
+        static.mkdir(parents=True)
+        (static / "index.html").write_text("<html>fixture</html>", encoding="utf-8")
+    app = create_app()
+    app.state.sessions = FakeSessionManager()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        assert (await client.get("/health")).status_code == 200
+        index = await client.get("/")
+    assert index.status_code == (200 if present else 404)
+    if present:
+        assert index.text == "<html>fixture</html>"
 
 
 async def test_static_mount_does_not_shadow_api(client_and_session):

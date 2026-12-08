@@ -1,116 +1,112 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a06978cd29befdd502914f0a7be2b096a560a1a059af38f6a92c6b5f910d4863",
+  "pageVersion": "sha256:af566e6b121d70a556a6d60c53675a60de7236fcbef8c437c14532fce0d53bc8",
   "claims": [
     {
       "id": "claim_a8f095be6f7246a4bfcd7c11ae948446",
-      "statement": "PathScope resolves reads and writes into the agent's own read-write root (workspace for main, its zone for a subagent), gives a subagent a read-only view of workspace through the workspace/ prefix, and gives the main agent read-write access to subagent zones through the subagents/ prefix.",
+      "statement": "Main-agent relative paths use the project or managed workspace. Subagents use their own writable zone and read shared project content through `luna://workspace/path`. Main agents may read delegated `luna://subagents/<id>/artifacts/<name>` results.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L94-L169",
-          "version": "repo-lines-v1:sha256:2fbb004311fb18b5502a614e4397ab7530636913bc13dfae91eb0273d8141bff:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZDNlODZkOWZiMTRhMThmOWE1OTBkZjU0ZjFkYjQ4OGQ2OGNlYmZiZWRhM2ZjMDUxOGVmMmVjZTJmOTljZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhODEyZWNjYmEyN2Q0MGEzYmE2MGEzYTAxMGUwMTA2MzlhOTQ5NTgzYmQ3NTAzMTJjNTMxZWM3NGJkZTA4NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNmM2YjYwN2RjMmI4ZjQxOWY2NTcyODRhYjcxNzIzMjFkYTQ1OWI1NjkzODNmZTkyYmNhYzg3MTQ3OTk5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MTE4MjkwYmNmNTExMGMxNGIwNzRjYTdhYzgyZDA2YmE4Mjk2YTUwNTNjZWNlMjVmY2Q4ZGZmMzA1ZTA0OWIifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L61-L143",
+          "version": "repo-lines-v1:sha256:0fea2fa06a68906e566bbd62f32272fbf52e7e389f96a04c1206a4434f85504c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGJiM2YyYjUzM2Q4OGM0MWI4ZTkzMzJiYmIxOTMwYWU0YjQzNzE5M2M3YzljM2E2ODc0YmI0MDk1ZTM4YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNmE1NGJlNTk5MmFjMWVjOGI2YmFhY2I4MTgyZTBmZDkyYTQzODBjNDk1YTM0Y2FmZDhjNjQ1MTdkNWJhMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MTFlOGE4ZGIwZTNkNzE0MzM2ODU3MzBmOWYxNTgxNDRmZTU1N2YzMzc4MjIyY2RlZWI0NTY4NWQ3ZjA4MDkifQ"
         }
       ]
     },
     {
       "id": "claim_18bdf8ab351048ff9ba34a4b783f3528",
-      "statement": "_safe_join rejects empty and absolute paths, paths that leave the root after resolve() normalization, and paths whose first segment inside the root is .runtime.",
+      "statement": "Path resolution rejects empty names, absolute or drive-qualified paths, parent traversal, runtime files and symlink escapes. External projects cannot reside under the reserved LUNA home.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L52-L83",
-          "version": "repo-lines-v1:sha256:1f0161d32c8cfa5a198616485846bc01b41579204566957f24f07cbc6a80f639:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOTk3NGVhNzExNjI4MGI5NmE1YWUyYWYyZjdmNDQxMGVlZjFkMzBlOGNlNDMwMWEwMTE0ZDgyMWRmNTQ4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOTVjMTkyMTZlZTA0MDIzYzhjYmQwY2NjNGE2YzBhZGVjNzA1OTM1YzFlMzQ2YWM2ZjVjYWQzZGNhMjZjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYjI1NzhkODVmMDU0N2ZhOTE3ZGE3YjE4ZDIwNzg5OTE4MjlhNTM4MmM3OTEyOGJlMTZmNmYxMDg4ZjdhYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1NTNiNjkyZWM0YThhNTIzNmQ1NjBkNDBlMmQ1MjE1ODk0ZWM4MmZlYTY5ZDQ1ZDQxMWMxMmQyY2Q2MTRkYjkifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L122-L152",
+          "version": "repo-lines-v1:sha256:c0bbb057cc2fff96ba972ef030ff70e52d7f89ed33e158fa7694aacc150c280e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWY1MTRlMjBkMzgxNjFhZDA3NWRiZWY4MWY0ZGI1YmQwODBjZTk1OTA1OTEwYjJkNWQ3NTU4MjQ4NmE4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNWY1YjM5NjM5YjMxYzFmNzAyNTk1NDFkMjRkNTk0OGNiMjI4MTkxN2EwOTYxMjRjNmNiZTRmMWU5NDQwNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNGZiODcxM2IxZDI3OGEyMTFjYzcxMGMzNDI2ZTgzMGZlMjBkOTg0NWRiMzNlMmYyNjZhOTZiMmM3NTNjN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NjBlY2FhMWE2OTQ5NGIzMzFlODcwMzdkZjFkYzEzYmNhMWNjYmFjYzM0NzQ1NjRkNWQ1NDU4YjY4YzI2Y2MifQ"
         },
         {
-          "resource": "repo://tests/agent/test_fs_paths.py#L66-L83",
-          "version": "repo-lines-v1:sha256:2b9d1d63a402acb138d90fb477e97adf0ede3d8014a3b84ad3bad962fcc39b2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YzExMDkxYWE2MWI3YjhlYTkyZjFmNWFiMTMzMDJmODJkNDdjZjNmMTcxMjQ4Yjc4NWUxNGFmMmZmZDBlZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YzRiODQwOTlhZjY0NGRmMGQ3YjIzM2E2ZWIwZmVjMTFmZmYwOTFkNWY0ODNhMWJjYzQxOTRkZTc3N2YyOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNzA0ZmIyOTQ4Nzc4ZmZhMjU5OTY4NDhhM2RjODgxMmViZmJjNzFiYjJmOWI1MDFjN2RhOTQ1Yzc0MzhiODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxOWY4ZWU3NTcwMmNlNTY2YTY1NTNiMWU3MTc2NDAyOGVlZWJlNjdkYzMxMTQyNjc1N2Q5ZWM3ODA3MzI2N2QifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L23-L56",
+          "version": "repo-lines-v1:sha256:46b212ad8e0858c41f0b13f22d4190d44a19a39f26619975d1ce478695f36b0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNWU5ZmZmOTQ5OTNmMmQ3ZjRiMWRlNDA2MTdlMGEwMzFhNmEyODA4OWYzYWIzNjA5NDIzYmNjNjYxNmViNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMmIxYzA5YTU0M2Y0NjU5NjA2MGRlMThlMjYzNTRmNDVkZTE5YzVkOWJiYTNhNGExYmFhYTVjZDE5NDQ3MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MmQ3NTAyMjRjZTNmYjBmZDE4NjQ5NWUwYzVmYjc5N2UwZDNiODQ0NWM0M2YzMGE0ZjZiYzUwNzMyODVjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMWY2ZDY3M2FiZTY2MDgxM2U2N2YxOTc1ZjhiM2IxZWMwMjVhYzZhNzRhYmRjMzY3YWNlY2Y1MGU4Mjc2NzQifQ"
         }
       ]
     },
     {
       "id": "claim_6fee3fb23af64643aaea6205362e0952",
-      "statement": "Path violations raise FileAccessError, a ToolException subclass, so they reach the model as tool errors.",
+      "statement": "FileAccessError is a tool exception and a denied file operation reaches the model as an error result.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L42-L49",
-          "version": "repo-lines-v1:sha256:f2857b1bdd40accd593a30d4131cb6dd48a5a7f905eb16d7983f40dd9336c3cc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY0OTVlZTY1YjhkNjNhZTY5OGMwMjQxOWIxMzQ2MDQ3Y2IzNTA1YzQ0NGM4MzM5NDNiZDBkOTg0NjUwMWJmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI4MmMxOTRlMDc2NzQ3NDY5N2EyMjk4YjJiODY4YjcyZGU0YzlmZTYwOWRhM2NmYTRlZWM1Y2M2NzliZmI5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFmNjc1ZGU0MWY2YWI1MmY3ZDU3YWIzY2VhNGRhNmYwNmM0MTUwNDNiMGQxN2ViMGFkYTUxNTRlMGE3Y2U4OSJ9"
+          "resource": "repo://core/agent/middleware/tool_error.py",
+          "version": "repo-file-v1:sha256:30120dbde7be8ea3e6cf77e9613a014b3c459bf1e13b5efa93aae0582d5de0f0"
+        },
+        {
+          "resource": "repo://core/agent/tools/fs_paths.py#L15-L51",
+          "version": "repo-lines-v1:sha256:b7d0bc6a054b38c8ca6877408cb6a0dfce05808998443edb75245e16851ac834:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MjFjNDdmMGIzMWIyMjZhOTcxZTFlNmFhMjhmZjhkZGUwNzIyZDkwMjczYTZiMjljNWRiY2VkOTg5NzJlMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Mzg3YmE5MWQ4NmY5NzFjNzM0MzhiY2ViMWEyMjJlZmI3YzMwM2E3YjVhOGVhZTY5ZTU1MjllY2Q1MDIzMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YzNmZDJlZjk5ZjRiMjQ1MWQzZmU1ODNlYmFlMWNkM2I0NzcxMWYyYjJlOWMzNWFkNDAxODQ2ZjI2OGE3MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljMDc2NzJiNjgzOGJjMDJhMmFmOGI4ZTY0N2M0MDQ4Yjk1MGQ4MWEyNDRkMzE4YjFmOGVmNTIzZDJhNGY2YzQifQ"
         }
       ]
     },
     {
       "id": "claim_86898479ec194c01b86dc04539b1cb32",
-      "statement": ".truncated_outputs is readable but resolve_write refuses any path containing it, and both .runtime and .truncated_outputs are hidden directories skipped by listings and searches.",
+      "statement": "Service addresses grant read access. The agent writes a separate working file to produce an edited version of an attachment.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/files_tools.py#L41-L58",
-          "version": "repo-lines-v1:sha256:9a0c1ecf71b14e85af062f046d30c2a3b1eb17098db3b0b3218325a85dc29868:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZDViNTFmYThlNmZiYzFmZjE4YTEwNzNhNzE1Y2RkYWYzMzM0MTdmMzE2OTc5OWEwMWVlZmNjZDFmZGUwNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTI0ZGYxZjQyOTNhMmM4NjE0MjJjNzc3NDg3YjYxMDc3Zjk2NmM2NDY0YWUwNmFiMGQ4NzBhMWZlOTZjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YjQ3YThjNjM5YzQ1MWEyNzlmODM4OTZkZDc2YTI2Nzg3Mzk4MGFiMmY5Yjk5ZjE2MjQ5YWEzMDcyMDZiYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkMGQ0MTgxZWNhMDdjNzc0NjAzZjRlODdkMWVmYjcyODI4Njk2NDdjZjk3MjUwM2NjYjkwNmRlOTM4ZmQzNWUifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L99-L149",
+          "version": "repo-lines-v1:sha256:00162b3c0dda0db974885b34acfbf511f1c95e65e01d9de4a3a16ff3b87a283d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZjg1YmUwODc4NTdlNmZjZDBiOWVhNDczYzdhMjFjMDE2NjFkNDhlNGZkOGE5Y2FhNjhlZmZmYjdmN2EzMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MmFhNjhlMzlmNmVmNThjYzM1MjQ5YWEwNGI0ZmYwYTg0ZGU3NDM5Y2E3YjUzNDI3YzYwM2EwMDU0NDY3MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYzk2NTFiN2EyNWNmODk4NDJiOTNkZDIyNDM1NWU0ZDc2NmUxNjY1NGVjNzFkNmVkZDE1Mzk5OGQ2ODI5NGUifQ"
         },
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L146-L160",
-          "version": "repo-lines-v1:sha256:83b00625df88061613949fa00d5639643576af4bfe239eb46cefa6279a8071bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YTlkZjFkMzc4ZGUxYTk3ZjQwYmY0OTIwOGM0NGFmN2NiNjY2ZmI3Y2I3MTY4ZWE3YWE1MWI0NjYzYjExZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTEyYmVhODgwZmJhMTQzZTZjZWUwYTU2NmI5MjBiY2IwYzdlZTBmMWEyNDY2NWZjNDEwMzgwZmVkYmRmNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMTUwMDJiZmMxZDU4MTNhYjcwM2MzNjBkZGZkYzFiYzQ2N2U4ZmI0OTE0N2YwZDQyNjY5ZWQ3M2FjNGJmM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YmQyOTkxMzM2ZjVkZGQ1ZWZmYjM5NjYyOTMxYTFjZjMwZGZlMjhkNDM0YmU2ZjUxMmVlY2RjNTlhZWE0YWYifQ"
-        },
-        {
-          "resource": "repo://core/agent/tools/fs_paths.py#L31-L35",
-          "version": "repo-lines-v1:sha256:df3b29e09c8e3b6f1e69ee50b3d77713d3f085b415bc7320a4dae2015e2745b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAzZDczMDBjYjVkNDAwZmZmOTU5MmI2NTEzMDBhOGY0MmQ4NjhlZDE1OTVlYTI2YjFlY2Q5MmI5ZGRiZjE1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQzYzI0NDc4ODQ3ZDM3OWM0YjBhMGM3NTM1YTY4NmUyNzg4NjI5ZDFjMWZmY2JiZTRmZjg2Y2UwNWI2MTE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE4Yjk1ODQ2ZmZhYzE5NTQ5OTYwNTMyNTlhOGI5ZjhlNGVjMGIxNmVhODI3ZDNmYmNkNjhkNDNlZmZiZTIyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA1MWM5NmU3ZGNjMmY3MjEwZTdmMjViM2E4MzRhYTM4NjkyZGFiZDFjNWE3Mzg0NTQ2NDg2ZWRjYWFjOTY1YSJ9"
+          "resource": "repo://core/procedures/main_agent.en.md#L15-L37",
+          "version": "repo-lines-v1:sha256:51d5a12359ba11b9f737c0d9beb277d32a6d77a4681e0ee299f7a5ac32da3bb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YTIzNGRkZTUzMmYyNjE5MWI2M2MyZGU5ZDgxYjJjMGI5YTM5NjIwZjRjNzBkMmY5MTAxMDU1MDY1Nzg2MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ODg3ZGZhNDI5MDBiNTM5MWY2MzE2ZTBiYjQ5YWVjNjU3ZDBhMzZhOTU2Njk3YzY0ZjZiNGU0MWY3YmU2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYTk3ZTY4YTcwMmIyNTM0YTU3YTA1Yjg2ODZkNjEwNjk1ZjlmMmZkODk2OTM3M2NiYjFkNTU2NGNhY2IyMjUifQ"
         }
       ]
     },
     {
       "id": "claim_dcda339d14924883b9aab99e3cbf28b3",
-      "statement": "The spill directory for truncated output is always inside the agent's own read-write root, decided by PathScope.spill_dir.",
+      "statement": "Full outputs live in the session's outputs directory under the caller's identity. Tools return `luna://outputs/<name>` for subsequent reads.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L124-L135",
-          "version": "repo-lines-v1:sha256:4c50cbb71d0851fb5338b3aaf408ec560fa8748cdaaac746cefc551d96658250:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDAwY2YyNzA5NjRkNDRhMTNkZmFjODc1MmIwOWZjYzQzNWIwZjE5YjMxNmFiY2Y4MWE3YWE2NGJiMTIyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NmRhMzkxNWVjMzUwNDI5MmQ3NGE3ZWNlNmZjZmE5NjEwNDBkZmUzYTkxNjJjMDg2NWM3NWQyMGNjNTBiYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYzdkMDA0ZTUzZWQ4ZWNlNjRkOTZlNmYyYzg5MmEyYjU5M2Y5NDI5ZGZhNDcxZGFmODc4OWUzNDI2ZTU0ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmZTE3ZTQ1MGIyODUyYjhhYjVkYTkxODIyMzNmZDAwMWY4M2YxMjhmNmE2MWUzYmI1YmNmNTU2MGE3MDU0NDMifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L96-L124",
+          "version": "repo-lines-v1:sha256:0642167e74a067a4b77df512a7e3054e941321b642ea167e82cf4aedb6a4d272:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMzk2ZDc0MTIzZDhmOGVmZWI2MDBlNGIwYmNhOWViZmIyZDU0ZDNkNDI2NTY5Y2NhYTY0NmI3OTE3NWNlZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5N2I0N2JiODFjZTkzY2JhNjdhZmMwODY5OGE4MGNmYTA5M2E4NjY3ZTljOWY5NjUzMzc4MThkNjU3OGQxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMWUwNzVhNzhjZWI1NmIzNGFkNGYyOGE4M2Q4YWE2YjZjZDFlYWY2YWUzMTA1MTEyMGVhNDJiN2E4Y2MxODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ZDA1ZDIwMGUzOGQzMGExYWUxZTFjMDQ3MzAxNmZjNmUzODYyNjY2NmRiOWVjMWMyYWI5YjBjOGNkYmM1NDAifQ"
+        },
+        {
+          "resource": "repo://core/agent/tools/tool_output.py",
+          "version": "repo-file-v1:sha256:c8a5988e37ddaed9b275bac54b5f168febf63b0b09a9417e3d9f6af5e407edae"
         }
       ]
     },
     {
       "id": "claim_19fe71626620453ab3f8d16de075ab29",
-      "statement": "WorkspaceManager.resolve applies PathScope main-scope write rules plus refusals of absolute paths, drive letters and dotfile names, and confines results to the workspace.",
+      "statement": "WorkspaceManager shares the resolver with agent tools and checks attachment names and confinement before reading or writing files.",
       "evidence": [
         {
-          "resource": "repo://core/agent/workspace.py#L134-L152",
-          "version": "repo-lines-v1:sha256:316d1be290f1dfdfba2e891fdda4445d70a1bceb37367fbd45595b57b5611f87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1OGM2ZTk1ZDNiNTBjMmQ2MDg5Mjk1ODRhYjFhZjc5ZTk2NmYxYzhiNWY4MjczYzY2NzE3ZDllN2VmMzc3YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNGRkY2I0Njg1Y2VjMzdmNmQ1MGE4OTMwOGIxYWMyNTVlZWE3MTJjMjg0ZGJhOThhZjg3Yzc4MjAzMGYwZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NmE3YmU5ODdjZWNjNzI5ZGZhM2U4NWQ5N2RkNjAxYmE2Yzg0NGI4ZDU3Njk5NzU2MmJkNjg3MmExN2VjYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MzJhMDJhMWZlZGJlOGNkZmI3ZGQ5MDE2OWQxNzA1NmIxZTgyYTUyYWUzMzU5YmYwNGMxYWRkNjVhMDdiNTEifQ"
+          "resource": "repo://core/agent/workspace.py#L138-L169",
+          "version": "repo-lines-v1:sha256:37d290ca85454a1711bdeab733425539faee84088bd3066d10fa9f0452e4e331:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWZhNDU1YTM4NmQzMGQ2ZjhkZTBhOTNhNjc2ZDU1N2ZmM2M4NTAzM2E5Mzg4Y2ExYjQxOGViY2U0MGIzYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2M2UwMzdjY2MzZjBiM2Y4ZjIzODNiMTEzNTQ0YzNmZDAxZjY0MTljNzFjYTM4MjgxNzA1ZGYzYTQ2OGU5NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTBhYmZiZDNhMzEwMjA0OWFmMDY4NDkwM2FlYzljZjRhYzcyZjhlNjc4ZjRkMzU2YTZiN2U0ZmRkMTQyMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyYjdkMTdmODBhZjJjMGE5ZDJkYmM2Y2Y1M2FjMzcyZGU0ZmNkODcyMmFmNWE2NDRkODhiMzgyZmMxZTI0M2EifQ"
         },
         {
-          "resource": "repo://core/agent/workspace.py#L204-L223",
-          "version": "repo-lines-v1:sha256:61ed7b94a52069df01aedfe5c3e0e0985d71cc392f0145b2c781e0a879d1f265:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZGYwNDc5YWZmYjU3NDI3NzVhNTcyNTJlNjY3ZmM0MjdjYjY0YmMyYWNhZmRiNmI2MjUwY2JhNGU4MzI2OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTEyYmVhODgwZmJhMTQzZTZjZWUwYTU2NmI5MjBiY2IwYzdlZTBmMWEyNDY2NWZjNDEwMzgwZmVkYmRmNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNDQwMjEzMjY0MWYxZjA1YmE1YTAyYzY1Zjg2MWE5ZDAyYjEwOGNiODcxNjQ0MjM3Yjk5NWVhZDY0Zjk5ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYjI0ZDI5ZWMxODM1ZjkwNGI3NTk3NDhjNzgyMDk4NDA5ODU4MDRhNTY0NzNiYjQ2NzJkZGE1OTIwY2U2ZGMifQ"
+          "resource": "repo://core/agent/workspace.py#L75-L106",
+          "version": "repo-lines-v1:sha256:1251745fc5747039267fbb4ee988eccbfbee476c390a7a685be5601b6ee5ec2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNTM2YzI4MTBiMzU3YWUxMzdmZDJjYTIyZGRlNjFmM2MxOGYwMTYzMzgzODA2ZmExMmU2MmRjNzk2MmQ0MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MDdiYzE5ZGVkMGNjZjcyNDU4OGVlZWYzNTIyYzQ2OTk2YmJmMTkwMDU5YTBmNzllOWU0MDBlM2I3ZjdkZWQifQ"
         }
       ]
     },
     {
       "id": "claim_28d93aab75e948c8b3fa7e7503e344e4",
-      "statement": "User attachments are confined to workspace/attachments/, capped at 20 MB, refuse overwrite unless requested, and attach_from_host checks size via stat before reading.",
+      "statement": "User uploads live under the UUID's attachments directory, have a 20 MiB cap and require explicit overwrite to replace a file.",
       "evidence": [
         {
-          "resource": "repo://core/agent/workspace.py#L160-L200",
-          "version": "repo-lines-v1:sha256:abee3f83fec2b52003ca4ae77134ad2ba45e629aaef45547fdf3e25c78fa80b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiN2I0ODFjOWY4ZDk5NDg1M2Y4MGRiMWExY2JmYzJkMWIyMDg1NThhOTBlZmFiNTJmYzJhNGI3MGE3Y2ZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YTkxYWJmZWEwYzM3ZjRiZTRkOWVkODYzYWFjZjc0ZjYyNDkzYTFhNjRhMzY1MDBmN2VkNDAwYmFiYTYwZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZmNlZTAyNzZiNDcxNGZiOTM3YzZiMTQ4MWI1NGMwNTE5Y2VjYzg3Yjk5MDFmMDE5NGMwYjFhYTZhMDVhZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNDQwMjEzMjY0MWYxZjA1YmE1YTAyYzY1Zjg2MWE5ZDAyYjEwOGNiODcxNjQ0MjM3Yjk5NWVhZDY0Zjk5ZGMifQ"
+          "resource": "repo://core/agent/workspace.py#L108-L172",
+          "version": "repo-lines-v1:sha256:10584a1d0e62c63e0ebf5bb26fd749a5d687a3069800f6a3bd33b2fc96af4406:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzVkMzM5YzljNTlkYzFmMGQwYWE2YTNmNjVjYTkyZDM0YTRjYWE5OTdiZDNlZGVjMDAzMDI1MmI5YmE3ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNWI1YWUxYTY0MjhlMDM5ZGM1YjM4OWNlZmFjMDE5OWNhYTQyMzcyNzFmMTc2NDlkMTRhMDQ1ZGQzM2QyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMzRkNWZkMDBjMzY3OTM5MWFjNTM4ZGM1YzY2NGY2NGQyMjY4MzczNjlkYWM1ZmFlOTM5OGIwNTU5OWVhMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNmRlNGEwM2E2ZDg0ZTgxZjUxYWY2Zjg5NGYxODE3NzBmZDlmNzM4MDg1ZmE4ZDdmOTQxYWNjMzEwOGEyMDgifQ"
         },
         {
-          "resource": "repo://core/agent/workspace.py#L225-L236",
-          "version": "repo-lines-v1:sha256:e7a88b65e30d9878a762c244af524c84001359ecb8a599774b2bfd005897e651:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTI0ZDAwNzYzNDhjY2EyZTk2N2U5NDcxYzViYjBjNmI3ZjI3MDFlOWUxMjQ3NzA1MjA3YWI3Yzk1YWE3OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNDNhOWZhZDUwZWY5YjE2Y2U5NGVjYTU3OTY1MTIzNzdlZjhkMzQ4ZTZhMWJlMWUxNzUwZDdiY2EzYjFjOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2Mjk1YzYxZTQ3OGNjZWQ2ZDAxYjkyYjM1ZTYwMmI3MjUxNGUwYzM1NjY0MTJjYWM2MmY2ZTkxODE0N2M2ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MmFhODQxMmE3ZTUxMmQzYzVjNTViZmE4YmY2ZDBhNzI4MmMyNGUyMTdmYjYyOGE3MzkwODE5OTg3NzE5NGQifQ"
-        },
-        {
-          "resource": "repo://core/agent/workspace.py#L36-L40",
-          "version": "repo-lines-v1:sha256:56c670cc946a047cf1c2e7613954caa78e7cb577d8fa5c8ccd5d0dd740dea1df:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ5ZWI2NWU4MzI1NGQ3NGVhMTJmZDdlODM1YzYzOGMyNDk4MzUyYjk3NGVjYTQ5Njk1YmE4N2QxMTFiNDczNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEwYWQwZWYzY2M4YzUyMjM1ZDI0ZjI5ZDZmOGYxOTNkZTVlMWQ1YWU0NGZlY2I2OTRiNjM1ZjQwZTE4YTg0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FiMWI1NzY3MjJkN2NiMDllNzkwMjhiMzQxZWZmNzM0ZTYwNTAxYWQxZjk3MTA4MmExMDI5ZTJmMjY4MjFhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVkM2U2ZGY1ODhiMzlhOWVlNmQwMzIxOGIyNmQ2M2RhYjZjYmM0NjRlOTg0NjlhZmYwMTIwMGQyNTUwY2JiYSJ9"
+          "resource": "repo://core/agent/workspace.py#L15-L38",
+          "version": "repo-lines-v1:sha256:065d73f5fb9bd707e0d22506343ab5f481a6e2c6d90a689f7e096198f6a9eeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NTk0MjQ2MjQwYzcwMzdlNDA4YjIxYTM5Y2E0NmY0ZTRlNjUzZTM4NjBmNDhkMWFmYjFmOWU3OTEwZDVkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWRmNjE5ZDBkMzM1Y2MxY2JjYzhhN2VhMWYzMzNjNDczYjkwMzUyYWFjZmMyMjFlNWNlYjY5YTRhMWM4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0Yzg4MGRhYzBmZGMwNjQ3YjVmYjNkNWJlZWI1MGFmMmMyZmNhZjc5ZmViYmVmYWY0NzQ5MDc4YmZhOGQzNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YjAwMzI0OTk0YzhjZWQ4ZTRlMjMyOTBiNDkyZGNiNmU2NTI5MjMzOTg0Y2FiMWIxY2MxZTEyYWY2M2IyNDQifQ"
         }
       ]
     },
     {
       "id": "claim_06c983a56eb04c72994d5b265671e0e1",
-      "statement": "The file tools are declared without an fs_scope attribute; their zone is determined at call time from the runtime context via PathScope.",
+      "statement": "The file tools obtain a PathScope from the calling agent's runtime context.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/files_tools.py#L174-L176",
-          "version": "repo-lines-v1:sha256:4ded089ca0862fb1246876a8333de641ef81038f92e92ca986ccde92cbafe9ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBiOTU2NjQ1NWI4ZDdmN2ZhOTIyNjNkYzcyZjgyZGU5YTdlMzMzMDJiOWZmNDAyMjJiYTc4MjMxY2U4MmE2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNlNmUzNjBiMmFhNjNmNDkxOGNiODViZjBlNjMyZDQzOWY0YjE3ZmVlODNjMGQ1NDdjZDc4NTE1ZGIwM2Y2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M5NGI3ZTQ1ZGVhODE1YzU1OWExYTE1ZTBkZjkxMjMxMzMyOTA5MmY1ZDRkNDU5YzViYTAyNDg5ZDVlZjYxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI2YjIyNDcwNGU2OTMyN2Y0OGE2M2FkYjI4YmEyOTlkZWQzNzk1OWFkODM3N2YwMDFiZDNiYzIwODFhMzRmZiJ9"
+          "resource": "repo://core/agent/tools/files_tools.py#L16-L40",
+          "version": "repo-lines-v1:sha256:cca77cb24ca319bdf6c1e381f4c3c378d559c08aacf91099495fbfb04847f1d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YmM2ZDU5YzlmNzNhYjA0MjZhN2M0OTMzMzU3M2Y4NmY5Nzk1ODI0ZjRjMmJlNzllMjA1YTU5ZDI5ODhlMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWY5NGE3NzQzMzc2YzE4MWFkOTNlM2Y0M2JhMGQ4MmU4YjM3N2FlY2VjZmZhZjc4NGYzODlmZWI1NTZmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZGUzZWY2NTllYWZmNWJkMjQ2ZDU2MGQ2YTlkZjMyYmZkMjRmNGQyZGFkZDUwMDU5NzAyYmM2MjYwMjcxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWI1NGY4ZmQ4ODk1MTU4NDQzNDk5OGFmODkxNzM4MjliOTFhNDFhYzU2NzA1NjBjZWJmNjRkZDFmNGE2ODUifQ"
         },
         {
-          "resource": "repo://core/agent/tools/files_tools.py#L27-L29",
-          "version": "repo-lines-v1:sha256:61f2f753b88a9a101a5c4d643919723b95767cc541913527fd42a019c155f28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I3MWZlMWUzMmQ1MjEwY2EwMWQ0NmIzOTAxMDMyMmU3YTgxYjg0NzVmYTE5N2JhNWNjYjMwYmMxMGRmY2U1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2NmExOWE2M2IzNTE1NmJjNWUwOTE0ZmY1Nzk5YWE2NDlhYTQwZDIxYzc5NzhhNThjNDVlYzRjZDBiMGY0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjk3NzZjNjAxNzI2Y2M0MDk2MmZlYmM3NGI5Mzc4YzdmOTJiZjNiMGI3ZjJmNDEwNjVkNWM1NWFmMDc1Y2Y1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmJhNTBlODUxMjY0NzRkYTRkN2NkNzg0YWRjOGY3ODY1MzY0MzZjMTU4MzVjZjU4N2MzNTIzMWYwNDM4MGFiMCJ9"
-        },
-        {
-          "resource": "repo://core/agent/tools/files_tools.py#L68-L69",
-          "version": "repo-lines-v1:sha256:116dd6b08c3f2075552e3ab078ab7d4ee8b748de2b86b5ee1e7223ecf94f87c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg5NmI3ZTc1ZmEyZjE2NThjOTI2MDAxZTFjOTIzMWY5ZjkyNjhkNTk1NTIxZjYzMTk1YmI5NzkwNDZkMGVhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhODQzZTM5ZTg3NzQ1NTVhMTNlOTUwMGJmMzk0N2Y1YjVhNmRmNDBjNTkxNDQwNWM1YTZhYmJmZWJlM2VjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU2MmM2N2U1ODQwNjc3MTVlZmMzNTI0YjRhYjY1ODAxZjdhMTFlYTJmZDY3NWYwMGM4OWU2ODc4NzU1ODgyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA1MDE1MzQwMzE4MTQyZGIwNDA2NTQ5MjQxMTU3NGVmY2RmMjczMjg3MTZlZjkxMDM1NDZkZmZkNzFjZTg2NSJ9"
+          "resource": "repo://core/agent/tools/fs_paths.py#L87-L101",
+          "version": "repo-lines-v1:sha256:2f29ec91bac324211d3d91cd7c20fdc0751a897c8823a6799036168db0073c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYzAzYTczYThjZjg1YmI2Yjk4NGNlNThmZGJmZmRlMzFhN2Y5MmNhODlmNjBmZmRkZTQ4ZjYxYjQxMWMyZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMmY3ZTVkNmI0MDEwOWYwZjhkZDk5OTg4Y2UzNTg2YmVhMGQ0MDQxMGNiMTg0ZmRlZjdiMTViYTFiOTYzNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NGQ1OWJiOGQwMjM0M2MwYzA4MDQ4MWIxMjk3YTlkMzVkODMxYjljOTlkNDAzYjZlNTFlZjk4ZjRjNjhlMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZDdhOTNmMjAyYTFjNzgxMTNhNGQxOWQ5YjViOWRiNTA2NzU0NDcyNTgzMmEzNDM1NmYxZDZhMmM2NjcwZGQifQ"
         }
       ]
     },
@@ -119,7 +115,7 @@
       "statement": "Shell working directories are resolved against the caller's workspace or subagent zone without PathScope and may be absolute paths outside those zones, subject to host access.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/models.py#L78-L113",
+          "resource": "repo://core/agent/shell/models.py#L80-L115",
           "version": "repo-lines-v1:sha256:14976696a4e6cb705da9cfb78eb49ff5cba03b6fc1591aeebf1b4c42a392f33f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGM3ZGI2YzBkN2M3OWY1MjcwODg4MmNhZDcyMjAyZWY5YTBkZmI3NGE1MzVjNGI4OWRlOGRhNGUwZGQ1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZmQwNDVjODJjN2RlNTNiN2NkNjA0ZjBiNDZmNTg4NmU0NGI2NGQ2YmVhODA0MWE2NTkwYWU2OGQ0OWYzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2YxYTRhMDRhZTBiMzkyZDA0OGVlMGY3MzMwNjNhMTg1MDZmYzE1ODAwNDU0YzVkMGQ4MzkwMjY3ZjU5NWYifQ"
         },
         {
@@ -130,21 +126,17 @@
     },
     {
       "id": "claim_d4c9a5a8c57d4b6187b7c81760c4ee52",
-      "statement": "Service directories are hidden from listings and directory searches, but grep's explicit single-file path branch can search a readable .truncated_outputs file.",
+      "statement": "Listings and recursive searches prune inaccessible paths, including the reserved home when it lies inside the project. The resolver refuses mutations affecting that home through an ancestor.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/files_tools.py#L150-L170",
-          "version": "repo-lines-v1:sha256:2c84e1cd8718abe2cf5e67ccbf81b126fd1f8c56c2add1e7b64c81a0d59fe5a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzAwN2Q3M2Y1ZTlkZmMwYzBkMGM4NTY5MDFkZTRhNDJjMDI2MTE5YjQ5YzUwOGZiZjE2MDFmNmI3ODU3MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNzJmMjJlNTU5ODc4ZjE4MDBiYTA0YmJkZWFjODBjZGUyZGZmODc4YzFjMDc3NzgxNTE0Yzg2NDU2MGVmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjOTRiN2U0NWRlYTgxNWM1NTlhMWExNWUwZGY5MTIzMTMzMjkwOTJmNWQ0ZDQ1OWM1YmEwMjQ4OWQ1ZWY2MTcifQ"
-        },
-        {
-          "resource": "repo://core/agent/tools/files_tools.py#L41-L58",
-          "version": "repo-lines-v1:sha256:9a0c1ecf71b14e85af062f046d30c2a3b1eb17098db3b0b3218325a85dc29868:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZDViNTFmYThlNmZiYzFmZjE4YTEwNzNhNzE1Y2RkYWYzMzM0MTdmMzE2OTc5OWEwMWVlZmNjZDFmZGUwNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTI0ZGYxZjQyOTNhMmM4NjE0MjJjNzc3NDg3YjYxMDc3Zjk2NmM2NDY0YWUwNmFiMGQ4NzBhMWZlOTZjNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YjQ3YThjNjM5YzQ1MWEyNzlmODM4OTZkZDc2YTI2Nzg3Mzk4MGFiMmY5Yjk5ZjE2MjQ5YWEzMDcyMDZiYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkMGQ0MTgxZWNhMDdjNzc0NjAzZjRlODdkMWVmYjcyODI4Njk2NDdjZjk3MjUwM2NjYjkwNmRlOTM4ZmQzNWUifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L122-L182",
+          "version": "repo-lines-v1:sha256:fe138d59b05a7f1c3b8e8c749db9c41707a2eae1eb20f7807d010fb49239b429:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWY1MTRlMjBkMzgxNjFhZDA3NWRiZWY4MWY0ZGI1YmQwODBjZTk1OTA1OTEwYjJkNWQ3NTU4MjQ4NmE4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NGYxMGU2NDg5MjQxZGYwNzgwMjA2MmQ0ODU5MmM2ZmY4OWQxM2I4MWU0YmQxMWMyYTQyNDhiOWZmYmZiMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNGZiODcxM2IxZDI3OGEyMTFjYzcxMGMzNDI2ZTgzMGZlMjBkOTg0NWRiMzNlMmYyNjZhOTZiMmM3NTNjN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNGJjMWI4YTdiOWJlZTM2MTEzZTc4ZGVjODkyZjRkOGYxZWI0NDI5ZDM1NmRkYjg1YWVmMGJhZjU4M2Q3NDYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:45:41.933Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

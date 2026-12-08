@@ -23,9 +23,9 @@ from core.services.rag_service import RAGService
 @pytest.fixture(autouse=True)
 def reset_holder():
     """Изолирует процессный синглтон: сброс до и после каждого теста."""
-    holder._clients = None
+    token = holder._clients.set(None)
     yield
-    holder._clients = None
+    holder._clients.reset(token)
 
 
 # --- get/set ------------------------------------------------------------------

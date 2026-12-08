@@ -31,7 +31,7 @@ class _FakeTool:
 class _FakeCtx:
     decision_mode: str
     namespace: str = "main"
-    workspace_path: Any = None
+    session_root: Any = None
     agent_scope: str = "main"
     session_id: str = "s1"
 

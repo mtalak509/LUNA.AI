@@ -225,3 +225,14 @@ def test_ui_messages_corruption_mid_file_raises(tmp_path: Path) -> None:
 
     with pytest.raises(json.JSONDecodeError):
         MessageStore(tmp_path).load_ui_messages()
+
+
+def test_interrupted_utf8_tail_keeps_prior_messages(tmp_path: Path) -> None:
+    store = MessageStore(tmp_path)
+    store.append([HumanMessage("before")])
+    with _jsonl(tmp_path).open("ab") as journal:
+        journal.write(b'{"data":"\xd0')
+    assert len(store.load_ui_messages()["messages"]) == 1
+    store.recover_tail()
+    store.append([HumanMessage("after")])
+    assert [message.content for message in store.load()] == ["before", "after"]

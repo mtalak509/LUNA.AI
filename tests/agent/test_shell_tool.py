@@ -13,7 +13,6 @@ from uuid import uuid4
 
 import pytest
 
-from core.agent import checkpoint
 from core.agent.base import AgentRuntimeContext
 from core.agent.middleware.decision import DecisionMiddleware
 from core.agent.middleware.permission import PermissionMiddleware
@@ -46,10 +45,10 @@ async def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         decision_mode="accept_all",
         namespace="main",
         workspace_path=workspace,
+        session_root=workspace,
         agent_scope="main",
         session_id="session",
         shell_manager=manager,
-        checkpoints_root=tmp_path / "checkpoints",
     )
     active = ContextVar("test_shell_context", default=context)
 
@@ -57,15 +56,6 @@ async def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         return SimpleNamespace(context=active.get())
 
     monkeypatch.setattr(shell_tools, "get_runtime", get_runtime)
-    monkeypatch.setattr(checkpoint, "get_runtime", get_runtime)
-    snapshots = []
-
-    def snapshot(_self, label):
-        snapshots.append(label)
-        return tmp_path / "unexpected-snapshot"
-
-    monkeypatch.setattr(checkpoint.CheckpointManager, "snapshot", snapshot)
-
     async def no_approval(**_kwargs):
         raise AssertionError("This action must not request approval")
 
@@ -111,7 +101,6 @@ async def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             context=context,
             invoke=invoke,
             gated=gated,
-            snapshots=snapshots,
         )
     finally:
         await manager.close()
@@ -131,7 +120,6 @@ async def test_real_ainvoke_preserves_omitted_fields_and_nonzero_exit(env) -> No
     assert result["exit_code"] == 7
     assert result["output"].strip() == "hello"
     assert result["task_id"]
-    assert env.snapshots == []
 
 
 @pytest.mark.parametrize("scope", ["main", "subagent"])
@@ -207,7 +195,6 @@ async def test_confirm_every_action_requires_one_approval(
             assert data["task_id"] == task_id
             expected = "stopped" if action == "stop" else "running"
             assert env.manager.status(task_id).status == expected
-    assert env.snapshots == []
 
 
 @pytest.mark.parametrize("scope", ["main", "subagent"])
@@ -221,7 +208,6 @@ async def test_accept_all_actions_do_not_prompt(env, scope) -> None:
         assert result.status == "success"
         assert decode(result)["task_id"] == task_id
     assert env.manager.status(task_id).status == "stopped"
-    assert env.snapshots == []
 
 
 @pytest.mark.parametrize(
@@ -321,6 +307,7 @@ async def test_parallel_calls_keep_their_agent_context(env, monkeypatch) -> None
                 replace(
                     env.context,
                     workspace_path=path,
+                    session_root=path,
                     namespace=name,
                     decision_mode="confirm",
                 ),

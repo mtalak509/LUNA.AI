@@ -30,7 +30,7 @@ from core.agent.tools.hitl_tools import (
 def hitl_env(monkeypatch, tmp_path):
     """Подменяет get_runtime (фейковый ctx) и request_human (перехват + подставной ответ)."""
     ctx = SimpleNamespace(
-        namespace="main", workspace_path=tmp_path, agent_scope="main", session_id="s1"
+        namespace="main", session_root=tmp_path, agent_scope="main", session_id="s1"
     )
     monkeypatch.setattr(hitl_tools, "get_runtime", lambda: SimpleNamespace(context=ctx))
 
@@ -38,11 +38,11 @@ def hitl_env(monkeypatch, tmp_path):
     box = {"value": None}
 
     async def fake_request_human(
-        kind, payload, *, namespace, session_id, workspace_path, write_marker
+        kind, payload, *, namespace, session_id, session_root, write_marker
     ):
         captured.update(
             kind=kind, payload=payload, namespace=namespace, session_id=session_id,
-            workspace_path=workspace_path, write_marker=write_marker,
+            session_root=session_root, write_marker=write_marker,
         )
         return box["value"]
 

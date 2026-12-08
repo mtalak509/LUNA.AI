@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a4082fab7666c9ffbc15081396ca4d7babc397db62d055566513b5b534a83e12",
+  "pageVersion": "sha256:fabd1c5fc3e199540e30324d91797bbe7fb77e31ce1395f2a6fa7c4b24d96fb0",
   "claims": [
     {
       "id": "claim_4a6c6a278f8948048cc61113cf17a04f",
@@ -14,31 +14,35 @@
     },
     {
       "id": "claim_7b0139967b3548fe9f46921dcddd3828",
-      "statement": "The planning index lists thirteen ideas numbered 001–013, with file tools marked done, host shell marked building, and follow-ups for file errors, prompt alignment, tool ergonomics, verified notes, non-text documents and CLI output modes.",
+      "statement": "The planning index marks CLI project sessions (007) done and tracks the browser client in 015.",
       "evidence": [
         {
-          "resource": "repo://planning/index.md#L1-L17",
-          "version": "repo-lines-v1:sha256:db0021779eda935ca3869bc2e9c150e7f2c99aee75f6b1671889d0529f7e9de2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OTMwZTA1YTdjNjA0MTVmZDM0NTM5MWMyOWE5YzUyNWU3NDg5ZjU5N2U1N2MyZThhYjUzODNhZGFjNGY3YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZDZiNWVlMWNmMTE3MjY3YzNjZDI2N2U2ZjQ4NzJkMjk0NWYzNWE4MTIwZTFhMjYzMTE2NzIwZTA3ZTQ4MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://planning/index.md",
+          "version": "repo-file-v1:sha256:07a542bc4098005d808e44c01739d76ef8e4540e535ef972d534901b73942c18"
         }
       ]
     },
     {
       "id": "claim_c458271295974422b2e9fa1e0e81bc1f",
-      "statement": "Parent-release digests in digests/<version>/digest.md are scouting material to be weighed against LUNA's filesystem-first, no-DB, no-domain-schema architecture rather than a backlog.",
+      "statement": "Idea cards can cite an upstream release digest as their source and record the LUNA decision independently of it.",
       "evidence": [
         {
-          "resource": "repo://CLAUDE.md#L21-L30",
-          "version": "repo-lines-v1:sha256:ccf459c41dbe01dcb463320316e9c91d0ac9ad4241686091c128f0e727a9e1e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWMyNjU0MzhiMjgxZGQwNzk3ZjJjZTRiODI0ZWJlNTZlMDA5NjQwOThhMzJmN2JlMDliOGUxNGVkMzQ5OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZGVhMzY5NzRmOTEwMjAwZmRmMzY5NzU2OGZhODEzZGI5NWI4OWQ2ZDFhYTBhYzYwODJmMmRmNzJmOTc3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZmYzZGIxMDg2YjBmM2Q5NGQ3ODg1ODJlNjU1NThhMmIyNGI3OWQ5NjAwNTgyMDQ5YmRmYmI4ZTQzMGI4NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiOTg1OTJkYWVmM2EwNTBhMmEwOGQwZjQzNmJjYzE3NmUyYzM3NzE1MjgyNDBlMGQzYzNlN2U4ODg5MGJmZDIifQ"
+          "resource": "repo://planning/README.md#L39-L57",
+          "version": "repo-lines-v1:sha256:021ca9a8380ba54e7741420036c484d96b83c05314dddca2253fc2c3e42422b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGIwNTA1MzgyNjBjNzVhOWUzYWFmNjU4MDYyNmY3NjYzMWU3NDE0N2UyOTQ0OGExNGIzNzBiNjM3M2Y2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMzI3NWYyNmVjMjk5YzJiNDgwYmY0NWZhN2JlZjliZTQ4MWMwMGJkYjY0ZGJjODA5YmNkNzNlNDBmMTJkZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZjE2MWE1Njk3ZWJhYjNlNzU2ZWRjY2NiMDIwOWRkNzJkMmEwYzRmMDViMTk5YWEzYTQ4OTI5NWZhYmI2NWQifQ"
         }
       ]
     },
     {
       "id": "claim_dc72a3673cf94aa386f3450dd8876de4",
-      "statement": "Project conventions forbid reintroducing a database layer or a LangGraph checkpointer.",
+      "statement": "The main agent keeps its own in-memory message history with a filesystem-backed MessageStore.",
       "evidence": [
         {
-          "resource": "repo://CLAUDE.md#L96-L98",
-          "version": "repo-lines-v1:sha256:99c0f4e27a6454d6e7ee922e844b6f6e39e21f1d873201170253921da0d49b64:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYmRiMjViYTI4Y2E3ZWU1ZjJmOThjYWIwNmNiYjc1MWFhNmJjNzQ4YWIyYjQwMDllMGIzMGQyNzZhOWYzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJlODc5NDdiZDc2NTQ2NDdhZGE1OWQ3NDJiZWMxMDJmYjQzNmM4NGM3NmEwYjA1ZmI4ODYwYmRjZjBhNGMwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVmMjI5NDhlNWQ1YzViNWE5MjMyNTA2MjJhNGU3NWU4N2EwOGRlMjVkNGY3NmE4OWQ1N2I5YWM2ZmYwODJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU3ZmVjMjE0ZmE0NjZjMWMyNDYyNGI3NGRmZjc5ZjIwMWQzNjU5OTNlMWVhMTE2MDRiNTAwYTA2MjBmMjc1ZSJ9"
+          "resource": "repo://core/agent/base.py#L230-L240",
+          "version": "repo-lines-v1:sha256:47682b11c1ac80de9494e04084fa2ff00a1eb801762329923b7731d1d6ee855c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNmI2NmYwM2Y0OGVmMjk4YjM1YzM0YjkxZmZjYjE3NjQ0ZDJmOGRjOTJhN2MxODAyNTVkYjYxYmY5YWUyY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NTMxYTZjYzQ0YWExYzBmMTExODhkNGQ3MGE0MThkMzUwNmI4ZGUwMjA3MzNjZTI2Mjc0MzI5YmFmZGYzNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NWUzMmJiOGFiM2Q1ZThiMTdmMTlkMzcyN2YxZTFhYTM5MmZkNTY5YTM0MWE0NzA5NTJkMzgzNTRhN2IwNDYifQ"
+        },
+        {
+          "resource": "repo://core/agent/messages.py#L1-L14",
+          "version": "repo-lines-v1:sha256:03724b79b43454c55cfbaa3dbc8c9f9031061c1c3653140f1a3e5d519198f510:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZTI4NWJmOTQ0ZGY2MzdiZWQ2NzM3ZTIxMDllNzI2OTBlNTMyMmY5MjJhNDI3ZmM3ZDFhOTU2ZDUzOTYyZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
         }
       ]
     },
@@ -55,6 +59,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:38:09.193Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

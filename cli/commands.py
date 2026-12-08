@@ -1,22 +1,17 @@
 """CLI slash-command handlers.
 
 `handle_command` mutates the shared `state` (modes, current session) and returns whether
-the loop should continue. The current runner lives in `state["session"]`, so /reset and
-/undo talk to it directly.
+the loop should continue.
 """
 
 from __future__ import annotations
 
-import asyncio
-import shutil
 from pathlib import Path
 
-from cli.config import SESSION_DIR, state
-from cli.session import new_session
-from core.agent.checkpoint import CheckpointManager
+from cli.session import projects, set_modes
 from core.agent.shell.models import ShellError
 from core.agent.tools.fs_paths import FileAccessError
-from core.agent.workspace import WorkspaceError, WorkspaceManager
+from core.agent.workspace import WorkspaceError
 
 # Name → (arguments, description). One list for /help and prompt completion.
 COMMANDS: dict[str, tuple[str, str]] = {
@@ -26,85 +21,108 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/accept": ("", "execute tools without confirmation"),
     "/attach": ("<path> [--overwrite]", "copy a file from disk into attachments/"),
     "/fs": ("[path]", "workspace file tree"),
-    "/cp": ("", "list checkpoints"),
     "/shell": ("tasks | stop <task_id>", "list or stop shell tasks, including in Plan"),
-    "/undo": ("<id>", "restore the workspace and history to a checkpoint"),
-    "/reset": ("", "start a new empty session"),
+    "/sessions": ("[--all] [uuid]", "open a saved conversation"),
+    "/history": ("", "show the saved conversation"),
+    "/rebind": ("[directory]", "confirm a new project directory"),
+    "/reset": ("", "start a fresh conversation and keep saved history"),
     "/help": ("", "this help"),
     "/quit": ("", "quit"),
 }
 
 
-def checkpoint_manager() -> CheckpointManager:
-    return CheckpointManager(
-        workspace_path=SESSION_DIR / "workspace",
-        checkpoints_root=SESSION_DIR / "checkpoints",
-    )
-
-
-def _workspace() -> WorkspaceManager:
-    return WorkspaceManager(
-        workspace_path=SESSION_DIR / "workspace",
-        checkpoints_root=SESSION_DIR / "checkpoints",
-    )
-
-
 def _attach(arg: str) -> None:
     """`/attach <path> [--overwrite]` — copy a host file into the session.
 
-    Goes through `WorkspaceManager` rather than writing the file itself: path policy, the
-    size cap, and the snapshot after the write must match the HTTP upload, or exercising
-    undo in the REPL says nothing about the server.
+    The CLI and HTTP uploads use the same path policy and size limit.
     """
-    tokens = arg.split()
-    overwrite = "--overwrite" in tokens
-    # The path is the rest of the line, not the first token: Windows paths contain spaces.
-    source = " ".join(t for t in tokens if t != "--overwrite").strip().strip("\"'")
+    source = arg.strip()
+    overwrite = source.startswith("--overwrite ") or source.endswith(" --overwrite")
+    if overwrite:
+        source = source.removeprefix("--overwrite ").removesuffix(" --overwrite").strip()
+    source = source.strip("\"'")
     if not source:
         print("usage: /attach <path> [--overwrite]")
         return
     try:
-        saved = _workspace().attach_from_host(Path(source), overwrite=overwrite)
+        saved = projects().attach(Path(source), overwrite=overwrite)
     except (WorkspaceError, FileAccessError, OSError) as e:
         print(f"error: {e}")
         return
-    print(
-        f"attached: attachments/{saved.path} ({saved.size} bytes); "
-        f"checkpoint {saved.checkpoint or '(none)'}"
-    )
+    print(f"attached: luna://attachments/{saved.path} ({saved.size} bytes)")
 
 
-def _print_tree(root: Path, prefix: str = "") -> None:
-    try:
-        if not root.exists():
-            print("(empty)")
-            return
-        for child in sorted(root.iterdir(), key=lambda c: (c.is_file(), c.name)):
-            if child.name == ".runtime":
-                continue
-            print(f"{prefix}{child.name}{'/' if child.is_dir() else ''}")
-            if child.is_dir():
-                _print_tree(child, prefix + "  ")
-    except OSError as e:
-        print(f"could not list the tree: {e}")
+async def _sessions(arg: str) -> None:
+    from cli.prompt import ask_choice
 
-
-def _wipe_session(session_root: Path) -> None:
-    """Delete the session contents (SESSION_DIR) for a fresh start.
-
-    repl.log lives one level up (in the process root SESSION_ROOT), so it is not deleted —
-    but the walk skips it anyway, in case an old layout left the log inside the session
-    (WinError 32 on an open file).
-    """
-    if not session_root.exists():
+    current = projects()
+    args = arg.split()
+    all_projects = "--all" in args
+    ids = [part for part in args if part != "--all"]
+    if len(ids) > 1 or any(part.startswith("-") for part in ids):
+        print("usage: /sessions [--all] [uuid]")
         return
-    for child in session_root.iterdir():
-        if child.name == "repl.log":
-            continue
-        if child.is_dir():
-            shutil.rmtree(child)
-        else:
-            child.unlink()
+    if all_projects:
+        rows = current.manager.list_sessions()
+    else:
+        rows = current.manager.list_sessions(project=current.workspace)
+    if not rows:
+        print("(no saved conversations)")
+        return
+    options = [
+        (
+            row["session_id"],
+            f"{row['last_activity']}  {row['session_id']}  {row['workspace_path']}"
+            + (" (unavailable)" if not row["available"] else "")
+            + (" (busy)" if row["is_busy"] else ""),
+        )
+        for row in rows
+    ]
+    if ids:
+        session_id = ids[0]
+        if session_id not in {key for key, _ in options}:
+            print("No matching session. Use /sessions --all to search all projects.")
+            return
+    else:
+        session_id = await ask_choice("Open a conversation", [(None, "Cancel"), *options])
+    if session_id is not None:
+        current.select(session_id)
+        current.print_history()
+        if not current.workspace.is_dir():
+            await ensure_workspace()
+
+
+async def _rebind(arg: str) -> bool:
+    from cli.prompt import ask_choice, ask_text
+
+    current = projects()
+    entry = current.entry
+    if entry is None or entry.project is None:
+        print("Select a saved project conversation to rebind.")
+        return False
+    print(f"Saved project: {entry.workspace}")
+    target = arg or await ask_text("New project directory (empty to cancel)")
+    if not target:
+        return False
+    path = current.manager.catalog.validate_project(Path(target))
+    confirmed = await ask_choice(
+        f"Rebind {entry.session_id} from {entry.workspace} to {path}?",
+        [(False, "Cancel"), (True, "Rebind")],
+    )
+    if confirmed:
+        await current.manager.rebind(entry.session_id, path)
+        print(f"Project: {path}")
+    return bool(confirmed)
+
+
+async def ensure_workspace() -> bool:
+    current = projects()
+    if current.workspace.is_dir():
+        return True
+    if current.selected is None:
+        print(f"Project directory unavailable: {current.workspace}")
+        return False
+    return await _rebind("")
 
 
 async def _shell(arg: str) -> None:
@@ -112,7 +130,8 @@ async def _shell(arg: str) -> None:
     if tokens != ["tasks"] and not (len(tokens) == 2 and tokens[0] == "stop"):
         print("usage: /shell tasks | /shell stop <task_id>")
         return
-    session = state["session"]
+    current = projects()
+    session = current.manager.get_session(current.selected) if current.selected else None
     manager = session.shell_manager if session is not None else None
     if manager is None:
         print("error: shell manager unavailable")
@@ -134,46 +153,35 @@ async def _shell(arg: str) -> None:
 
 
 async def handle_command(line: str) -> bool:
-    """Handle a slash command. True — keep the loop going, False — quit.
-
-    The current session is read and replaced in `state["session"]`.
-    """
+    """Handle a slash command. True — keep the loop going, False — quit."""
     cmd, *rest = line.split(maxsplit=1)
     arg = rest[0].strip() if rest else ""
 
     if cmd in ("/plan", "/act"):
-        state["perm"] = cmd[1:]
+        set_modes(permission_mode=cmd[1:])
     elif cmd == "/confirm":
-        state["dec"] = "confirm"
+        set_modes(decision_mode="confirm")
     elif cmd == "/accept":
-        state["dec"] = "accept_all"
+        set_modes(decision_mode="accept_all")
     elif cmd == "/attach":
         _attach(arg)
     elif cmd == "/shell":
         await _shell(arg)
     elif cmd == "/fs":
-        _print_tree(SESSION_DIR / "workspace" / arg if arg else SESSION_DIR / "workspace")
-    elif cmd == "/cp":
-        snaps = checkpoint_manager().list()
-        print("\n".join(f"{c.id}  ({c.created_at:%H:%M:%S})" for c in snaps) or "(no snapshots)")
-    elif cmd == "/undo":
-        if not arg:
-            print("usage: /undo <checkpoint_id>")
-        else:
-            try:
-                checkpoint_manager().restore(arg)
-                agent = state["session"]._agent  # rehydrate: restore touches only the filesystem
-                agent._messages = agent._store.load()
-                print(f"restored to {arg}; history reloaded")
-            except ValueError as e:
-                print(f"error: {e}")
+        from cli.prompt import workspace_files
+
+        scope = projects().scope()
+        for item in workspace_files(scope, directory=arg or "."):
+            print(item)
+    elif cmd == "/sessions":
+        await _sessions(arg)
+    elif cmd == "/rebind":
+        await _rebind(arg)
+    elif cmd == "/history":
+        projects().print_history()
     elif cmd == "/reset":
-        session = state["session"]
-        if session is not None:
-            await session.close()
-        await asyncio.to_thread(_wipe_session, SESSION_DIR)
-        state["session"] = new_session()
-        print("session reset")
+        projects().new_session()
+        print("New conversation")
     elif cmd in ("/help", "/?"):
         width = max(len(f"{name} {args}".strip()) for name, (args, _) in COMMANDS.items())
         print("commands:")

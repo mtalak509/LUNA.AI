@@ -1,18 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:561b3df075727c706ef113e75b40eadd77150c5945efec8a5219d65a718bc591",
+  "pageVersion": "sha256:b4809106911b71b5e5ccd9e48a1e58d101eb0d90c6a64e925fa4e73629436da3",
   "claims": [
     {
       "id": "claim_abf1df40a7a943afa5832875c25bade7",
-      "statement": "MessageStore keeps the main agent's history in workspace/.runtime/messages.jsonl as append-only records of kind message or summary, where a summary record carries a head index into the message records.",
+      "statement": "MessageStore appends message and summary records to <session>/.runtime/messages.jsonl. Each summary carries the index of the first retained message.",
       "evidence": [
         {
-          "resource": "repo://core/agent/messages.py#L118-L122",
-          "version": "repo-lines-v1:sha256:728eabebcac045fda80ab37c76a89961048d54c167142afd06c4259c8dc06bdc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y3YzU1ZjAyMzJmMzEzZWU4OWNlNjRjNDNiYzY1ODkwYjcxZmMyMTM5Nzg2MGI2MGFhZTc1NjZmZmNiYjg5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE0ODcxNjU5NjY1NzljMmEzMTU5ODk2YzFjZjlmMzExMDU5OTllZTU2MTA1ZGI3NTFkMDc2YTRkZDZmYzg2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwYjAyYTVjZmYyZGE1NzYwYjQ0MTI4YjMwNjdmZGYzMDAwNTk0ZTM5NTRlMjhiZjQ2ZjAzODIzMTQzZGQ2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc1Mjg4ZDQ2N2YyYTU3NTc3ZTA0OWUxMTgzNjUyMGNmZTE2ZTBmMGNlMDViYjQzNGMyNjBlZmVkZjNhZDZlZiJ9"
-        },
-        {
-          "resource": "repo://core/agent/messages.py#L29-L70",
-          "version": "repo-lines-v1:sha256:327a90ff701bba0c88bde593fce0ac235b6da57f216c4256c5d897864bb8d15e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZmMyN2NlOTM2MTFhNTkyNmQxNTU5NTk2NTFlMWI5MDBjMWQzMmQzOGRjOTc0Y2E3NDc3Y2UzYzY4NTgwNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhZTJhM2I1OGExNTEwN2UzMWJjZGY4ZGEzYmQyODdjYWM3MDI5ODA4ZWJlNDE3ZGFjMWViNTdlMTVjMDQ1ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYjFhYmY3YmZjNTAxNTdmYTg2YTVmYTllM2NlYTVjOTMyYmVjZjQ3MjI3NzBmODNlN2Y1ZThjNTcwNWE1OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMzRkMmFlYjEyMzQ3Yzg2ZjU4NTQ0ODY1OWFiOTVlMTUxOWI3ZDM1ZjdlMmVhOTk4NGU4MDA5OWEwODc2NTQifQ"
+          "resource": "repo://core/agent/messages.py#L40-L98",
+          "version": "repo-lines-v1:sha256:2c5011fbbf768a717d3638158293c32f0457dde1643574cbd80e7685c1540c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZGFmMWNkZGYwZGJhYmQ5YjExNzZhZDQ3M2M4ODcwMjc3NmJiYTQ4N2M5NTMwYTBjY2JkZWZhYWRiNDE5MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiY2NiMzNkODVmZjFmMGZlOTcyNGE1NDZiMGQ2ZmZkNjk3NTkxZTI4NzViMTU2NjA5NDI5YzJhMDZiNDI4NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZWMxNzg4ZDhjYjdhZDkwZTVjNjNlNGNiM2M0YTNjMWIzYjhiYmIwMWE4YWU5MzRjZDMzNDUyODRlNTk3ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Y2MwN2JhOGIxZGIzMDk4OWMxYTQxMjQ2MmZmOGE0OWYyNDdlOWI0N2MxM2ZlNjI0NDI5ODNiNDM2NDk0NzYifQ"
         }
       ]
     },
@@ -21,8 +17,8 @@
       "statement": "MessageStore.load returns all messages when no summary exists, otherwise the last summary followed by message records from its head, and recounts message_count.",
       "evidence": [
         {
-          "resource": "repo://core/agent/messages.py#L74-L96",
-          "version": "repo-lines-v1:sha256:bc70c627cf400ecbc8410a199f6fa29ba814d533d1c30475376931f0522b500a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YTQ0ZWI3M2ZkMmIwNWQwODU5YWMwMDZlMDBkMGM0NWVmYmNmMWI2ZWFiMjRlNzZhYmVmN2ZkMTM2MTUxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiY2NiMzNkODVmZjFmMGZlOTcyNGE1NDZiMGQ2ZmZkNjk3NTkxZTI4NzViMTU2NjA5NDI5YzJhMDZiNDI4NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMzRkMmFlYjEyMzQ3Yzg2ZjU4NTQ0ODY1OWFiOTVlMTUxOWI3ZDM1ZjdlMmVhOTk4NGU4MDA5OWEwODc2NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzOGZjZWRmYzI1NGY0ZGJiMThlMjNkNjhmOTkwM2RmY2M2NjUwMjQ5MzQ3NmM4YWZiZmNkNjc5MWM2YWM2ZGYifQ"
+          "resource": "repo://core/agent/messages.py#L76-L129",
+          "version": "repo-lines-v1:sha256:2ffcff4f468c934a7f6d3d8650ccba18de9247a971136fc9cbd42e9817cafe98:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YTQ0ZWI3M2ZkMmIwNWQwODU5YWMwMDZlMDBkMGM0NWVmYmNmMWI2ZWFiMjRlNzZhYmVmN2ZkMTM2MTUxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYmQ1OWJhZjEwOThhZTk2ZmQ3ODY0ZjM2ZTg4MjJjNTExMWFlMGZkNzBmNmFiODI2MzZmZWUyZTg1ZjRhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMzRkMmFlYjEyMzQ3Yzg2ZjU4NTQ0ODY1OWFiOTVlMTUxOWI3ZDM1ZjdlMmVhOTk4NGU4MDA5OWEwODc2NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzOGZjZWRmYzI1NGY0ZGJiMThlMjNkNjhmOTkwM2RmY2M2NjUwMjQ5MzQ3NmM4YWZiZmNkNjc5MWM2YWM2ZGYifQ"
         }
       ]
     },
@@ -31,11 +27,11 @@
       "statement": "load_ui_messages returns raw dicts for the UI and tolerates only a broken last line, raising on a broken line elsewhere.",
       "evidence": [
         {
-          "resource": "repo://core/agent/messages.py#L159-L180",
-          "version": "repo-lines-v1:sha256:28f161453f9144d3e79ff0ba9525c07d25d23cbc07ab7f048b496260333cdfd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjZTE3YTMxZDAzMGNmMmI4MDY0NzAxN2E5ZTZjNjgzMDc0OTkwY2QyZTUxODM4NTk1ZjFlZjI2ZmNiN2ZhYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMmFkYWZmY2QzOGFmZGNiOTMwZGVjNWI2ZjUwNGYwOGFmMDJlZDU4YWI2OGEwNTRjMzI5OGJmMWNiNDJhOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3OGZjNTg0MGU5MzlkY2RiY2ZmOWM5NzA1YjQ4ZGY3ZTllM2QxNjNkMDEyZjYzOTZlYWNiY2MxNWY3MmM4MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/messages.py#L192-L213",
+          "version": "repo-lines-v1:sha256:eb05384fc8a77838fff79df54652e5d95ffc2e43dbc5a60def8a3fd91895bd7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjZTE3YTMxZDAzMGNmMmI4MDY0NzAxN2E5ZTZjNjgzMDc0OTkwY2QyZTUxODM4NTk1ZjFlZjI2ZmNiN2ZhYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMmFkYWZmY2QzOGFmZGNiOTMwZGVjNWI2ZjUwNGYwOGFmMDJlZDU4YWI2OGEwNTRjMzI5OGJmMWNiNDJhOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3OGZjNTg0MGU5MzlkY2RiY2ZmOWM5NzA1YjQ4ZGY3ZTllM2QxNjNkMDEyZjYzOTZlYWNiY2MxNWY3MmM4MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://core/agent/messages.py#L98-L114",
+          "resource": "repo://core/agent/messages.py#L131-L147",
           "version": "repo-lines-v1:sha256:5adbf2a60a7274d48218dab9d8373bb07b4bf9a6f2ef2da036ecfe998be2942d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NjcyYWNhNGQ5OTNiZDkyNDc3NjJmZTE4ZTkzN2I2MzQwMWNlN2RmZTViZWY4ZjMxYWZmOTUyYWRiMjUyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NTUyZDkwOWU1OTZmZjFiYTJiNzRlODNmZTRjOTgxZjVjODIxYWMxMWY1NjAwYjRhMDBlMzA4NTVkNDUyNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMGIwMmE1Y2ZmMmRhNTc2MGI0NDEyOGIzMDY3ZmRmMzAwMDU5NGUzOTU0ZTI4YmY0NmYwMzgyMzE0M2RkNjAifQ"
         }
       ]
@@ -45,11 +41,11 @@
       "statement": "Strings starting with data: and longer than 8192 characters are externalized to .runtime/blobs/<sha1>.b64 and replaced with a blob:<sha1> reference that is not inflated on load.",
       "evidence": [
         {
-          "resource": "repo://core/agent/messages.py#L134-L157",
-          "version": "repo-lines-v1:sha256:5408460f05a0cbf9f0a443833975c52270c4e70505dae0b7627b3f7108e46749:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODJiNThmMGU1MWJmMjE5MTE4NDIxZTgwNTIzNjdlZDg0NmVjZmM3ZDE1YjBkZDY4YzE3YmY2MjUxOGViOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOWNiYTc2NTQyMjg5YmRjMTQ4NTczMjExMmZiZTQ4ODVhYTYyZDkwNDgxYzIwYTEzYmU4OGU5OWUxMDRlMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YmRiMjM5Y2JiZDdmNTljOTA3MWFhOGUwZmQ4MjQwZWExMzUwNmFlZGNmYWQzZTYzNWI5OTY5MGEwNTk4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2YWE0N2IyYjY0ZWQyN2VkNjY1NGYzMGY1YjA2Njc5ZjE0ZjlmZmMwZDZiNzdhYjBkMzEwNTIzYjUwYjU0NmYifQ"
+          "resource": "repo://core/agent/messages.py#L167-L190",
+          "version": "repo-lines-v1:sha256:75db9b4475c153099eb865852770bfa7f97e0d329a282cb6b2dcfcb2d4fdcca4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODJiNThmMGU1MWJmMjE5MTE4NDIxZTgwNTIzNjdlZDg0NmVjZmM3ZDE1YjBkZDY4YzE3YmY2MjUxOGViOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOWNiYTc2NTQyMjg5YmRjMTQ4NTczMjExMmZiZTQ4ODVhYTYyZDkwNDgxYzIwYTEzYmU4OGU5OWUxMDRlMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YmRiMjM5Y2JiZDdmNTljOTA3MWFhOGUwZmQ4MjQwZWExMzUwNmFlZGNmYWQzZTYzNWI5OTY5MGEwNTk4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2YWE0N2IyYjY0ZWQyN2VkNjY1NGYzMGY1YjA2Njc5ZjE0ZjlmZmMwZDZiNzdhYjBkMzEwNTIzYjUwYjU0NmYifQ"
         },
         {
-          "resource": "repo://core/agent/messages.py#L33-L35",
+          "resource": "repo://core/agent/messages.py#L35-L37",
           "version": "repo-lines-v1:sha256:240a180f703b0baff76f62f0d008e999eaf5b4674615d2bf1ffd9f3b6d681bba:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIwNDBmMWZmM2RhMmNlNTNmNDc5ODM4OWJiYzJhZjk3MTczY2E5YzBmZDA3M2I1NDQxN2JmNTllNjYxOTA5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YwMTY1OWZjNWFmODM5YjViMTJhNDYyNjlhZmMwYjE3NmUwYWFhY2ViNzBjOTI2ZWNjZWJiZTc1OTA3OWZmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYzOTEwOGNjNDJlZDI0N2FiN2JkMWUyMTRmYTAyMjE0MjdkOTQxNTMzNzM4MTlmNTFjMGE1ZWUxZWZkZjMyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc0OGUwMDk0MDk1ZTk4MzU3ZDM3YzY3ZGNhNzEzNjg0ZjA5N2ZlZTVkN2Y0ZTRkOGU3OGFiMmZkNGNhMTg0NCJ9"
         }
       ]
@@ -80,21 +76,35 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py#L235-L240",
-          "version": "repo-lines-v1:sha256:a1f15ad0d3af9ece56d3b2ef11780b221dd3a63edd5d583ca2668d91eaddaf81:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU2MmM1YzA5NzgxYzZhYWJjZGVhNjhjMmFmMjk5NTJmNzRhMTE0NzJkYTRkYTJhMGQwODRhYjYzZWVkMzI0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkzNGRhZmZhOTk4NGRiOGJiOTNjMGQ2M2I0MzA4ZjQzNTIyMjExYzM0N2Y1ODA3ZDIzMjk5ODc5NTQyNDQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ1ZTMyYmI4YWIzZDVlOGIxN2YxOWQzNzI3ZjFlMWFhMzkyZmQ1NjlhMzQxYTQ3MDk1MmQzODM1NGE3YjA0NiJ9"
+          "version": "repo-lines-v1:sha256:49c5e75c3ac3d76c394434750b1ce9fb175c8cfe69b0fdcd5f1ecec005b06ce8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQzYjM4NTk1NGI3ZmNiMjk3NDhhZWQ0ZjNjZDM2NmU0YjBmOTVhY2U5OWJhMjNmMWIwNzI0YTRjNjM0ZDkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkzNGRhZmZhOTk4NGRiOGJiOTNjMGQ2M2I0MzA4ZjQzNTIyMjExYzM0N2Y1ODA3ZDIzMjk5ODc5NTQyNDQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ1ZTMyYmI4YWIzZDVlOGIxN2YxOWQzNzI3ZjFlMWFhMzkyZmQ1NjlhMzQxYTQ3MDk1MmQzODM1NGE3YjA0NiJ9"
         },
         {
-          "resource": "repo://core/agent/base.py#L280-L302",
+          "resource": "repo://core/agent/base.py#L267-L289",
           "version": "repo-lines-v1:sha256:7ae171db97c262b81eb1821e590cc23234abb0dd7a8f4880954634409d55ab1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmI1NGQ2MDMxMTk3YTQxMDBlMjE2YjRhNDc1ZDZiOGU5ZWJjNjFkZGFiNzc4NDc4Y2Y4MmM0ZjVmNTc2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMDEzNjA5MzcxZTNjOTY0ODhhZWEyMmFhODM2ZmJmMzg5YTY3OWQwOTZhOWFiMDQyNTk3MGUwZWUyNjkzMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MzI2NTYxNjYxZGFlNzQ3M2ZhMWFkYjQyOGUwZDcwMjJhOWM3ZGUyOTUyMzA3MGI5Y2YxMDYwYmEwOGU0OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNTZiZWQ2ZjQyMzEwYWU3MTNiZTNjZjI2ODc4ZGZjZGQxMGY3NmMyYzE2NjU3NDA0OTJmYzFkNmFkNDRiYmIifQ"
         },
         {
-          "resource": "repo://core/agent/base.py#L342-L352",
+          "resource": "repo://core/agent/base.py#L329-L339",
           "version": "repo-lines-v1:sha256:14c75880ebb097067437588e97a126f314e21a7c56cfbfc289f4ceabe0245520:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MTAwODkzNDRkZDFkMzA4YTBhMjVmMzgwMGEzODI2Yjg5MDRjYzc4M2JlZmU0ZDJlZTI1ZDViNGY0ZTI0ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMjI3ZTk4MmUzMGM2MjE4ZTgyNmU0NWM1Y2MxMzMyODgwMjI3ZDI3NjBlY2YzYzI3ZjNhNDlhNTU0ZjY5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYTdiNzU3YzVlYTM3NmZiYWY4Y2NhMDRhMmY4MmVjNGYxMzQwZDNhNDIyYTA5NzNmMjAzM2ViOWY0OTkxZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0c230693dbc43499e42432a97bb6704",
+      "statement": "After a process dies, the next observer acquires ownership and repairs a partial final record. An unanswered tool call receives an interrupted outcome so the next model request can use the saved exchange without replaying the tool.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/messages.py#L100-L131",
+          "version": "repo-lines-v1:sha256:38298151737703b555c94e760d9959eecccaa779b197a6249086c7e82f2bd89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzNmUwMmU5MzI0ZWY5MDMwMjg1YTEyMjQ2ODk5NmFhMDExNjg2OGU1ZTBiN2ZiNjZkYjVhODcyYTI5NzRjY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NjcyYWNhNGQ5OTNiZDkyNDc3NjJmZTE4ZTkzN2I2MzQwMWNlN2RmZTViZWY4ZjMxYWZmOTUyYWRiMjUyZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NTUyZDkwOWU1OTZmZjFiYTJiNzRlODNmZTRjOTgxZjVjODIxYWMxMWY1NjAwYjRhMDBlMzA4NTVkNDUyNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNTY2ZWRhNjI4ZGM0NDI3YjA1NmZmODUyOGE3ODZiZWMxY2JmYWYwNTg4ODdjMjU5MDgxZTYxMTFlYTkzNjIifQ"
+        },
+        {
+          "resource": "repo://core/agent/ownership.py",
+          "version": "repo-file-v1:sha256:b8076754ac9a42b7504638ca1eb546b818c3db5128c5571802ec5a4c7c7e6ee1"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:38:09.193Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

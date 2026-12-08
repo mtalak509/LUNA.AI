@@ -1,10 +1,12 @@
 import asyncio
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
+from core.agent.ownership import Lease
 from core.agent.shell.logs import MAX_LOG_BYTES, CappedLog, read_page
 from core.agent.shell.models import (
     SHELL_REASON,
@@ -45,6 +47,7 @@ class _TaskRecord:
     owner: asyncio.Task[None] | None = None
 
 
+
 class ShellManager:
     """Own shell tasks for one session and one asyncio event loop."""
 
@@ -60,6 +63,8 @@ class ShellManager:
         self._log_root = session_root / "shell_tasks"
         self._max_log_bytes = max_log_bytes
         self._tasks: dict[str, _TaskRecord] = {}
+        self.acquire_job_lease: Callable[[], Lease] | None = None
+        self._job_lease: Lease | None = None
         self._active = 0
         self._closing = False
         self._close_task: asyncio.Task[None] | None = None
@@ -130,6 +135,8 @@ class ShellManager:
             log_path=self._log_root / f"{task_id}.log",
             ready=asyncio.get_running_loop().create_future(),
         )
+        if self._active == 0 and self.acquire_job_lease:
+            self._job_lease = self.acquire_job_lease()
         self._tasks[task_id] = record
         self._active += 1
         owner = asyncio.create_task(self._execute(record))
@@ -301,3 +308,6 @@ class ShellManager:
         record.reason = record.requested_reason
         record.finished_at = datetime.now(UTC)
         self._active -= 1
+        if self._active == 0 and self._job_lease:
+            self._job_lease.close()
+            self._job_lease = None

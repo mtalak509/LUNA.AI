@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0eb17f14d12a69f68f5109ab69c4ce12ced4ee485e326617e0ab1cac92077ab9",
+  "pageVersion": "sha256:3bbe6af44deb77f5162a0455f0d711380e218c4fc76219baa145837ad84d5b18",
   "claims": [
     {
       "id": "claim_f7f2868ff990478cbff10ac2e0f39e9f",
       "statement": "create_app configures root_path and CORS, registers sessions, turn, workspace, dev and shell routers, and mounts devfront/static at / only if present.",
       "evidence": [
         {
-          "resource": "repo://core/app/server.py#L82-L119",
-          "version": "repo-lines-v1:sha256:91ddc9317ea42c052be98fd5b907d37da9b61ba34e861e08ad3e4accd2fbb86c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNGE4MmFjNjkzYmU0N2Y4YjQ4OTc1MWVhYzgyYmRiNmFkNTExMDM1NDdlOTY5NGI0ZDI0ZmQ2ZGE0MGY0OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMzI0N2M2ODliZjRhODk1ZjM3NjcwNjc2OTNjNTA3MjIxZWQxM2VjMGMwNWEzYTY1MjNiZGMwM2JiZjQ0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMmE0ZjljNWE0NWM0YjA1OWY3MjRhMzFjOTg5YWYyMDliYWY5Y2Q5ZTYyZWUwMTJkNDgzZmI5MTdmMzFiYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkZmVhZDYxMjFhN2ZjNjU1Zjk3OGMxMmEyZDkyNmI2MGQ0ZTc5ZThkMWMyZDVjMmUzMWNiN2NmNWEyNTk5NWEifQ"
+          "resource": "repo://core/app/server.py#L64-L101",
+          "version": "repo-lines-v1:sha256:556e054a9209a9b0a9549526e8f63abd98fff85e9a9e3d791e2f37c2316515b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTA0MjM4M2VhYTZkNjM1YzhjYjI0MzZmMWRmNWQ4MTM4MDM1ZDJkMTg4OTMzNDYxYzA3MDFkMzUzMDk3MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZjhlMmY5M2VjZTg5YjFlMTIyZmVkYzRlNTYxZTgxYjg3MGI3NWUzNTA0ZDE4YWM1OTM4NjNlZTFlNGQ4YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMmE0ZjljNWE0NWM0YjA1OWY3MjRhMzFjOTg5YWYyMDliYWY5Y2Q5ZTYyZWUwMTJkNDgzZmI5MTdmMzFiYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkZmVhZDYxMjFhN2ZjNjU1Zjk3OGMxMmEyZDkyNmI2MGQ0ZTc5ZThkMWMyZDVjMmUzMWNiN2NmNWEyNTk5NWEifQ"
         }
       ]
     },
@@ -17,32 +17,40 @@
       "statement": "luna-web runs uvicorn on core.app.server:create_app as a factory with host, port and reload from configuration.",
       "evidence": [
         {
-          "resource": "repo://core/app/server.py#L109-L126",
-          "version": "repo-lines-v1:sha256:1557d9455fa8ddef12fa428a23a382f49ab586bb009221ed0d88db9479df8967:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1Yzg0Nzc1OGQzMjFjMThjZDRhMWQyMjI0MjkwNjIwYmY5OTdiMDQ1NzU0OTYxYjdkYjRiYTk4NDZjODQ2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmFjOWE2YjY4ZDA5NDRmZDMzNmRjOGYzOTM4YjhhMTVjZGY2YzQ2ZWJiODViNDk4MzViODIxNGNhMDE5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/app/server.py#L91-L108",
+          "version": "repo-lines-v1:sha256:5fe080b4b509e11573f713a78f2d67e9ad257c5953ff2a2673c37e86451c7dc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1Yzg0Nzc1OGQzMjFjMThjZDRhMWQyMjI0MjkwNjIwYmY5OTdiMDQ1NzU0OTYxYjdkYjRiYTk4NDZjODQ2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmFjOWE2YjY4ZDA5NDRmZDMzNmRjOGYzOTM4YjhhMTVjZGY2YzQ2ZWJiODViNDk4MzViODIxNGNhMDE5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://pyproject.toml#L37-L39",
+          "resource": "repo://pyproject.toml#L39-L41",
           "version": "repo-lines-v1:sha256:f438455d1d0b6d0f02e30363723ba7f4d92a74df07363a63e2d5cfecfda88bcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhYjRlYzYzZGU1MTdkYTRjZDhlNWM4MzA3ZmIyYzc3MzdkMzkxOTBhYjY5ZjMyYTVlOWVmODFlYTQ0MTZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE5NzI5OWJkYjljNWFkNGNmZTJiZTcxYTJkYWI5YWYyMzZlMDUyNjk0MjNiOWM3YjU4OWVlZGEzOWQwZmU0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2ZWI4MWI0OWM5ZmFmMmRjZjMzNjYzMWEyZDY1MWViMzNiYjZhNWRhYWQ2MTFkMDljZWVmYTI2MmRiYzFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FiZjE4ZTk0OTUzMzJiNzM5ZmY0MWJiNDFjOGM4YTFiOGJmYTJlYzgwZjRiZGNhZTlmZTZhYjkwYjk2YmQ4MCJ9"
         }
       ]
     },
     {
       "id": "claim_726ddee7a352487bba67a208b8b2848b",
-      "statement": "session_paths depends on get_session, so a session id is validated against the registry (404 if unknown) before it is used to build filesystem paths.",
+      "statement": "Session filesystem routes look up the durable catalog record before resolving the workspace and service root. An unknown UUID returns 404; history reads can operate without opening a runner.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/_deps.py#L19-L39",
-          "version": "repo-lines-v1:sha256:ffad031164fe5548b64325c66689158173f028c7c10763e399bd34cd00f211ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NTEwMzJiMGU4OWVhNmRjMGNkZDllZmRhYWQ2NzViZjQyMzI0ZGJkMjZkMWM2NjFmNjgzNmE3YzVlZDU1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZDdiZDJlMjc2OGQ4YjYxMTIxYzg0NjQxZTkwZmVhZWYyZGUyZGY5NTliMDc0YmFkOGM2NzY0YzU1ZWNjZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZTg0YjViNWRiYzU3YWUwOGNiYjY2MTBhYjBkYWNiOGIzNTYxMjIwYWEzMjYzNDcyODRkY2FjNDk4Y2Q3OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/app/routes/_deps.py#L28-L40",
+          "version": "repo-lines-v1:sha256:855c0681d2576e08c1e896d69572cb7843ec490c316916d35ca207379d071d1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZWYwOGRjNzNlODE0ZmUwNDdiODM5MTQyN2I0NzhlMDkzNmVjOWUxYzlkOTA1ZWQ2YjViZDdlM2RjNzIxYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkMzEwNDgyYTU1Mzk1YmRlNTU4YjRhZjExZDIzZTNmMjQ0ZDljY2E0YmNmMWQ0ZTZjZmVmZDQwZDgwMWM3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZDQ2OTUxM2YzMzRlYjFlZjJkOTMxMjU4MjZkOGExZjljZDYyNmVhMmMxYjViYjViNjUyY2U5Mjk5MmNjMzEifQ"
+        },
+        {
+          "resource": "repo://core/app/routes/workspace.py#L32-L51",
+          "version": "repo-lines-v1:sha256:b39c9351861e40f74ecd574fef5ed611d42ad6deac6698fcacca84232a166be3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNWViYTM0YmFhOGI3ZTE2M2NmMmYwYjZkOTFmZTU0ZDU2ZGRjOTAzODYxMzM0MWZiM2VhYTA2NDA4YzliNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1ZTM5ZTI5YzM2NDQyNDFmYmI1Yjc1YjhlYmM5ZTYzN2Y2ZWU2ZmQ3MzI3Y2M1Zjg3NDMzZjk3YjVhMDliZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzODlmNTE3MDI5MzQ0MzgzNDIzOWI2Y2EwNTk2NWM2YmMxMjlkMTFjMjY5Mzg0NDIwYzI3YjAwZTM5OTM2MzQifQ"
         }
       ]
     },
     {
       "id": "claim_bdad0e2dd50444d4ae187fda5a95b248",
-      "statement": "POST /sessions/{id}/turn starts a background turn and returns 202 with a turn id or 409 when busy; hitl/respond returns 404 for unknown or foreign hitl ids; mode changes are accepted at any time.",
+      "statement": "`POST /sessions/{id}/turn` starts a background turn and returns 202 with a turn ID, or 409 if the session is busy. An unavailable project or invalid turn configuration returns 422. Events, stop and HITL responses must reach the process owning an active turn; foreign ownership returns 409.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/turn.py#L18-L71",
-          "version": "repo-lines-v1:sha256:e2a3a18d8f61626f45d677dfc80cd934fa70591565a00810f16cdd48dd0500c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OWNhYmU5Y2JiYmM5ODk4YWYxZGExNTlkOTVhMjU4NjU2ZDI5ZWY2NzRjZTU0NTU4OTI0MjI4ZjNkOGM3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZmJiZDllM2M4YmNlZDk4MDQ1MmJmMGViOTQyNTNhM2IxODkzNGI0NDkyOTM0MTc5YzhlOTBjOTM3NDM1YTIifQ"
+          "resource": "repo://core/app/routes/_deps.py",
+          "version": "repo-file-v1:sha256:d2713a1edaab975d2be635516a1579134de8adf46062659b10c3d3d6d7659026"
+        },
+        {
+          "resource": "repo://core/app/routes/turn.py",
+          "version": "repo-file-v1:sha256:57475085bc53bf7f557dd416a3cdd101ad2f0cbcd285e40ff80107f3d3e16078"
         }
       ]
     },
@@ -51,22 +59,22 @@
       "statement": "Attachment upload and delete return 409 while the session is busy, and WorkspaceManager errors map to 422, 409, 413 and 404.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/workspace.py#L51-L125",
-          "version": "repo-lines-v1:sha256:741d96740fb0b211ea4d4920731aa8a2b8a4f9bf856a5b3ea9fae4c7515e01b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYzM2MxMzI1NjlhNzQ5NDZiMmZjZjU0NmNhM2M0NDI1ZGEwY2E1Y2Y2YjY4NmMyNjA5MGZhYTlkMTEyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmOWQ0OTcxMjQ4ODliMjY1MzkzOGQ0YWY3NThjMzRkOWE3OGQ4NzM5ZDlhNDhjMDQ5NzI4Y2I4YjE0N2ZhN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMzI0YTI2YzJhMmM5ZjBlMzk5MjI2YjJjMzY5ODY2MTVlZjM0NDNiM2E0N2QyMDBjNjc4ZTdiY2QzYjkyMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/app/routes/workspace.py#L117-L127",
+          "version": "repo-lines-v1:sha256:53aa06618ed229f0aa4a7ac42482d0a4b7868c45b0b2343eda7902c4bb084d4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMzliNjhmNjI3Mzg1NDJmNWE1MTE4OGVjZGI4MmYxNzQwZTIzMjI1NGM4NmM0YzVjNzY1ZTExZDY3ZTUzNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZTdiYzEyMDk5ZDcwMzZjY2U2YmMwNzg0ODZjNjRhZWM4NjQzMDg2ZWRmMjgyZmYwODZkZjc5NjE1YzAwOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZTM2OGVmYjRiZTliNTE2ZmZiYjBiMmQ5MTgwYzA0ZDFiYjc4NjgyOWYwZjBkN2QwZWU4Njg2YTliNzk2NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/app/routes/workspace.py#L54-L88",
+          "version": "repo-lines-v1:sha256:682174880f7b1e43fe1fb97e6d3087e699fad139c81ab19201cea787811b5d48:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZGQ1ZDAzNGMzMDBkMGFjMmI3NmUzZTEzNmIzNThiOWQzODM4OTgxNDE0NDRjMjIyODc2YWU5MTMwMjE5MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5N2I4YTg4ZTYzYTY2NGQwM2U1NzU2YWJjOGJhMTkwYTcyZWRjNDU1OTMwN2YzYWZiNDJhNzFhZjNjYzMxNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZGQyNWQzYzg4MWY2OGM5Mzk5NjU1NWJkODZiN2JkM2FlZTE5ZGJiOTU5ZTUxZTU1OGQ2ZDlkNjNiZjI0OTYifQ"
         }
       ]
     },
     {
       "id": "claim_a8625289b55f4f068d08a8f29e17b31f",
-      "statement": "The fs/file viewer reads UTF-8 files up to 1 MiB resolved against the session folder (including .runtime), returning 413 for larger files and 415 for binary ones; fs/tree covers workspace and subagents but not checkpoints.",
+      "statement": "`fs/tree`, `fs/file`, and `fs/download` resolve public addresses through PathScope. The text viewer returns 413 above 1 MiB and 415 for binary or non-UTF-8 data. Project-relative names and `luna://` resources share this path policy.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/dev.py#L23-L24",
-          "version": "repo-lines-v1:sha256:b8573baf0bb20fcaa9d4d143d0491beacf90a8569c3dfb07c8e7f286c85b592e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE4Y2YxMzcyYTQ2OTk0YTgyOGQzZGUwMWJjMWY1OTZkZjBmMzE1NzJhMWUxN2RlMjg0YWJmZmIzNGEzNjIxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBiZjI1MmE2OGNhZmFhYmE5NzI3NjYxMTYxNjkwOWFjZmMxZWUxYzllYjdiNzFjYjkyODIzOTBhZDUwZDM5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE0ZjhhNmViYTZmMGU5NTYyZmMxZDM3ODQzMTQ4YmMwZjZiYmFiNGE3ZTQ4YTBkZjQwMjdjMDY4MmQ2MGJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGMwMzIwNjlmOTE3YzVlZTYzYTkxNmFhMWY4NTdkNjc0NjcyMTQwZTJlNDNhODJjY2Y2MDNjNzMwM2FjOGRkYSJ9"
-        },
-        {
-          "resource": "repo://core/app/routes/dev.py#L44-L142",
-          "version": "repo-lines-v1:sha256:a4bd7d16618f3801a4b33ed8d9f69cb52cd5e06d4cfac1843f957bb1f75b1600:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhODZiMjM1ZmY4ZDE4Y2FiODZmMTE5NzQ2OWNjZDkyYTM0YTE4OWYwYWNmYzJmNTQyOWM1MGM4ZWNkN2RhNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZmRlM2ZlYTA4ODc2NWFkNTdmYmU0YTQ5ODJmMjI1N2U3MmQ4NGQ3ZTFkOGVmZjZmMTUyNDA3MGY1NWZlMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YTczNjg2ZWE2NTg0MmE2ZGNkZGEzZDIyZWNlMTM5OTQ3YzZhMWY1ZWU1ZTgwOWQxNDg3MGRkZTNlMmFhNDIifQ"
+          "resource": "repo://core/app/routes/dev.py#L17-L90",
+          "version": "repo-lines-v1:sha256:560a6418affd70c6bd34b2e90f2d98a3139df1e20c359dac86f210047b4de7f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhOGNmMTM3MmE0Njk5NGE4MjhkM2RlMDFiYzFmNTk2ZGYwZjMxNTcyYTFlMTdkZTI4NGFiZmZiMzRhMzYyMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmOGVlMmY1YWU0N2JmMDUyYzgyNDUwNjEzZjc5OWMwMGUzZGVmMWYxOTUwMDYwZjYxYzM5ZGMwZTJjOWEyYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNGY4YTZlYmE2ZjBlOTU2MmZjMWQzNzg0MzE0OGJjMGY2YmJhYjRhN2U0OGEwZGY0MDI3YzA2ODJkNjBiYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -99,36 +107,38 @@
       "statement": "TurnRequest declares an attachments field that the turn route does not use.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/turn.py#L18-L25",
-          "version": "repo-lines-v1:sha256:9071abb7a5b548a316348ab2df51a997f167536d5a78635ed6aacd7c6f6a65d7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY5Y2FiZTljYmJiYzk4OThhZjFkYTE1OWQ5NWEyNTg2NTZkMjllZjY3NGNlNTQ1NTg5MjQyMjhmM2Q4Yzc1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI2ZjQwZGE4ZTY0ZmY5NmQ0MjBhM2JhOWUwNTAyMmU3NmM1ZTY5OGFmMDE5ZDU4MTVlYzA3MzQ2MjFiYjlmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ4ZjhlMGZmMTJhYTdlMDI2YjJhYmVmOWUzMmZmZTYyZmU1MTg5OGQwOWE2NGU4NmY3OTk0M2I5NmFjZDIyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgzNGE3NGYxMjA5MDQ4YmI2MjdjMDFiNjEwYWMwMWEwMzlmNGM3YzA2NjJiNTczNzA0NWRmNjFjYTgyNjZlNyJ9"
+          "resource": "repo://core/app/routes/turn.py#L19-L30",
+          "version": "repo-lines-v1:sha256:84e2345770f8af1f03b7f0cc7c1c811f46cda4008474a7184dcb17164ea34fa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OWNhYmU5Y2JiYmM5ODk4YWYxZGExNTlkOTVhMjU4NjU2ZDI5ZWY2NzRjZTU0NTU4OTI0MjI4ZjNkOGM3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmY0MGRhOGU2NGZmOTZkNDIwYTNiYTllMDUwMjJlNzZjNWU2OThhZjAxOWQ1ODE1ZWMwNzM0NjIxYmI5ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MzRhNzRmMTIwOTA0OGJiNjI3YzAxYjYxMGFjMDFhMDM5ZjRjN2MwNjYyYjU3MzcwNDVkZjYxY2E4MjY2ZTcifQ"
         },
         {
-          "resource": "repo://core/models.py#L36-L38",
+          "resource": "repo://core/models.py#L37-L39",
           "version": "repo-lines-v1:sha256:91d7a454089c3521dc547f8859e8d8c041e147f8a587f5ac45fe2cae120ba975:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5NTMwYmM3NjRhYTYxMDRhYTUzN2JkZGMxNDkxYzJjYzhiMTBlZGQ4NDZjNjU5YTRlZWM4NmU2ZmM2NTI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVjNGY1NTAwZTM5ZjczYzJhZDVjYzdlN2UyODhkZGEwMzc0ZTk0ZWUwMzg3OTRiYjgxZTJhZDJkMmJhNDc1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTBlYmFhNWM5ZjQyMjRhNzk2NDQzYTE1MzViNWZjNWE3M2E4YjA0YmI2NjdjZmY1OWM1YTFkNGUyODAzMDE1YiJ9"
         }
       ]
     },
     {
       "id": "claim_e61ecd34a828469a86d7b51ec9313f2d",
-      "statement": "Session-scoped shell routes directly list all task snapshots or stop one task regardless of agent mode or busy state; missing sessions/tasks return 404 and missing managers return 503.",
+      "statement": "Shell endpoints list task snapshots and stop a named task independently of agent modes. Unknown tasks return 404, and an unavailable shell manager returns 503.",
       "evidence": [
         {
-          "resource": "repo://core/app/routes/_deps.py#L25-L31",
-          "version": "repo-lines-v1:sha256:dceb577e006055862e65deeb64091731758e278ebbcfb0dc069601027c1dc816:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyYmEyMzhhZDEzZmY5OTI2YzJhZjdkZjFkMjFlMDJjZjE5MjUxNzg3NGU2YmY2YmZhNDVlMTczZGEzMDBjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU0MDgyYjRkOWRkM2I0ODYxM2E2OTI1ZGU3MzAzNzhhMDg3OTdiMDFkMmMxZWNjZGZjZGM5ZWQ1OGE3OTFmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMwMjE0ZTVkNWY3MWJiNjkxOGRkNzVlZmI0YzRmMzIzNzdmZDhkZTNhNTdmZmQ1Y2UyMDc2YTZjMDYxZWUzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM2YjYzMGI2YWJhMmU2MzJhNTJhZTczZDJiOGVjYzc1OTZlMjQxYTlhNWZhOTRjYWJkZTRlZGUzZWQ5NGRkMCJ9"
-        },
+          "resource": "repo://core/app/routes/shell.py#L15-L39",
+          "version": "repo-lines-v1:sha256:6712a0184ac8b94026523b86122fe8e4a88bd2d856aa65edf5a4e6a9abe77a96:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MWVlNTJiZGExOTI3ZmI1NGY3N2RhZmY5ZDZjZTg3NzgzMjNjMjQwODAzNmEzNmQ2NzY2YjE5MjYxODYyM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNDhhNzA2OWMzN2YyZGNkMzBhODIxZWViMjI1MzNlMGUyMTVmZWM0YTMwZDFlMGU4NjhhNjRjYTkzMjc5NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d310ad1c0534ee6b423eeb19e3ea1d9",
+      "statement": "`POST /sessions` creates a managed workspace by default or accepts an absolute `project` directory visible to the backend. `GET /sessions` lists saved records. `PATCH /sessions/{id}/workspace` rebinds an external project and returns its new path and revision.",
+      "evidence": [
         {
-          "resource": "repo://core/app/routes/shell.py#L12-L39",
-          "version": "repo-lines-v1:sha256:8ff42e2eba782cadf49a9df853255ca2dfeb027b37b035898baad673116a1f43:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MWVlNTJiZGExOTI3ZmI1NGY3N2RhZmY5ZDZjZTg3NzgzMjNjMjQwODAzNmEzNmQ2NzY2YjE5MjYxODYyM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMmQyYzg0ZTNmOTk4ZGVjMDZjMDJlZmI0ZDdiNDNhNTcxN2M1MGU2MTRjZWFiYzA2MmJjNzEyZWQ2NDc0ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://tests/app/test_shell.py#L1-L78",
-          "version": "repo-lines-v1:sha256:29550f718a2e7121fbb48c6cdbcbdb33ca1a18610f2a4d312bfb806459a9061f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmN2YyZDZiZDM4MmEwOWNiNjgxYWViNDQ0MjM4M2VkMDc2YjQ4M2I4YjMwOGZjODZjMmJlYTRhZTExYzVhYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNzgyZmNkOTg0NGUyMzJjMjQ2MzE4MjM2NjYzNzBjYWYwOTRlNDZjMmNhYWQxZGU0ZTI2YjA3Mzc4NDk1YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/app/routes/sessions.py#L35-L78",
+          "version": "repo-lines-v1:sha256:1c4b2c958683ee79e8c1e6083e5cdbc8ba85591ec75f299f88381bcca9e1910f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwM2M5YTdjYzUxNGNjNTZmNzYzMzEzYjg5YTVmMzljNjliOTNkYTU0Y2NmNmVjODc0MDk4NzBjNTA2ZjI0OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMzEzZjYyNGQyNmVmNDhkNzNhZDg1MzQ1NWYyNzFiYzc4OWU1MDMyMDFiYTJmMTdkZjllNjQzZDNiMmI2Y2MifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:38:09.193Z"
+    "at": "2026-12-08T18:36:43.944Z"
   }
 }

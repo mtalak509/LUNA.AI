@@ -10,10 +10,13 @@ services:
     command: ["uvicorn", "core.app.server:create_app", "--factory",
               "--host", "0.0.0.0", "--port", "8000"]
     ports:
-      - "8000:8000"
-    # Конфиг в образ не запекается — подаём рабочий .env файлом (gitignored).
+      - "127.0.0.1:8000:8000"
+    # Supply provider credentials from the same user home as the host CLI.
     env_file:
-      - ../.env
-    # Sessions live inside the container (~/.luna/sessions, under appuser home) and die
-    # with it — as in prod. The root is fixed in code, not env-configurable.
-    # Inspect session files via the dev-front file viewer (host bind mount removed).
+      - path: "${HOME:-${USERPROFILE}}/.luna/.env"
+        required: false
+    volumes:
+      - luna-user-home:/home/appuser/.luna
+
+volumes:
+  luna-user-home:

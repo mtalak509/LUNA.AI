@@ -1,21 +1,10 @@
-"""
-Холдер фабрики субагента для обработчика делегирования.
-
-«Розетка» для `delegate_to_subagent` в обход графа — прямой аналог `_clients.py`:
-обработчику тула нужно собрать субагента (та же `BaseAgent`) из процессной инфры —
-`InfraConfig` (построить модель), общий `full_pool` (вычесть под субагента) и корень
-`procedures/` (прочитать `agents/<type>/agent.md`). Это процессная инфра «один набор
-на контейнер», а НЕ per-turn состояние, поэтому она живёт в module-level холдере,
-а не в `AgentRuntimeContext` (как и клиенты в 5.0).
-
-Сессионного состояния в фабрике НЕТ: зона субагента (`.../subagents/<uid>/`)
-принадлежит конкретной сессии и передаётся в `build()` аргументом — её выводит
-`delegate_to_subagent` из runtime-контекста текущего хода.
-
-"""
+"""Build delegated agents using the settings and tools of their parent turn."""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -55,6 +44,7 @@ class SubagentFactory:
         subagent_type: str,
         uid: str,
         workspace_path: Path,
+        session_root: Path,
         zone: Path,
         shell_manager: ShellManager | None = None,
     ) -> BaseAgent:
@@ -77,33 +67,40 @@ class SubagentFactory:
             ),
             namespace=f"subagent.{subagent_type}.{uid[:6]}",
             workspace_path=workspace_path,
+            session_root=session_root,
             agent_scope="subagent",
             is_subagent=True,
-            checkpoints_root=None,         # зона субагента не чекпойнтится (вне workspace)
             subagent_path=zone,
             shell_manager=shell_manager,
         )
         return BaseAgent(self.config, agent_config)
 
 
-_factory: SubagentFactory | None = None
+_factory: ContextVar[SubagentFactory | None] = ContextVar("subagent_factory", default=None)
 
 
-def set_subagent_factory(factory: SubagentFactory) -> None:
-    """Установить холдер. Зовётся один раз на старте процесса (lifespan / дев-вход)."""
-    global _factory
-    _factory = factory
+def set_subagent_factory(value: SubagentFactory) -> None:
+    """Bind an explicit dependency in the current execution context."""
+    _factory.set(value)
+
+
+@contextmanager
+def bind_subagent_factory(value: SubagentFactory) -> Iterator[None]:
+    token = _factory.set(value)
+    try:
+        yield
+    finally:
+        _factory.reset(token)
 
 
 def get_subagent_factory() -> SubagentFactory:
-    """Получить холдер. Зовётся обработчиком делегирования.
-    При отсутствии — выбрасывает `ToolException` (страхует кривую проводку)."""
-    if _factory is None:
+    value = _factory.get()
+    if value is None:
         raise ToolException(
             "Фабрика субагентов не инициализирована: "
             "set_subagent_factory(...) не был вызван на старте процесса"
         )
-    return _factory
+    return value
 
 
 def from_config(

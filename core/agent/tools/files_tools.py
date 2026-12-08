@@ -2,7 +2,7 @@
 File tools of the flat pool: read, write, edit, ls, find, grep, rm.
 
 They work on ordinary files of the agent's zone without a shell, so the tool itself enforces
-zone scoping, the checkpoint (@with_checkpoint), the `.runtime/` block and the output limit
+zone scoping, the `.runtime/` block and the output limit
 (@truncate_output). The zone comes from
 the runtime context (get_runtime), so the same tools serve the MainAgent (workspace/) and a
 subagent (its own zone + a read-only view of workspace).
@@ -11,14 +11,12 @@ subagent (its own zone + a read-only view of workspace).
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from langgraph.runtime import get_runtime
 
-from core.agent.checkpoint import with_checkpoint
 from core.agent.tools import agent_tool
-from core.agent.tools.fs_paths import HIDDEN_DIRS, FileAccessError, PathScope
+from core.agent.tools.fs_paths import FileAccessError, PathScope
 from core.agent.tools.tool_output import cut_window, truncate_output
 
 _NOTHING_FOUND = "(ничего не найдено)"
@@ -38,26 +36,6 @@ def _read_text(p: Path, path: str) -> str:
         raise FileAccessError(f"не удалось прочитать {path!r}: {e}") from e
 
 
-def _zone_files(root: Path, select: Callable[[Path], Iterator[Path]]) -> list[Path]:
-    """Files picked by `select(root)`, sorted, inside `root` and outside hidden directories.
-
-    A glob pattern may climb out of `root` with `..`, so every hit is checked after resolving.
-    """
-    base = root.resolve()
-    files = []
-    for f in select(root):
-        if not f.is_file():
-            continue
-        try:
-            rel = f.resolve().relative_to(base)
-        except ValueError:
-            continue
-        if HIDDEN_DIRS.intersection(rel.parts):
-            continue
-        files.append(f.resolve())
-    return sorted(set(files))
-
-
 def _rel(f: Path, root: Path) -> str:
     return f.relative_to(root.resolve()).as_posix()
 
@@ -67,12 +45,12 @@ def _rel(f: Path, root: Path) -> str:
 
 @agent_tool(is_write=False)
 async def read(path: str, offset: int | None = None, limit: int | None = None) -> str:
-    """Read a text file from the working zone. The path is relative (e.g. 'notes/working.md').
+    """Read text from a working file or a granted luna:// resource by line number.
 
-    Without offset and limit — the whole file. offset is the first line number (from 1),
-    limit is how many lines to return. With a window the answer starts with the header
-    «[строки X–Y из N]». A large answer is cut, and the note at its end gives the offset to
-    continue from.
+    Use read for inspecting file contents, including log tails. Start with read(path).
+    A large result reports the displayed range and the total line count N. To inspect
+    its last line, call read(path, offset=N, limit=1). To continue from the current
+    page, use the next offset printed in the result. Offsets start at 1.
     """
     p = _scope().resolve_read(path)
     if not p.is_file():
@@ -107,8 +85,7 @@ async def ls(path: str = ".") -> str:
     # Directories first, then files; service directories (.runtime/, spilled output) hidden.
     entries = [
         child.name + ("/" if child.is_dir() else "")
-        for child in sorted(d.iterdir(), key=lambda c: (c.is_file(), c.name))
-        if child.name not in HIDDEN_DIRS
+        for child in _scope().entries(path)
     ]
     return "\n".join(entries) if entries else "(пусто)"
 
@@ -124,7 +101,7 @@ async def find(pattern: str, path: str = ".") -> str:
     if not root.is_dir():
         raise FileAccessError(f"не каталог: {path!r}")
     try:
-        files = _zone_files(root, lambda r: r.glob(pattern))
+        files = sorted(set(_scope().files(path, pattern)))
     except (NotImplementedError, ValueError) as e:
         raise FileAccessError(f"неверный шаблон {pattern!r}: {e}") from e
     return "\n".join(_rel(f, root) for f in files) if files else _NOTHING_FOUND
@@ -151,7 +128,7 @@ async def grep(
         files = [target.resolve()]
     elif target.is_dir():
         root = target
-        files = _zone_files(root, lambda r: r.rglob(glob or "*"))
+        files = sorted(set(_scope().files(path, "**/" + (glob or "*"))))
     else:
         raise FileAccessError(f"не найдено: {path!r}")
 
@@ -168,11 +145,10 @@ async def grep(
     return "\n".join(hits) if hits else _NOTHING_FOUND
 
 
-# --- writing (is_write=True, triggers a checkpoint) ----------------------------------
+# --- writing (is_write=True) ----------------------------------
 
 
 @agent_tool(is_write=True)
-@with_checkpoint()
 async def write(path: str, content: str) -> str:
     """Create or overwrite a file in the working zone (RW). The path is relative."""
     p = _scope().resolve_write(path)  # the resolver's FileAccessError passes through as is
@@ -185,7 +161,6 @@ async def write(path: str, content: str) -> str:
 
 
 @agent_tool(is_write=True)
-@with_checkpoint()
 async def edit(path: str, old_string: str, new_string: str, replace_all: bool = False) -> str:
     """Replace old_string with new_string in an existing file.
 
@@ -212,7 +187,6 @@ async def edit(path: str, old_string: str, new_string: str, replace_all: bool = 
 
 
 @agent_tool(is_write=True)
-@with_checkpoint()
 async def rm(path: str) -> str:
     """Delete a file from the working zone (RW). Directories are not deleted."""
     p = _scope().resolve_write(path)

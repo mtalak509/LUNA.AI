@@ -9,8 +9,10 @@ Unit-тесты структур `AgentConfig`/`AgentRuntimeContext` и `run_str
 
 from __future__ import annotations
 
+import asyncio
 import dataclasses
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -37,6 +39,7 @@ def make_main_config(**overrides) -> AgentConfig:
         tool_pool=[],
         namespace="main",
         workspace_path=Path("/session/workspace"),
+        session_root=Path("/session"),
         agent_scope="main",
     )
     params.update(overrides)
@@ -87,6 +90,7 @@ def test_runtime_context_holds_modes_and_static() -> None:
         decision_mode="confirm",
         namespace="main",
         workspace_path=Path("/session/workspace"),
+        session_root=Path("/session"),
         agent_scope="main",
         session_id="s1",
     )
@@ -105,6 +109,7 @@ def test_runtime_context_is_mutable() -> None:
         decision_mode="confirm",
         namespace="main",
         workspace_path=Path("/session/workspace"),
+        session_root=Path("/session"),
         agent_scope="main",
         session_id="s1",
     )
@@ -209,6 +214,7 @@ def make_agent(tmp_path, *, is_subagent=False, namespace="main", events=None, ra
         tool_pool=[],
         namespace=namespace,
         workspace_path=tmp_path,
+        session_root=tmp_path,
         agent_scope="subagent" if is_subagent else "main",
         is_subagent=is_subagent,
     )
@@ -428,3 +434,28 @@ async def test_subagent_has_no_store_but_keeps_in_memory_history(tmp_path) -> No
     assert any(isinstance(m, AIMessage) and m.content == "done" for m in agent._messages)
     assert not (tmp_path / ".runtime" / "messages.jsonl").exists()
     assert all(e.namespace == "subagent.rag.run1" for e in events)
+
+async def test_completed_write_and_history_survive_cancel(tmp_path, monkeypatch):
+    from core.agent.tools import files_tools
+
+    agent = make_agent(tmp_path, events=[])
+    wrote = asyncio.Event()
+
+    class WritingGraph:
+        async def astream(self, payload, *, context, **kwargs):
+            monkeypatch.setattr(files_tools, "get_runtime", lambda: SimpleNamespace(context=context))
+            await files_tools.write.ainvoke({"path": "result.txt", "content": "saved"})
+            yield "updates", {"model": {"messages": [AIMessage(content="written")]}}
+            wrote.set()
+            await asyncio.Event().wait()
+
+    agent._graph = WritingGraph()
+    turn = asyncio.create_task(_drain(agent))
+    try:
+        await asyncio.wait_for(wrote.wait(), timeout=2)
+    finally:
+        turn.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await turn
+    assert (tmp_path / "result.txt").read_text(encoding="utf-8") == "saved"
+    assert [message.content for message in MessageStore(tmp_path).load()] == ["hi", "written"]

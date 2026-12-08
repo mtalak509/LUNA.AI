@@ -31,7 +31,7 @@ def zones(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     subagent = tmp_path / "session" / "subagents" / "uid"
     workspace.mkdir(parents=True)
     subagent.mkdir(parents=True)
-    ctx = SimpleNamespace(agent_scope="main", workspace_path=workspace, subagent_path=None)
+    ctx = SimpleNamespace(agent_scope="main", workspace_path=workspace, session_root=workspace.parent, subagent_path=None)
     monkeypatch.setattr(to, "get_runtime", lambda *a, **k: SimpleNamespace(context=ctx))
 
     def as_subagent() -> None:
@@ -133,9 +133,9 @@ async def test_head_spill_note_points_to_full_output_in_workspace(zones) -> None
     assert result.startswith("0001\n")
     note = result.splitlines()[-1]
     assert note.startswith("[вывод обрезан: показано 2000 из 3000 строк")
-    spill_rel = next(word for word in note.split() if word.startswith(SPILL_DIR))
-    assert spill_rel.startswith(f"{SPILL_DIR}/grep-")
-    assert (zones.workspace / spill_rel).read_text(encoding="utf-8") == full
+    spill_rel = next(word for word in note.split() if word.startswith("luna://outputs/"))
+    assert spill_rel.startswith("luna://outputs/grep-")
+    assert (zones.workspace.parent / "outputs/main" / spill_rel.removeprefix("luna://outputs/")).read_text(encoding="utf-8") == full
 
 
 async def test_subagent_spill_goes_to_its_own_zone(zones) -> None:
@@ -146,7 +146,7 @@ async def test_subagent_spill_goes_to_its_own_zone(zones) -> None:
         return _lines(3000)
 
     await find()
-    assert len(list((zones.subagent / SPILL_DIR).iterdir())) == 1
+    assert len(list((zones.workspace.parent / SPILL_DIR / "subagents/uid").iterdir())) == 1
     assert not (zones.workspace / SPILL_DIR).exists()
 
 
@@ -161,7 +161,7 @@ async def test_tail_puts_note_first_and_keeps_end(zones) -> None:
 
 
 async def test_failed_spill_write_still_returns_cut_output(zones) -> None:
-    (zones.workspace / SPILL_DIR).write_text("not a directory", encoding="utf-8")
+    (zones.workspace.parent / SPILL_DIR).write_text("not a directory", encoding="utf-8")
 
     @truncate_output("head")
     async def grep() -> str:

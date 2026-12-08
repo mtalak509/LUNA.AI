@@ -1,27 +1,22 @@
 """Slash commands manage real shell tasks without an agent turn or approval."""
 
 import os
-from types import SimpleNamespace
 
 import pytest
 from prompt_toolkit.document import Document
 
 from cli import commands
+from cli.config import state
 from cli.prompt import LunaCompleter
 from core.agent.shell.models import ShellArgs
-from core.agent.shell.shell_manager import ShellManager
 
 
 @pytest.fixture
-async def shell_cli(tmp_path, monkeypatch):
-    manager = ShellManager(tmp_path)
-    monkeypatch.setitem(commands.state, "session", SimpleNamespace(shell_manager=manager))
-    monkeypatch.setitem(commands.state, "perm", "plan")
-    monkeypatch.setitem(commands.state, "dec", "confirm")
-    try:
-        yield manager, tmp_path
-    finally:
-        await manager.close()
+async def shell_cli(client, monkeypatch):
+    session = client.runner()
+    monkeypatch.setitem(state, "perm", "plan")
+    monkeypatch.setitem(state, "dec", "confirm")
+    return session.shell_manager, client.workspace
 
 
 async def test_list_and_stop_without_agent_in_plan(shell_cli, capsys):

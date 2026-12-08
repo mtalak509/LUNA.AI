@@ -46,3 +46,30 @@ async def test_play_turn_closes_background_tasks_on_success_and_agent_error(tmp_
         assert manager.status(task.task_id).reason == "session_closed"
     finally:
         await session.close()
+
+
+def test_live_scenarios_share_the_judges_event_loop(tmp_path, monkeypatch):
+    from deepeval.dataset import Golden
+    from deepeval.utils import get_or_create_event_loop
+    from tests.evals import harness
+
+    (tmp_path / "workspaces/start").mkdir(parents=True)
+    runner = ScenarioRunner(tmp_path / "runs", tmp_path / "workspaces")
+    loop = get_or_create_event_loop()
+    seen = []
+
+    async def play(_session, _text):
+        import asyncio
+
+        seen.append(asyncio.get_running_loop())
+        return []
+
+    monkeypatch.setattr(harness, "build_session_agent", lambda *args, **kwargs: object())
+    monkeypatch.setattr(harness, "init_process", lambda root: root)
+    monkeypatch.setattr(ScenarioRunner, "_play_turn", staticmethod(play))
+    for scenario in ("first", "second"):
+        runner.run(
+            Golden(input="hi", additional_metadata={"scenario": scenario, "workspace": "start"})
+        )
+    assert seen == [loop, loop]
+    assert not loop.is_closed()

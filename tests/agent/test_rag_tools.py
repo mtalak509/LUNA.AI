@@ -31,9 +31,8 @@ from core.clients.errors import UpstreamServerError
 def rag() -> AsyncMock:
     """AsyncMock RAGService в холдере; сброс холдера после теста."""
     fake = AsyncMock()
-    holder.set_clients(Clients(rag=fake))
-    yield fake
-    holder._clients = None
+    with holder.bind_clients(Clients(rag=fake)):
+        yield fake
 
 
 # --- knowledge_base_search ----------------------------------------------------

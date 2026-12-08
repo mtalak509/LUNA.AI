@@ -44,7 +44,7 @@ class DecisionMiddleware(AgentMiddleware):
             payload={"action_description": action_description},
             namespace=ctx.namespace,
             session_id=ctx.session_id,
-            workspace_path=ctx.workspace_path,
+            session_root=ctx.session_root,
             write_marker=(ctx.agent_scope == "main"),
         )
         if not confirmed:

@@ -17,8 +17,7 @@ from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from core.agent.tools.fs_paths import HIDDEN_DIRS
-from core.config import get_config
+from core.config import LUNA_HOME, get_config
 
 
 class JudgeSettings(BaseSettings):
@@ -27,7 +26,7 @@ class JudgeSettings(BaseSettings):
     No default on purpose: which model grades the agent is a deliberate choice, never implicit.
     """
 
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="EVAL_JUDGE_", extra="ignore")
+    model_config = SettingsConfigDict(env_file=LUNA_HOME / ".env", env_prefix="EVAL_JUDGE_", extra="ignore")
 
     model: str = ""
 
@@ -101,7 +100,7 @@ def judge() -> OpenRouterJudge:
     model = JudgeSettings().model.strip()
     if not model:
         raise RuntimeError(
-            "EVAL_JUDGE_MODEL is not set: add it to .env (see .env.example). "
+            "EVAL_JUDGE_MODEL is not set: set it in the process environment or ~/.luna/.env. "
             "It must be a different model from the agent's."
         )
     return OpenRouterJudge(model)
@@ -135,8 +134,7 @@ def scenario_correctness(criteria: list[str]) -> GEval:
 class WorkspaceStateMetric(BaseMetric):
     """Deterministic: the workspace after the run equals the expected one, file for file.
 
-    Ignores the test case — the evidence is on disk. Service folders (`.runtime/`, the spilled
-    output in `.truncated_outputs/`, whose file names are random) are excluded.
+    Compares the project files on disk. Session resources live outside the working tree.
     """
 
     def __init__(self, actual: Path, expected: Path) -> None:
@@ -174,5 +172,5 @@ def _files(root: Path) -> dict[str, str]:
     return {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8").replace("\r\n", "\n")
         for p in root.rglob("*")
-        if p.is_file() and not HIDDEN_DIRS.intersection(p.relative_to(root).parts)
+        if p.is_file()
     }

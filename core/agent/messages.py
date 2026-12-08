@@ -3,7 +3,7 @@ MessageStore — durable-журнал диалога MainAgent на ФС (`messa
 
 Без checkpointer'а LangGraph граф между ходами stateless — историю держит рантайм
 (`BaseAgent.self._messages`, рабочая копия в памяти). MessageStore — её durable-зеркало:
-append-only лог, из которого копия поднимается при старте и после `/undo`.
+append-only лог, из которого копия поднимается при старте.
 
 Модель (паттерн Claude Code):
 - рабочая копия в памяти — primary, подаётся в astream каждый ход;
@@ -21,7 +21,9 @@ from hashlib import sha1
 from pathlib import Path
 
 from langchain_core.messages import (
+    AIMessage,
     BaseMessage,
+    ToolMessage,
     messages_from_dict,
     messages_to_dict,
 )
@@ -38,8 +40,8 @@ _MAX_INLINE_CHARS = 8192
 class MessageStore:
     """Durable-журнал диалога MainAgent на ФС (`messages.jsonl`). Принадлежит и пишет только MainAgent."""
 
-    def __init__(self, workspace_path: Path) -> None:
-        runtime_dir = Path(workspace_path) / ".runtime"
+    def __init__(self, session_root: Path) -> None:
+        runtime_dir = Path(session_root) / ".runtime"
         self._path = runtime_dir / "messages.jsonl"
         self._blobs_dir = runtime_dir / "blobs"
         self._message_count = 0     # Счётчик сообщений для вычисления head при компакции
@@ -74,7 +76,7 @@ class MessageStore:
     def load(self) -> list[BaseMessage]:
         """Загрузить сообщения из лога от последнего маркера компакции.
 
-        Вызывается при старте процесса и после '/undo'.
+        Вызывается при старте процесса.
         """
         records = self._read()
         self._message_count = sum(1 for r in records if r["kind"] == _KIND_MESSAGE)
@@ -94,6 +96,37 @@ class MessageStore:
         summary_msg = messages_from_dict([last_summary["data"]])[0]
         tail = messages_from_dict(msg_dicts[last_summary["head"]:])
         return [summary_msg, *tail]
+
+    def recover_tail(self) -> None:
+        """Repair an interrupted append and close unanswered calls under the session lock."""
+        if not self._path.is_file():
+            return
+        with self._path.open("rb+") as journal:
+            while True:
+                offset = journal.tell()
+                line = journal.readline()
+                if not line:
+                    break
+                if not line.endswith(b"\n"):
+                    try:
+                        json.loads(line)
+                    except (UnicodeError, ValueError):
+                        journal.truncate(offset)
+                    else:
+                        journal.write(b"\n")
+                    break
+        pending: dict[str, str] = {}
+        for message in reversed(self.load()):
+            if isinstance(message, ToolMessage):
+                pending[str(message.tool_call_id)] = "answered"
+            elif isinstance(message, AIMessage):
+                self.append([
+                    ToolMessage(content="Execution interrupted; outcome unknown.", tool_call_id=call["id"])
+                    for call in message.tool_calls if call.get("id") and call["id"] not in pending
+                ])
+                break
+            else:
+                break
 
     def load_ui_messages(self) -> dict:
         """Read-only «вид» журнала для UI: сырые записи без гидратации
@@ -135,7 +168,7 @@ class MessageStore:
         """Рекурсивно вынести тяжёлые base64-строки в blob-файлы, оставив в логе ссылку.
 
         Детектируем по `data:`-URI + порог. На load ссылку НЕ инфлейтим обратно:
-        журнал — для undo/аудита, медиа подгружают тулы.
+        журнал — для аудита, медиа подгружают тулы.
         """
         def walk(node):
             if isinstance(node, str):
@@ -166,14 +199,14 @@ class MessageStore:
         if not self._path.exists():
             return []
         lines = [
-            line for line in self._path.read_text(encoding="utf-8").splitlines()
+            line for line in self._path.read_bytes().splitlines()
             if line.strip()
         ]
         records = []
         for i, line in enumerate(lines):
             try:
                 records.append(json.loads(line))
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, UnicodeDecodeError):
                 if i == len(lines) - 1:
                     break
                 raise

@@ -8,7 +8,7 @@ answer and calls `session.resolve_hitl(...)`, on esc/ctrl+c it calls
 `session.cancel_turn()`. No HTTP server; a running LLM provider (.env) is required.
 
 Run:     python -m cli   (or the `luna` console script)
-Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]  /cp  /undo <id>
+Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]
           /reset  /help  /quit
 Keys:    esc/ctrl+c — interrupt the turn; shift+tab — plan/act; alt+enter — new line;
          ctrl+c twice on an empty line, or ctrl+d — quit.
@@ -23,11 +23,11 @@ import time
 from rich.text import Text
 
 from cli.banner import print_banner
-from cli.commands import handle_command
-from cli.config import SESSION_DIR, SESSION_ROOT, state
+from cli.commands import ensure_workspace, handle_command
+from cli.config import CLI_ROOT, state
 from cli.prompt import Prompter
 from cli.render import console
-from cli.session import bootstrap_process, new_session
+from cli.session import bootstrap_process, projects
 from cli.turn import drive_turn
 
 EXIT_WINDOW = 2.0  # seconds between two ctrl+c on an empty line to quit
@@ -38,26 +38,26 @@ async def main() -> None:
     # real bugs land in repl.log (ordinary tool failures stay quiet debug; see
     # ToolErrorMiddleware). mkdir before basicConfig: the file handler opens the log
     # immediately.
-    SESSION_ROOT.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(level=logging.INFO, filename=SESSION_ROOT / "repl.log", encoding="utf-8")
+    CLI_ROOT.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(level=logging.INFO, filename=CLI_ROOT / "repl.log", encoding="utf-8")
 
     console.print(Text(print_banner(), style="yellow"))
 
-    # Explicit init/build pair — the process once, the session separately (as in server.py).
-    bootstrap_process()  # init_process → state["procedures_root"]
-    state["session"] = new_session()  # creates workspace/ and a runner over MainAgent
+    current = bootstrap_process()
+    state["projects"] = current
     try:
         console.print(
             Text.assemble(
-                f"CLI ready (session={SESSION_DIR}). ",
+                f"Project: {current.workspace}. ",
                 ("/help — commands, /quit — quit.", "dim"),
             )
         )
         await _run_repl()
     finally:
-        session = state["session"]
-        if session is not None:
-            await session.close()
+        try:
+            await current.manager.close()
+        finally:
+            state["projects"] = None
 
 
 async def _run_repl() -> None:
@@ -79,20 +79,19 @@ async def _run_repl() -> None:
         if not line:
             continue
 
-        if line.startswith("/"):
-            if not await handle_command(line):
-                break
-            continue
-
-        # A slash command may have changed the modes — pass the current ones into this turn.
-        session = state["session"]
-        session.permission_mode = state["perm"]
-        session.decision_mode = state["dec"]
         try:
-            await drive_turn(session, line)
+            if line.startswith("/"):
+                if not await handle_command(line):
+                    break
+                continue
+            if not await ensure_workspace():
+                continue
+            await drive_turn(projects().runner(), line)
             console.print()
-        except Exception as e:  # a failed turn must not kill the CLI
-            console.print(Text(f"\n[turn failed] {type(e).__name__}: {e}", style="bold red"))
+        except (EOFError, KeyboardInterrupt):
+            continue
+        except Exception as e:
+            console.print(Text(f"\n[error] {type(e).__name__}: {e}", style="bold red"))
 
 
 def run() -> None:

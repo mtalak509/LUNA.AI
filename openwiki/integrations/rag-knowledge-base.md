@@ -1,9 +1,11 @@
 ---
 type: integration
 title: Optional RAG knowledge base
-description: The optional two-step knowledge-base search over Qdrant — tools, feature flag, the RAGService/EmbeddingService/QdrantService layers, and the HTTP client retry and error taxonomy underneath.
+description: "Use optional knowledge-base previews and references with turn-scoped clients and remote embeddings."
 tags: [rag, qdrant, embeddings, http-client, feature-flag]
 sources:
+  - id: openwiki-source-9cae2963ffbc49ec962d3395
+    resource: repo://core/agent/bootstrap.py
   - id: openwiki-source-8bbed1e3cb44f8f7104d0888
     resource: repo://core/agent/tools/_clients.py
   - id: openwiki-source-2612040bf3e381d14b3999d3
@@ -18,10 +20,10 @@ sources:
     resource: repo://core/services/rag_service.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "claude-code", at: "2026-10-29T17:46:46.267Z" }
+generated: { by: "codex", at: "2026-12-08T16:09:08.305Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-09T20:38:09.193Z
+    at: 2026-12-08T18:36:43.944Z
 ---
 
 # Optional RAG knowledge base
@@ -52,9 +54,7 @@ crashing (see [middleware](../architecture/middleware.md)).
 
 ## How the tools reach the services
 
-Tools do not receive services through the graph. At process start `init_process` calls
-`set_clients(from_config(cfg))` (`core/agent/tools/_clients.py`), and a tool fetches the live
-services with `get_clients()`. If RAG is disabled, `from_config` returns `Clients(rag=None)`
+Tools do not receive services through the graph. Each turn binds its own RAG clients. A tool fetches the current services with `get_clients()`. If RAG is disabled, `from_config` returns `Clients(rag=None)`
 without constructing anything; since the tools are subtracted from the pool in that mode, nobody
 touches `rag`. Calling `get_clients()` before `set_clients` raises a `ToolException`.
 
@@ -105,7 +105,7 @@ All of them carry `status_code`, `url` and `service` for logs and error messages
 
 ## Enabling it
 
-Set `RAG_ENABLED=true`, point `EMBEDDING_BASE_URL` / `EMBEDDING_MODEL` at an embeddings server
+Set `rag_enabled = true` in `~/.luna/config.toml` or export `RAG_ENABLED=true`, point `EMBEDDING_BASE_URL` / `EMBEDDING_MODEL` at an embeddings server
 and `QDRANT_*` at a Qdrant instance that already has a `knowledge_base` collection whose points
 carry `description` and `tags` payload fields. LUNA does not ingest documents into Qdrant; it
 only reads. See [LLM providers and configuration](llm-providers-and-config.md) for the
