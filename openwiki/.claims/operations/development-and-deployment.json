@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5f696ac9787373012f555c1350d843e47b8fa4fddad30c67019e76d36550b6e8",
+  "pageVersion": "sha256:6de9ff9dc68486466588ccfbbab7937a33b0582407467256ce9bc9ae5a51a3bc",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://pyproject.toml#L5-L10",
-          "version": "repo-lines-v1:sha256:92f951e14a6df768d63c2f617031bb9a03eb29ca5c938ce59fce4ac47724edb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYTgxYzM4MzZlZGVmMmQwYmExMWQyMzUzZmI2ZGFiYzc3NzE1MGE3Y2E4M2VhMGQ5ZTlhNzAzMTNmZWFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJhY2Q0ZTFiNzQyNDRmNTBkMzQ0MzUxYmU5YmJhNGU4OGEwODY5ZGE1ZjMxOWNjZTE3MmM5Y2Q1ZjZhNjY2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY5MjE3YTE5NmE1NzNiZTI0YTQwYzE0N2NlZjcwMjQ1OGM4NTYyYWE3ZmI3NWI5YWNmNGFiYWMwNjI2Y2UyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThjZWI2NDA1OWYzM2Q4NmMzYTE5ZmRkNDdmMWMwMzc1NGJkOWJkOWFhOTdlZWFjOWYzNDUyYTdlMTMxODI3ZiJ9"
+          "version": "repo-lines-v1:sha256:7f9ff43a0d36eac7cf891e22177212bd5e5acb335d7597f43d11a19a638cc6ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYTgxYzM4MzZlZGVmMmQwYmExMWQyMzUzZmI2ZGFiYzc3NzE1MGE3Y2E4M2VhMGQ5ZTlhNzAzMTNmZWFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJhY2Q0ZTFiNzQyNDRmNTBkMzQ0MzUxYmU5YmJhNGU4OGEwODY5ZGE1ZjMxOWNjZTE3MmM5Y2Q1ZjZhNjY2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY5MjE3YTE5NmE1NzNiZTI0YTQwYzE0N2NlZjcwMjQ1OGM4NTYyYWE3ZmI3NWI5YWNmNGFiYWMwNjI2Y2UyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThjZWI2NDA1OWYzM2Q4NmMzYTE5ZmRkNDdmMWMwMzc1NGJkOWJkOWFhOTdlZWFjOWYzNDUyYTdlMTMxODI3ZiJ9"
         },
         {
           "resource": "repo://pyproject.toml#L54-L55",
@@ -85,26 +85,16 @@
       ]
     },
     {
-      "id": "claim_8299db4fc10f477eb34ee5ee864ae68a",
-      "statement": "Releases are manual: pre-flight checks, version bump in pyproject, CHANGELOG move, CLAUDE.md update, a chore(release) commit and an annotated tag.",
-      "evidence": [
-        {
-          "resource": "repo://CLAUDE.md#L173-L195",
-          "version": "repo-lines-v1:sha256:47634c3975c44e68dad12cef80d1165dff5e25dfafc22950ad498238f83e9a76:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMzgyMmU2NGRlZWFkM2I0ZTQ5MTMwZGZhNmQ3MWRkMGViNzMwYmRmNDRiOTM0M2Q2MTkzOWY0MGQ5NmI4NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMzQ0MGU1OTgyYmM0NGQ1Y2MyNTA2ZmQ3NDc0NDA2NzY2OTJmNDQ4ZTk4MjQzMmI2Mjg5ZWU2ZjQyZTZmMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYTM1YTU1Nzk2YWEzYWIwOWE5MTM0ZWJlZTZmMzdkNDQ5NjlmMDk2MTIxZTg0ZWY3MzljZmVhYTM5ZDM0NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NDZiNTFiODZhN2U4OGQwNmQ5ZGNmMDgwODlhY2I2YWE4NDQ2MDUwOGUyODg5YjM1N2JmMDQ2NTg3YjExYzIifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_71c715d5655a422b8e6bbccf5f7e3323",
-      "statement": "Project documentation lives in openwiki/, is updated through an OpenWiki run before a pull request rather than edited by hand, takes its scope and voice from openwiki/INSTRUCTIONS.md, and excludes private material through .openwikiignore.",
+      "statement": "OpenWiki generates repository documentation under openwiki/ and excludes private files from its source material.",
       "evidence": [
         {
           "resource": "repo://.openwikiignore",
           "version": "repo-file-v1:sha256:abfc910d29188d1bde8ed4d887be64ee4b63300b073248b7752f7b697dcec048"
         },
         {
-          "resource": "repo://CLAUDE.md#L197-L212",
-          "version": "repo-lines-v1:sha256:e844308a217d359034381d3eb5047f4dd3c92f20f041e9aec19ea312ae79ca40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MmFhMzI0NDcxOWE3MTE2ZDIwMDE3ZWRiNWI5OWM4YmNkMTMzOTdhM2Y5MWFiMDljYzVhMWQyMmI1NTM3ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhOWEwNWI3NzFmYmJmYjkwMjdjYzU5N2JjM2ZlYTg4Mzk4ODJjY2E1NDQ2NzhiM2NiYzBkOTc5ZDUwYzM3OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZmI5NjA2ZjViMGQ4ZjYzNGIyNjAzNzhkNmVjZTI1M2I1YzE0NDdhOWJmMWQwNDkzNDk0NDBhOGI1ZWJmMDkifQ"
+          "resource": "repo://README.md#L76-L79",
+          "version": "repo-lines-v1:sha256:37fe26ceec92554ab7f0bfa3c131ea5409f9cb46dbd77d6e983276050d58a42b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxMGI5YTk2NGYzOGMyNzFhMjBhYWMxMjc1MTFjMmY2ODdiOWQwOWYzZGMyODlhOTQ3MGJmM2IxNjA5ZGJiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2NGQwOWMyNjFhYzcyOWJjN2JiNzUxOTc5NzVjZGIzNjNlMzhiMmUyNTNlYjFjMDY1NTEzZWIxMThhMjEzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk0NmI1MWI4NmE3ZTg4ZDA2ZDlkY2YwODA4OWFjYjZhYTg0NDYwNTA4ZTI4ODliMzU3YmYwNDY1ODdiMTFjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -123,7 +113,7 @@
       "statement": "Shell starts Bash without profiles on POSIX and non-interactive profile-free PowerShell on Windows, preferring pwsh and falling back to powershell; the Docker runtime includes Bash and runs as appuser.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/posix_process.py#L64-L90",
+          "resource": "repo://core/agent/shell/posix_process.py#L111-L137",
           "version": "repo-lines-v1:sha256:815f2201f922817ac383c863aca9fecabee344dcebb29c2559c80b342d9d9fe4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMmE5ZWQ2ZWVhNWJkYmEzOGUxMDg1MGNiMzk3YWQwZDcwMTAyNGYyZDc2OGE1YWNmODg0YmVhYzU3MjlkM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzYjM1NWY2YWU2Y2I3YWYxY2Y0M2UzNzc4ZjljMjA1ZTZlNjU3NzVlOWMxNzM4ZGI3NGU4YzAyNjNkYzU3ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -139,10 +129,20 @@
           "version": "repo-lines-v1:sha256:01fdbba33409578640548e54b0b27fec1261f4be142651f5f283e53a30b3fd3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMTE2NjViYzUwNmQzYjVkNDQ4ZGQzZDM3NWFhNjdkNjRkZTAyMWFiZWE5OThiZmY5YTNkOWQxMzdhNjNjZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjODcyOTdhY2IwYjNhZWRlMGJiM2Q1OThjOTBmN2FmYWE4YTI2M2RjYTE3MzA4MTA0MTJiOTA0NTVhMWVhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NjY2OGQ1OWRmMDdlOGQ0YjIyZGE1NzY1ZTEzZGYwNWM0YTg1MDE4ZTFiY2Y0MmMxOTZjNGYxMmQwYzM5NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiOTYyOGI0OGQ4MzZhMTcyYmE2Mzk5MjU2ZTkyMTZjNDI0ZWVmZGEwZGU1MzI4M2U1MTc5ZjMyYWRkMWRjNWYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_21f8cf99dc0b40bca5228bb6caa90c6f",
+      "statement": "The changelog records release and unreleased work using Keep a Changelog and Semantic Versioning.",
+      "evidence": [
+        {
+          "resource": "repo://CHANGELOG.md#L1-L10",
+          "version": "repo-lines-v1:sha256:10236973508898233fb38fafeaddd25139cf0f1223e98a146686f6b79084cc3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzljNGNhZmI1MDRhMjFmODkxM2U0ZTBlNjZmMmZmN2IxMTkyYTEyN2M2ZjU2NGFhYjM3OWM4YjVmYTliZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNDdhZjc1Y2NiOWM5NzY0NWYxMTVhNmU2OWJkNWM2OWRkMTI3YTY4OGNiM2I5NDg2OGQ4NjRkMjcyMWUzZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMmVhY2ZmODY1ZTA2ODI5N2IwN2QwOWNkODM1NzRmOGNlZDU2MjUxNDUzMjg5MTlmZTRlOTQyOWEzOTI3MWYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:45:41.933Z"
+    "at": "2026-12-08T15:59:57.425Z"
   }
 }

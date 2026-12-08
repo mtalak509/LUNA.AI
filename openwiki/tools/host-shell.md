@@ -3,9 +3,6 @@ type: tool reference
 title: Host shell and session tasks
 description: How LUNA runs Bash or PowerShell commands with host-user access, shares foreground and background tasks across agents, pages bounded output and cleans up owned processes when a session closes.
 tags: [shell, tools, processes, sessions, lifecycle, output]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-09T20:38:09.193Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -44,6 +41,9 @@ sources:
   - id: openwiki-source-3a88e4d15da7c9e7b69e7b29
     resource: repo://core/app/server.py
 generated: { by: "codex", at: "2026-11-09T20:38:09.193Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-08T15:59:57.425Z
 ---
 
 # Host shell and session tasks

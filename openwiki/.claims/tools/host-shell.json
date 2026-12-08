@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3ff3efefe4ba678727bfb9f60b19ca666b1fcc609e9d126e7aac80e06ccf9e01",
+  "pageVersion": "sha256:b556da04d3af42c267e7b8e5f20c29ea747e34c02c549ee5050797ff7f99363d",
   "claims": [
     {
       "id": "claim_0643a204100b4a62a3521cb52119e59d",
       "statement": "ShellArgs forbids unknown or action-inappropriate fields, requires a command for run and task_id for management, and strictly validates positive finite timeouts, boolean background and nonnegative integer offsets.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/models.py#L19-L64",
-          "version": "repo-lines-v1:sha256:91f82e2cd298db663bfdef63b49598c4bc6c58cfdbcf753de3711de4707d4a6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNWJmZDJhM2Y2MWI0YmU4ZjE4OGNmZWFkMWIyODk4YWVjNjNhMGMzNTMwMmY2ZjMxNmVhNTMyODc0NGIxNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMTMwYjc2NGFmYzAxYjA5ZDI5OTc2YzZjNDQ5YmIyNGMwNGUyZjFmZGU3ZTI0NTgyZjNmMWFiNzdmN2Q5NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZjU2ODBmMWY2OTAyNDQ4Mzc4ZTM1OGRlZmVkNWVlMjAxN2NmN2IwNjIyNDE4ODhiYWFlMGE2ZDZjOTlhMmQifQ"
+          "resource": "repo://core/agent/shell/models.py#L19-L66",
+          "version": "repo-lines-v1:sha256:cc28bd234ecd4658786fd6dcbc9b782d26930ae26773159dee623cbab72194cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNWJmZDJhM2Y2MWI0YmU4ZjE4OGNmZWFkMWIyODk4YWVjNjNhMGMzNTMwMmY2ZjMxNmVhNTMyODc0NGIxNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMTMwYjc2NGFmYzAxYjA5ZDI5OTc2YzZjNDQ5YmIyNGMwNGUyZjFmZGU3ZTI0NTgyZjNmMWFiNzdmN2Q5NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZjU2ODBmMWY2OTAyNDQ4Mzc4ZTM1OGRlZmVkNWVlMjAxN2NmN2IwNjIyNDE4ODhiYWFlMGE2ZDZjOTlhMmQifQ"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "Run preparation defaults cwd to the caller's zone, resolves relative or absolute native paths without PathScope, requires an existing directory, defaults foreground timeout to 120 seconds and leaves background without a default deadline.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/models.py#L78-L113",
+          "resource": "repo://core/agent/shell/models.py#L80-L115",
           "version": "repo-lines-v1:sha256:14976696a4e6cb705da9cfb78eb49ff5cba03b6fc1591aeebf1b4c42a392f33f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGM3ZGI2YzBkN2M3OWY1MjcwODg4MmNhZDcyMjAyZWY5YTBkZmI3NGE1MzVjNGI4OWRlOGRhNGUwZGQ1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZmQwNDVjODJjN2RlNTNiN2NkNjA0ZjBiNDZmNTg4NmU0NGI2NGQ2YmVhODA0MWE2NTkwYWU2OGQ0OWYzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2YxYTRhMDRhZTBiMzkyZDA0OGVlMGY3MzMwNjNhMTg1MDZmYzE1ODAwNDU0YzVkMGQ4MzkwMjY3ZjU5NWYifQ"
         },
         {
@@ -43,8 +43,8 @@
           "version": "repo-lines-v1:sha256:6b35d4c8de438a205b289bb644986ad09022b50bd6d34a00aad9f6793138fbe7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ODViMTM3NzJlYzRmMjYxYjAyMGNlMWZiNTZiZWMyMDA2ZjAyZDJlMGM2YzI1YWQ1MDFhNWM2ZjUzMGZiMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMzg5MGU5NmIwNTBiMmI1ODNiMDQ1NDA1Y2I1OGQwMWY3N2Y4NjQyYTA4M2YxMTNlYmJhNzM1NmIwMDBhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZTJlNjNiMDZiYjMzYWFhYTUwN2UyY2JmOGViYzZkNjg3MGNkNmE0OWE0NzQ0YjBlOWVjNzU5NTM2NjY3MGIifQ"
         },
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L76-L107",
-          "version": "repo-lines-v1:sha256:a023f2cec382087678c628e91991281c27d647826dc86acd330f8feadf8068bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ODZhZTc2ZjMzYjI3MTQ3MzY4OTU3NGE0OTc2YjQ1ZGUxMzU5NzNlY2QyMGQ5YTc5MjExMDBkNGVlOTYyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NGE4NjI5Zjc0ZGRiNWFlZjRlZWExZjA3OGUyMWJhOGQ3MWFjNTdiYmFhOTI4ODY5ZmY2ZWYzOTRkNTE3ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYzI1NGUzOGNkNTY0NWU0YzlmMDgzNDM5MjJiZjZiMTg5NWRjNTUzOWE1OGE0ZDY0ZGJiM2M4MDE3OTVkYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/tools/shell_tools.py#L76-L110",
+          "version": "repo-lines-v1:sha256:9e7a4704988503aea790c65fac80e02673d974774839359e33115103fe80e6e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ODZhZTc2ZjMzYjI3MTQ3MzY4OTU3NGE0OTc2YjQ1ZGUxMzU5NzNlY2QyMGQ5YTc5MjExMDBkNGVlOTYyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NGE4NjI5Zjc0ZGRiNWFlZjRlZWExZjA3OGUyMWJhOGQ3MWFjNTdiYmFhOTI4ODY5ZmY2ZWYzOTRkNTE3ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYzI1NGUzOGNkNTY0NWU0YzlmMDgzNDM5MjJiZjZiMTg5NWRjNTUzOWE1OGE0ZDY0ZGJiM2M4MDE3OTVkYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -77,7 +77,7 @@
       "statement": "Task metadata records identity, creator, timestamps, status, exit code, reason and diagnostic error in immutable snapshots; normal nonzero shell exit remains completed after cleanup.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/models.py#L116-L135",
+          "resource": "repo://core/agent/shell/models.py#L118-L137",
           "version": "repo-lines-v1:sha256:46d70fb9562a6758f8d6b6b4a2adadf9c6bf0a76d3577455441ece2f66760818:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YjUwNjAwNWVmYmJlMzQwNmU5MmRkZTA3Zjg1OWRjM2ViNzM3MzJhMmJlNWFjNzkyMWE5MzdmZTlkMjU3NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZDRlNjA3OThiNzNlYjkyNTE2MWE4ZmQwOGNlZWRkOWJhMjZmYzlkZDBjM2RiYmFkYzIzMmMwMTJhMmM5N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -127,8 +127,8 @@
       "statement": "POSIX runs independent profile-free Bash commands with inherited environment, closed stdin, merged streams and a new process group; termination escalates from SIGTERM to SIGKILL after two seconds.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/posix_process.py#L8-L90",
-          "version": "repo-lines-v1:sha256:4cd6d46b2c527a31feabaae1dc898e963e32b82dea6ed1ef4e5c17a8127ebe08:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MGM2MjlkMjRlOThiZjg5NmNkOGY0ZjlhNjBhY2E0N2JhNzFjOGMyNjBhNzVhZmEyZWRhYzg3N2VhZWViYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMmE5ZWQ2ZWVhNWJkYmEzOGUxMDg1MGNiMzk3YWQwZDcwMTAyNGYyZDc2OGE1YWNmODg0YmVhYzU3MjlkM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkN2QyZDEyMDdhMzlmZTRmYzBiYjkwZjRmYTI0MWM2MzI4NmM1NzMzN2YxZGZjMWE5ZGFlOGJmZjhlODA5NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/shell/posix_process.py#L9-L137",
+          "version": "repo-lines-v1:sha256:412791e3177ab6b339a457487260d313711f7995be383c38d647e0046ab52ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNTBjNjI5ZDI0ZTk4YmY4OTZjZDhmNGY5YTYwYWNhNDdiYTcxYzhjMjYwYTc1YWZhMmVkYWM4NzdlYWVlYmFkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmMDJhOWVkNmVlYTViZGJhMzhlMTA4NTBjYjM5N2FkMGQ3MDEwMjRmMmQ3NjhhNWFjZjg4NGJlYWM1NzI5ZDNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlZDdkMmQxMjA3YTM5ZmU0ZmMwYmI5MGY0ZmEyNDFjNjMyODZjNTczMzdmMWRmYzFhOWRhZThiZmY4ZTgwOTViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -215,6 +215,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-09T20:38:09.193Z"
+    "at": "2026-12-08T15:59:57.425Z"
   }
 }

@@ -4,18 +4,20 @@ title: Planning, digests and design rules
 description: Where LUNA's decisions and documentation live — idea cards in planning/, parent-release digests used as scouting material, the changelog, local specs, this wiki — and the standing design rules new work must respect.
 tags: [planning, decisions, roadmap, governance, documentation]
 sources:
-  - id: openwiki-source-a2371d6362e5db4bc834ad03
-    resource: repo://CLAUDE.md
+  - id: openwiki-source-364a89a77ff1b7418dc1c6c3
+    resource: repo://core/agent/base.py
+  - id: openwiki-source-30add05b9a24cb76dcc6329a
+    resource: repo://core/agent/messages.py
   - id: openwiki-source-9be528868079f7d782a23170
     resource: repo://planning/ideas/006-general-purpose-subagent.md
   - id: openwiki-source-1e08ee0705b8be367ac2f608
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-11-09T20:38:09.193Z" }
+generated: { by: "codex", at: "2026-12-08T15:59:57.425Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-09T20:38:09.193Z
+    at: 2026-12-08T15:59:57.425Z
 ---
 
 # Planning, digests and design rules
@@ -79,11 +81,8 @@ Cards 008–013 describe proposed follow-ups, not capabilities to assume in the 
 
 ## Parent-release digests (`digests/`)
 
-Digests of parent releases land in `digests/<version>/digest.md`. They describe what the parent
-shipped and how. They are **scouting material**: each item is weighed against LUNA's own
-architecture (filesystem-first, no database, no domain schema) before anything is proposed, and an
-idea that survives becomes a card whose `source` points at the digest. The card must stand on its
-own without the digest.
+Release digests describe what shipped upstream. An idea card can cite its originating digest.
+The card records the decision and rationale for LUNA independently of that digest.
 
 ## Documentation
 
@@ -91,9 +90,9 @@ This wiki replaced the hand-written `docs/` folder. It is regenerated from the c
 edited by hand; how to update it is described in
 [development and deployment](../operations/development-and-deployment.md).
 
-## Standing design rules
+## Runtime boundaries
 
-These are the constraints new work is checked against. Each is visible in the code:
+The shipped runtime has these boundaries:
 
 - **No database, no orchestrator process.** The agent server is the whole backend; session state
   is materialized on the filesystem.
