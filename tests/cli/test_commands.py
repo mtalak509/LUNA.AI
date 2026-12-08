@@ -120,3 +120,12 @@ def test_failed_first_attachment_never_publishes_empty_session(client, tmp_path,
     assert client.selected is None
     assert client.manager.list_sessions() == []
     assert not list(client.manager.catalog.root.glob(".creating-*"))
+
+
+async def test_managed_chat_accepts_its_own_workspace_as_an_attachment_source(client):
+    session_id, _ = client.manager.create_session("standalone")
+    client.select(session_id)
+    source = client.workspace / "report.json"
+    source.write_text("{}", encoding="utf-8")
+    commands._attach("report.json")
+    assert (client.entry.root / "attachments/report.json").read_text() == "{}"

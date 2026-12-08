@@ -56,10 +56,13 @@ class ProjectSessions:
     def attach(self, source: Path, *, overwrite: bool) -> SavedFile:
         def save(entry: CatalogEntry) -> SavedFile:
             host = entry.workspace / source.expanduser()
-            if host.resolve().is_relative_to(self.manager.catalog.root.parent.resolve()):
-                raise WorkspaceError("Select an attachment source outside the LUNA home")
             workspace = WorkspaceManager(workspace_path=entry.workspace, session_root=entry.root)
-            return workspace.attach_from_host(host, overwrite=overwrite)
+            resolved = host.resolve()
+            if resolved.is_relative_to(self.manager.catalog.root.parent.resolve()):
+                if entry.project is not None or not resolved.is_relative_to(entry.workspace):
+                    raise WorkspaceError("Attachment source is outside this workspace")
+                workspace.scope.resolve_read(resolved.relative_to(entry.workspace).as_posix())
+            return workspace.attach_from_host(resolved, rel=host.name, overwrite=overwrite)
 
         if self.selected is None:
             with self.manager.catalog.creating("standalone", self.project) as entry:
