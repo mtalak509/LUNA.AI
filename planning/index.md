@@ -16,3 +16,4 @@
 | 012 | Read PDF, DOCX and XLSX | seed | own |
 | 013 | Choose how much tool activity the CLI shows | shaped | own |
 | 014 | Sandboxed shell via bubblewrap | shaped | own |
+| 015 | Build the luna-web browser client | shaped | own |

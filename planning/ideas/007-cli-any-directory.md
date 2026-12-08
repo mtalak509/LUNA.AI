@@ -107,6 +107,9 @@ no copies of provider keys. Store non-secret user settings in `~/.luna/config.to
 shared by the CLI and local web across all projects. Project-level configuration
 and overrides are outside the scope of 007.
 
+Browser implementation and browser-level acceptance belong to [015](015-luna-web-frontend.md).
+For 007, verify web behaviour through the local HTTP and SSE endpoints alongside the CLI.
+
 ## Phase specifications
 
 The following drafts are ordered for delivery. Refine each contract against the preceding implementation before starting that phase.
@@ -118,6 +121,13 @@ The following drafts are ordered for delivery. Refine each contract against the 
 - [007.5 · Exclusive turns, interruption and process cleanup](../../specs/007-cli-any-directory/05-turn-ownership.md)
 - [007.6 · Project sessions in the CLI](../../specs/007-cli-any-directory/06-cli-project-sessions.md)
 - [007.7 · Web sessions and CLI-to-web handoff](../../specs/007-cli-any-directory/07-web-handoff.md)
+
+## Acceptance across phases
+
+Run the full offline pytest suite after each phase. Prepare live scenarios and their
+expected results alongside the behaviour they cover. Run DeepEval only during final
+acceptance of 007. On the final revision, both the full offline suite and all existing
+and new live scenarios must pass.
 
 ## What changes
 
