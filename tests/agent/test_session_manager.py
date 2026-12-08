@@ -139,24 +139,15 @@ async def test_delete_unknown_raises_keyerror(tmp_path):
         await _manager(tmp_path).delete_session("nope")
 
 
-async def test_delete_cancels_active_turn(tmp_path):
-    """delete при активном ходе: ход гасится, Task дожидается, диск чистится."""
+async def test_delete_conflicts_with_active_turn(tmp_path):
     manager = _manager(tmp_path, gen_factory=_hang_forever_gen)
     session_id, session = manager.create_session("standalone")
     session.run_turn("go")
-    assert session.is_busy
-
-    await asyncio.wait_for(manager.delete_session(session_id), timeout=1.0)
-
-    assert not session.is_busy  # Task хода завершён, не осиротел
+    with pytest.raises(RuntimeError, match="busy"):
+        await manager.delete_session(session_id)
+    await session.close()
+    await manager.delete_session(session_id)
     assert manager.get_session(session_id) is None
-    assert not (tmp_path / session_id).exists()
-    # finally-цепочка _pump отработала: события отмены дошли до очереди
-    events = session.events()
-    e1 = await asyncio.wait_for(anext(events), timeout=1.0)
-    assert e1.data["type"] == "turn_cancelled"
-    e2 = await asyncio.wait_for(anext(events), timeout=1.0)
-    assert e2.data["type"] == "turn_done"
 
 
 async def test_delete_idle_session_is_clean(tmp_path):

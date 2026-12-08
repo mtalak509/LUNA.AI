@@ -109,15 +109,19 @@ class Catalog:
         binding = str(self.validate_project(project)) if project is not None else None
         session_id = uuid.uuid4().hex
         root = self.root / session_id
-        root.mkdir(parents=True, exist_ok=False)
+        self.root.mkdir(parents=True, exist_ok=True)
+        if root.exists() or root.is_symlink():
+            raise FileExistsError(root)
+        staging = Path(tempfile.mkdtemp(prefix=".creating-", dir=self.root))
         timestamp = now()
         entry = CatalogEntry(session_id, profile, binding, timestamp, timestamp, root=root)
         try:
-            self._write(root, entry)
+            self._write(staging, entry)
             if binding is None:
-                entry.workspace.mkdir()
+                (staging / "workspace").mkdir()
+            staging.rename(root)
         except BaseException:
-            shutil.rmtree(root)
+            shutil.rmtree(staging)
             raise
         return entry
 

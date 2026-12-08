@@ -40,3 +40,40 @@ def test_legacy_cleanup_preserves_new_and_unrecognised(tmp_path):
         cleanup_legacy(home)
     assert new.workspace.exists() and other.exists()
     assert not old.exists() and not (home / "cli/dev").exists()
+
+
+def test_abandoned_turn_is_recovered_once(tmp_path):
+    import subprocess
+    import sys
+
+    from core.agent.ownership import Ownership
+
+    catalog = Catalog(tmp_path / "home/sessions")
+    record = catalog.create("standalone")
+    script = """
+from core.agent.catalog import Catalog
+from core.agent.ownership import Ownership
+import os, sys
+from pathlib import Path
+catalog = Catalog(Path(sys.argv[1]))
+guard = Ownership(catalog).acquire(sys.argv[2])
+catalog.update(catalog.read(sys.argv[2]), turn_status="running")
+print("ready", flush=True)
+input()
+os._exit(9)
+"""
+    process = subprocess.Popen([sys.executable, "-c", script, str(catalog.root), record.session_id],
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    try:
+        assert process.stdout.readline().strip() == "ready"
+        owner = Ownership(catalog)
+        assert owner.observe(record.session_id).turn_status == "running"
+        with pytest.raises(RuntimeError, match="busy"):
+            owner.acquire(record.session_id)
+        process.communicate("\n", timeout=10)
+        recovered = owner.observe(record.session_id)
+        assert recovered.turn_status == "interrupted"
+        assert owner.observe(record.session_id).revision == recovered.revision
+    finally:
+        process.kill()
+        process.wait()

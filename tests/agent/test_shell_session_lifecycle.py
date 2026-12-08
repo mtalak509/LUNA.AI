@@ -166,10 +166,13 @@ async def test_delete_stops_processes_before_removing_session_files(
         return remove(path, *args, **kwargs)
 
     monkeypatch.setattr(session_module.shutil, "rmtree", guarded_remove)
+    with pytest.raises(RuntimeError, match="busy"):
+        await registry.delete_session(session_id)
+    await shell.stop(task.task_id)
     await registry.delete_session(session_id)
     assert registry.get_session(session_id) is None
     assert not root.exists()
-    assert shell.status(task.task_id).reason == "session_closed"
+    assert shell.status(task.task_id).reason == "user_stop"
 
 
 async def test_failed_delete_keeps_registry_and_files_for_retry(
@@ -182,6 +185,7 @@ async def test_failed_delete_keeps_registry_and_files_for_retry(
     root = tmp_path / session_id
     shell = session._agent.agent_config.shell_manager
     task = await start_background(shell, root)
+    await shell.stop(task.task_id)
     original = shell.close
     failed = False
 

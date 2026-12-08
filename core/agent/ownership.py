@@ -1,0 +1,86 @@
+"""Nonblocking, process-owned locks. Lock files keep their identity across deletion."""
+
+from __future__ import annotations
+
+import os
+import uuid
+from pathlib import Path
+from types import TracebackType
+
+from core.agent.catalog import Catalog, CatalogEntry
+
+
+class SessionBusy(RuntimeError):
+    pass
+
+
+class Lease:
+    def __init__(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._stream = path.open("a+b")
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                self._stream.seek(0)
+                msvcrt.locking(self._stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(self._stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            self._stream.close()
+            raise SessionBusy("Session is busy") from exc
+
+    def close(self) -> None:
+        self._stream.close()
+
+    def __enter__(self) -> Lease:
+        return self
+
+    def __exit__(self, typ: type | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+        self.close()
+
+
+class Ownership:
+    def __init__(self, catalog: Catalog) -> None:
+        self.catalog = catalog
+        self.locks = catalog.root / ".locks"
+        self.instance = uuid.uuid4().hex
+
+    def acquire(self, session_id: str) -> Lease:
+        self.catalog.read(session_id)
+        guard = Lease(self.locks / session_id / "turn")
+        try:
+            self.catalog.read(session_id)
+        except BaseException:
+            guard.close()
+            raise
+        return guard
+
+    def jobs(self, session_id: str) -> Lease:
+        return Lease(self.locks / session_id / ("jobs-" + self.instance))
+
+    def require_idle_jobs(self, session_id: str) -> None:
+        for path in (self.locks / session_id).glob("jobs-*"):
+            with Lease(path):
+                pass
+
+    def observe(self, session_id: str) -> CatalogEntry:
+        record = self.catalog.read(session_id)
+        if record.turn_status == "running":
+            try:
+                with self.acquire(session_id):
+                    return self.recover(session_id)
+            except SessionBusy:
+                return self.catalog.read(session_id)
+        return record
+
+    def recover(self, session_id: str) -> CatalogEntry:
+        record = self.catalog.read(session_id)
+        if record.turn_status == "running":
+            from core.agent.messages import MessageStore
+
+            MessageStore(record.root).recover_tail()
+            return self.catalog.update(record, turn_status="interrupted")
+        return record

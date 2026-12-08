@@ -54,6 +54,8 @@ async def delete_session(
     """Ручная чистка: гасит активный ход, удаляет сессию из реестра и с диска."""
     try:
         await sessions.delete_session(session_id)
+    except RuntimeError as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e
     except KeyError as e:
         raise HTTPException(status_code=404, detail="Unknown session_id") from e
     return Response(status_code=204)

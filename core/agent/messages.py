@@ -21,7 +21,9 @@ from hashlib import sha1
 from pathlib import Path
 
 from langchain_core.messages import (
+    AIMessage,
     BaseMessage,
+    ToolMessage,
     messages_from_dict,
     messages_to_dict,
 )
@@ -94,6 +96,37 @@ class MessageStore:
         summary_msg = messages_from_dict([last_summary["data"]])[0]
         tail = messages_from_dict(msg_dicts[last_summary["head"]:])
         return [summary_msg, *tail]
+
+    def recover_tail(self) -> None:
+        """Repair an interrupted append and close unanswered calls under the session lock."""
+        if not self._path.is_file():
+            return
+        with self._path.open("rb+") as journal:
+            while True:
+                offset = journal.tell()
+                line = journal.readline()
+                if not line:
+                    break
+                if not line.endswith(b"\n"):
+                    try:
+                        json.loads(line)
+                    except (UnicodeError, ValueError):
+                        journal.truncate(offset)
+                    else:
+                        journal.write(b"\n")
+                    break
+        pending: dict[str, str] = {}
+        for message in reversed(self.load()):
+            if isinstance(message, ToolMessage):
+                pending[str(message.tool_call_id)] = "answered"
+            elif isinstance(message, AIMessage):
+                self.append([
+                    ToolMessage(content="Execution interrupted; outcome unknown.", tool_call_id=call["id"])
+                    for call in message.tool_calls if call.get("id") and call["id"] not in pending
+                ])
+                break
+            else:
+                break
 
     def load_ui_messages(self) -> dict:
         """Read-only «вид» журнала для UI: сырые записи без гидратации

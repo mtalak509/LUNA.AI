@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from core.agent.ownership import Lease, Ownership
 from core.agent.catalog import Catalog, CatalogEntry
 from core.agent.base import StreamEvent
 from core.agent.bootstrap import SessionAgent
@@ -32,7 +33,7 @@ class AgentSession:
 
     def __init__(
         self,
-        agent: SessionAgent,
+        agent: SessionAgent | None,
         *,
         session_id: str,
         profile: str,
@@ -40,6 +41,9 @@ class AgentSession:
         decision_mode: str,
         ) -> None:
 
+        self._owner: SessionManager | None = None
+        self._binding: str | None = None
+        self._lease: Lease | None = None
         self._agent = agent
         self.profile = profile
         self.session_id = session_id
@@ -83,12 +87,33 @@ class AgentSession:
             raise RuntimeError("Another turn is already running")
         self._turn_counter += 1
         turn_id = f"turn-{self._turn_counter}"
+        if self._owner:
+            turn_id = self._owner.admit(self)
         self._turn_task = asyncio.create_task(self._pump(turn_id, text))
+        self._turn_task.add_done_callback(lambda task: self._cancel_before_start(task, turn_id))
         return turn_id
+
+    def _finish(self, status: str) -> None:
+        if self._lease is not None:
+            try:
+                assert self._owner is not None
+                catalog = self._owner.catalog
+                catalog.update(catalog.read(self.session_id), turn_status=status)
+            finally:
+                self._lease.close()
+                self._lease = None
+
+    def _cancel_before_start(self, task: asyncio.Task, turn_id: str) -> None:
+        if task.cancelled():
+            self._finish("cancelled")
+            for kind in ("turn_cancelled", "turn_done"):
+                self._queue.put_nowait(StreamEvent("main", "control", {"type": kind, "turn_id": turn_id}))
 
     async def _pump(self, turn_id: str, text: str) -> None:
         """Внутренний ход MainAgent: парсит вход, запускает LLM, эмитит события."""
+        status = "completed"
         try:
+            assert self._agent is not None
             async for event in self._agent.run_stream(
                 text,
                 permission_mode=self.permission_mode,
@@ -98,6 +123,7 @@ class AgentSession:
                 self._queue.put_nowait(event)
                 self._update_last_activity()
         except asyncio.CancelledError:
+            status = "cancelled"
             _logger.info(f"Turn {turn_id} cancelled")
             self._queue.put_nowait(StreamEvent(
                 namespace="main",
@@ -108,6 +134,7 @@ class AgentSession:
                 }),
             )
         except Exception as e:
+            status = "failed"
             _logger.exception(f"Turn {turn_id} failed", exc_info=True)
             self._queue.put_nowait(StreamEvent(
                 namespace="main",
@@ -118,6 +145,7 @@ class AgentSession:
                 }),
             )
         finally:
+            self._finish(status)
             self._queue.put_nowait(
                   StreamEvent(namespace="main", mode="control", data={"type": "turn_done", "turn_id": turn_id})
               )
@@ -191,6 +219,7 @@ class SessionManager:
 
     def __init__(self, root_path: Path, agent_factories: dict[str, Callable[..., SessionAgent]]) -> None:
         self.catalog = Catalog(root_path)
+        self.ownership = Ownership(self.catalog)
         self._agent_factories = agent_factories
         self._sessions: dict[str, AgentSession] = {}
         self._closing = False
@@ -203,19 +232,53 @@ class SessionManager:
         if profile not in self._agent_factories:
             raise ValueError(f"Invalid profile: {profile}")
         record = self.catalog.create(profile, project)
-        return record.session_id, self._open(record)
+        return record.session_id, self._open(record, activate=True)
 
-    def _open(self, record: CatalogEntry) -> AgentSession:
+    def _open(self, record: CatalogEntry, *, activate: bool = False) -> AgentSession:
         existing = self._sessions.get(record.session_id)
         if existing is not None:
             return existing
-        factory = self._agent_factories[record.profile]
-        agent = (factory(record.root) if record.project is None
-                 else factory(record.root, workspace_path=self.catalog.validate_project(record.workspace)))
+        agent = self._build_agent(record) if activate else None
         session = AgentSession(agent, session_id=record.session_id, profile=record.profile,
                                permission_mode=record.permission_mode, decision_mode=record.decision_mode)
+        session._owner = self
+        session._binding = record.project
+        self._wire_jobs(session)
         self._sessions[record.session_id] = session
         return session
+
+    def _build_agent(self, record: CatalogEntry) -> SessionAgent:
+        factory = self._agent_factories[record.profile]
+        if record.project is None:
+            return factory(record.root)
+        return factory(record.root, workspace_path=self.catalog.validate_project(record.workspace))
+
+    def _wire_jobs(self, session: AgentSession) -> None:
+        manager = session.shell_manager
+        if manager:
+            manager.acquire_job_lease = lambda: self.ownership.jobs(session.session_id)
+
+    def mutation(self, session_id: str) -> Lease:
+        return self.ownership.acquire(session_id)
+
+    def admit(self, session: AgentSession) -> str:
+        lease = self.mutation(session.session_id)
+        try:
+            record = self.ownership.recover(session.session_id)
+            if record.project:
+                self.catalog.validate_project(record.workspace)
+            if session._agent is None or record.project != session._binding:
+                session._agent = self._build_agent(record)
+                session._binding = record.project
+                self._wire_jobs(session)
+            turn_id = f"turn-{record.revision + 1}"
+            self.catalog.update(record, turn_status="running", turn_id=turn_id,
+                                permission_mode=session.permission_mode, decision_mode=session.decision_mode)
+            session._lease = lease
+            return turn_id
+        except BaseException:
+            lease.close()
+            raise
 
     def get_session(self, session_id: str) -> AgentSession | None:
         try:
@@ -230,26 +293,33 @@ class SessionManager:
                  last_activity=r.last_activity, revision=r.revision, turn_status=r.turn_status,
                  workspace_path=str(r.workspace), workspace_kind="external" if r.project else "managed",
                  available=r.workspace.is_dir(),
-                 is_busy=bool((runner := self._sessions.get(r.session_id)) and runner.is_busy),
-                 permission_mode=runner.permission_mode if runner else r.permission_mode,
+                 is_busy=r.turn_status == "running",
+                 permission_mode=runner.permission_mode if (runner := self._sessions.get(r.session_id)) else r.permission_mode,
                  decision_mode=runner.decision_mode if runner else r.decision_mode)
-            for r in self.catalog.list(project)
+            for snapshot in self.catalog.list(project)
+            if (r := self._observable(snapshot.session_id))
         ]
 
+    def _observable(self, session_id: str) -> CatalogEntry | None:
+        try:
+            return self.ownership.observe(session_id)
+        except KeyError:
+            return None
+
     async def rebind(self, session_id: str, path: Path) -> CatalogEntry:
-        record = self.catalog.rebind(session_id, path)
-        session = self._sessions.pop(session_id, None)
-        if session:
-            await session.close()
-        return record
+        with self.mutation(session_id):
+            self.ownership.require_idle_jobs(session_id)
+            self.ownership.recover(session_id)
+            return self.catalog.rebind(session_id, path)
 
     async def delete_session(self, session_id: str) -> None:
-        self.catalog.read(session_id)
-        session = self._sessions.get(session_id)
-        if session:
-            await session.close()
-        self.catalog.delete(session_id)
-        self._sessions.pop(session_id, None)
+        with self.mutation(session_id):
+            self.ownership.require_idle_jobs(session_id)
+            session = self._sessions.get(session_id)
+            if session:
+                await session.close()
+            self.catalog.delete(session_id)
+            self._sessions.pop(session_id, None)
 
     async def close(self) -> None:
         """Close every session without removing its files; failed cleanup can retry."""

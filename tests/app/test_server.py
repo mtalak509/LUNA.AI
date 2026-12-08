@@ -502,6 +502,9 @@ async def test_two_sessions_lifecycle(client_real_manager, tmp_path):
         assert (await client.post(f"/sessions/{s2}/turn", json={"text": "y"})).status_code == 202
 
         # delete busy-сессии: ход гасится, диск чистится, вторая живёт
+        assert (await client.delete(f"/sessions/{s1}")).status_code == 409
+        await client.post(f"/sessions/{s1}/stop")
+        await app_wait_idle(client, s1)
         assert (await client.delete(f"/sessions/{s1}")).status_code == 204
         assert not (tmp_path / s1).exists()
         health = (await client.get("/health")).json()
