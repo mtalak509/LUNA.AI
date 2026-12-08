@@ -78,11 +78,13 @@ class PathScope:
         self.workspace_path = workspace_path.resolve()
         self.zone = subagent_path.resolve() if subagent_path else self.workspace_path
         self.home = (home or LUNA_HOME).resolve()
-        self.managed = workspace_path == self.session_root / "workspace"
+        self.managed = (workspace_path.parent.resolve() / workspace_path.name) == (
+            self.session_root / "workspace"
+        )
         if self.managed:
             session_directory(self.session_root, "workspace")
         if subagent_path:
-            if subagent_path.parent != self.session_root / "subagents":
+            if subagent_path.parent.resolve() != self.session_root / "subagents":
                 raise FileAccessError("Invalid subagent directory")
             session_directory(self.session_root, f"subagents/{subagent_path.name}")
 

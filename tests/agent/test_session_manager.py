@@ -230,4 +230,5 @@ async def test_catalog_write_failure_still_ends_stream_and_releases_turn(tmp_pat
 
     events = await asyncio.wait_for(read_to_end(), timeout=1)
     assert any(event.mode == "error" and event.data.get("turn_id") == turn_id for event in events)
-    assert manager.ownership.observe(session_id).turn_status == "interrupted"
+    monkeypatch.setattr(manager.catalog, "update", update)
+    assert manager.ownership.observe(session_id).turn_status == "completed"

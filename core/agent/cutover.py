@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import re
+import shutil
 from pathlib import Path
 
 from core.agent.catalog import cleanup_legacy
@@ -12,6 +14,15 @@ from core.config import LUNA_HOME
 
 def retire_legacy(home: Path) -> None:
     with Lease(home / ".cutover-v1.lock"):
+        sessions = home / "sessions"
+        if sessions.is_dir() and not sessions.is_symlink():
+            for path in sessions.glob(".creating-*"):
+                if (
+                    re.fullmatch(r"\.creating-[a-z0-9_]{8}", path.name)
+                    and not path.is_symlink()
+                    and path.is_dir()
+                ):
+                    shutil.rmtree(path)
         done = home / ".cutover-v1.done"
         if done.exists():
             return
@@ -30,7 +41,7 @@ def main() -> None:
         "--retire-legacy",
         action="store_true",
         required=True,
-        help="Delete recognised legacy conversations after stopping all old CLI and web processes.",
+        help="Delete recognised legacy conversations after stopping all CLI and web processes.",
     )
     parser.parse_args()
     retire_legacy(LUNA_HOME)

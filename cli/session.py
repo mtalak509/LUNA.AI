@@ -10,7 +10,7 @@ from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession, SessionManager
 from core.agent.tools.fs_paths import PathScope
-from core.agent.workspace import WorkspaceError, WorkspaceManager, SavedFile
+from core.agent.workspace import SavedFile, WorkspaceError, WorkspaceManager
 from core.config import LUNA_HOME
 
 
@@ -59,9 +59,13 @@ class ProjectSessions:
             workspace = WorkspaceManager(workspace_path=entry.workspace, session_root=entry.root)
             resolved = host.resolve()
             if resolved.is_relative_to(self.manager.catalog.root.parent.resolve()):
-                if entry.project is not None or not resolved.is_relative_to(entry.workspace):
+                if entry.project is not None or not resolved.is_relative_to(
+                    workspace.workspace_path
+                ):
                     raise WorkspaceError("Attachment source is outside this workspace")
-                workspace.scope.resolve_read(resolved.relative_to(entry.workspace).as_posix())
+                workspace.scope.resolve_read(
+                    resolved.relative_to(workspace.workspace_path).as_posix()
+                )
             return workspace.attach_from_host(resolved, rel=host.name, overwrite=overwrite)
 
         if self.selected is None:
@@ -103,9 +107,9 @@ class ProjectSessions:
         return entry
 
     def print_history(self) -> None:
-        entry = self.entry
-        if entry is None:
+        if self.selected is None:
             return
+        entry = self.manager.ownership.observe(self.selected)
         print(f"Session {entry.session_id} ({entry.turn_status})\nWorkspace: {entry.workspace}")
         history = MessageStore(entry.root).load_ui_messages()
         if history["summary"]:

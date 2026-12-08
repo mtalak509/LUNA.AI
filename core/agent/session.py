@@ -23,7 +23,7 @@ from core.agent.base import StreamEvent
 from core.agent.bootstrap import SessionAgent
 from core.agent.catalog import Catalog, CatalogEntry
 from core.agent.messages import MessageStore
-from core.agent.ownership import Lease, Ownership
+from core.agent.ownership import Lease, Ownership, SessionBusy
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools._hitl import get_hitl_registry
 
@@ -134,9 +134,9 @@ class AgentSession:
         на HITL, который резолвится отдельным `resolve_hitl` (потому не ждём завершения тут).
         """
         if self._closing:
-            raise RuntimeError("Session is closing")
+            raise SessionBusy("Session is closing")
         if self.is_busy:
-            raise RuntimeError("Another turn is already running")
+            raise SessionBusy("Another turn is already running")
         self._turn_counter += 1
         turn_id = f"turn-{self._turn_counter}"
         if self._owner:
@@ -164,7 +164,11 @@ class AgentSession:
                 record = catalog.read(self.session_id)
                 if status in ("failed", "cancelled"):
                     MessageStore(record.root).recover_tail()
-                catalog.update(record, turn_status=status)
+                try:
+                    catalog.update(record, turn_status=status)
+                except OSError:
+                    self._owner.ownership.remember_outcome(self.session_id, turn_id, status)
+                    raise
             except Exception:
                 _logger.exception("Unable to persist the final state of %s", turn_id)
                 self._queue.put_nowait(

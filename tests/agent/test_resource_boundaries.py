@@ -147,3 +147,23 @@ async def test_follow_real_spill_and_artifact_addresses(
         await files_tools.read.ainvoke({"path": address})
     with pytest.raises(FileAccessError):
         await files_tools.read.ainvoke({"path": artifact})
+
+
+@pytest.mark.parametrize("redirected", [False, True])
+def test_managed_workspace_under_linked_home(tmp_path: Path, redirected: bool) -> None:
+    actual = tmp_path / "actual"
+    root = actual / "sessions/a"
+    root.mkdir(parents=True)
+    home = tmp_path / "linked"
+    home.symlink_to(actual, target_is_directory=True)
+    workspace = home / "sessions/a/workspace"
+    if redirected:
+        workspace.symlink_to(tmp_path, target_is_directory=True)
+        with pytest.raises(FileAccessError):
+            PathScope(agent_scope="main", workspace_path=workspace, session_root=root, home=home)
+    else:
+        workspace.mkdir()
+        scope = PathScope(
+            agent_scope="main", workspace_path=workspace, session_root=root, home=home
+        )
+        assert scope.resolve_write("report") == root / "workspace/report"

@@ -97,7 +97,10 @@ def test_cutover_recovers_quarantined_data_and_preserves_other_files(tmp_path):
     tomb.mkdir()
     retire_legacy(home)
     (home / "cli/history").write_text("new prompt")
+    staging = catalog.root / ".creating-ab12_cd3"
+    staging.mkdir()
     retire_legacy(home)
     assert (home / "cli/history").read_text() == "new prompt"
     assert (home / "cli/keep.txt").read_text() == "keep"
+    assert not staging.exists()
     assert entry.workspace.is_dir() and not old.exists() and not tomb.exists()

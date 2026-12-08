@@ -187,3 +187,19 @@ async def test_busy_selection_can_show_history_and_does_not_modify_attachments(c
             client.attach(marker, overwrite=False)
         assert not (client.entry.root / "attachments").exists()
         assert MessageStore(client.entry.root).load()[0].content == "previous turn"
+
+
+async def test_history_recovers_selected_session_after_owner_exits(client, capsys):
+    from langchain_core.messages import AIMessage, ToolMessage
+
+    session_id = client.runner().session_id
+    store = MessageStore(client.entry.root)
+    call = {"name": "read", "args": {}, "id": "pending"}
+    store.append([AIMessage(content="", tool_calls=[call])])
+    with client.manager.mutation(session_id):
+        client.manager.catalog.update(client.entry, turn_status="running")
+        await commands.handle_command("/history")
+        assert "(running)" in capsys.readouterr().out
+    await commands.handle_command("/history")
+    assert "(interrupted)" in capsys.readouterr().out
+    assert isinstance(store.load()[-1], ToolMessage)

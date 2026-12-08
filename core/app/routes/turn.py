@@ -7,8 +7,8 @@ from fastapi.responses import StreamingResponse
 
 from core.agent.ownership import SessionBusy
 from core.agent.session import AgentSession
-from core.app.sse import _sse_stream
 from core.agent.tools._hitl import HitlError
+from core.app.sse import _sse_stream
 from core.models import HitlRespondRequest, ModeRequest, ModeResponse, TurnRequest
 
 from ._deps import get_event_owner, get_session
@@ -23,7 +23,9 @@ async def turn(body: TurnRequest, session: AgentSession = Depends(get_session)) 
         turn_id = session.run_turn(body.text)
     except KeyError as e:
         raise HTTPException(status_code=404, detail="Unknown session_id") from e
-    except (RuntimeError, ValueError) as e:
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e
+    except SessionBusy as e:
         raise HTTPException(status_code=409, detail=str(e)) from e
     return {"turn_id": turn_id}
 

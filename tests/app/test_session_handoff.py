@@ -74,7 +74,7 @@ async def test_http_observes_cli_and_hands_back_after_rebind(interfaces, tmp_pat
 
     moved = project.rename(tmp_path / "moved")
     assert not (await http.get(url + "/history")).json()["available"]
-    assert (await http.post(url + "/turn", json={"text": "missing"})).status_code == 409
+    assert (await http.post(url + "/turn", json={"text": "missing"})).status_code == 422
     assert (await http.patch(url + "/workspace", json={"path": str(moved)})).status_code == 422
     response = await http.patch(url + "/workspace", json={"path": str(moved), "confirmed": True})
     assert response.status_code == 200

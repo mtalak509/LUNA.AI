@@ -70,6 +70,9 @@ their workspaces and attachments:
 python -m core.agent.cutover --retire-legacy
 ```
 
+If a process exits during session creation, stop all CLI and server processes and rerun
+the same command to remove abandoned staging directories.
+
 With Docker:
 
 ```powershell

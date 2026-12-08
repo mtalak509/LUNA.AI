@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -78,11 +79,22 @@ class Ownership:
                 return self.catalog.read(session_id)
         return record
 
+    def remember_outcome(self, session_id: str, turn_id: str, status: str) -> None:
+        """Keep the terminal outcome when replacing session.json fails under the turn lock."""
+        (self.locks / session_id / f"{turn_id}.{status}").touch(exist_ok=False)
+
     def recover(self, session_id: str) -> CatalogEntry:
         record = self.catalog.read(session_id)
         if record.turn_status == "running":
             from core.agent.messages import MessageStore
 
             MessageStore(record.root).recover_tail()
+            if record.turn_id and re.fullmatch(r"turn-[0-9]+", record.turn_id):
+                for status in ("completed", "failed", "cancelled"):
+                    marker = self.locks / session_id / f"{record.turn_id}.{status}"
+                    if marker.is_file():
+                        updated = self.catalog.update(record, turn_status=status)
+                        marker.unlink(missing_ok=True)
+                        return updated
             return self.catalog.update(record, turn_status="interrupted")
         return record

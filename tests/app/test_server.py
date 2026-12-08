@@ -18,6 +18,7 @@ from httpx import ASGITransport, AsyncClient
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
 
 from core.agent.base import StreamEvent
+from core.agent.ownership import SessionBusy
 from core.agent.session import SessionManager
 from core.app import server, sse
 from core.app.routes import dev as dev_routes
@@ -221,7 +222,7 @@ async def test_turn_accepts_and_starts(client_and_session):
 
 async def test_turn_conflict_when_busy(client_and_session):
     client, session = client_and_session
-    session.raise_on_run = RuntimeError("Another turn is already running")
+    session.raise_on_run = SessionBusy("Another turn is already running")
     async with client:
         r = await client.post("/sessions/s1/turn", json={"text": "x"})
     assert r.status_code == 409
