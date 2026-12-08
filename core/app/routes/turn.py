@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 
+from core.agent.ownership import SessionBusy
 from core.agent.session import AgentSession
 from core.app.sse import _sse_stream
 from core.agent.tools._hitl import HitlError
@@ -48,6 +49,10 @@ async def stop(session: AgentSession = Depends(get_event_owner)) -> dict:
 @router.get("/sessions/{session_id}/mode", response_model=ModeResponse)
 async def get_mode(session: AgentSession = Depends(get_session)) -> ModeResponse:
     """Текущие permission_mode и decision_mode сессии."""
+    try:
+        session.refresh_modes()
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Unknown session_id") from exc
     return ModeResponse(
         permission_mode=session.permission_mode,
         decision_mode=session.decision_mode,
@@ -63,10 +68,12 @@ async def set_mode(
     Менять режим можно и во время активного хода: текущий ход продолжит работу с
     режимами, прочитанными при старте, а новые значения применятся со следующего хода.
     """
-    if body.permission_mode is not None:
-        session.permission_mode = body.permission_mode
-    if body.decision_mode is not None:
-        session.decision_mode = body.decision_mode
+    try:
+        session.set_modes(permission_mode=body.permission_mode, decision_mode=body.decision_mode)
+    except SessionBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Unknown session_id") from exc
     return ModeResponse(
         permission_mode=session.permission_mode,
         decision_mode=session.decision_mode,

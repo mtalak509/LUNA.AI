@@ -141,3 +141,30 @@ async def test_managed_upload_persists_across_server_restart(interfaces):
             assert (await reader.get(url + "/fs/tree")).json() == []
     finally:
         await restarted.close()
+
+
+async def test_open_cli_observes_http_mode_changes_before_next_turn(
+    interfaces, tmp_path, monkeypatch
+):
+    from cli.config import state
+    from cli.session import ProjectSessions
+
+    http, _, cli, _, _, _ = interfaces
+    project = tmp_path / "project"
+    project.mkdir()
+    current = ProjectSessions(cli, project)
+    monkeypatch.setitem(state, "projects", current)
+    monkeypatch.setitem(state, "perm", "act")
+    monkeypatch.setitem(state, "dec", "accept_all")
+    session = current.runner()
+    url = f"/sessions/{session.session_id}"
+    result = await http.post(
+        url + "/mode", json={"permission_mode": "plan", "decision_mode": "confirm"}
+    )
+    assert result.status_code == 200
+    current.runner().run_turn("cli")
+    await session.wait_turn()
+    record = cli.catalog.read(session.session_id)
+    assert (record.permission_mode, record.decision_mode) == ("plan", "confirm")
+    assert (session.permission_mode, session.decision_mode) == ("plan", "confirm")
+    assert state["dec"] == "confirm"

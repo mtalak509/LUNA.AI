@@ -42,6 +42,13 @@ class FakeSession:
         self.permission_mode = "act"
         self.decision_mode = "confirm"
 
+    def refresh_modes(self):
+        pass
+
+    def set_modes(self, *, permission_mode=None, decision_mode=None):
+        self.permission_mode = permission_mode or self.permission_mode
+        self.decision_mode = decision_mode or self.decision_mode
+
     def run_turn(self, text: str) -> str:
         if self.raise_on_run:
             raise self.raise_on_run

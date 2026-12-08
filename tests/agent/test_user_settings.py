@@ -105,3 +105,38 @@ def test_windows_credential_file_only_grants_access_to_current_user(user_home):
     acl = descriptor.GetSecurityDescriptorDacl()
     assert acl.GetAceCount() == 1
     assert acl.GetAce(0)[2] == user
+
+
+async def test_admission_freezes_settings_and_modes_before_scheduling(
+    user_home, tmp_path, monkeypatch
+):
+    from core.agent.session import SessionManager
+
+    prefs = user_home / "config.toml"
+    prefs.write_text('[openrouter]\nllm_model = "accepted"\n')
+    models, modes = [], []
+
+    class Graph:
+        async def astream(self, *args, **kwargs):
+            context = kwargs["context"]
+            modes.append((context.permission_mode, context.decision_mode))
+            yield "custom", {}
+
+    monkeypatch.setattr(base, "create_agent", lambda **kwargs: Graph())
+    monkeypatch.setattr(
+        base, "build_chat_model", lambda cfg: models.append(cfg.openrouter.llm_model)
+    )
+    procedures = bootstrap.init_process(tmp_path)
+    manager = SessionManager(tmp_path / "sessions", bootstrap.build_agent_factory(procedures))
+    _, session = manager.create_session("standalone")
+    try:
+        session.run_turn("first")
+        prefs.write_text('[openrouter]\nllm_model = "later"\n')
+        session.set_modes(permission_mode="plan", decision_mode="accept_all")
+        await session.wait_turn()
+        session.run_turn("second")
+        await session.wait_turn()
+        assert models == ["accepted", "later"]
+        assert modes == [("act", "confirm"), ("plan", "accept_all")]
+    finally:
+        await manager.close()

@@ -29,7 +29,7 @@ from prompt_toolkit.styles import Style
 
 from cli.commands import COMMANDS
 from cli.config import CLI_ROOT, state
-from cli.session import projects
+from cli.session import projects, set_modes
 from core.agent.tools.fs_paths import FileAccessError, PathScope
 
 HISTORY_FILE = CLI_ROOT / "history"
@@ -145,7 +145,7 @@ class LunaCompleter(Completer):
 
 
 def toggle_permission_mode() -> None:
-    state["perm"] = "plan" if state["perm"] == "act" else "act"
+    set_modes(permission_mode="plan" if state["perm"] == "act" else "act")
 
 
 def _toolbar() -> FormattedText:

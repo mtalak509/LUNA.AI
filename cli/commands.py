@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from cli.config import state
-from cli.session import projects
+from cli.session import projects, set_modes
 from core.agent.shell.models import ShellError
 from core.agent.tools.fs_paths import FileAccessError
 from core.agent.workspace import WorkspaceError
@@ -159,11 +158,11 @@ async def handle_command(line: str) -> bool:
     arg = rest[0].strip() if rest else ""
 
     if cmd in ("/plan", "/act"):
-        state["perm"] = cmd[1:]
+        set_modes(permission_mode=cmd[1:])
     elif cmd == "/confirm":
-        state["dec"] = "confirm"
+        set_modes(decision_mode="confirm")
     elif cmd == "/accept":
-        state["dec"] = "accept_all"
+        set_modes(decision_mode="accept_all")
     elif cmd == "/attach":
         _attach(arg)
     elif cmd == "/shell":

@@ -14,7 +14,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import AsyncIterator, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -48,8 +48,8 @@ class AgentSession:
         self._agent = agent
         self.profile = profile
         self.session_id = session_id
-        self.permission_mode = permission_mode
-        self.decision_mode = decision_mode
+        self._permission_mode = permission_mode
+        self._decision_mode = decision_mode
         self._queue: asyncio.Queue[StreamEvent] = asyncio.Queue()
         self._turn_task: asyncio.Task[None] | None = None
         self._last_activity: datetime = datetime.now(timezone.utc)
@@ -57,6 +57,53 @@ class AgentSession:
         self._closing = False
         self._closed = False
         self._close_task: asyncio.Task[None] | None = None
+
+    @property
+    def permission_mode(self) -> str:
+        return self._permission_mode
+
+    @permission_mode.setter
+    def permission_mode(self, mode: str) -> None:
+        self.set_modes(permission_mode=mode)
+
+    @property
+    def decision_mode(self) -> str:
+        return self._decision_mode
+
+    @decision_mode.setter
+    def decision_mode(self, mode: str) -> None:
+        self.set_modes(decision_mode=mode)
+
+    def _read_modes(self, record: CatalogEntry) -> None:
+        self._permission_mode = record.permission_mode
+        self._decision_mode = record.decision_mode
+
+    def refresh_modes(self) -> None:
+        if self._owner is not None:
+            self._read_modes(self._owner.catalog.read(self.session_id))
+
+    def set_modes(
+        self, *, permission_mode: str | None = None, decision_mode: str | None = None
+    ) -> None:
+        """Atomically save explicit changes for the next turn, preserving its other mode."""
+        if permission_mode is not None and permission_mode not in {"plan", "act"}:
+            raise ValueError("Unknown permission mode")
+        if decision_mode is not None and decision_mode not in {"confirm", "accept_all"}:
+            raise ValueError("Unknown decision mode")
+        if self._owner is None:
+            self._permission_mode = permission_mode or self._permission_mode
+            self._decision_mode = decision_mode or self._decision_mode
+            return
+        guard = nullcontext() if self._lease is not None else self._owner.mutation(self.session_id)
+        with guard:
+            catalog = self._owner.catalog
+            record = catalog.read(self.session_id)
+            changed = {
+                key: value
+                for key, value in (("permission_mode", permission_mode), ("decision_mode", decision_mode))
+                if value is not None and value != getattr(record, key)
+            }
+            self._read_modes(catalog.update(record, **changed) if changed else record)
 
     @property
     def shell_manager(self) -> ShellManager | None:
@@ -90,7 +137,16 @@ class AgentSession:
         turn_id = f"turn-{self._turn_counter}"
         if self._owner:
             turn_id = self._owner.admit(self)
-        self._turn_task = asyncio.create_task(self._pump(turn_id, text))
+        try:
+            assert self._agent is not None
+            stream = self._agent.run_stream(
+                text, permission_mode=self.permission_mode, decision_mode=self.decision_mode,
+                session_id=self.session_id,
+            )
+            self._turn_task = asyncio.create_task(self._pump(turn_id, stream))
+        except BaseException:
+            self._finish("failed")
+            raise
         self._turn_task.add_done_callback(lambda task: self._cancel_before_start(task, turn_id))
         return turn_id
 
@@ -110,17 +166,11 @@ class AgentSession:
             for kind in ("turn_cancelled", "turn_done"):
                 self._queue.put_nowait(StreamEvent("main", "control", {"type": kind, "turn_id": turn_id}))
 
-    async def _pump(self, turn_id: str, text: str) -> None:
+    async def _pump(self, turn_id: str, stream: AsyncIterator[StreamEvent]) -> None:
         """Внутренний ход MainAgent: парсит вход, запускает LLM, эмитит события."""
         status = "completed"
         try:
-            assert self._agent is not None
-            async for event in self._agent.run_stream(
-                text,
-                permission_mode=self.permission_mode,
-                decision_mode=self.decision_mode,
-                session_id=self.session_id,
-            ):
+            async for event in stream:
                 self._queue.put_nowait(event)
                 self._update_last_activity()
         except asyncio.CancelledError:
@@ -227,12 +277,16 @@ class SessionManager:
         self._closed = False
         self._close_task: asyncio.Task[None] | None = None
 
-    def create_session(self, profile: str, project: Path | None = None) -> tuple[str, AgentSession]:
+    def create_session(
+        self, profile: str, project: Path | None = None, *,
+        permission_mode: str = "act", decision_mode: str = "confirm",
+    ) -> tuple[str, AgentSession]:
         if self._closing:
             raise RuntimeError("Session manager is closing")
         if profile not in self._agent_factories:
             raise ValueError(f"Invalid profile: {profile}")
-        record = self.catalog.create(profile, project)
+        record = self.catalog.create(profile, project, permission_mode=permission_mode,
+                                     decision_mode=decision_mode)
         return record.session_id, self._open(record, activate=True)
 
     def _open(self, record: CatalogEntry, *, activate: bool = False) -> AgentSession:
@@ -280,8 +334,8 @@ class SessionManager:
                 session._binding = record.project
                 self._wire_jobs(session)
             turn_id = f"turn-{record.revision + 1}"
-            self.catalog.update(record, turn_status="running", turn_id=turn_id,
-                                permission_mode=session.permission_mode, decision_mode=session.decision_mode)
+            session._read_modes(record)
+            self.catalog.update(record, turn_status="running", turn_id=turn_id)
             session._lease = lease
             return turn_id
         except BaseException:
@@ -302,8 +356,7 @@ class SessionManager:
                  workspace_path=str(r.workspace), workspace_kind="external" if r.project else "managed",
                  available=r.workspace.is_dir(),
                  is_busy=r.turn_status == "running",
-                 permission_mode=runner.permission_mode if (runner := self._sessions.get(r.session_id)) else r.permission_mode,
-                 decision_mode=runner.decision_mode if runner else r.decision_mode)
+                 permission_mode=r.permission_mode, decision_mode=r.decision_mode)
             for snapshot in self.catalog.list(project)
             if (r := self._observable(snapshot.session_id))
         ]

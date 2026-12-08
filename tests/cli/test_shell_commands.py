@@ -6,6 +6,7 @@ import pytest
 from prompt_toolkit.document import Document
 
 from cli import commands
+from cli.config import state
 from cli.prompt import LunaCompleter
 from core.agent.shell.models import ShellArgs
 
@@ -13,8 +14,8 @@ from core.agent.shell.models import ShellArgs
 @pytest.fixture
 async def shell_cli(client, monkeypatch):
     session = client.runner()
-    monkeypatch.setitem(commands.state, "perm", "plan")
-    monkeypatch.setitem(commands.state, "dec", "confirm")
+    monkeypatch.setitem(state, "perm", "plan")
+    monkeypatch.setitem(state, "dec", "confirm")
     return session.shell_manager, client.workspace
 
 

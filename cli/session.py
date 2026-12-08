@@ -65,7 +65,12 @@ class ProjectSessions:
             return workspace.attach_from_host(resolved, rel=host.name, overwrite=overwrite)
 
         if self.selected is None:
-            with self.manager.catalog.creating("standalone", self.project) as entry:
+            with self.manager.catalog.creating(
+                "standalone",
+                self.project,
+                permission_mode=state["perm"],
+                decision_mode=state["dec"],
+            ) as entry:
                 saved = save(entry)
             self.selected = entry.session_id
             return saved
@@ -75,13 +80,19 @@ class ProjectSessions:
 
     def runner(self) -> AgentSession:
         if self.selected is None:
-            self.selected, session = self.manager.create_session("standalone", project=self.project)
+            self.selected, session = self.manager.create_session(
+                "standalone",
+                project=self.project,
+                permission_mode=state["perm"],
+                decision_mode=state["dec"],
+            )
         else:
             session = self.manager.get_session(self.selected)
             if session is None:
                 raise KeyError(f"Session no longer exists: {self.selected}")
-        session.permission_mode = state["perm"]
-        session.decision_mode = state["dec"]
+        session.refresh_modes()
+        state["perm"] = session.permission_mode
+        state["dec"] = session.decision_mode
         return session
 
     def select(self, session_id: str) -> CatalogEntry:
@@ -102,6 +113,20 @@ class ProjectSessions:
         for item in history["messages"]:
             content = item["data"].get("content", "")
             print(f"{item['type']}: {content}")
+
+
+def set_modes(*, permission_mode: str | None = None, decision_mode: str | None = None) -> None:
+    current: ProjectSessions | None = state["projects"]
+    if current is not None and current.selected is not None:
+        session = current.manager.get_session(current.selected)
+        if session is None:
+            raise KeyError("Session no longer exists")
+        session.set_modes(permission_mode=permission_mode, decision_mode=decision_mode)
+        state["perm"] = session.permission_mode
+        state["dec"] = session.decision_mode
+    else:
+        state["perm"] = permission_mode or state["perm"]
+        state["dec"] = decision_mode or state["dec"]
 
 
 def projects() -> ProjectSessions:

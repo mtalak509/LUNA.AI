@@ -56,7 +56,7 @@ async def handle_hitl(session: AgentSession, hitl: dict) -> None:
 
     if hitl.get("type") == "hitl_confirm" or kind == "confirm":
         description = shorten(hitl.get("action_description", ""), 300)
-        if state["dec"] == "accept_all":
+        if session.decision_mode == "accept_all":
             # "Don't ask again" was chosen earlier in this same turn: the turn is still in
             # confirm mode, but the user already allowed it — don't ask a second time.
             console.print(Text(f"  ✓ confirmed automatically: {description}", style="dim"))

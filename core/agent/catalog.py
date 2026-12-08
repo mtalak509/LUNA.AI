@@ -106,13 +106,20 @@ class Catalog:
         finally:
             temp.unlink(missing_ok=True)
 
-    def create(self, profile: str, project: Path | None = None) -> CatalogEntry:
-        with self.creating(profile, project) as entry:
+    def create(
+        self, profile: str, project: Path | None = None, *,
+        permission_mode: str = "act", decision_mode: str = "confirm",
+    ) -> CatalogEntry:
+        with self.creating(profile, project, permission_mode=permission_mode,
+                           decision_mode=decision_mode) as entry:
             session_id = entry.session_id
         return replace(entry, root=self.root / session_id)
 
     @contextmanager
-    def creating(self, profile: str, project: Path | None = None) -> Iterator[CatalogEntry]:
+    def creating(
+        self, profile: str, project: Path | None = None, *,
+        permission_mode: str = "act", decision_mode: str = "confirm",
+    ) -> Iterator[CatalogEntry]:
         """Publish the complete session after successful initialization of its staging area."""
         binding = str(self.validate_project(project)) if project is not None else None
         session_id = uuid.uuid4().hex
@@ -122,7 +129,8 @@ class Catalog:
             raise FileExistsError(root)
         staging = Path(tempfile.mkdtemp(prefix=".creating-", dir=self.root))
         timestamp = now()
-        entry = CatalogEntry(session_id, profile, binding, timestamp, timestamp, root=staging)
+        entry = CatalogEntry(session_id, profile, binding, timestamp, timestamp,
+                             permission_mode, decision_mode, root=staging)
         try:
             if binding is None:
                 entry.workspace.mkdir()

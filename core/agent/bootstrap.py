@@ -9,7 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Callable
 
-from core.config import get_config
+from core.config import InfraConfig, get_config
 from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prompt
 from core.agent.pool import FULL_POOL
 from core.agent.tools.fs_paths import validate_project_root
@@ -56,10 +56,14 @@ class SessionAgent:
         self.agent_config = agent_config
         self.procedures_root = procedures_root
 
-    async def run_stream(
+    def run_stream(
         self, text: str, *, permission_mode: str, decision_mode: str, session_id: str
     ) -> AsyncIterator[StreamEvent]:
-        cfg = get_config()
+        return self._stream(get_config(), text, permission_mode, decision_mode, session_id)
+
+    async def _stream(
+        self, cfg: InfraConfig, text: str, permission_mode: str, decision_mode: str, session_id: str
+    ) -> AsyncIterator[StreamEvent]:
         tools = FULL_POOL
         if cfg.enabled_tools is not None:
             enabled = set(cfg.enabled_tools)
@@ -112,6 +116,7 @@ def build_agent_factory(procedures_root: Path) -> dict[str, Callable[[Path], Ses
 
     Собирает фабрики агентов по профилю (Состав middleware, tools, начальное состояние workspace)
     """
+
     def _build(session_root: Path, *, workspace_path: Path | None = None) -> SessionAgent:
         return build_session_agent(session_root, procedures_root, workspace_path=workspace_path)
 

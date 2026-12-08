@@ -14,7 +14,7 @@ def get_session_manager(request: Request) -> SessionManager:
     return request.app.state.sessions
 
 
-def get_session(session_id: str, request: Request) -> AgentSession:
+async def get_session(session_id: str, request: Request) -> AgentSession:
     """Сессия по id из реестра; неизвестный id → 404 (id минтит только бэкенд)."""
     try:
         session = request.app.state.sessions.get_session(session_id)
