@@ -199,14 +199,14 @@ class MessageStore:
         if not self._path.exists():
             return []
         lines = [
-            line for line in self._path.read_text(encoding="utf-8").splitlines()
+            line for line in self._path.read_bytes().splitlines()
             if line.strip()
         ]
         records = []
         for i, line in enumerate(lines):
             try:
                 records.append(json.loads(line))
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, UnicodeDecodeError):
                 if i == len(lines) - 1:
                     break
                 raise
