@@ -78,7 +78,11 @@ async def execute_shell(
     args_schema=ShellArgs.model_json_schema(),
 )
 async def shell(**raw: Any) -> str:
-    """Execute commands and manage shell tasks in the current session.
+    """Launch a program or user-requested command and manage its process.
+
+    For requests to inspect text in workspace files, use the scoped read or grep tool.
+    In particular, read reports the total line count and accepts offsets for log tails.
+    Reserve shell for tasks requiring a process, such as a script, build, or test run.
 
     Available only in Act mode for main agents and subagents.
     In Confirm mode every invocation requires user approval.

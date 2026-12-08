@@ -45,12 +45,12 @@ def _rel(f: Path, root: Path) -> str:
 
 @agent_tool(is_write=False)
 async def read(path: str, offset: int | None = None, limit: int | None = None) -> str:
-    """Read a text file from the working zone. The path is relative (e.g. 'notes/working.md').
+    """Read text from a working file or a granted luna:// resource by line number.
 
-    Without offset and limit — the whole file. offset is the first line number (from 1),
-    limit is how many lines to return. With a window the answer starts with the header
-    «[строки X–Y из N]». A large answer is cut, and the note at its end gives the offset to
-    continue from.
+    Use read for inspecting file contents, including log tails. Start with read(path).
+    A large result reports the displayed range and the total line count N. To inspect
+    its last line, call read(path, offset=N, limit=1). To continue from the current
+    page, use the next offset printed in the result. Offsets start at 1.
     """
     p = _scope().resolve_read(path)
     if not p.is_file():
