@@ -1,4 +1,3 @@
-from pathlib import Path
 import uuid
 
 import pytest
@@ -62,8 +61,12 @@ print("ready", flush=True)
 input()
 os._exit(9)
 """
-    process = subprocess.Popen([sys.executable, "-c", script, str(catalog.root), record.session_id],
-                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    process = subprocess.Popen(
+        [sys.executable, "-c", script, str(catalog.root), record.session_id],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True,
+    )
     try:
         assert process.stdout.readline().strip() == "ready"
         owner = Ownership(catalog)
@@ -77,3 +80,24 @@ os._exit(9)
     finally:
         process.kill()
         process.wait()
+
+
+def test_cutover_recovers_quarantined_data_and_preserves_other_files(tmp_path):
+    from core.agent.cutover import retire_legacy
+
+    home = tmp_path / "home"
+    catalog = Catalog(home / "sessions")
+    entry = catalog.create("standalone")
+    old = catalog.root / uuid.uuid4().hex
+    (old / "workspace").mkdir(parents=True)
+    (home / "cli/dev/workspace").mkdir(parents=True)
+    (home / "cli/history").write_text("old prompt")
+    (home / "cli/keep.txt").write_text("keep")
+    tomb = catalog.root / (".legacy-" + uuid.uuid4().hex)
+    tomb.mkdir()
+    retire_legacy(home)
+    (home / "cli/history").write_text("new prompt")
+    retire_legacy(home)
+    assert (home / "cli/history").read_text() == "new prompt"
+    assert (home / "cli/keep.txt").read_text() == "keep"
+    assert entry.workspace.is_dir() and not old.exists() and not tomb.exists()

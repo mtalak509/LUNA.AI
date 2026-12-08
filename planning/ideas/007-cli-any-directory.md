@@ -1,7 +1,7 @@
 # 007. Run the CLI from any directory
 
 - id: 007
-- status: seed
+- status: building
 - source: own
 - value: high
 
@@ -18,8 +18,7 @@ developer uses a coding agent inside a repository.
 ## Decisions
 
 Remove filesystem checkpoints and rollback from LUNA, including their CLI and web
-controls. Idea 007 does not require a replacement undo mechanism. This records the
-decision; the current implementation still takes snapshots.
+controls. Idea 007 does not require a replacement undo mechanism. Completed file changes survive cancellation.
 
 CLI project sessions use the exact launch directory as the working zone and as
 the project for `/sessions`. Launching from a subdirectory selects that subdirectory
@@ -131,10 +130,8 @@ and new live scenarios must pass.
 
 ## What changes
 
-Today the CLI paths are fixed in `cli/config.py` (`SESSION_ROOT`,
-`SESSION_ID`, `SESSION_DIR`). They sit under `LUNA_HOME` in `core/config.py`, which is
-deliberately not configurable. `.env` is read from the repository root, not from the
-current directory.
+The CLI uses its current directory as the project and stores conversation state in
+the shared user catalog. The HTTP API reads the same catalog between turns.
 
 ## Why this is LUNA
 

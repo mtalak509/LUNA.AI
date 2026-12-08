@@ -57,6 +57,9 @@ eval = [
 [tool.setuptools.packages.find]
 include = ["core*", "cli*"]
 
+[tool.setuptools.package-data]
+core = ["procedures/*.md", "procedures/agents/*/*.md"]
+
 [tool.ruff]
 target-version = "py311"
 line-length = 100

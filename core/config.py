@@ -47,10 +47,10 @@ class ServerSettings(BaseSettings):
 
     model_config = _ENV  # без префикса: HOST / PORT / RELOAD / ALLOWED_ORIGINS
 
-    host: str = "0.0.0.0"
+    host: str = "127.0.0.1"
     port: int = 8000
     reload: bool = False
-    allowed_origins: CsvList = Field(default_factory=lambda: ["*"])
+    allowed_origins: CsvList = Field(default_factory=list)
     root_path: str = ""
 
     @property

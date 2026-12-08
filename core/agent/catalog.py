@@ -14,6 +14,8 @@ from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
+from core.agent.tools.fs_paths import FileAccessError, validate_project_root
+
 _ID = re.compile(r"[0-9a-f]{32}")
 _FORMAT = "luna.session.v1"
 
@@ -50,10 +52,10 @@ class Catalog:
         self.root = root.absolute()
 
     def validate_project(self, path: Path) -> Path:
-        project = path.expanduser().resolve()
-        if not project.is_dir() or project.is_relative_to(self.root.parent.resolve()):
-            raise ValueError(f"Select an existing project outside the LUNA home: {project}")
-        return project
+        try:
+            return validate_project_root(path, self.root.parent)
+        except FileAccessError as exc:
+            raise ValueError(str(exc)) from exc
 
     def read(self, session_id: str) -> CatalogEntry:
         if not _ID.fullmatch(session_id):
@@ -71,7 +73,7 @@ class Catalog:
                 raise ValueError
             if not isinstance(record.revision, int) or not isinstance(record.last_activity, str):
                 raise ValueError
-        except (FileNotFoundError, NotADirectoryError, UnicodeError, TypeError, ValueError, KeyError, AttributeError):
+        except (OSError, UnicodeError, TypeError, ValueError, KeyError, AttributeError):
             raise KeyError(session_id) from None
         return CatalogEntry(**asdict(record), root=root)
 
@@ -93,16 +95,13 @@ class Catalog:
     def _write(root: Path, record: SessionRecord) -> None:
         data = asdict(record)
         data.pop("root", None)
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root, delete=False) as f:
-            temp = Path(f.name)
-            try:
-                json.dump(dict(format=_FORMAT, **data), f)
-                f.flush()
-                os.fsync(f.fileno())
-            except BaseException:
-                temp.unlink(missing_ok=True)
-                raise
+        fd, filename = tempfile.mkstemp(dir=root)
+        temp = Path(filename)
         try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(dict(format=_FORMAT, **data), stream)
+                stream.flush()
+                os.fsync(stream.fileno())
             temp.replace(root / "session.json")
         finally:
             temp.unlink(missing_ok=True)
@@ -161,7 +160,11 @@ def cleanup_legacy(home: Path) -> None:
     if not (home / "cli").is_symlink():
         candidates.append(home / "cli" / "dev")
     for root in candidates:
-        if root.is_symlink() or (root / "session.json").exists() or (root / "session.json").is_symlink():
+        if (
+            root.is_symlink()
+            or (root / "session.json").exists()
+            or (root / "session.json").is_symlink()
+        ):
             continue
         if (root / "workspace").is_dir() and not (root / "workspace").is_symlink():
             # Rename before traversal so a partial removal is identifiable on restart.

@@ -29,6 +29,7 @@ WORKDIR /app
 # Метаданные пакета + сам код. pip install . тянет зависимости из pyproject (диапазоны).
 COPY pyproject.toml README.md ./
 COPY core/ ./core/
+COPY cli/ ./cli/
 RUN pip install .
 
 # ──────────────────────────────────────────────────────────────────────────────

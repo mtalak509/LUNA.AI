@@ -23,7 +23,7 @@ You talk to LUNA in plain language — "find where the price is set in this repo
 part that matters, applying edits. Under the hood it is a **thin harness around one LLM agent**. There is no workflow
 engine and no database: the agent decides each next step by itself, and documents and history
 live as plain files on disk. Live shell tasks are owned in memory by their session. You use it
-through a **command-line REPL** or a **web UI**, both backed by the same
+through a **command-line REPL** or a **local HTTP API**, both backed by the same
 agent core.
 
 The agent can also run **host shell commands** with Bash on Linux or PowerShell on Windows.
@@ -60,6 +60,15 @@ saves the conversation under `~/.luna/sessions/<uuid>/`. Use `/sessions` to reop
 conversations for this directory and `/sessions --all` to find a moved project.
 The local API can open the same conversation between turns. Its browser client is
 tracked in [015](planning/ideas/015-luna-web-frontend.md).
+
+When upgrading from 0.2.1 or earlier, stop every old CLI and server before
+starting the new writers. If you need an old workspace, copy it first. The
+one-time cutover command deletes recognised legacy conversations, including
+their workspaces and attachments:
+
+```console
+python -m core.agent.cutover --retire-legacy
+```
 
 With Docker:
 

@@ -38,7 +38,9 @@ class Lease:
     def __enter__(self) -> Lease:
         return self
 
-    def __exit__(self, typ: type | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+    def __exit__(
+        self, typ: type | None, exc: BaseException | None, tb: TracebackType | None
+    ) -> None:
         self.close()
 
 

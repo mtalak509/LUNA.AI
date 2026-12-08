@@ -5,7 +5,7 @@ Guidance for Claude Code when working in this repository.
 ## What this is
 
 **LUNA** — a personal work assistant for operating on documents and reports within a
-filesystem, with the primary surfaces being a **CLI** and a **web UI**. Architecturally it is
+filesystem, with the primary surfaces being a **CLI** and a **local HTTP API**. Architecturally it is
 a thin *harness* around an LLM agent, built on **LangChain v1.x** and **LangGraph 1.x**, with a
 **filesystem-first** state model.
 
@@ -34,14 +34,14 @@ before proposing anything.
 - **Single entrypoint:** the FastAPI agent server `core.app.server:create_app` (uvicorn,
   `--factory`, port 8000). There is **no database, Alembic, or separate orchestrator process** —
   they were removed; the agent server is the whole backend.
-- **MainAgent** is one `create_agent` instance per session; **subagents** run as in-process
+- **MainAgent** builds a `create_agent` graph per turn from current settings and saved history; **subagents** run as in-process
   `asyncio.Task`s spawned from the `delegate_to_subagent` tool (cold logical context, own message
   list). Subagents advise via `{summary, artifacts}`. Their file tools cannot write into the main
   workspace, but shell has host-user access; delegated instructions must define allowed changes.
 - **LLM inference:** provider selected by `LLM_PROVIDER` (`build_chat_model`) — `gpustack`
   (vLLM via GPUStack on the **Responses API**), `openrouter` (default, public OpenAI-compatible
   gateway, Chat Completions), or `ollama` (local, Chat Completions). All three are built with
-  `ChatOpenAI`. Config from env / `.env` (`core/config.py` → `InfraConfig`).
+  `ChatOpenAI`. User settings from `~/.luna/config.toml`, credentials from the process environment or owner-only `~/.luna/.env` (`core/config.py` → `InfraConfig`).
 - **Middleware stack:** Permission Mode (plan/act — hides+gates write tools), Decision Mode
   (confirm/accept-all — gates any `is_write=True` tool), context injection (working-context
   envelope in the message tail), history compaction (custom step, no checkpointer).
@@ -58,17 +58,14 @@ before proposing anything.
 
 - `core/agent/` — agent core: `base.py` (BaseAgent / `run_stream`), `middleware/`, `tools/`
   (flat pool: files, RAG, HITL, delegation, shell), `shell/` (process ownership and logs),
-  `compaction.py`, `checkpoint.py`.
+  `compaction.py`, `catalog.py` and `ownership.py`.
 - `core/app/` — FastAPI server (`server.py`), session-scoped `routes/`, SSE (`sse.py`).
 - `core/services/` — RAG, embedding, Qdrant services. `core/clients/` — HTTP clients.
 - `core/procedures/` — agent prompts (`main_agent.*.md`, subagent `agent.md`s).
 - `cli/` — self-contained CLI REPL package (`python -m cli` / `luna`): drives one in-process
   session through `AgentSession` directly, no HTTP. Shared build code lives in
   `core/agent/bootstrap.py`.
-- `devfront/` — built-in web UI (static assets served by the same FastAPI process): `static/`
-  (`index.html`, `style.css`, `app.js` + ES modules in `static/js/`, self-hosted fonts and icons
-  in `static/assets/`), `tests/` (Node's built-in runner), `docs/README.md` (API contract + UI
-  decisions); `session.py` is a thin back-compat re-export of `core/agent/bootstrap.py`.
+- The optional browser client is tracked in planning card 015. The FastAPI routes support CLI-to-HTTP session handoff.
 - `tests/` — pytest suite (mirrors `core/` structure).
 - `tests/evals/` — live end-to-end regression scenarios (DeepEval), one folder per feature; see
   `tests/evals/README.md`.
@@ -84,20 +81,19 @@ before proposing anything.
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
-copy .env.example .env   # fill in endpoints
+$env:OPENROUTER_API_KEY = "<your key>"
 
 python -m cli                          # console REPL against a live LLM (or the `luna` command)
-luna-web                               # HTTP server + web UI (or: uvicorn core.app.server:create_app --factory --port 8000)
+luna-web                               # local HTTP API (or: uvicorn core.app.server:create_app --factory --port 8000)
 
 pytest                                 # offline suite (integration excluded by default)
 pytest -m integration                  # live tests against real external services
 pip install -e .[dev,eval]             # + DeepEval for live e2e scenarios
 $env:PYTHONUTF8="1"; deepeval test run tests/evals -m integration   # live e2e scenarios
-node --test devfront/tests             # web UI pure logic (diff, markdown, tool narrator)
 ruff check . ; black . ; mypy core     # lint / format / type-check (line length 100)
 ```
 
-With Docker: `cd docker && docker compose up --build` (web UI on `localhost:8000`).
+With Docker: `cd docker && docker compose up --build` (API docs on `localhost:8000/docs`).
 
 ## Conventions
 
