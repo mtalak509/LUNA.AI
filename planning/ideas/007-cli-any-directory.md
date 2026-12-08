@@ -1,7 +1,7 @@
 # 007. Run the CLI from any directory
 
 - id: 007
-- status: building
+- status: done
 - source: own
 - value: high
 
