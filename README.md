@@ -51,18 +51,27 @@ Then pick an interface:
 # Command-line assistant (talks to the agent directly, no server)
 python -m cli            # or just: luna
 
-# HTTP server + built-in web UI at http://localhost:8000
-luna-web                # or: uvicorn core.app.server:create_app --factory --host 0.0.0.0 --port 8000
+# Local HTTP API and interactive API docs at http://localhost:8000/docs
+luna-web                # or: uvicorn core.app.server:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-The CLI needs only a working LLM provider. The server additionally serves the web UI. Both keep
-their files under `~/.luna/`.
+Start `luna` in the directory you want to work on. The first message or attachment
+saves the conversation under `~/.luna/sessions/<uuid>/`. Use `/sessions` to reopen
+conversations for this directory and `/sessions --all` to find a moved project.
+The local API can open the same conversation between turns. Its browser client is
+tracked in [015](planning/ideas/015-luna-web-frontend.md).
 
 With Docker:
 
 ```powershell
-cd docker && docker compose up --build    # web UI on localhost:8000
+cd docker && docker compose up --build    # API docs on localhost:8000/docs
 ```
+
+Compose persists the container user's sessions in the `luna-user-home` volume.
+To share host CLI sessions with the container on Linux, bind the same LUNA home
+to `/home/appuser/.luna` and mount each project at its original absolute path.
+The container user needs access to both locations. Native CLI and native web on
+the same machine use the same paths automatically.
 
 ## Choosing an LLM provider
 

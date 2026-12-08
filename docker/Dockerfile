@@ -59,13 +59,9 @@ COPY scripts/ ./scripts/
 # держим как канон для sandbox-модели; источник один, копия дешёвая.
 COPY core/procedures/ /procedures/
 
-# Статика дев-фронта (plans/dev-frontend-implementation-plan.md): отдаётся тем же
-# FastAPI-процессом (StaticFiles), отдельного фронт-сервиса нет.
-COPY devfront/static/ ./devfront/static/
-
-# Agent working zones are ephemeral (container dies → session dies). The session root
-# ~/.luna/sessions is created at runtime under appuser's home — nothing to pre-create.
+# The local HTTP API runs independently of the optional browser client.
 RUN useradd --create-home --uid 1000 appuser \
+    && install -d -m 700 -o appuser -g appuser /home/appuser/.luna \
     && chown -R appuser:appuser /app
 
 USER appuser
