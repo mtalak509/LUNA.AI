@@ -205,3 +205,29 @@ async def test_unfinished_turn_closes_pending_calls_before_releasing_session(tmp
     assert len(messages) == 2
     assert isinstance(messages[-1], ToolMessage)
     assert messages[-1].tool_call_id == "call-1"
+
+
+async def test_catalog_write_failure_still_ends_stream_and_releases_turn(tmp_path, monkeypatch):
+    manager = _manager(tmp_path)
+    session_id, session = manager.create_session("standalone")
+    update = manager.catalog.update
+
+    def no_space(record, **changes):
+        if changes.get("turn_status") == "completed":
+            raise OSError("out of space")
+        return update(record, **changes)
+
+    monkeypatch.setattr(manager.catalog, "update", no_space)
+    turn_id = session.run_turn("hello")
+    await session.wait_turn()
+
+    async def read_to_end():
+        events = []
+        async for event in session.events():
+            events.append(event)
+            if event.mode == "control" and event.data.get("type") == "turn_done":
+                return events
+
+    events = await asyncio.wait_for(read_to_end(), timeout=1)
+    assert any(event.mode == "error" and event.data.get("turn_id") == turn_id for event in events)
+    assert manager.ownership.observe(session_id).turn_status == "interrupted"

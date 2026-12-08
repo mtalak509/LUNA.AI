@@ -146,12 +146,12 @@ class AgentSession:
             )
             self._turn_task = asyncio.create_task(self._pump(turn_id, stream))
         except BaseException:
-            self._finish("failed")
+            self._finish(turn_id, "failed")
             raise
         self._turn_task.add_done_callback(lambda task: self._cancel_before_start(task, turn_id))
         return turn_id
 
-    def _finish(self, status: str) -> None:
+    def _finish(self, turn_id: str, status: str) -> None:
         if self._lease is not None:
             try:
                 assert self._owner is not None
@@ -160,13 +160,20 @@ class AgentSession:
                 if status in ("failed", "cancelled"):
                     MessageStore(record.root).recover_tail()
                 catalog.update(record, turn_status=status)
+            except Exception:
+                _logger.exception("Unable to persist the final state of %s", turn_id)
+                self._queue.put_nowait(StreamEvent(
+                    namespace="main",
+                    mode="error",
+                    data={"turn_id": turn_id, "error": "Unable to save the final turn state"},
+                ))
             finally:
                 self._lease.close()
                 self._lease = None
 
     def _cancel_before_start(self, task: asyncio.Task, turn_id: str) -> None:
         if task.cancelled():
-            self._finish("cancelled")
+            self._finish(turn_id, "cancelled")
             for kind in ("turn_cancelled", "turn_done"):
                 self._queue.put_nowait(StreamEvent("main", "control", {"type": kind, "turn_id": turn_id}))
 
@@ -202,7 +209,7 @@ class AgentSession:
                 }),
             )
         finally:
-            self._finish(status)
+            self._finish(turn_id, status)
             self._queue.put_nowait(
                   StreamEvent(namespace="main", mode="control", data={"type": "turn_done", "turn_id": turn_id})
               )
