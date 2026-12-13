@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-12-13
+
 ### Removed
 
 - Removed built-in knowledge base search and reference retrieval from Core, along with
@@ -193,7 +195,8 @@ files.
   read from installed metadata (`cli/banner.py`), with `pyproject.toml` as the single source of
   truth.
 
-[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.1
 [0.3.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.0
 [0.2.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.1
 [0.2.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.0
