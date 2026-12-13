@@ -11,7 +11,7 @@ from __future__ import annotations
 import pytest
 
 from core.agent import bootstrap
-from core.agent.tools import _clients, _hitl, _subagents
+from core.agent.tools import _hitl, _subagents
 
 
 class FakeBaseAgent:
@@ -25,9 +25,9 @@ class FakeBaseAgent:
 @pytest.fixture
 def holders_reset():
     """Сохранить/восстановить module-level холдеры — init_process их перезаписывает."""
-    saved = (_clients._clients, _subagents._factory, _hitl._registry)
+    saved = (_subagents._factory, _hitl._registry)
     yield
-    _clients._clients, _subagents._factory, _hitl._registry = saved
+    _subagents._factory, _hitl._registry = saved
 
 
 @pytest.fixture
@@ -45,7 +45,6 @@ def test_init_process_materializes_procedures_and_sets_holders(tmp_path, holders
     assert procedures_root == tmp_path / "procedures"
     assert (procedures_root / bootstrap._MAIN_PROMPT_REL).is_file()
 
-    # процессные холдеры поставлены (rag=None при выключенном RAG — важна установка холдера)
     assert _hitl.get_hitl_registry() is not None
 
 

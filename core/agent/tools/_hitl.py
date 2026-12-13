@@ -1,7 +1,7 @@
 """
 Холдер реестра HITL-futures + общий async-хелпер `request_human`.
 
-«Розетка» для HITL в обход графа — прямой аналог `_clients.py`/`_subagents.py`:
+«Розетка» для HITL в обход графа — прямой аналог `_subagents.py`:
 любой примитив (`ask_user`/`select_from_options`) или `DecisionMiddleware` (программный
 gate подтверждения write-тулов) создаёт `asyncio.Future`, эмитит событие наружу и
 паркуется на нём; резолв приходит извне графа (HTTP `/hitl/respond` или REPL) через

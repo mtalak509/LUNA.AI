@@ -52,13 +52,6 @@ end. Do not treat a cut result as complete. If the note names a file in `luna://
 that file holds the full output: read it with `read` and `offset`/`limit`, or narrow it with
 `grep`. If there is no such file, page through the source with `offset`/`limit`.
 
-**Knowledge base (RAG), if enabled — two-step pattern:**
-- `knowledge_base_search(query, top_k?)` — semantic search, returns previews
-  (`id`, `score`, `description`, `tags`).
-- `knowledge_base_get_reference(reference_id)` — full reference text by the `id` from search.
-
-First `search` → pick the relevant `id` → `get_reference`. Do not pull full text without need.
-
 **Delegation to a subagent:**
 - `delegate_to_subagent(subagent_type, task_text, task_id?)` — hand a closed subtask to a
   specialist subagent. The subagent sees ONLY `task_text` (cold context: neither your history

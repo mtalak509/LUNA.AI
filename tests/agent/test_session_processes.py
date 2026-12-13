@@ -55,7 +55,7 @@ def offline_graph():
     with (
         patch("core.agent.base.build_chat_model", return_value=object()),
         patch("core.agent.base.create_agent", return_value=OfflineGraph()),
-        patch.object(bootstrap, "get_config", return_value=InfraConfig(rag_enabled=False)),
+        patch.object(bootstrap, "get_config", return_value=InfraConfig()),
     ):
         yield
 

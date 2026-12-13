@@ -81,8 +81,8 @@ def test_readers_default_on_plain_tool() -> None:
 
 
 def _make_pool() -> list:
-    @agent_tool(fs_scope=None)  # не привязан к ФС: RAG-подобный
-    def rag_search(q: str) -> str:
+    @agent_tool(fs_scope=None)  # не привязан к ФС
+    def lookup_search(q: str) -> str:
         """Док."""
         return q
 
@@ -101,7 +101,7 @@ def _make_pool() -> list:
         """Док."""
         return path
 
-    return [rag_search, tp_patch, delegate, read_workspace]
+    return [lookup_search, tp_patch, delegate, read_workspace]
 
 
 def _names(pool) -> set[str]:
@@ -112,14 +112,14 @@ def test_main_act_sees_everything() -> None:
     """MainAgent в Act: весь пул без вычитаний."""
     pool = _make_pool()
     result = assemble_pool(pool, agent_scope="main", permission_mode="act")
-    assert _names(result) == {"rag_search", "tp_patch", "delegate", "read_workspace"}
+    assert _names(result) == {"lookup_search", "tp_patch", "delegate", "read_workspace"}
 
 
 def test_main_plan_excludes_write() -> None:
     """MainAgent в Plan: write-тулы вычитаются."""
     pool = _make_pool()
     result = assemble_pool(pool, agent_scope="main", permission_mode="plan")
-    assert _names(result) == {"rag_search", "delegate", "read_workspace"}
+    assert _names(result) == {"lookup_search", "delegate", "read_workspace"}
     assert all(not is_write_tool(t) for t in result)
 
 
@@ -128,7 +128,7 @@ def test_subagent_excludes_main_only_and_foreign_fs_zone() -> None:
     pool = _make_pool()
     result = assemble_pool(pool, agent_scope="subagent", permission_mode="act")
     # delegate (main_only), tp_patch + read_workspace (fs_scope=workspace вне зон субагента)
-    assert _names(result) == {"rag_search"}
+    assert _names(result) == {"lookup_search"}
 
 
 def test_permission_mode_none_keeps_write() -> None:
@@ -141,8 +141,8 @@ def test_permission_mode_none_keeps_write() -> None:
 def test_disabled_feature_subtracted() -> None:
     """Тул отключённой подсистемы вычитается; без `disabled_features` — остаётся в пуле."""
 
-    @agent_tool(feature="rag")
-    def rag_tool(q: str) -> str:
+    @agent_tool(feature="lookup")
+    def lookup_tool(q: str) -> str:
         """Док."""
         return q
 
@@ -151,9 +151,9 @@ def test_disabled_feature_subtracted() -> None:
         """Док."""
         return x
 
-    pool = [rag_tool, core_tool]
-    assert _names(assemble_pool(pool, agent_scope="main", disabled_features={"rag"})) == {
+    pool = [lookup_tool, core_tool]
+    assert _names(assemble_pool(pool, agent_scope="main", disabled_features={"lookup"})) == {
         "core_tool"
     }
     # проводка цела: без вычитания оба тула на месте
-    assert _names(assemble_pool(pool, agent_scope="main")) == {"rag_tool", "core_tool"}
+    assert _names(assemble_pool(pool, agent_scope="main")) == {"lookup_tool", "core_tool"}

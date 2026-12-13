@@ -12,7 +12,6 @@ from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prom
 from core.agent.pool import FULL_POOL
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
-from core.agent.tools._clients import bind_clients, from_config
 from core.agent.tools._hitl import HitlRegistry, set_hitl_registry
 from core.agent.tools._subagents import (
     bind_subagent_factory,
@@ -71,22 +70,17 @@ class SessionAgent:
             if enabled.difference(tool.name for tool in tools):
                 raise ValueError("Unknown tool name in config.toml enabled_tools")
             tools = [tool for tool in tools if tool.name in enabled]
-        pool = assemble_pool(tools, agent_scope="main", disabled_features=cfg.disabled_features)
+        pool = assemble_pool(tools, agent_scope="main")
         agent = BaseAgent(cfg, replace(self.agent_config, tool_pool=pool))
         factory = subagent_factory_from_config(cfg, tools, self.procedures_root)
-        clients = from_config(cfg)
-        try:
-            with bind_clients(clients), bind_subagent_factory(factory):
-                async for event in agent.run_stream(
-                    text,
-                    permission_mode=permission_mode,
-                    decision_mode=decision_mode,
-                    session_id=session_id,
-                ):
-                    yield event
-        finally:
-            if clients.rag is not None:
-                await clients.rag.aclose()
+        with bind_subagent_factory(factory):
+            async for event in agent.run_stream(
+                text,
+                permission_mode=permission_mode,
+                decision_mode=decision_mode,
+                session_id=session_id,
+            ):
+                yield event
 
 
 def build_session_agent(

@@ -26,10 +26,6 @@ dependencies = [
     # CLI (prompt_toolkit: ввод и меню HITL; rich: рендер стрима)
     "prompt_toolkit>=3.0.52",
     "rich>=14.0",
-
-    # RAG
-    "qdrant-client>=1.18.0",
-    "fastembed>=0.8.0",            
 ]
 
 [project.scripts]

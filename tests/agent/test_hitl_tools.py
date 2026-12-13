@@ -91,12 +91,12 @@ async def test_select_selected_passthrough_with_source(hitl_env):
         {
             "question": "Выбери класс",
             "options": [{"id": "opt1", "label": "A"}, {"id": "opt2", "label": "B"}],
-            "source": "knowledge_base_search",
+            "source": "find",
         }
     )
-    assert result == {"type": "selected", "id": "opt2", "source": "knowledge_base_search"}
+    assert result == {"type": "selected", "id": "opt2", "source": "find"}
     assert hitl_env.captured["kind"] == "select"
-    assert hitl_env.captured["payload"]["source"] == "knowledge_base_search"
+    assert hitl_env.captured["payload"]["source"] == "find"
 
 
 async def test_select_free_text_passthrough(hitl_env):
