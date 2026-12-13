@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:805fa67bef0ac937f03e495da36ed7bfc3503ed06cacd4ba5cdace2a3ac141de",
+  "pageVersion": "sha256:ecfa96c1beb7d21640752ff71ea01ec4cc16b98cfbedcb8cbabd4ef1bc0e676f",
   "claims": [
     {
       "id": "claim_a116e8426a7243f89aeb629984e07a77",
@@ -36,11 +36,11 @@
     },
     {
       "id": "claim_883831509bf8431294ddda32f788c571",
-      "statement": "Process startup installs the HITL registry and copies the shipped procedures to the user home. Agent graphs, clients and delegation configuration are assembled for each turn.",
+      "statement": "Process startup installs the HITL registry and copies the shipped procedures to the user home. Each turn builds a fresh agent graph and subagent factory.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L31-L90",
-          "version": "repo-lines-v1:sha256:7581adabfb092e1b48237077ef4525948aa55343d621206ea36c1279cf84c843:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NDczMjAxZDhjNWFkNDJlMmIwN2NjZDZlY2I3ODBjZGY4ZWJmNTc2Yzk5NGRiZmFhMDgwZGYxMjFlMjNhNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZjMzMjc3YjYxNTRlODIzNzU4ZmUyOTgyZTc1MDk1MDY5ZTI4ZGY1MDZlNjk3NmViZmU0MGVkNTI4NTI3NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjODdjMDcwZjQyYmJlMzE0ZmU4MTk1NGUyMGFiOTcyNzQwZWM2MzVjMWZhYzIzOGE2YzU4YTgyNDc5MjhkZDEifQ"
+          "resource": "repo://core/agent/bootstrap.py",
+          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
         }
       ]
     },
@@ -49,7 +49,7 @@
       "statement": "A session without an external project uses its own workspace directory. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L91-L112",
+          "resource": "repo://core/agent/bootstrap.py#L86-L107",
           "version": "repo-lines-v1:sha256:020c8bd357fe5d7438b93c3141858915ddc1941133f52154ae860c83b17496bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
         },
         {
@@ -129,6 +129,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T16:54:15.030Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }

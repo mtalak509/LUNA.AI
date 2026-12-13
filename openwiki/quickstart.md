@@ -26,10 +26,10 @@ sources:
     resource: repo://core/agent/tools/shell_tools.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T16:54:15.030Z
+    at: 2026-12-13T17:57:01.149Z
 ---
 
 # LUNA quickstart and task map
@@ -74,7 +74,6 @@ Python 3.11 only. `LLM_PROVIDER` is `openrouter` (code default), `gpustack` or `
 | edit the agent's instructions | [prompts and procedures](project/prompts-and-procedures.md) | `core/procedures/main_agent.ru.md` |
 | touch the CLI | [CLI](interfaces/cli.md) | `cli/` |
 | switch or debug the LLM provider | [LLM providers](integrations/llm-providers-and-config.md) | `build_chat_model`, `core/agent/patches/` |
-| enable the knowledge base | [RAG](integrations/rag-knowledge-base.md) | `core/services/`, `rag_tools.py` |
 | write tests or a live scenario | [tests and evals](testing/tests-and-live-evals.md) | `tests/`, `tests/evals/` |
 | propose a new feature | [planning and design rules](project/planning-and-direction.md) | `planning/` |
 | update this documentation | [development and deployment](operations/development-and-deployment.md#documentation-and-releases) | `openwiki/INSTRUCTIONS.md`, `.openwikiignore` |

@@ -18,10 +18,10 @@ sources:
     resource: repo://core/agent/session.py
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T16:54:15.030Z
+    at: 2026-12-13T17:57:01.149Z
 ---
 
 # Sessions, process bootstrap and on-disk layout
@@ -38,6 +38,6 @@ A session without an external project uses its own workspace directory. An exter
 
 The CLI binds a new conversation to the canonical launch directory. A fresh CLI launch stays transient until its first turn or attachment. /reset starts another conversation and preserves the old history and project files.
 
-Process startup installs the HITL registry and copies the shipped procedures to the user home. Agent graphs, clients and delegation configuration are assembled for each turn. AgentSession.events is an endless generator over the session queue that does not stop at turn_done, so one consumer can follow many turns.
+Process startup installs the HITL registry and copies the shipped procedures to the user home. Each turn builds a fresh agent graph and subagent factory. AgentSession.events is an endless generator over the session queue that does not stop at turn_done, so one consumer can follow many turns.
 
 Session shutdown cancels and awaits its turn, then closes locally owned shell processes. Manager shutdown closes all locally opened sessions, including conversations the CLI previously selected. An interprocess lease keyed by UUID covers admission, confirmations and final persistence. Project rebind and deletion also check background shell ownership; recovery restores a saved terminal outcome when available and otherwise marks the abandoned turn interrupted.

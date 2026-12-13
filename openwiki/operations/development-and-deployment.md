@@ -29,7 +29,7 @@ sources:
 generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T16:54:15.030Z
+    at: 2026-12-13T17:57:01.149Z
 ---
 
 # Development setup, tooling and deployment

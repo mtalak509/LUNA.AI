@@ -24,10 +24,10 @@ sources:
     resource: repo://core/agent/tools/shell_tools.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T16:54:15.030Z
+    at: 2026-12-13T17:57:01.149Z
 ---
 
 # Architecture overview
@@ -38,11 +38,11 @@ LUNA turns a request about files into model calls and tool results. The CLI runs
 
 The CLI opens the session catalog under `~/.luna/sessions` and closes its session manager on exit. The REPL starts in the exact launch directory and drives AgentSession directly. A new selection becomes durable on its first message or attachment.
 
-Process startup materializes prompts and initializes the HITL registry. A SessionAgent retains its shell manager between turns and binds tool clients and the subagent factory while executing each turn.
+Process startup materializes prompts and initializes the HITL registry. A SessionAgent retains its shell manager between turns and binds the subagent factory for each turn.
 
 ## From turn to tools
 
-The main turn and delegated tasks use BaseAgent with a LangChain create_agent graph and no graph checkpointer. The main graph is assembled at each turn so it sees the latest settings and journal. All agents draw tools from one flat FULL_POOL list containing file tools, RAG tools, delegate_to_subagent, the two HITL tools and shell.
+The main turn and delegated tasks use BaseAgent with a LangChain create_agent graph and no graph checkpointer. The main graph is assembled at each turn so it sees the latest settings and journal. All agents draw from FULL_POOL, which contains file tools, delegate_to_subagent, two HITL tools and shell.
 
 A subagent is launched from the delegate_to_subagent tool inside the main agent's task and returns a summary plus a list of artifact files from its own zone. Shell uses the session's shared manager and resolves a working directory without PathScope; commands run under the host user's filesystem and network permissions.
 

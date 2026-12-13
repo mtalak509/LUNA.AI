@@ -1,28 +1,36 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4b694dcb792cffc5db23c52d9977a7ca79936e3da3a682f4a57c0f33b5abf0cc",
+  "pageVersion": "sha256:0d023495a2d712cd024e5e5b535108d98ad8aa995dca6524324eeeae0482af09",
   "claims": [
     {
       "id": "claim_b3f4039f4f1f44298fe2cea6e6e45893",
       "statement": "LUNA reads non-secret turn preferences from `~/.luna/config.toml` and provider keys from `~/.luna/.env`. Process environment variables take precedence over corresponding stored values. The current directory is never consulted for turn settings.",
       "evidence": [
         {
-          "resource": "repo://core/config.py#L155-L199",
-          "version": "repo-lines-v1:sha256:387ced1fbe4b9aee08c2802bd7beb59e74868a6bb57a152c69563f922869fe88:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZDI2NzkyMDQ5MzRmOWY0Mjg5YWYwZGU4MThkODgwZjk0MzMxNzY1Y2I5YzVkNGFkNjM0ZTRlOGM4NGE2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGZiNTQ4OTBkZWM5NWNkMGM1YjI5ZThmMjMyY2QwMjlkZTQ0M2MwNWQ3NDhiMTZlYTdlNGU4ZWFlNTAwYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/config.py#L123-L174",
+          "version": "repo-lines-v1:sha256:c582291dd0469dd80d0269f0529fac9280acfb0becbe19b7418893cdf937765f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZDI2NzkyMDQ5MzRmOWY0Mjg5YWYwZGU4MThkODgwZjk0MzMxNzY1Y2I5YzVkNGFkNjM0ZTRlOGM4NGE2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGZiNTQ4OTBkZWM5NWNkMGM1YjI5ZThmMjMyY2QwMjlkZTQ0M2MwNWQ3NDhiMTZlYTdlNGU4ZWFlNTAwYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://core/credentials.py",
-          "version": "repo-file-v1:sha256:f8fb55b4ce2812e19f96c3ff4e919980eb76929530e5b28b7bb6ff7138c6d36c"
+          "version": "repo-file-v1:sha256:dc85a358bd138858fc263ea6cba4a07aaaabf9b259af055981b2567e89eb2afc"
         }
       ]
     },
     {
       "id": "claim_cc2d4d7774b448e795283e7c8e683941",
-      "statement": "LLM_PROVIDER accepts gpustack, openrouter or ollama with openrouter as the code default, and RAG_ENABLED defaults to false, which adds rag to disabled_features.",
+      "statement": "`LLM_PROVIDER` accepts `gpustack`, `openrouter` (the default) or `ollama`. Core ignores retired RAG, Qdrant and embedding settings. It skips `knowledge_base_search` and `knowledge_base_get_reference` in `enabled_tools` without changing the file. If those were the only entries, the agent has no tools.",
       "evidence": [
         {
-          "resource": "repo://core/config.py#L108-L144",
-          "version": "repo-lines-v1:sha256:b4e1aec707ddc2d2019b8b0088b33e88e1b018624515ab12db9dc4f9d16315fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Mzg5YjA2YjViNTA5OGMyNjNlM2U2YWVmYzViNjI4OTU0MDBmMzk2ZTg2ZjRhMjQyNTIxMmVjZWIzNTE3MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZDcwZDBjMzgyNjk2NDc1OGU2N2JmMzdlNWMzZDA2OTdmYjIyMzQyYWRhZWY2NzE3YjFlYWI1YWMwMWExZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MDEyOWI4MzQ4MTY1MmM3NDkzYjFmNDYxMzM2Mzk1MTdjN2M2OGNiYzFiMGU3ZDM0ZWU0ZWYzZDA2ZWNkNzgifQ"
+          "resource": "repo://core/agent/bootstrap.py",
+          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+        },
+        {
+          "resource": "repo://core/config.py",
+          "version": "repo-file-v1:sha256:d4d8752aa8603ed5c8be3845d69332ee3c51e2b5f2e0bfcbf7a81368daf01eb9"
+        },
+        {
+          "resource": "repo://tests/agent/test_user_settings.py",
+          "version": "repo-file-v1:sha256:b9abfa0218e4fd3affa24ab302f5873efff4c6701730f7695e82e99a26e9838d"
         }
       ]
     },
@@ -31,8 +39,8 @@
       "statement": "build_chat_model returns a ChatOpenAI for every provider with temperature 0: OpenRouter and Ollama use Chat Completions (Ollama with /v1 appended), while GPUStack uses the Responses API with output_version responses/v1.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L82-L132",
-          "version": "repo-lines-v1:sha256:bf3fa437f6e9d93de0506d15e6ec0a37601226405cdea4a12d7b31c2e092d62d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZTMxYTBjOWI2Y2M0NTczODdjZTRmZTk2NjljZTM2NzUzNGUwODBlNWJjMDhmNTY4YTRiOWE4YWZlY2MwNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNDU4ZWFkNDYzODZlMzU3ZTIzM2YyNmZjYjNjMzY2ODkxN2FlNTI5NmE1MzE1MTBiMzg3N2RiMTNmYmMxZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZjAzZWY0OWY0NDlhMjM5MTA0OWYzNmE5MDEwYWJlNDMwZDQzZDVmODJkMTFiZDg1YWZkMmZhNzIyMmNiZDcifQ"
+          "resource": "repo://core/agent/base.py#L77-L127",
+          "version": "repo-lines-v1:sha256:dd8ad7c9fa51ed8510a8dd22b8010291d45b0615ec39c09899b0d0f39bba539b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZTMxYTBjOWI2Y2M0NTczODdjZTRmZTk2NjljZTM2NzUzNGUwODBlNWJjMDhmNTY4YTRiOWE4YWZlY2MwNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNDU4ZWFkNDYzODZlMzU3ZTIzM2YyNmZjYjNjMzY2ODkxN2FlNTI5NmE1MzE1MTBiMzg3N2RiMTNmYmMxZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZjAzZWY0OWY0NDlhMjM5MTA0OWYzNmE5MDEwYWJlNDMwZDQzZDVmODJkMTFiZDg1YWZkMmZhNzIyMmNiZDcifQ"
         }
       ]
     },
@@ -41,8 +49,8 @@
       "statement": "The reasoning stream patch wraps langchain-openai's module-level Responses chunk converter so vLLM response.reasoning_text delta/done events become reasoning content blocks, delegates all other events to the original, and is idempotent.",
       "evidence": [
         {
-          "resource": "repo://core/agent/patches/langchain_openai_reasoning.py#L18-L88",
-          "version": "repo-lines-v1:sha256:e168ab312b0cae271057d6cb2d2c3d443d725d1a8e6c942810c9381707505126:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2N2Y5OGU2MGZkNDY3NWZjY2Q3MzZhMDA2NTcyNjk5Y2NlNDhlOWUyN2NhODViNzA3MjA4ZTI5NDE1MWM4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3Y2I1ZmY1YzEzMzZiMjk2Y2RmOThiMWQ1OGNjZTUwYWU0ZTc5YzM1OGY4MWZmZDgyZDZlYmFkNTI4YjY5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzOGI5OGVjNmUyNWIzOGVjOGQ0M2ZmMDZhZDNlMmE0NGFkMTZlY2ZkMDhjYzhkNTA0ZTVmMTIwZjk1MjczMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/patches/langchain_openai_reasoning.py#L18-L98",
+          "version": "repo-lines-v1:sha256:d80d56034d3e00fc7d1951bae34ca6d85acf6d123692423976e38ebcc8349655:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2N2Y5OGU2MGZkNDY3NWZjY2Q3MzZhMDA2NTcyNjk5Y2NlNDhlOWUyN2NhODViNzA3MjA4ZTI5NDE1MWM4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3Y2I1ZmY1YzEzMzZiMjk2Y2RmOThiMWQ1OGNjZTUwYWU0ZTc5YzM1OGY4MWZmZDgyZDZlYmFkNTI4YjY5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzOGI5OGVjNmUyNWIzOGVjOGQ0M2ZmMDZhZDNlMmE0NGFkMTZlY2ZkMDhjYzhkNTA0ZTVmMTIwZjk1MjczMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -51,7 +59,7 @@
       "statement": "The reasoning patch is installed at import time of core.agent.base before any chat model is built.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L77-L79",
+          "resource": "repo://core/agent/base.py#L72-L74",
           "version": "repo-lines-v1:sha256:cf4b3292dc7d000e36f445c798d0242496f9173485bfe391b12b886ac13f49b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk4MWZmN2FkZGI1ZDJkYjAwMjY4ZjFjMTQyZGQ2M2ZlODI5YTkyYmU3YmNjODE2ZmM0NDY2YTg3MzdkZTRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2NDYzYjEwYTFmYzEyNDQzM2FjMjRlNTY5NTBiYzA1MTI3NWI1N2U5MjI0MWE2YzhlNzk1MTYzNzQ0YTA5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRkYjhiYThiNWJhYTIzZGNkY2RiNTMyOThkZDEyODJiMmIzN2Q0MzMzOTdiYWEwOTBjYjFlZTA2OGEyZGQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJhNDQ3NDVhMDRiMGUxY2RiYWUzZmVjMjVlMTI2ZDIzNmNjMjI2ZDJlM2RlNDYxM2EwYjg4YTIwZmQwOWVkOCJ9"
         }
       ]
@@ -59,6 +67,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T16:54:15.030Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }

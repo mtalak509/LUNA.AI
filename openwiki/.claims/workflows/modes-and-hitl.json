@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:46395001fb40ef88188c2cf34fd9387f87d980d7d1625aec1ee237f2ba702e27",
+  "pageVersion": "sha256:7528888c709fb1b0ec04c047af43311090a83b1c922c5a2d8813ef3a31b55ca2",
   "claims": [
     {
       "id": "claim_d89d297e7a614724a3b1640990499570",
       "statement": "HitlRegistry stores pending futures keyed by hitl_id and tagged with session_id; resolve raises the same HitlError for unknown ids and for ids of another session, leaving the foreign entry intact.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/_hitl.py#L31-L69",
-          "version": "repo-lines-v1:sha256:5fd86b7c45303b98ba941bf7c05df9cb3adb07e88bdaecfb4dae78d905010888:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YzQ1ZGYyMzBlNzlkMThmMzZjMGNmYmQ3ZDQyMTQxZDkzYjBmOTA3NmY5ZWU3NjAyYjRjMmIzMDllNDM1YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjg0YzAxYjgwZmRmYTJlYTBjY2M4ZjM2NmM0NWVjZTE0ZjVkNmM4ODU3Y2I3ZDhmNTk0YmZkYTZjY2YzNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzVmNDVjZDM5Mjc0MzFjM2I1NTYzNmJjNDBjZjUzMDEyNmJlYTZiMjM0MzUzN2U4NTViMDM0YTRhYWExZGYifQ"
+          "resource": "repo://core/agent/tools/_hitl.py",
+          "version": "repo-file-v1:sha256:2d23a2c3e1483b9327f3ba8baf663bcda709a86f74e4a2e780ac3ad8104005fe"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/_hitl.py",
-          "version": "repo-file-v1:sha256:52e8bf678d3c86ace2f9cb7e75c9c35a871be8c3d8766aff0dab054fc9a1f694"
+          "version": "repo-file-v1:sha256:2d23a2c3e1483b9327f3ba8baf663bcda709a86f74e4a2e780ac3ad8104005fe"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/_hitl.py",
-          "version": "repo-file-v1:sha256:52e8bf678d3c86ace2f9cb7e75c9c35a871be8c3d8766aff0dab054fc9a1f694"
+          "version": "repo-file-v1:sha256:2d23a2c3e1483b9327f3ba8baf663bcda709a86f74e4a2e780ac3ad8104005fe"
         }
       ]
     },
@@ -37,8 +37,8 @@
       "statement": "ask_user is a read-only tool available to all agents that returns the answer as value with source user.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/hitl_tools.py#L31-L67",
-          "version": "repo-lines-v1:sha256:92ca6f1ff3af771ba1475f45e0ab245c982203d21a41ea9f97fafc6c50b14be2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTM0OGQzZDljYTFmODIwMDY4ZGRiZWJhZjc5NjI3NGUxYTczY2FlMDNkZWY1MThhM2RjYTFjYjE5YjdhNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGYyYzQzNGU2NTU5MzBlN2Q0ODhkMTYzYzBlOTM5ZTFiODJmOTMwNzAzYzFlMDJhZDllYjllMDNhOTRmZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjFkYTJiZWIzNWI2YzhkNmU1ZDMwOGU0MjE4MzM5NGQ5N2ZjMmY5ZTM1MjVlMGJiMjEyYzJiMzdjNjc0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZjNjY2RiZjIxMzAwZTA3ODUyZGUwYmMxNWM3ZjA3ZGE3NGYwOGI5MGNlNGNjMmY3MmQ2NmNjNGRhNDYzM2QifQ"
+          "resource": "repo://core/agent/tools/hitl_tools.py#L31-L68",
+          "version": "repo-lines-v1:sha256:a7631ba9424e1d8f4a38fa7fd611e87b2e84959e74e3a26802563038502d3449:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGYyYzQzNGU2NTU5MzBlN2Q0ODhkMTYzYzBlOTM5ZTFiODJmOTMwNzAzYzFlMDJhZDllYjllMDNhOTRmZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjFkYTJiZWIzNWI2YzhkNmU1ZDMwOGU0MjE4MzM5NGQ5N2ZjMmY5ZTM1MjVlMGJiMjEyYzJiMzdjNjc0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZjNjY2RiZjIxMzAwZTA3ODUyZGUwYmMxNWM3ZjA3ZGE3NGYwOGI5MGNlNGNjMmY3MmQ2NmNjNGRhNDYzM2QifQ"
         }
       ]
     },
@@ -51,8 +51,8 @@
           "version": "repo-lines-v1:sha256:c20d8abb97b490fe0a97f073e53d25436609ff8a32d285f8f7c5e8b69b86e412:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIwZDhhYmI5N2I0OTBmZTBhOTdmMDczZTUzZDI1NDM2NjA5ZmY4YTMyZDI4NWY4ZjdjNWU4YjY5Yjg2ZTQxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIwZDhhYmI5N2I0OTBmZTBhOTdmMDczZTUzZDI1NDM2NjA5ZmY4YTMyZDI4NWY4ZjdjNWU4YjY5Yjg2ZTQxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAxYjIyMmE1N2RmNzQzOWY5ODIzZTFlOTEwZmIwZjM0NTcwMDJhNmYxZWFiNmI3ZDgyMjIxZmUwODI4ZTBmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjlkMWRkNzdhYWEwNDEyMzljOWYzYjUyY2Y5Nzg2YTA4NDhiYzM0OTc4YjdhNTYyMzNmZmZkNGZhZDRjNDU4ZCJ9"
         },
         {
-          "resource": "repo://core/agent/tools/hitl_tools.py#L70-L129",
-          "version": "repo-lines-v1:sha256:a31f6a5f0a3f4c309f3d546b0b286baa3b98515772a6b861fa4e476b94e98269:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTM0OGQzZDljYTFmODIwMDY4ZGRiZWJhZjc5NjI3NGUxYTczY2FlMDNkZWY1MThhM2RjYTFjYjE5YjdhNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOGZlOTQyY2IxYWJjMzdmYTA3YmJkODEzOGQyMTQ3MWM1ODk5N2FkMzA1ZTNmZDYyZjAzYWFkNjcwNGQ2ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyOWQwYTJiOGYyNmIyNmE0NTZhZjRkNGIzNWNjZThhM2M5NGIzZjZjZmU3MGIwOGUyYjFhOTg2MWU4M2IxNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/tools/hitl_tools.py#L71-L132",
+          "version": "repo-lines-v1:sha256:a85a797ca5d3fde84b438b894962544aff756c48b026ad298a6484aea46596c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTM0OGQzZDljYTFmODIwMDY4ZGRiZWJhZjc5NjI3NGUxYTczY2FlMDNkZWY1MThhM2RjYTFjYjE5YjdhNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NjUyYzdlOWEzNjRmNGJiYmNhZGQxZmY3NTY3ZWVmODA4OTY1MmQ4NTkzNGJmNTE3MzNiMjY0OGQ5YTJhNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyOWQwYTJiOGYyNmIyNmE0NTZhZjRkNGIzNWNjZThhM2M5NGIzZjZjZmU3MGIwOGUyYjFhOTg2MWU4M2IxNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -65,7 +65,7 @@
           "version": "repo-lines-v1:sha256:36ad323e7e7acb36812f076dde5592b6ee6a097229c8ac8c32435c6a764acb54:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDljYjc0NTAxYzRjNGQ1Y2NkZTM4ZDliYmY2YWQzNWYzODQzMDdmYWZiNGYzOWIyNjc3ZGM3ZTdkN2E1YWYwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM3MThiMjA5NTliY2ZmZDkzNjYzMDYzZDVmOTdkMTViYTAyMjI5ZDE0ZmIyMDFjZDE2ZTkyMjdlYWIzNTQ4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA5MzI2N2U1YTA5ZTZlZjZkYTE2NmQ3MjMxNDkzNTNiOTc5NDIzNWM0YTJjNmRkZjFjNWZhMTliZDc3ZDViZCJ9"
         },
         {
-          "resource": "repo://core/agent/tools/_hitl.py#L47-L63",
+          "resource": "repo://core/agent/tools/_hitl.py#L50-L66",
           "version": "repo-lines-v1:sha256:0b18bd3b13e20becb0e4a17f1adc7f4f696c23f28629d59433907629f2b70591:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NTNiMWQ5YjA5YjFjMGM3MDU0NDY3OGYwYjc1Yzc2MmQ1NDk1MjkwZTM4ZGZiNDk2ODQyNmVmNDkyYTk5M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MzVhNDEzNWM2ODg2ZDNmOWYyM2E0YmU1OWYyZTJmMjE3NTIxZGI3OGJlZmUzNWUxMGY1MWQ0ZTI0OTVlNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMTljMzg3ZDNhNWI3NWI0NmNjOTliMmMzZjIwYzg4NTNhM2RjM2VjOWVjODFiM2NjYmI1NjY3NTJkYmUwMTMifQ"
         }
       ]
@@ -89,22 +89,22 @@
       "statement": "Subagents inherit both modes; every shell action is classified as a write call, so Plan blocks it and Confirm requires approval, while direct CLI task controls bypass the agent gates.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L128-L154",
-          "version": "repo-lines-v1:sha256:45eb23a4121c3f48ba10aa966cde61c692aa0904e66417ccefc1149e0f896eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMGFmNWU3MjM1ZmU3MGNlMTkyMzc1YWMxNDBkYTVhOGNjMzc0MDZlOTM0ZWNhMGZlYTIzYzI5Y2M4ZmQxMmQifQ"
+          "resource": "repo://cli/commands.py",
+          "version": "repo-file-v1:sha256:dd552085ff9ecb5a3934018da978d427cc1347342866d40ae1a4c72c394c8f39"
         },
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L128-L147",
-          "version": "repo-lines-v1:sha256:add5e9a33674ba7cd51be590b157e802a013e3fd0196fba5b7d8a9ab8dd9d150:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NWJjYTBhZWRmYWJmYTRlOWMzYmYyODdlMzhjMDkxYjQ1MmRjMGM2NTdiODQyNmFjMjYyNjg1NjU2ZmFlN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYWZhYjhiODcyMWE1MWU4NGJjNzE4OWQyMzU1ZjRlY2Y1NDU3ZjQ0ZDgzMGRjMmMwMDU3OTIyYThkYTMxZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZGQzMTU5OGEzNmY2ZDc5ZTQ1N2M1OWVlMGVlZWNiMjdkZTdjNGY5NDA1ZTU4N2IxNmNlM2NmMzU3NjFhMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiMGRkYzYyNTQxNjhjODEyZDk3NWZjM2FjYmE5YWUwOTk1ZjM4MmNmZDgyZmQ3OWMxZmM3YmQwMmM4OTJhMGUifQ"
+          "resource": "repo://core/agent/tools/delegation_tools.py",
+          "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
         },
         {
           "resource": "repo://core/agent/tools/shell_tools.py",
-          "version": "repo-file-v1:sha256:152dead0f50db6eea62773a002a047a85a6edee3f6f997d1ea7dc3720146302c"
+          "version": "repo-file-v1:sha256:1d7e03e7e3c49658daa2c92f5f3e53effccab3eb634aa3012d841dc7c71dee99"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T16:57:37.236Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }

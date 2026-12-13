@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cec408286e583c67b2382bff9eb712f908e1c70516c109210e7280fffe2de40a",
+  "pageVersion": "sha256:9e99775d31bf74c7695ba50a667481969fa7d8ba57a9effd1583478ee26f9582",
   "claims": [
     {
       "id": "claim_0643a204100b4a62a3521cb52119e59d",
@@ -21,8 +21,8 @@
           "version": "repo-lines-v1:sha256:14976696a4e6cb705da9cfb78eb49ff5cba03b6fc1591aeebf1b4c42a392f33f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGM3ZGI2YzBkN2M3OWY1MjcwODg4MmNhZDcyMjAyZWY5YTBkZmI3NGE1MzVjNGI4OWRlOGRhNGUwZGQ1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZmQwNDVjODJjN2RlNTNiN2NkNjA0ZjBiNDZmNTg4NmU0NGI2NGQ2YmVhODA0MWE2NTkwYWU2OGQ0OWYzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2YxYTRhMDRhZTBiMzkyZDA0OGVlMGY3MzMwNjNhMTg1MDZmYzE1ODAwNDU0YzVkMGQ4MzkwMjY3ZjU5NWYifQ"
         },
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L40-L58",
-          "version": "repo-lines-v1:sha256:d3b406b36bb0611db707ca12e4fe717931f000a3310e55771e6e4e09111e5805:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTVhYmY2OTY2Mzg0YjI1MjY5YWU0Y2MzZjhhYTc4MjcyNDc3MzA2M2RlYTc5ZTVkYTNiOGY1MGQ2YWUyMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODlkYzAwZTU5MjQ4MzAwZTQ2NWJhYTJmOWQxY2M2Yjg3YzU4MTllODc5MDI4ZDc1MmY1NDNjNTJmNTIzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YTc5NDIzZDI5NTU1Mzc2MjY4Zjc2ZDAyNDQ4NTMwMTlhNTlkZDg2NWU0OTJiNmQ3ZjI1NDQzMjJlODRkMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2I4YWU5NjNkZTk5NjIxZjVhM2QxZmI5MWU4MmZlMjY0Y2Y3MmUyYzdlNjFhOGFhZGUyZTQ3NTdkODViMjYifQ"
+          "resource": "repo://core/agent/tools/shell_tools.py#L37-L55",
+          "version": "repo-lines-v1:sha256:90d4ea18ad0e5cee4f021182e1be4fa4d408ccb54f0f3257853c63dd50af2bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTVhYmY2OTY2Mzg0YjI1MjY5YWU0Y2MzZjhhYTc4MjcyNDc3MzA2M2RlYTc5ZTVkYTNiOGY1MGQ2YWUyMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODlkYzAwZTU5MjQ4MzAwZTQ2NWJhYTJmOWQxY2M2Yjg3YzU4MTllODc5MDI4ZDc1MmY1NDNjNTJmNTIzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YTc5NDIzZDI5NTU1Mzc2MjY4Zjc2ZDAyNDQ4NTMwMTlhNTlkZDg2NWU0OTJiNmQ3ZjI1NDQzMjJlODRkMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2I4YWU5NjNkZTk5NjIxZjVhM2QxZmI5MWU4MmZlMjY0Y2Y3MmUyYzdlNjFhOGFhZGUyZTQ3NTdkODViMjYifQ"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/shell_tools.py",
-          "version": "repo-file-v1:sha256:152dead0f50db6eea62773a002a047a85a6edee3f6f997d1ea7dc3720146302c"
+          "version": "repo-file-v1:sha256:1d7e03e7e3c49658daa2c92f5f3e53effccab3eb634aa3012d841dc7c71dee99"
         }
       ]
     },
@@ -41,12 +41,12 @@
       "statement": "Each session receives its own ShellManager and delegation injects the same manager and parent's permission/decision modes into subagents.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L91-L113",
+          "resource": "repo://core/agent/bootstrap.py#L86-L108",
           "version": "repo-lines-v1:sha256:58805071a9166f740ae406b98d8617fc3d7eb94ff27421348f89f1078f934722:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhM2MxMjc0NzMxYWEyMTYyMzc4NTFjOWE2ZWQ4ZTkzMDM2Mzk5YTU1NzdkNjU5NTAzODliMzRkZjUxNDI3NTAifQ"
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
-          "version": "repo-file-v1:sha256:b7caec8826d4b5ecbac2225e5d276fe08e3d3d29e88c2a46cdeee998c7cdb933"
+          "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "statement": "ShellManager admits at most eight running tasks atomically on its event loop, returns metadata after background startup, waits for foreground output and stops only foreground work on caller cancellation.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/shell_manager.py#L124-L154",
+          "resource": "repo://core/agent/shell/shell_manager.py#L123-L153",
           "version": "repo-lines-v1:sha256:39f226de423a63d9b8a6d7a69bd478acd4c2a22ede73e6327f136e2f18311a5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZDc4ZDVlNmRmNjI3NDkzNjlkYmU0ODEyZjQyN2M5MjcyNzZlOGY5NGVmY2U0ODUxOTllYzdmMmI5YzJhYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyOWM1MjQ0MzRjMDA5YWFmMGQ3ZmU5ZTJmZmU3MjJiMTcwY2Y4ZWIxYzhjMTU3NWU0ZTNiZDUxZTkyNmM3MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmNzlhODQ5NjBkYjMxM2U2OWUyMmExOGMxNGYwYjg3ZjkwNjYwZWJkZjAyNzJhYmM4MTMzYmIwOWU0MzNkMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkYjIxNzM1MGZlZDNiMDBlOTgwNGUwZGEwOWJjZGQzNjBmMDM3YzI0NWVlYzRmMzYyMjM1OTA0NjAyZTRhOWQifQ"
         }
       ]
@@ -69,7 +69,7 @@
           "version": "repo-lines-v1:sha256:46d70fb9562a6758f8d6b6b4a2adadf9c6bf0a76d3577455441ece2f66760818:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YjUwNjAwNWVmYmJlMzQwNmU5MmRkZTA3Zjg1OWRjM2ViNzM3MzJhMmJlNWFjNzkyMWE5MzdmZTlkMjU3NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZDRlNjA3OThiNzNlYjkyNTE2MWE4ZmQwOGNlZWRkOWJhMjZmYzlkZDBjM2RiYmFkYzIzMmMwMTJhMmM5N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://core/agent/shell/shell_manager.py#L282-L310",
+          "resource": "repo://core/agent/shell/shell_manager.py#L281-L309",
           "version": "repo-lines-v1:sha256:80613e37a28da3df230f99a292b0e48ce76b044365e9530cac4ea636faab7292:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiY2MwYTY2ZTYyMzJmZGQyNzExYzc2ZjMyYWZjYTE4MTQwZmJiNjUxMDNiYWUwNTA2NTA4ODUyYzlmNWE3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjA4YzhmM2ZmNDJlYjJkZWM4NjE0NDFlZGQ0Mjg4NWRlZGM1YmI0ZTUzYTY1OTg2MTlmYjViMDIyODY1ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1YzQyOTBlYmViYjA0Y2E4Y2ZmN2Q3NWIwNjlkZTk0NjA1MzkwYjgxNjliZTliNmUzZGUwMGE4ZDg0Zjg3MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://core/agent/shell/shell_manager.py",
-          "version": "repo-file-v1:sha256:24cd5a23c35f9f8dfaee126860e121884bb69b01d05500b68204629163b16cbf"
+          "version": "repo-file-v1:sha256:1d44dc62fbf4a3634b9cfebb281717c49d15d01ca305f9f78eaff34172a81e0d"
         }
       ]
     },
@@ -139,11 +139,11 @@
       "statement": "Terminal publication follows owned-process termination and output drainage; failed OS cleanup retains running state and the admission slot so a later stop can retry.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/shell_manager.py#L176-L193",
+          "resource": "repo://core/agent/shell/shell_manager.py#L175-L192",
           "version": "repo-lines-v1:sha256:c7bd6763a3e5a89000b46b9539abc4a789191f9c52578c965f1e1c2e4da3ccb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNjQ5ZGI0MWNkMjk4YzdiMDQ2Nzk1YzQ0ZjVjZmRiYmFhM2M0ZTEwMThhYTdmMWJjMzgyMzY3OTRlZGE4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMTU3OGEzNTAzODA3NGZmZDkwNTk0NDUwMDdlMDQzMjlmMWVmNGJhNjZlNjY1NTAzNTlkNDg1NjgwODg4M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZWEzODY4OTk4MmRmNzMyYjM2MjU0N2ExM2NmMjQ0ZDBmYzZhYTBkMTM1OThhNzU0M2FiNDk0ZDU0NTgxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZDkzM2NjNGQ4MjFhY2Y0NDU1Yzg5MjUzYWRiNGE2YTVkMjA1N2M0OWIzNmUwZjgyZDdjODdjOTA4MDYyMTgifQ"
         },
         {
-          "resource": "repo://core/agent/shell/shell_manager.py#L282-L310",
+          "resource": "repo://core/agent/shell/shell_manager.py#L281-L309",
           "version": "repo-lines-v1:sha256:80613e37a28da3df230f99a292b0e48ce76b044365e9530cac4ea636faab7292:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiY2MwYTY2ZTYyMzJmZGQyNzExYzc2ZjMyYWZjYTE4MTQwZmJiNjUxMDNiYWUwNTA2NTA4ODUyYzlmNWE3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjA4YzhmM2ZmNDJlYjJkZWM4NjE0NDFlZGQ0Mjg4NWRlZGM1YmI0ZTUzYTY1OTg2MTlmYjViMDIyODY1ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1YzQyOTBlYmViYjA0Y2E4Y2ZmN2Q3NWIwNjlkZTk0NjA1MzkwYjgxNjliZTliNmUzZGUwMGE4ZDg0Zjg3MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -185,7 +185,7 @@
       "statement": "The shell tool description directs workspace text inspection to scoped read or grep, including log tails.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L78-L86",
+          "resource": "repo://core/agent/tools/shell_tools.py#L75-L83",
           "version": "repo-lines-v1:sha256:006b2ad4c16520be050364afbe7599b4c13a9b853b91466f852ff8f4974f3533:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQzYzc2OGQzOGM4MjVmMDlhMWNjOWZkOGRiMGY4MmU1NGYyYzcyZmM5ZWNkNmMxYjNmZmM5YTVjNzM2YzcwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU1MTFlOGEzNzE3NWU1NmY3ODI3MzhiOTNjNDBhYTc3N2M0ZDk5YTc5NTk0MzBiNjdiMDg5OWQ5ZjYwOWQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGRjOWY3YWZhYTJhOWEwNDA5MTQ1NjZmODk0YzlmMGMyMDY0ZjlhYjA1NWI3ZGFhODI5NDIyZmE4ODg3M2U5NiJ9"
         }
       ]
@@ -193,6 +193,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T16:54:15.030Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }
