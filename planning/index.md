@@ -17,3 +17,8 @@
 | 013 | Choose how much tool activity the CLI shows | shaped | own |
 | 014 | Sandboxed shell via bubblewrap | shaped | own |
 | 015 | Build the luna-web browser client | dropped | own |
+| 016 | Deliver the local CLI through npm | accepted | own |
+| 022 | Configure providers and choose a session model with luna setup | accepted | own |
+| 024 | Build a standalone CLI for each supported platform | shaped | own |
+| 025 | Verify release builds with GitHub Actions | shaped | own |
+| 026 | Package and publish the CLI through npm | shaped | own |
