@@ -12,16 +12,20 @@ sources:
     resource: repo://cli/config.py
   - id: openwiki-source-c51e1c6f2d4bcb4d55b3ef1a
     resource: repo://cli/hitl.py
+  - id: openwiki-source-924f44a9e3cc25a8e6d13bcb
+    resource: repo://cli/prompt.py
   - id: openwiki-source-44dfdee2d2532b93ba639c86
     resource: repo://cli/render.py
   - id: openwiki-source-7d64ce77652175af9c727d3b
     resource: repo://cli/session.py
   - id: openwiki-source-f2e780a6899504a6a25fdf90
     resource: repo://cli/turn.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+  - id: openwiki-source-3c2908565fce6eea1dea5dfa
+    resource: repo://tests/cli/test_turn.py
+generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T16:54:15.030Z
+    at: 2026-12-13T18:42:53.735Z
 ---
 
 # CLI REPL
@@ -42,7 +46,7 @@ An unavailable project can still have readable history. `/rebind [directory]` di
 
 ## Driving a turn
 
-drive_turn starts the turn on the AgentSession runner, drains events until turn_done, intercepts HITL events to ask the user and resolve them while the turn is parked, and on its own failure cancels the turn and drains leftover events. While a turn runs, Esc or Ctrl-C in raw terminal mode cancel the turn; the listener is stopped during HITL questions and is a no-op without a terminal.
+drive_turn starts the turn on the AgentSession runner, drains events until turn_done, intercepts HITL events to ask the user and resolve them while the turn is parked, and on its own failure cancels the turn and drains leftover events. LUNA detects the terminal before Rich wraps the output stream. During a turn, Esc or Ctrl+C cancels the turn. The listener pauses for interactive questions and stays off when input or output is redirected.
 
 CLI confirm prompts offer yes, yes-and-stop-asking and no; the middle option switches the CLI state and the live session to accept_all, and select answers are returned as selected id or free_text value. HITL extraction in the CLI unwraps exactly one level of subagent_event so subagent questions are answered the same way.
 

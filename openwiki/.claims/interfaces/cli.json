@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af5bf279f37d845a07db95e1e9f43ced71014d02452a1366e05d555780248b0c",
+  "pageVersion": "sha256:eb603042a4b9fc1e9d4c40d2530a271c44bd4bd611ed48608f28e595d6fe4e69",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
@@ -35,22 +35,26 @@
       "statement": "drive_turn starts the turn on the AgentSession runner, drains events until turn_done, intercepts HITL events to ask the user and resolve them while the turn is parked, and on its own failure cancels the turn and drains leftover events.",
       "evidence": [
         {
-          "resource": "repo://cli/turn.py#L54-L100",
+          "resource": "repo://cli/turn.py#L56-L102",
           "version": "repo-lines-v1:sha256:4a130a8755fac32660a6625ff97b276e2e1016d7a2063870401ae57895b9b528:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZWQ1MzAxYWU4NGMzNjY2YjBhMDA5YjI1YTViNzhhNWE4MTQ4YzMwYzViYTdjOTI5MTVmMjFkNWE5NzQ1YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MmZjZmI5MTc5OThiNzAyYjI5MzY1MDE1NWMxYTk0ZGNmZTFiZmE4YjFiNmYwNTdmYjcyZmQ0MDI2NWZhODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkN2RkNTMxOWJiY2VjNzYzODEyNWRiN2M5ZmJhZjkyNGE1MjE5NzYzYzkzMTRlNGNmYzdiOGE5YzBkMjZkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_4ed84aea75074bd6b81e7793c298de67",
-      "statement": "While a turn runs, Esc or Ctrl-C in raw terminal mode cancel the turn; the listener is stopped during HITL questions and is a no-op without a terminal.",
+      "statement": "LUNA detects the terminal before Rich wraps the output stream. During a turn, Esc or Ctrl+C cancels the turn. The listener pauses for interactive questions and stays off when input or output is redirected.",
       "evidence": [
         {
-          "resource": "repo://cli/turn.py#L17-L51",
-          "version": "repo-lines-v1:sha256:95f2f1c1b72b4d9cb38eb76b515af6caf8cb95c1523c5002c4c1f91fc4493ca7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMzEzY2VhNTk5Y2Y3MjI2OWE1NzQ0MTliNTAwMDllMTc3MWU4Y2NmM2NiMzYwZjQxN2M4MTM2YjAzYzIwODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YmI0ZmRmNzAyNzQ0NzE0NzQ0MjlkYzExMTc5MDhjYTAwN2U1YWRmOTEwYmRkNDJkYmNmMmEzZDdhNjVjZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2YzY2YzE3ZGI2YTA5ZDA3MmFhMWYyODIzOWJhZGI5NzJlNjk4OTk4YzY1N2FkNzNiNGE1MDZjYWYwMmFmZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZWYyNjI4NDlmYTdmMmZmZTljNjNjNTA0ZDg2N2UxYTZhOGRjYTU3OTRkMjljNGUzNzg1MDM4NjQ5ZGU1OWEifQ"
+          "resource": "repo://cli/prompt.py",
+          "version": "repo-file-v1:sha256:f73deae09e3bbb9092c3057b2cbe53e6a31b795400430fe4cce5891079de6c03"
         },
         {
-          "resource": "repo://cli/turn.py#L76-L90",
-          "version": "repo-lines-v1:sha256:ee23e441566fd0de6a6f52644a9aff025ee163c103f84f82f777c1f145971cc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOGE5ZTljMzI1MjgyMGM2NWE4MTY1MjBiOGRiNDkzMjI4MDg0OWVjOGM3ZDJlYjYyNzJhZmRmZWJlMDU5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmM2U2YTJhM2MxZDM0MWU3MjI1OTI3NTc1NzRkNDY2MDcyNGI0NjUzYjUzZTg4NjQyYjNhMGY3NDEyZDExMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlM2U0NzY4YzlkYTI0ODg2YTdhZmVjNDgzMzE0MDA3YjRjMGQ2Y2VjNWJhODZiYjE5MjY0ZmJlMmZlZTcxZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1Njg2ZDlhZmQyMzMwOGZkNGE2YTA5N2IyMDkwNjlhMTc0NjViZGRiZjMzZjYzYjgxNzQ1MjFkMzU2MmIzYTcifQ"
+          "resource": "repo://cli/turn.py",
+          "version": "repo-file-v1:sha256:f72bcf49b8afe6346234ff5a8c69b0a298d5e05ed75b0e35f45384741c8e597e"
+        },
+        {
+          "resource": "repo://tests/cli/test_turn.py",
+          "version": "repo-file-v1:sha256:3ed22e9fc9b993c5974d390268824109b0aed7fa53fb6fb420abb1dad592a7f6"
         }
       ]
     },
@@ -171,6 +175,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T16:54:15.030Z"
+    "at": "2026-12-13T18:42:53.735Z"
   }
 }

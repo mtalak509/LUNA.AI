@@ -14,6 +14,8 @@ sources:
     resource: repo://core/agent/bootstrap.py
   - id: openwiki-source-07e76361ddee296c51381ff5
     resource: repo://core/agent/session.py
+  - id: openwiki-source-1f1fc1d5b0b5a8fbcf387fc1
+    resource: repo://core/agent/shell/_windows_bootstrap.py
   - id: openwiki-source-72e508b5f32e77d8c194baa9
     resource: repo://core/agent/shell/logs.py
   - id: openwiki-source-ef44557fa5de39f25a459d70
@@ -22,8 +24,6 @@ sources:
     resource: repo://core/agent/shell/posix_process.py
   - id: openwiki-source-4c191222105a52799537e04a
     resource: repo://core/agent/shell/shell_manager.py
-  - id: openwiki-source-beab910b4b7051941a357fa2
-    resource: repo://core/agent/shell/win_job.py
   - id: openwiki-source-b7a3fbd681395fd1518b26c1
     resource: repo://core/agent/shell/windows_process.py
   - id: openwiki-source-277976f7cb0a0aa61d455571
@@ -32,10 +32,12 @@ sources:
     resource: repo://core/agent/tools/shell_tools.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+  - id: openwiki-source-978f980ef0c270636bcc3244
+    resource: repo://scripts/frozen_entry.py
+generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+    at: 2026-12-13T18:42:53.735Z
 ---
 
 # Host shell and session tasks
@@ -183,6 +185,8 @@ POSIX launches each task in a new session/process group, sends SIGTERM to the gr
 two seconds before SIGKILL. Windows starts a gated Python bootstrap, assigns it to a Job before
 releasing command execution, and closes that Job to stop owned processes. Both capture output
 until cleanup finishes before publishing terminal state.
+
+The standalone Linux CLI restores the original library search path for Bash. The Windows build runs its gated helper through a private entry in the same executable. Only the helper resets the DLL search path before launching PowerShell.
 
 Cleanup is shielded against caller cancellation. If OS cleanup fails, the task retains its
 running slot and records an error; a later stop retries cleanup rather than declaring a process

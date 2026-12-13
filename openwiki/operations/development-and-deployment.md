@@ -22,14 +22,16 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-2f4451fe1d240775131e8e4f
+    resource: repo://scripts/build_standalone.py
   - id: openwiki-source-9fe3a610596da7b7f2c71115
     resource: repo://setup.py
   - id: openwiki-source-e9e4480e00115fa039bd5f81
     resource: repo://tests/test_core_wheel.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+    at: 2026-12-13T18:42:53.735Z
 ---
 
 # Development setup, tooling and deployment
@@ -47,6 +49,14 @@ Shell starts Bash without profiles on POSIX and non-interactive profile-free Pow
 ## Packaging
 
 Setuptools stages each build in a temporary directory. The wheel regression test seeds an old build with removed modules and verifies that the new package excludes them.
+
+### Standalone preview
+
+Run `uv run --no-project --python 3.11 scripts/build_standalone.py` on the target x64 Linux or Windows host. The builder takes package sources from Git HEAD, installs a wheel in an isolated environment and freezes it with PyInstaller in console OneDir mode. Use `--output` with a new directory for repeat builds.
+
+The builder compares bundled procedures with the wheel, checks the module inventory, extracts the archive and starts the executable with an empty PATH to check its version. `report.json` records the archive digest, sizes, build revision and dependency versions.
+
+Move the entire extracted `luna` directory together. Invoke `luna/luna` on Linux or `luna/luna.exe` on Windows from the project directory. The startup check alone does not verify interactive cancellation, shell commands or provider turns.
 
 ## Upgrading
 

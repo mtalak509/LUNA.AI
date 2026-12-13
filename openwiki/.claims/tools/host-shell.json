@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9e99775d31bf74c7695ba50a667481969fa7d8ba57a9effd1583478ee26f9582",
+  "pageVersion": "sha256:828492c17e2f9ef1c52194afff61b7afd02cd936674d23892e1f8e6e0cfe2e56",
   "claims": [
     {
       "id": "claim_0643a204100b4a62a3521cb52119e59d",
@@ -104,33 +104,33 @@
     },
     {
       "id": "claim_6274d0eae52b4d0486e4e6fd58733648",
-      "statement": "POSIX runs independent profile-free Bash commands with inherited environment, closed stdin, merged streams and a new process group; termination escalates from SIGTERM to SIGKILL after two seconds.",
+      "statement": "POSIX runs independent profile-free Bash commands with the host library search path in frozen Linux builds, closed stdin, merged streams and a new process group; termination escalates from SIGTERM to SIGKILL after two seconds.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/posix_process.py#L9-L137",
-          "version": "repo-lines-v1:sha256:412791e3177ab6b339a457487260d313711f7995be383c38d647e0046ab52ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNTBjNjI5ZDI0ZTk4YmY4OTZjZDhmNGY5YTYwYWNhNDdiYTcxYzhjMjYwYTc1YWZhMmVkYWM4NzdlYWVlYmFkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmMDJhOWVkNmVlYTViZGJhMzhlMTA4NTBjYjM5N2FkMGQ3MDEwMjRmMmQ3NjhhNWFjZjg4NGJlYWM1NzI5ZDNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlZDdkMmQxMjA3YTM5ZmU0ZmMwYmI5MGY0ZmEyNDFjNjMyODZjNTczMzdmMWRmYzFhOWRhZThiZmY4ZTgwOTViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://core/agent/shell/posix_process.py",
+          "version": "repo-file-v1:sha256:c20cc28b11b6f431216d8d03f34325bcb35d5a0040d569d1b959db14f689b8c8"
         }
       ]
     },
     {
       "id": "claim_15da297912ab4bfeb4ae9001aa4652c4",
-      "statement": "Windows prefers pwsh then powershell with encoded profile-free non-interactive commands and uses a gated Python bootstrap assigned to a kill-on-close Windows Job before starting the command.",
+      "statement": "Windows prefers pwsh then powershell with encoded profile-free non-interactive commands and uses a gated Python bootstrap assigned to a kill-on-close Windows Job before starting the command. The standalone Linux CLI restores the original library search path for Bash. The Windows build runs its gated helper through a private entry in the same executable. Only the helper resets the DLL search path before launching PowerShell.",
       "evidence": [
         {
-          "resource": "repo://core/agent/shell/win_job.py#L81-L142",
-          "version": "repo-lines-v1:sha256:a0c6cb3be65b4119e21832f17267c6a26eca19f2a83a3e39c7b858d219563198:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMmY2NDBkMDJjYzk4NjkyZTJlNWQ0OTc4YTI4YTM3MTQxMjgyMDA0YzI1NzJmZDNlMGUyMTg4NGZjZjY4NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjY2RjM2VjM2Q0NGVjOGM2YzdiMzJmOTU2ZDJmNTcxODVhOGI0ZmE5YjJjOWE3MjU0MjY5YzdhMDExNDNjMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYTQzZjU4NWRmMjkxOWQ3N2QwN2I2ZDE2MGU2YTdhYzcxNjJjNWVlMmZmOGI0NmM1N2ZmYzM0YjA1OTI3ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/shell/_windows_bootstrap.py",
+          "version": "repo-file-v1:sha256:a4377efab38aa72eab5932b23684cd15bfe55a4da6e042300f0d7457aca30c76"
         },
         {
-          "resource": "repo://core/agent/shell/windows_process.py#L126-L178",
-          "version": "repo-lines-v1:sha256:1ceb98fbce871944db2ea622df6a8e1a49a9ae38278f7f4313ab970360d93061:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NzMxMmVmNDljMWFiYWQ1NDYxOGRlNDAzZDJkZWY4YzQwOTYzZTJjZTgwNTgxM2FhN2VhMGFjMTU1MTY5YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZWY5NGQ4NTIwM2NlYjJhMTU3ZDliZDc3NTNhZTRlZGUzMTc2YjEwNzdlOGM3YjA0NWI3YjUwMjJlYmNjYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZDI5YzdlOGQzMzdjODQ1NGNjZDMxN2ViNzhkMGMyYzc3NmIxM2M2NTA1YTA5MzZhZmY4YTFjMTAxOTE2NGEifQ"
+          "resource": "repo://core/agent/shell/posix_process.py",
+          "version": "repo-file-v1:sha256:c20cc28b11b6f431216d8d03f34325bcb35d5a0040d569d1b959db14f689b8c8"
         },
         {
-          "resource": "repo://core/agent/shell/windows_process.py#L17-L45",
-          "version": "repo-lines-v1:sha256:64a6428cd104c48d77edeecd3f8314039f1583aea579614d8e6f0caa95c27fba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiODUyMDJkYmMyNjM3NDcyZWEwYzQ2NWZhZWUwMDM3YjA1ZGJjMjI4YjY2MTJhYjY3MDJhMWVlOGFjMmI1MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMDc4NWVmZTE4NWZiMThjYWYzYWVkMTliZmIxYzdjOWIyYTAyZDViYzhlYzBkYjRlM2U5ZGZiZGMwMzMxYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4M2Y2Y2NiMjc5OGNjYmVmZTc1NzIyMTE5NzYzNzAzNDM4NzIzNDZhZGM0ZDRmMWY5ZTdlOTVhMDRjZjllNzYifQ"
+          "resource": "repo://core/agent/shell/windows_process.py",
+          "version": "repo-file-v1:sha256:33d34b80c7915ad647a0ea77ba19c9ff5a19a7083465ab8cc18110b03a846154"
         },
         {
-          "resource": "repo://core/agent/shell/windows_process.py#L82-L97",
-          "version": "repo-lines-v1:sha256:5c54e36147911b490617b11411bcc1215930f5514fd52ab0aafe83620c00157f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MDE4NGIzZDI3MjJlNWI3YjE4NmM0ODczMDE2YzRmZmYzM2Q0NjllZWE5MmRjMTFlMWViY2U5YzdjZmEwMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMzkxY2RjMWZkZDEyMjljZWM5ZGI2ZDAxM2M1NDU3MTYwYjA0NjU2ZmNkMjgzM2JkNWFhY2U4ZGIzM2NmOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyYWI3YmY2NGIxMGQwOWFjOTVlNWRiNDhjMjc4MTI3OGMwMTM1ZTI2M2YwMGQ3MGQxM2Y1ZGY3YzRhMzNiMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwN2JiNmJmMzdkMjM3MmZmNjNhN2M3N2YyOTQ1YTI1YjBjMTAyYzdjYjE3ZDNkZGEzMzVkNjM5OThmNDRkNGQifQ"
+          "resource": "repo://scripts/frozen_entry.py",
+          "version": "repo-file-v1:sha256:5a5aec622a8b6e1fd956e571f785b2a1f922a1ac975ef43fc1fdd6a23f5bf4d2"
         }
       ]
     },
@@ -193,6 +193,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-13T18:42:53.735Z"
   }
 }
