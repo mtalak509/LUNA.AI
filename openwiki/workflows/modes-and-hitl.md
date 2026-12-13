@@ -1,7 +1,7 @@
 ---
 type: workflow
 title: Permission and decision modes, human-in-the-loop
-description: The two per-session safety switches (Plan/Act and Confirm/Accept-all) and the mechanism by which a turn parks on a question to the user and resumes when the answer arrives over HTTP or in the CLI.
+description: The two per-session safety switches (Plan/Act and Confirm/Accept-all) and the mechanism by which a turn parks on a question to the user and resumes when the answer arrives in the CLI.
 tags: [modes, hitl, permissions, confirmation, workflow]
 sources:
   - id: openwiki-source-0999e357957975c8879ee999
@@ -16,16 +16,10 @@ sources:
     resource: repo://core/agent/tools/hitl_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
-  - id: openwiki-source-3f9d7ad731f632978576bec7
-    resource: repo://core/app/routes/sessions.py
-  - id: openwiki-source-23777f9174e92ec97c2941a7
-    resource: repo://core/app/routes/shell.py
-  - id: openwiki-source-4a9e014667c5d2fd5ea34178
-    resource: repo://core/app/routes/turn.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-13T16:57:37.236Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:57:37.236Z
 ---
 
 # Permission and decision modes, human-in-the-loop
@@ -48,11 +42,11 @@ and `stop`. Enforcement lives in middleware at the execution boundary, so it doe
 not depend on the model cooperating; an earlier design with a separate "confirm" tool failed
 because models sometimes skipped it. Details on [middleware](../architecture/middleware.md).
 
-**Defaults.** The HTTP server creates sessions in `act` / `confirm`; the CLI starts in `act` /
+**Defaults.** The CLI starts in `act` /
 `accept_all` for a frictionless dev loop. The eval harness uses `act` / `accept_all`.
 
-**Changing them.** Modes are stored in the session record and copied into the runtime context when a turn starts. A mode update from a competing process returns 409 while the active owner holds the session. A change made while a turn runs — `POST /sessions/{id}/mode`, or
-`/plan`, `/act`, `/confirm`, `/accept`, Shift+Tab in the CLI — applies from the **next** turn. The
+**Changing them.** The catalog persists modes. A competing process needs the session lease to update them. Each turn uses the modes it started with. A change made through
+`/plan`, `/act`, `/confirm`, `/accept` or Shift+Tab applies from the **next** turn. The
 one exception is the CLI's "yes, and don't ask again" answer, which also auto-approves the rest
 of the current turn's confirmations on the CLI side.
 
@@ -61,8 +55,8 @@ also gates their file writes and shell calls through the same session HITL surfa
 [delegation](delegation-and-subagents.md)).
 
 **Existing shell tasks** are independent of the next turn's mode. A switch to Plan does not
-stop background work. Users can list and stop it through `/shell tasks`, `/shell stop <id>`
-or session HTTP controls without an agent turn or confirmation gate. These direct controls
+stop background work. Users can list and stop tasks through `/shell tasks` and `/shell stop <id>`
+without an agent turn or confirmation gate. These direct controls
 remain available in Plan; agent `shell` calls remain blocked. See [host shell](../tools/host-shell.md).
 
 ## Questions from the agent
@@ -113,25 +107,22 @@ session_id)`. Resolving is scoped to the session: an id that does not exist **or
 another session raises the same `HitlError("Unknown hitl_id")`, so a session cannot learn about
 another session's questions, and the entry is left intact for its real owner.
 
-- **HTTP:** `POST /sessions/{id}/hitl/respond` with `{"hitl_id", "value"}`; `404` on
-  `HitlError`. While waiting, the SSE stream sends a `: ping` every 30 seconds (see
-  [HTTP API](../interfaces/http-api.md)).
 - **CLI:** `drive_turn` spots the event, pauses the spinner and cancel keys, asks in place and
   resolves (see [CLI](../interfaces/cli.md)).
 
 The `value` shape follows the tool: a string for `ask`, a boolean for `confirm`, an object with
-`type` for `select`. `GET /health` reports how many questions are pending across all sessions.
+`type` for `select`.
 
 ### Questions from a subagent
 
 A subagent never talks to the user directly. Its question event is wrapped by the delegation
 tool in a `subagent_event`, so it reaches the user through the main stream with the subagent's
 namespace. Because the subagent inherited the main turn's `session_id`, the same
-`/hitl/respond` (or CLI prompt) resolves it, and the answer flows back down to the parked
+CLI prompt resolves it, and the answer flows back down to the parked
 subagent tool call.
 
 ### Cancellation
 
-Cancelling a turn (`POST .../stop`, Esc/Ctrl-C in the CLI) cancels the task that is awaiting the
+Cancelling a turn (Esc/Ctrl-C in the CLI) cancels the task that is awaiting the
 future. The `finally` block removes the registry entry and marker, so no stale question is left
 behind.

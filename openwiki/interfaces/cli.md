@@ -18,15 +18,15 @@ sources:
     resource: repo://cli/session.py
   - id: openwiki-source-f2e780a6899504a6a25fdf90
     resource: repo://cli/turn.py
-generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # CLI REPL
 
-Run `luna` or `python -m cli` in the project directory. The CLI drives the agent in-process. A saved conversation has a UUID and can later be reopened by either local interface.
+Run `luna` or `python -m cli` in the project directory. The CLI drives the agent in-process. A saved conversation has a UUID and can later be reopened with `/sessions`.
 
 ## Starting and resuming
 

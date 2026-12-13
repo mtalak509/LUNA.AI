@@ -32,21 +32,17 @@ sources:
     resource: repo://core/agent/tools/shell_tools.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-  - id: openwiki-source-005cbaacecc681a00b4b1e60
-    resource: repo://core/app/routes/_deps.py
-  - id: openwiki-source-23777f9174e92ec97c2941a7
-    resource: repo://core/app/routes/shell.py
-generated: { by: "codex", at: "2026-12-08T16:09:08.305Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Host shell and session tasks
 
 The `shell` tool lets main agents and subagents run commands on the machine running LUNA.
 It uses Bash on POSIX and PowerShell on Windows, with the filesystem and network permissions
-of the user running the service. In Docker that machine is the container. There is no command
+of the user running the CLI. There is no command
 allowlist, network filter or PathScope restriction inside the command.
 
 One `ShellManager` belongs to each live session. The main agent and every delegated subagent
@@ -173,17 +169,7 @@ dispatch. **Confirm requests approval for every invocation**, including `status`
 and `stop`; Accept-all proceeds without the gate. A subagent inherits both modes from the
 parent turn, including Confirm for its file writes.
 
-Users can control existing tasks outside agent turns and middleware:
-
-| Surface | List | Stop |
-|---|---|---|
-| CLI | `/shell tasks` | `/shell stop <task_id>` |
-| HTTP | `GET /sessions/{id}/shell/tasks` | `POST /sessions/{id}/shell/tasks/{task_id}/stop` |
-
-These controls work in Plan; HTTP also allows them while an agent turn is busy. They cannot
-launch a command. Stop on a terminal task is idempotent. Unknown HTTP sessions/tasks give
-404; a session without a manager gives 503. See [CLI](../interfaces/cli.md) and
-[HTTP API](../interfaces/http-api.md).
+The CLI calls ShellManager directly to list or stop tasks, including in Plan. Use `/shell tasks` to list tasks and `/shell stop <task_id>` to stop one. These controls cannot launch commands. See the [CLI guide](../interfaces/cli.md).
 
 Background work can keep modifying files while no agent turn is active. A running shell task blocks project rebinding.
 
@@ -191,8 +177,7 @@ Background work can keep modifying files while no agent turn is active. A runnin
 
 Cancelling an awaited foreground call stops its task with `turn_cancelled`. Background tasks
 survive caller cancellation, an answer, subagent completion and a switch to Plan. They stop on
-explicit task stop or session closure: CLI exit, HTTP session deletion and server lifespan
-shutdown all await session cleanup.
+explicit task stop or session closure. CLI exit awaits cleanup of all locally opened sessions.
 
 POSIX launches each task in a new session/process group, sends SIGTERM to the group and allows
 two seconds before SIGKILL. Windows starts a gated Python bootstrap, assigns it to a Job before

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ca6237784f4c7d3f0f528581aafca6dd8c5894b59fa1a400c5c4d18f74bf1452",
+  "pageVersion": "sha256:c2d0df58403e5c67363729d6b0008e8edb1fcd7afa49c20cd590789381ffbcad",
   "claims": [
     {
       "id": "claim_bbba448faef34b248807851be42b0067",
@@ -37,20 +37,6 @@
       ]
     },
     {
-      "id": "claim_02340b122a5942c3bb37a7d6161f908d",
-      "statement": "The HTTP server opens the filesystem catalog under the user home and closes its process-owned sessions at shutdown. Restarting the server preserves saved conversations.",
-      "evidence": [
-        {
-          "resource": "repo://core/agent/catalog.py#L69-L103",
-          "version": "repo-lines-v1:sha256:c40658deafac728029dad9a96e89f53f47ec243425265f42a5827d4a93b5e75b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MWY0MGZiNjdiY2E3NDg0MTNmMjQ4ZWMwYjVhNzZkOTIwNmMyZWQ4ZmVjNGQ5NTFlOTA1YTNmMjY5MjdjMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWJjZDBjYzY5MTNkNGY1MWViMjFlNGY1YWZjMmU5MGY4NmQzNmE0NTBiYjQyY2IwNWM2ZjNlMGQ3MDZmOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNTgzNmNjMzUwOWM5ZmYxZGEzYjJmMWQ5ODY0ZTU4NGI4ODJmOWNmNDhhYWVjYTRjYmQyNzMxNDVhNWFiMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNjE5MTk4YTM1ZjZkYjZhNWU5OGI0MTEyYzJjNWZiNGVkZWNmNzVkN2Q5ZDFjNDRhN2I5YzAyMDBiZTAwOTAifQ"
-        },
-        {
-          "resource": "repo://core/app/server.py#L20-L52",
-          "version": "repo-lines-v1:sha256:88784b33bf65b4a44c83eaffecd50abac318bb4c299df961385c88facca36801:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjM2UzZjQ0ZjQzODQyZmNlMjUyYWRmY2IyN2I2NjIxOGI4NGZmYzM4ODVmOGFlMWU0NTg4ZjdkNWZiOTZkYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NTExM2ZiMTBjNmNkZDI4MDRhMTZlMmZhZGI3NTNmZDRjMGI4NzFhZDY4YzAxNmY0NmNiOTQ2MjdmZTY3Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhYjQyMzc5ZDVlYTI1MWVkMDhiZDhhODZmNjM5NWM0NWJlNGU0MjM5NTc0ZjJmMDE4OTY3NWE1MWQ1MGZjZDgifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_3f55b63099f94a24b5634bad0fdf5c15",
       "statement": "The REPL starts in the exact launch directory and drives AgentSession directly. A new selection becomes durable on its first message or attachment.",
       "evidence": [
@@ -79,8 +65,8 @@
       "statement": "The project dependencies include langchain, langchain-openai and langgraph but no LangGraph checkpoint package.",
       "evidence": [
         {
-          "resource": "repo://pyproject.toml#L12-L37",
-          "version": "repo-lines-v1:sha256:754c5f2360afcee9567b674236e975ea373d751090d5b5ee18c32b9190df27d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTVmNWU5ZWRlMDE4MTYwNDNjMDc5N2FjZThkYTJhYzRlOTlhOGE2YTYxMGZhOTg1NzBlZjM0YjkzNTYxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1ZWNmNWQ3NTk2YzQ3M2EzNjMwMDhmZjhjOTg5MDg0NTEyMjE4NzU3NWYyODU1ZWQyMzcyYWM3MGQ2ZTdjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNmFkNTNjZGY1NDM5MDFhZTQ0MTExZmY1MmY4MDlmNmNlMWFlZWUwMjI1ZjRhOWJiY2Q5N2IxMGU1OTBlZmEifQ"
+          "resource": "repo://pyproject.toml#L12-L33",
+          "version": "repo-lines-v1:sha256:f1a6bd7471630eea4440c56962594c58361aacaed169760b67dc16000642deb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTVmNWU5ZWRlMDE4MTYwNDNjMDc5N2FjZThkYTJhYzRlOTlhOGE2YTYxMGZhOTg1NzBlZjM0YjkzNTYxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1ZWNmNWQ3NTk2YzQ3M2EzNjMwMDhmZjhjOTg5MDg0NTEyMjE4NzU3NWYyODU1ZWQyMzcyYWM3MGQ2ZTdjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNmFkNTNjZGY1NDM5MDFhZTQ0MTExZmY1MmY4MDlmNmNlMWFlZWUwMjI1ZjRhOWJiY2Q5N2IxMGU1OTBlZmEifQ"
         }
       ]
     },
@@ -101,10 +87,24 @@
           "version": "repo-lines-v1:sha256:b816181aeee8a9b61e46f821cb3190b1e20adbeec52a5f23bbb1b118244402ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODlkYzAwZTU5MjQ4MzAwZTQ2NWJhYTJmOWQxY2M2Yjg3YzU4MTllODc5MDI4ZDc1MmY1NDNjNTJmNTIzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMzg5MGU5NmIwNTBiMmI1ODNiMDQ1NDA1Y2I1OGQwMWY3N2Y4NjQyYTA4M2YxMTNlYmJhNzM1NmIwMDBhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2I4YWU5NjNkZTk5NjIxZjVhM2QxZmI5MWU4MmZlMjY0Y2Y3MmUyYzdlNjFhOGFhZGUyZTQ3NTdkODViMjYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_8145f685e9cd463380fab215fb970306",
+      "statement": "The CLI opens the session catalog under ~/.luna/sessions and closes its session manager on exit.",
+      "evidence": [
+        {
+          "resource": "repo://cli/app.py#L46-L60",
+          "version": "repo-lines-v1:sha256:b77e16a41fa6175a45ab8a4e94618609c5931d8879eeccda54bfc545cbce9f92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODFhZjg2ZTNhNGUwYmUxYTg2MTQ2YWY2N2Y1Y2E2NjI3ODkxNGI0MzY2YmM3ZGUxOGJmYTU1Mjc3ZDdmN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGYxYTBmMDRjZmFkYzc0NTJkMDUwMTMxMzVkNjI2ZDg3MzRmZWVlMjkzYWM0MmU0MWQ1ZDJjZGY3YjQwNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMDg0NzRkZDUyNTI1MTkzOGI4ZjgxYThhNTA1YTM3NTNlNGE3MzlhMWUzZDM5YTQ1YzU1NjMzZWE5YTcyODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NGNmMTgxNGJkMDYzYmYyZDc1MGQ1NzM0ZTQ3MjZjOTA2YTBlMzdlOThjYjZlNzUxOTI0YWI4NTlmYTdkODgifQ"
+        },
+        {
+          "resource": "repo://cli/session.py#L143-L146",
+          "version": "repo-lines-v1:sha256:7181cdbb8adbae6449440b810f51c6e9592be917ab5daf2f9b63f44eee43cacd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY2ZGRjMWRjZWFiYTc1ZmM3ZThhYWI3MjFiYWFiNGM1NWFhOWJiZjhhMmVmZDE1Y2EzODQ3ODAyM2Y1Yjg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2NGZkYTRlYzFhNWFkYTg2ZmQ2YmI0NDM0MTljMTNjN2M3ZGQwODNiODUyOTEyNmZjNWFkNDA2ZTNkZWUzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFlNzE0NzgwYzcwYjIxMjgyN2JiODI0YmE1MjU0MWFiODA2M2QzZWE0ZWE1MzA0MGRjZDJhODE2OTIxNDY3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T18:36:43.944Z"
+    "at": "2026-12-13T16:54:15.030Z"
   }
 }

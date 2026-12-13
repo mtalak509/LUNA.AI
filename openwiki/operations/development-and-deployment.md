@@ -1,8 +1,8 @@
 ---
 type: operations
 title: Development setup, tooling and deployment
-description: How to install and run LUNA for development, the lint/format/type-check and test settings, the Docker image and its current caveats, helper scripts, and repository documentation.
-tags: [operations, development, docker, tooling, release]
+description: Install the CLI, check the wheel, run development tools and upgrade session storage.
+tags: [operations, development, packaging, tooling, release]
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -18,41 +18,39 @@ sources:
     resource: repo://core/agent/shell/posix_process.py
   - id: openwiki-source-b7a3fbd681395fd1518b26c1
     resource: repo://core/agent/shell/windows_process.py
-  - id: openwiki-source-3a88e4d15da7c9e7b69e7b29
-    resource: repo://core/app/server.py
-  - id: openwiki-source-5be27729131e30130689f927
-    resource: repo://docker/docker-compose.yml
-  - id: openwiki-source-7f1ca00753e95588bc8efa39
-    resource: repo://docker/Dockerfile
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
+  - id: openwiki-source-9fe3a610596da7b7f2c71115
+    resource: repo://setup.py
+  - id: openwiki-source-e9e4480e00115fa039bd5f81
+    resource: repo://tests/test_core_wheel.py
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Development setup, tooling and deployment
 
-Install the package into a Python 3.11 virtual environment, then run `luna` in a project directory or start `luna-web` to use the local API.
+In a Python 3.11 virtual environment, run `python -m pip install -e '.[dev]'` from the checkout. Start `luna` in the project directory.
 
 ## Local development
 
-The luna-agent package requires Python >=3.11,<3.12, packages core* and cli*, and installs console scripts luna (cli.app:run) and luna-web (core.app.server:run). The CLI banner version is read from the installed luna-agent package metadata, falling back to 0.0.0+dev when not installed.
+The `luna-agent` package requires Python 3.11 and ships `core` and `cli` with one console command, `luna` (`cli.app:run`). The banner reads the checkout version from `pyproject.toml`, then falls back to installed metadata and finally `0.0.0+dev`.
 
 ruff and black use target py311 and line length 100, ruff selects E, F, I, UP, B and ASYNC, and mypy disallows untyped defs. pytest runs in asyncio auto mode with importlib import mode and excludes integration-marked tests by default.
 
-## Docker
+Shell starts Bash without profiles on POSIX and non-interactive profile-free PowerShell on Windows, preferring pwsh and falling back to powershell.
 
-The two-stage Docker build installs the `core` and `cli` packages in a virtual environment. The runtime includes the procedures and starts the API as `appuser` on port 8000. Compose publishes port 8000 on loopback, imports optional provider variables from the host user’s `~/.luna/.env`, and persists the container’s LUNA home in `luna-user-home`. External projects must be accessible at their saved paths inside the container.
+## Packaging
 
-Building and starting the API requires no browser assets. A native server mounts a static client only when the directory exists. Shell starts Bash without profiles on POSIX and non-interactive profile-free PowerShell on Windows, preferring pwsh and falling back to powershell; the Docker runtime includes Bash and runs as appuser.
+Setuptools stages each build in a temporary directory. The wheel regression test seeds an old build with removed modules and verifies that the new package excludes them.
 
 ## Upgrading
 
-When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all CLI and server processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.
+When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all old processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.
 
 ## Documentation and releases
 

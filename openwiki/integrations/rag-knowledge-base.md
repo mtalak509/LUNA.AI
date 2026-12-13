@@ -20,10 +20,10 @@ sources:
     resource: repo://core/services/rag_service.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-08T16:09:08.305Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Optional RAG knowledge base
@@ -71,8 +71,7 @@ returns one point or `None`; `find_by_field` does an exact payload lookup withou
 provider and has its own URL and key. It keeps an in-memory `text → vector` cache, sends only
 unique cache misses upstream, and reorders the response by `index` in case the server returns
 items out of order. An answer without `data` is an `UpstreamBadResponse`. There is no local
-embedding model: `fastembed` is still listed as a dependency (and the Dockerfile installs
-`libgomp1` for it), but no code imports it.
+embedding model. `fastembed` remains a declared dependency.
 
 **`QdrantService`** wraps `AsyncQdrantClient`: vector search via `query_points` with payload,
 fetch by id, exact field lookup, and paging through all points. Point ids are returned as

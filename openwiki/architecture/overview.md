@@ -1,7 +1,7 @@
 ---
 type: architecture
 title: Architecture overview
-description: The big picture of LUNA — a thin harness around one self-driving LangChain agent, a flat shared tool pool, filesystem-first state with no database or checkpointer, in-process subagents, and two front ends over one core.
+description: The big picture of LUNA — a thin harness around one self-driving LangChain agent, a flat shared tool pool, filesystem-first state with no database or checkpointer, in-process subagents, and the local CLI.
 tags: [architecture, overview, agent, filesystem, langchain]
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
@@ -12,8 +12,6 @@ sources:
     resource: repo://core/agent/base.py
   - id: openwiki-source-9cae2963ffbc49ec962d3395
     resource: repo://core/agent/bootstrap.py
-  - id: openwiki-source-0f6198e7506baea3413732f1
-    resource: repo://core/agent/catalog.py
   - id: openwiki-source-8663d578d4a41ad0e6edc1c1
     resource: repo://core/agent/pool.py
   - id: openwiki-source-ef44557fa5de39f25a459d70
@@ -24,23 +22,21 @@ sources:
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
-  - id: openwiki-source-3a88e4d15da7c9e7b69e7b29
-    resource: repo://core/app/server.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Architecture overview
 
-LUNA turns a request about files into model calls and tool results. The CLI runs the core in its own process. FastAPI exposes the same core to local HTTP clients. Both locate a conversation by its UUID on disk.
+LUNA turns a request about files into model calls and tool results. The CLI runs the agent in its own process and locates each saved conversation by its UUID on disk.
 
 ## From interface to session
 
-The HTTP server opens the filesystem catalog under the user home and closes its process-owned sessions at shutdown. Restarting the server preserves saved conversations. The REPL starts in the exact launch directory and drives AgentSession directly. A new selection becomes durable on its first message or attachment.
+The CLI opens the session catalog under `~/.luna/sessions` and closes its session manager on exit. The REPL starts in the exact launch directory and drives AgentSession directly. A new selection becomes durable on its first message or attachment.
 
 Process startup materializes prompts and initializes the HITL registry. A SessionAgent retains its shell manager between turns and binds tool clients and the subagent factory while executing each turn.
 
