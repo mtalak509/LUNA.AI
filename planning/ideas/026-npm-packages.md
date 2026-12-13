@@ -1,9 +1,17 @@
 # 026. Package and publish the CLI through npm
 
 - id: 026
-- status: shaped
+- status: building
 - source: own
 - value: high
+
+## Local preview
+
+The launcher and Linux x64 package installed from local tarballs and from a disposable
+registry. Global installation and npx both opened the project in the caller's directory.
+Fixture packages cover upgrade and rollback. Keep the generated packages private until
+names and ownership are confirmed, native Windows and release checks pass, and the
+maintainer approves publication. Repeat migration checks with real releases and setup profiles.
 
 ## Why
 

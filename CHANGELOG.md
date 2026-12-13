@@ -9,6 +9,9 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Install a private npm preview from local tarballs and start the bundled CLI with
+  `luna` from the project directory. Linux x64 has been tested locally.
+
 - Preview a standalone CLI build from a committed Core wheel with a bundled Python
   runtime, prompts, an archive checksum and a dependency report.
 

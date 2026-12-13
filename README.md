@@ -51,6 +51,28 @@ from your project. Keep the support files beside the executable. No separate Pyt
 installation is needed at runtime. A model turn requires a configured provider.
 Shell commands use Bash or PowerShell on the host. Windows validation is pending.
 
+## Local npm preview
+
+The command is `luna`. The public npm package named `luna` belongs to another project.
+The preview uses private tarballs with provisional names. Node.js runs the launcher.
+Python is only needed to prepare the packages.
+
+After the standalone build, try the following from the repository root on Linux x64.
+Use a new output directory on each run (`--output` overrides `dist/npm`).
+
+```bash
+python3.11 -m scripts.pack_npm dist/linux-x64
+prefix="$(mktemp -d)"
+npm install --global --prefix "$prefix" --offline --ignore-scripts --no-audit dist/npm/*.tgz
+export PATH="$prefix/bin:$PATH"
+luna
+```
+
+The packer checks the archive digest against the trusted build report and matches the
+bundled version to `pyproject.toml`. Install both local tarballs together. The launcher
+requires the matching native package and passes the current directory and terminal
+through to LUNA. No registry publication or install scripts are involved.
+
 ## Run from source
 
 You need **Python 3.11** and a reachable LLM provider. From the repo root:
