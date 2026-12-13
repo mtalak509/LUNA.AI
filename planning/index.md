@@ -21,6 +21,6 @@
 | 022 | Configure providers and choose a session model with luna setup | accepted | own |
 | 024 | Build a standalone CLI for each supported platform | done | own |
 | 025 | Verify release builds with GitHub Actions | shaped | own |
-| 026 | Package and publish the CLI through npm | building | own |
+| 026 | Package the CLI for local npm installation | done | own |
 | 027 | Separate LUNA Core and Enterprise | done | own |
 | 028 | Move built-in RAG to Enterprise | done | own |

@@ -1,7 +1,7 @@
-# 026. Package and publish the CLI through npm
+# 026. Package the CLI for local npm installation
 
 - id: 026
-- status: building
+- status: done
 - source: own
 - value: high
 
@@ -9,6 +9,11 @@
 
 Use `luna-core` for the launcher and `luna-core-linux-x64` and `luna-core-win32-x64`
 for the matching native packages. The command stays `luna`.
+
+## Completion boundary
+
+Closed on 2026-12-13 after verifying local Linux delivery. The public release remains
+open under [016](016-npm-delivery.md). No packages have been published to npm.
 
 ## Local preview
 
@@ -29,7 +34,9 @@ and architecture. Preserve working directory, terminal streams, exit codes and i
 Explain unsupported platforms and missing optional packages. Confirm registry availability and
 ownership before publishing.
 
-First test npm pack and a local installation using a disposable prefix and local packages.
+## Release follow-up under 016
+
+Repeat npm pack and a local installation using a disposable prefix and local packages.
 Verify global installation and npx on clean hosts. Upgrade and roll back while retaining
 profiles, keys and sessions. After [025](025-release-builds.md) passes and the maintainer approves, publish
 platform packages first, verify them, then publish the launcher and test a registry install.
