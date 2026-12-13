@@ -22,3 +22,4 @@
 | 024 | Build a standalone CLI for each supported platform | shaped | own |
 | 025 | Verify release builds with GitHub Actions | shaped | own |
 | 026 | Package and publish the CLI through npm | shaped | own |
+| 027 | Separate LUNA Core and Enterprise | done | own |
