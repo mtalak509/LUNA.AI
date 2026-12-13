@@ -7,6 +7,15 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Preview a standalone CLI build from a committed Core wheel with a bundled Python
+  runtime, prompts, an archive checksum and a dependency report.
+
+### Fixed
+
+- Keep Esc and Ctrl+C available during a turn when the live renderer wraps terminal output.
+
 ## [0.3.1] — 2026-12-13
 
 ### Removed

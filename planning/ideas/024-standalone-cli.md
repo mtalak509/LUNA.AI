@@ -1,7 +1,7 @@
 # 024. Build a standalone CLI for each supported platform
 
 - id: 024
-- status: shaped
+- status: building
 - source: own
 - value: high
 
