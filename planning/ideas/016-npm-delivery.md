@@ -22,6 +22,20 @@ Use this sequence for the first npm release.
 4. Automate [release checks](025-release-builds.md) and publish the verified
    [npm packages](026-npm-packages.md) with maintainer approval.
 
+## Package names
+
+Use `luna-core` for the launcher, `luna-core-linux-x64` and `luna-core-win32-x64`
+for the native packages. Keep the terminal command `luna`. Verify registry availability
+and ownership before the first publication.
+
+## Follow-up for maintainers
+
+- [ ] Create a Codex skill for updating the LUNA npm packages. Use the release checks
+  from [025](025-release-builds.md) and the publication sequence from
+  [026](026-npm-packages.md). Check that all three packages match the maintainer's
+  release version, obtain approval before publishing, verify the native packages
+  before publishing the launcher, then test installation, update and rollback.
+
 ## Why this is LUNA
 
 The installed CLI runs locally from the project directory and keeps state in ~/.luna/.

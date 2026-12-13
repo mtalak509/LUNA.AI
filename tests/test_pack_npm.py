@@ -98,8 +98,13 @@ def test_local_global_upgrade_rollback(tmp_path, monkeypatch):
                 assert meta["version"] == version and meta["private"]
                 if "bin" in meta:
                     assert meta["bin"] == {"luna": "bin/luna.cjs"}
-                    assert set(meta["optionalDependencies"].values()) == {version}
+                    assert meta["name"] == "luna-core"
+                    assert meta["optionalDependencies"] == {
+                        "luna-core-linux-x64": version,
+                        "luna-core-win32-x64": version,
+                    }
                 else:
+                    assert meta["name"] == "luna-core-linux-x64"
                     assert meta["os"] == ["linux"] and meta["cpu"] == ["x64"]
                     assert archive.getmember("package/luna/luna").mode & 0o111
     for version in ("1.2.3", "1.2.4", "1.2.3"):

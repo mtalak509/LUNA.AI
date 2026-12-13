@@ -5,12 +5,17 @@
 - source: own
 - value: high
 
+## Package names
+
+Use `luna-core` for the launcher and `luna-core-linux-x64` and `luna-core-win32-x64`
+for the matching native packages. The command stays `luna`.
+
 ## Local preview
 
 The launcher and Linux x64 package installed from local tarballs and from a disposable
 registry. Global installation and npx both opened the project in the caller's directory.
 Fixture packages cover upgrade and rollback. Keep the generated packages private until
-names and ownership are confirmed, native Windows and release checks pass, and the
+registry availability and ownership are confirmed, native Windows and release checks pass, and the
 maintainer approves publication. Repeat migration checks with real releases and setup profiles.
 
 ## Why
@@ -21,7 +26,7 @@ One command should install the correct standalone build for the user’s machine
 
 Create a small launcher and version-matched platform packages from [024](024-standalone-cli.md). Select by OS
 and architecture. Preserve working directory, terminal streams, exit codes and interrupts.
-Explain unsupported platforms and missing optional packages. Confirm package names and
+Explain unsupported platforms and missing optional packages. Confirm registry availability and
 ownership before publishing.
 
 First test npm pack and a local installation using a disposable prefix and local packages.

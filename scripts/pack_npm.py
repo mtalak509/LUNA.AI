@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 from scripts.build_standalone import ROOT, check_member, digest, inventory
 
-NAME = "@mtalak509/luna"
+NAME = "luna-core"
 TARGETS = {"linux-x64": ".tar.gz", "win32-x64": ".zip"}
 
 

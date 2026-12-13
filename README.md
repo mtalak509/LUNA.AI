@@ -54,7 +54,8 @@ Shell commands use Bash or PowerShell on the host. Windows validation is pending
 ## Local npm preview
 
 The command is `luna`. The public npm package named `luna` belongs to another project.
-The preview uses private tarballs with provisional names. Node.js runs the launcher.
+The private preview uses `luna-core` for the launcher and `luna-core-linux-x64` or
+`luna-core-win32-x64` for the platform package. Node.js runs the launcher.
 Python is only needed to prepare the packages.
 
 After the standalone build, try the following from the repository root on Linux x64.
