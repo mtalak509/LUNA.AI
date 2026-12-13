@@ -1,6 +1,7 @@
 import os
 import runpy
 import sys
+import tarfile
 from pathlib import Path
 from types import SimpleNamespace
 from zipfile import ZipFile
@@ -46,6 +47,10 @@ def test_archive_round_trip(tmp_path: Path, platform: str, exe: str, suffix: str
     if (payload / "link").exists():
         assert (output / "luna/link").readlink() == Path("luna")
         assert os.access(output / "luna/luna", os.X_OK)
+        with tarfile.open(archive) as tar:
+            assert {item.name for item in tar} == {"luna/luna", "luna/link"}
+            for item in tar.getmembers():
+                assert (item.uid, item.gid, item.uname, item.gname) == (0, 0, "", "")
     (output / "stale").touch()
     with pytest.raises(FileExistsError):
         package(payload, output, platform, "1.2.3")

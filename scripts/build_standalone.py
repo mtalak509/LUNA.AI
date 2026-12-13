@@ -114,6 +114,12 @@ def inventory(root: Path, windows: bool) -> dict[str, str]:
     return files
 
 
+def strip_owner(member: tarfile.TarInfo) -> tarfile.TarInfo:
+    member.uid = member.gid = 0
+    member.uname = member.gname = ""
+    return member
+
+
 def package(root: Path, output: Path, host: str, version: str) -> Path:
     windows = host == "win32-x64"
     files = inventory(root, windows)
@@ -129,7 +135,7 @@ def package(root: Path, output: Path, host: str, version: str) -> Path:
         else:
             with tarfile.open(archive, "x:gz", compresslevel=6) as tar:
                 for name in files:
-                    tar.add(root.parent / name, name, recursive=False)
+                    tar.add(root.parent / name, name, recursive=False, filter=strip_owner)
             with tarfile.open(archive) as tar:
                 tar.extractall(temp, filter="data")
         moved = Path(temp, "luna").rename(output / "luna")
