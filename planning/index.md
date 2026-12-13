@@ -23,4 +23,4 @@
 | 025 | Verify release builds with GitHub Actions | shaped | own |
 | 026 | Package and publish the CLI through npm | shaped | own |
 | 027 | Separate LUNA Core and Enterprise | done | own |
-| 028 | Move built-in RAG to Enterprise | building | own |
+| 028 | Move built-in RAG to Enterprise | done | own |

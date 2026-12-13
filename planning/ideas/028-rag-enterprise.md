@@ -1,7 +1,7 @@
 # 028. Move built-in RAG to Enterprise
 
 - id: 028
-- status: building
+- status: done
 - source: own
 - value: high
 

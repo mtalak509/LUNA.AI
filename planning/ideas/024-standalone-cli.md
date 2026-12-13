@@ -11,7 +11,7 @@ npm needs a runnable payload that includes Python and runtime dependencies.
 
 ## What changes
 
-Prototype a PyInstaller directory build for Windows x64 first, then Linux x64.
+Prototype a PyInstaller directory build for Linux x64 first, then Windows x64 via the native runner in [025](025-release-builds.md).
 Include procedure files, metadata and dynamically loaded dependencies. Exclude user data,
 secrets and server components. Measure size and startup time before choosing the final layout.
 Run on a clean host without Python. Check terminal input, cancellation, project paths with

@@ -14,7 +14,7 @@ and start a conversation without installing Python or cloning the repository.
 
 Use this sequence for the first npm release.
 
-1. Prove standalone packaging ([024](024-standalone-cli.md)) and a local npm install ([026](026-npm-packages.md)) early on Windows x64.
+1. Prove standalone packaging ([024](024-standalone-cli.md)) and a local npm install ([026](026-npm-packages.md)) first on Linux x64. Verify Windows x64 through 025 as soon as the build recipe is ready.
 2. Implement [luna setup](022-luna-setup.md) with provider connections, model selection
    and a fixed model per session. Start with OpenRouter and Ollama for the install test.
 3. Verify the first successful turn, then check that upgrades and rollbacks preserve
