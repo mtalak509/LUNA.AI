@@ -20,12 +20,10 @@ sources:
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
-  - id: openwiki-source-23777f9174e92ec97c2941a7
-    resource: repo://core/app/routes/shell.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Middleware stack
@@ -111,7 +109,7 @@ parent's decision mode, so Confirm also gates their file writes and shell calls.
 
 The `shell` tool is declared `is_write=True` for all four actions, including `status`, `output`
 and `stop`. Plan therefore hides and blocks every shell invocation, and Confirm gates each
-one. Direct CLI and HTTP task controls operate outside the agent middleware; users can still
+one. Direct CLI task controls operate outside the agent middleware; users can still
 list or stop tasks in Plan. See [host shell](../tools/host-shell.md).
 
 ## ContextInjectMiddleware — live working context

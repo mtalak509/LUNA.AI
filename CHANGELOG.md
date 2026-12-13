@@ -8,7 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 - Launch `luna` inside a project and resume saved conversations with `/sessions`.
-  Local CLI and HTTP clients share history, attachments, workspace bindings and turn ownership.
+- Removed the local HTTP server, `luna-web` entry point and Docker deployment from Core.
 - Configure models and tools per user in `~/.luna/config.toml` and provider keys in
   `~/.luna/.env`. Each turn reads the current settings.
 - Filesystem checkpoints, restore controls and automatic decision notes have been retired.

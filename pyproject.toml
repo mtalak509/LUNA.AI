@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "luna-agent"
 version = "0.2.1"
-description = "LUNA agent service"
+description = "LUNA local agent and CLI"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 
@@ -15,10 +15,6 @@ dependencies = [
     "langchain-openai>=1.2.2,<2.0",   
     "langgraph>=1.2.4,<2.0",   
 
-    # Web layer (MainAgent /message,/events,/hitl,/health)
-    "fastapi>=0.136.3",
-    "python-multipart>=0.0.20",
-    "uvicorn[standard]>=0.48.0",
     "httpx>=0.28.1",                 
     "tenacity>=9.1.4",           
     "pydantic>=2.13.4",
@@ -38,10 +34,11 @@ dependencies = [
 
 [project.scripts]
 luna = "cli.app:run"
-luna-web = "core.app.server:run"
 
 [project.optional-dependencies]
 dev = [
+    "setuptools>=70.1",
+    "wheel",
     "pytest>=9.0.3",
     "pytest-asyncio>=1.4.0",
     "respx",

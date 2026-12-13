@@ -5,7 +5,7 @@ Guidance for Claude Code when working in this repository.
 ## What this is
 
 **LUNA** — a personal work assistant for operating on documents and reports within a
-filesystem, with the primary surfaces being a **CLI** and a **local HTTP API**. Architecturally it is
+filesystem, through a local **CLI**. Architecturally it is
 a thin *harness* around an LLM agent, built on **LangChain v1.x** and **LangGraph 1.x**, with a
 **filesystem-first** state model.
 
@@ -31,9 +31,7 @@ before proposing anything.
 
 ## Key facts about the runtime
 
-- **Single entrypoint:** the FastAPI agent server `core.app.server:create_app` (uvicorn,
-  `--factory`, port 8000). There is **no database, Alembic, or separate orchestrator process** —
-  they were removed; the agent server is the whole backend.
+- **Entry point:** `luna` runs a local session directly through `AgentSession`.
 - **MainAgent** builds a `create_agent` graph per turn from current settings and saved history; **subagents** run as in-process
   `asyncio.Task`s spawned from the `delegate_to_subagent` tool (cold logical context, own message
   list). Subagents advise via `{summary, artifacts}`. Their file tools cannot write into the main
@@ -51,7 +49,7 @@ before proposing anything.
   by a session-owned manager. Bash on POSIX / PowerShell on Windows runs with host-user access,
   outside PathScope and without checkpoints. Plan blocks every action; Confirm gates every
   invocation. Subagents inherit both modes. Background tasks survive answers and Plan changes;
-  session close/reset/delete and server shutdown stop them. User CLI/HTTP list/stop controls
+  session close/reset/delete stops them. CLI list/stop controls
   remain available in Plan. See `openwiki/tools/host-shell.md`.
 
 ## Repository layout
@@ -59,13 +57,11 @@ before proposing anything.
 - `core/agent/` — agent core: `base.py` (BaseAgent / `run_stream`), `middleware/`, `tools/`
   (flat pool: files, RAG, HITL, delegation, shell), `shell/` (process ownership and logs),
   `compaction.py`, `catalog.py` and `ownership.py`.
-- `core/app/` — FastAPI server (`server.py`), session-scoped `routes/`, SSE (`sse.py`).
 - `core/services/` — RAG, embedding, Qdrant services. `core/clients/` — HTTP clients.
 - `core/procedures/` — agent prompts (`main_agent.*.md`, subagent `agent.md`s).
 - `cli/` — self-contained CLI REPL package (`python -m cli` / `luna`): drives one in-process
   session through `AgentSession` directly, no HTTP. Shared build code lives in
   `core/agent/bootstrap.py`.
-- The optional browser client is tracked in planning card 015. The FastAPI routes support CLI-to-HTTP session handoff.
 - `tests/` — pytest suite (mirrors `core/` structure).
 - `tests/evals/` — live end-to-end regression scenarios (DeepEval), one folder per feature; see
   `tests/evals/README.md`.
@@ -84,7 +80,6 @@ pip install -e .[dev]
 $env:OPENROUTER_API_KEY = "<your key>"
 
 python -m cli                          # console REPL against a live LLM (or the `luna` command)
-luna-web                               # local HTTP API (or: uvicorn core.app.server:create_app --factory --port 8000)
 
 pytest                                 # offline suite (integration excluded by default)
 pytest -m integration                  # live tests against real external services
@@ -93,14 +88,10 @@ $env:PYTHONUTF8="1"; deepeval test run tests/evals -m integration   # live e2e s
 ruff check . ; black . ; mypy core     # lint / format / type-check (line length 100)
 ```
 
-With Docker: `cd docker && docker compose up --build` (API docs on `localhost:8000/docs`).
-
 ## Conventions
 
 - **Python 3.11**, line length **100**, ruff + black + mypy (`disallow_untyped_defs = true`).
-- **No database layer.** The DB / Alembic / orchestrator were removed — the agent server is the
-  whole backend and session state is materialized on the filesystem. Don't reintroduce a database
-  or a LangGraph checkpointer.
+- **No database layer.** Keep session state on the filesystem.
 - **Windows-first dev environment** (PowerShell). Watch for file-handle locks (e.g. an open log
   file blocks `shutil.rmtree`) and CRLF/LF line endings.
 - **Code comments in English only** — and only when they genuinely clarify; avoid noise. Legacy

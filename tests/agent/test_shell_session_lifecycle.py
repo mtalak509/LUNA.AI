@@ -12,7 +12,6 @@ from core.agent.base import StreamEvent
 from core.agent.session import AgentSession, SessionManager
 from core.agent.shell.models import PreparedRun, ShellError
 from core.agent.shell.shell_manager import ShellManager
-from core.app import server
 
 
 class LocalAgent:
@@ -250,41 +249,3 @@ async def test_legacy_agent_without_shell_manager_can_close() -> None:
     assert session.shell_manager is None
     await session.close()
     await session.close()
-
-
-@pytest.mark.parametrize("failed_body", [False, True])
-async def test_http_lifespan_stops_sessions_on_normal_and_exceptional_exit(
-    tmp_path: Path,
-    resources,
-    monkeypatch: pytest.MonkeyPatch,
-    failed_body: bool,
-) -> None:
-    root = tmp_path / "server"
-    monkeypatch.setattr(
-        server,
-        "ProcessSettings",
-        lambda: SimpleNamespace(
-            server=SimpleNamespace(session_root=str(root)),
-        ),
-    )
-    monkeypatch.setattr(server, "init_process", lambda path: path / "procedures")
-    monkeypatch.setattr(
-        server,
-        "build_agent_factory",
-        lambda _path: {
-            "standalone": resources.agent,
-        },
-    )
-    app = SimpleNamespace(state=SimpleNamespace())
-    try:
-        async with server.lifespan(app):
-            session_id, session = app.state.sessions.create_session("standalone")
-            shell = session._agent.agent_config.shell_manager
-            task = await start_background(shell, root / session_id)
-            if failed_body:
-                raise ValueError("test body")
-    except ValueError:
-        assert failed_body
-    assert shell.status(task.task_id).status == "stopped"
-    assert shell.status(task.task_id).reason == "session_closed"
-    assert (root / session_id).exists()

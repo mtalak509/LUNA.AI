@@ -14,10 +14,10 @@ sources:
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Planning, digests and design rules
@@ -52,25 +52,7 @@ Statuses: `seed` (a note) â†’ `shaped` (why, boundary and LUNA check written) â†
 so the question is not reopened). `planning/index.md` is the table of all cards and is updated in
 the same change as a card.
 
-At the time of writing the index lists:
-
-| ID | Idea | Status |
-|---|---|---|
-| 001 | File tools replace the JSON tool layer | done |
-| 002 | Truncate tool output with a decorator | building |
-| 003 | Host shell tool | building |
-| 004 | CLI on prompt_toolkit and rich | building |
-| 005 | Agent Client Protocol adapter for Zed | shaped |
-| 006 | General-purpose subagent and a prompt refresh | shaped |
-| 007 | Run the CLI from any directory | done |
-| 008 | Honest file tool errors and directory removal | shaped |
-| 009 | Align the prompt with the tool set: append and artifact promotion | shaped |
-| 010 | Fewer round trips in grep, edit and ls | seed |
-| 011 | Only verified facts go into decisions.md | seed |
-| 012 | Read PDF, DOCX and XLSX | seed |
-| 013 | Choose how much tool activity the CLI shows | shaped |
-| 014 | Sandboxed shell via bubblewrap | shaped |
-| 015 | Build the luna-web browser client | shaped |
+The planning index marks CLI project sessions (007) as done and the browser proposal (015) as dropped. See [the planning index](../../planning/index.md) for the current list.
 
 A card earns its place when it makes LUNA easier to understand, extend or run locally. Card 006
 is a good example of the kind of drift cards record: the only shipped subagent is still a
@@ -96,8 +78,7 @@ edited by hand; how to update it is described in
 
 The shipped runtime has these boundaries:
 
-- **No database, no orchestrator process.** The agent server is the whole backend; session state
-  is materialized on the filesystem.
+- **Local execution.** The CLI runs the agent in-process and stores session state on disk.
 - **No LangGraph checkpointer.** The graph is stateless between turns; LUNA owns the message
   list and its log (see [history and compaction](../architecture/history-and-compaction.md)).
 - **No orchestration graph over the agent.** The agent chooses its own route; delegation is a

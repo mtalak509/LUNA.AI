@@ -1,4 +1,4 @@
-"""Filesystem catalog of persisted conversations shared by CLI and HTTP."""
+"""Filesystem catalog of persisted conversations."""
 
 from __future__ import annotations
 

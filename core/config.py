@@ -1,4 +1,4 @@
-"""Process startup settings and the user configuration snapshot for a turn."""
+"""User configuration snapshot for a turn."""
 
 from __future__ import annotations
 
@@ -7,24 +7,13 @@ import tomllib
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BeforeValidator, Field, ValidationError
-from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic import AfterValidator, Field, ValidationError
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.credentials import read_credentials
 
 BaseUrl = Annotated[str, AfterValidator(lambda v: v.rstrip("/"))]
 
-
-def _split_csv(v: object) -> object:
-    """Принять список как CSV-строку из env (`*` или `a,b,c`), не только как JSON."""
-    if isinstance(v, str):
-        return [item.strip() for item in v.split(",") if item.strip()]
-    return v
-
-
-# list[str], который читается из env как CSV (`*` или `a,b,c`), а не JSON.
-# NoDecode отключает JSON-декод на уровне источника — тогда сырую строку забирает _split_csv.
-CsvList = Annotated[list[str], NoDecode, BeforeValidator(_split_csv)]
 
 # Общие настройки чтения окружения для всех групп.
 _ENV = SettingsConfigDict(
@@ -35,36 +24,7 @@ _ENV = SettingsConfigDict(
 )
 
 
-# LUNA's home directory — the single fixed on-disk root, shared by both interfaces
-# (WEB, CLI) and intentionally NOT env-overridable. Like Claude Code's `~/.claude`,
-# `Path.home()` resolves it per-OS (Windows → %USERPROFILE%, *nix → $HOME), keeping OS
-# differences in stdlib with no platform branching.
 LUNA_HOME = Path.home() / ".luna"
-
-
-class ServerSettings(BaseSettings):
-    """HTTP-сервер (MainAgent внутри контейнера / оркестратор)."""
-
-    model_config = _ENV  # без префикса: HOST / PORT / RELOAD / ALLOWED_ORIGINS
-
-    host: str = "127.0.0.1"
-    port: int = 8000
-    reload: bool = False
-    allowed_origins: CsvList = Field(default_factory=list)
-    root_path: str = ""
-
-    @property
-    def session_root(self) -> str:
-        """Fixed session root (`~/.luna/sessions`); by design not read from env."""
-        return str(LUNA_HOME / "sessions")
-
-
-class LoggingSettings(BaseSettings):
-    model_config = SettingsConfigDict(**_ENV, env_prefix="LOG_")
-
-    level: str = "INFO"  # ← LOG_LEVEL
-    to_file: bool = False  # ← LOG_TO_FILE
-    file: str = "app.log"  # ← LOG_FILE
 
 
 class GPUStackSettings(BaseSettings):
@@ -180,13 +140,6 @@ class InfraConfig(BaseSettings):
         if not self.rag_enabled:
             disabled.add("rag")
         return disabled
-
-
-class ProcessSettings(BaseSettings):
-    """Values consumed by the HTTP process before any conversation starts."""
-
-    server: ServerSettings = Field(default_factory=ServerSettings)
-    logging: LoggingSettings = Field(default_factory=LoggingSettings)
 
 
 _TURN_GROUPS = {

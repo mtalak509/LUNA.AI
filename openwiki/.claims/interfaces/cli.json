@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a4943b9b769e284729a7173105ca87a337d75d685c0378e6c757724f7b859008",
+  "pageVersion": "sha256:af5bf279f37d845a07db95e1e9f43ced71014d02452a1366e05d555780248b0c",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://cli/commands.py#L18-L51",
-          "version": "repo-lines-v1:sha256:9e9271b0ef297f836cd7709b42610180083fdc0a664347f167e95582cc077c8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlM2QzYWMwMzJlNTk4NjZhM2M3ZjlhOGZkZDAyNjllOTU3OTlkNmMxYWNhZTIxMjljZWY1NzFjNzBkNWI4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MjYzMmZjODJkNGIyYzM0MGY0MjU1OGJhM2RmYTMxYzc2NTVkZjZmY2MxNjhiNGZkY2U1N2ZhYzYwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZWFmMjllMDFhMDJjNzFhMTk4N2NjYjk3YzY5ODI2ZTEyYzg1ZTJmODVmOWM4Y2EwMGNhM2RiYjFlMTVkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAifQ"
+          "version": "repo-lines-v1:sha256:0813d86ef3a7b25cf27401d9539a3a638fdbb2dc951aa97b2d8bba6dab843ea1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlM2QzYWMwMzJlNTk4NjZhM2M3ZjlhOGZkZDAyNjllOTU3OTlkNmMxYWNhZTIxMjljZWY1NzFjNzBkNWI4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MjYzMmZjODJkNGIyYzM0MGY0MjU1OGJhM2RmYTMxYzc2NTVkZjZmY2MxNjhiNGZkY2U1N2ZhYzYwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZWFmMjllMDFhMDJjNzFhMTk4N2NjYjk3YzY5ODI2ZTEyYzg1ZTJmODVmOWM4Y2EwMGNhM2RiYjFlMTVkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAifQ"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:2cf1222928a95ee2774c77e0da9a76b7de36cbfa7901ae70d8e6b850001c6c56"
+          "version": "repo-file-v1:sha256:dd552085ff9ecb5a3934018da978d427cc1347342866d40ae1a4c72c394c8f39"
         },
         {
           "resource": "repo://cli/session.py",
@@ -171,6 +171,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T18:36:43.944Z"
+    "at": "2026-12-13T16:54:15.030Z"
   }
 }

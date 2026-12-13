@@ -16,31 +16,27 @@ sources:
     resource: repo://core/agent/ownership.py
   - id: openwiki-source-07e76361ddee296c51381ff5
     resource: repo://core/agent/session.py
-  - id: openwiki-source-bc779d44eeaa18d27c90f893
-    resource: repo://core/agent/tools/fs_paths.py
-  - id: openwiki-source-3a88e4d15da7c9e7b69e7b29
-    resource: repo://core/app/server.py
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
-generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 ---
 
 # Sessions, process bootstrap and on-disk layout
 
-A conversation has stable storage and a replaceable workspace binding. This lets a browser inspect history while the project is offline, and lets several conversations use the same folder with independent attachments and histories.
+A conversation has stable storage and a replaceable workspace binding. Several conversations can use the same project folder with independent attachments and histories.
 
 ## Durable records
 
-LUNA's on-disk home is a fixed ~/.luna resolved with Path.home(), not configurable via environment, with the HTTP server's session root at ~/.luna/sessions. The catalog publishes a versioned session record in a UUID directory after staging succeeds. Rebind updates one record. Deleting a conversation removes its owned storage and leaves external project files in place.
+LUNA uses Path.home() / '.luna' for user state and stores sessions under ~/.luna/sessions. The catalog publishes a versioned session record in a UUID directory after staging succeeds. Rebind updates one record. Deleting a conversation removes its owned storage and leaves external project files in place.
 
-A managed web chat uses <session>/workspace. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage. Server startup discovers saved sessions through the catalog. Retiring supported legacy layouts is a separate explicit cutover operation after old writers stop.
+A session without an external project uses its own workspace directory. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage. Retiring supported legacy layouts is a separate explicit cutover operation after old writers stop.
 
-## Adapters and turn ownership
+## Turn ownership
 
-CLI and HTTP use the same catalog and UUIDs. The CLI binds a new conversation to the canonical launch directory. A fresh CLI launch stays transient until its first turn or attachment. /reset starts another conversation and preserves the old history and project files.
+The CLI binds a new conversation to the canonical launch directory. A fresh CLI launch stays transient until its first turn or attachment. /reset starts another conversation and preserves the old history and project files.
 
 Process startup installs the HITL registry and copies the shipped procedures to the user home. Agent graphs, clients and delegation configuration are assembled for each turn. AgentSession.events is an endless generator over the session queue that does not stop at turn_done, so one consumer can follow many turns.
 

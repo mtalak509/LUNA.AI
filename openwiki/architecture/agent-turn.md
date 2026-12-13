@@ -5,7 +5,7 @@ description: How BaseAgent.run_stream runs one turn of the think-act loop — hi
 tags: [runtime, agent, streaming, history, langgraph]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:54:15.030Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
@@ -15,12 +15,12 @@ sources:
     resource: repo://core/agent/session.py
   - id: openwiki-source-4c191222105a52799537e04a
     resource: repo://core/agent/shell/shell_manager.py
-generated: { by: "codex", at: "2026-12-08T18:36:43.944Z" }
+generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 ---
 
 # A turn inside BaseAgent
 
-A turn begins when the CLI or HTTP adapter admits a request for one conversation. The UUID identifies the history to reload and the workspace in which this turn can act.
+A turn begins when the CLI admits a request for one conversation. The UUID identifies the history to reload and the workspace in which this turn can act.
 
 ## Admission and graph construction
 

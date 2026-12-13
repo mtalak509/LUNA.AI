@@ -12,15 +12,15 @@ sources:
     resource: repo://core/agent/messages.py
   - id: openwiki-source-3bf9953fbfb047034d201b98
     resource: repo://core/agent/ownership.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+generated: { by: "codex", at: "2026-12-13T16:57:37.236Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-08T18:36:43.944Z
+    at: 2026-12-13T16:57:37.236Z
 ---
 
 # Conversation history and compaction
 
-Conversation history travels with the UUID. Moving a project changes the path used by file tools while keeping the transcript, summaries and large payloads available to both interfaces.
+Conversation history travels with the UUID. Moving a project changes the path used by file tools while keeping the transcript, summaries and large payloads in the same session directory.
 
 ## Journal and payloads
 

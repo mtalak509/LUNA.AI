@@ -1,28 +1,36 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:360abdfa58749e9a25cce222cbece30aec6f8519a6af22b0e77f544ace96c49c",
+  "pageVersion": "sha256:805fa67bef0ac937f03e495da36ed7bfc3503ed06cacd4ba5cdace2a3ac141de",
   "claims": [
     {
       "id": "claim_a116e8426a7243f89aeb629984e07a77",
-      "statement": "LUNA's on-disk home is a fixed ~/.luna resolved with Path.home(), not configurable via environment, with the HTTP server's session root at ~/.luna/sessions.",
-      "evidence": [
-        {
-          "resource": "repo://core/config.py#L38-L59",
-          "version": "repo-lines-v1:sha256:ea7bd25d8473f4c5f5901d51a059e33709b51784bee28b6759c6e0677d79c858:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMjgyNDkyNjA4ZGQ3NGUzMjlkODRjNzdhNGI0NThlYmU4MmFlMTcyNmE4NzlhM2U2N2FhYjI2Njg3ZTdiNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzc0YmM4OTBlYWY5YmZkMmU4N2Y2ZWYzZWEwNzQ0ZTJlZDMxYjZkN2IyNzdhNTA4OTY2ZjJjOGZhOGJlMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NzJkMmI1OTA0OTFhYzk2Y2NkMjdmOTE3NWIyNzQ5OWM3NDk3NzBiN2ZkZDZiYjE0ZGE4Nzc3OGQ2N2ZjYzIifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_f867b8a8a53b441ca35148071ca92cdc",
-      "statement": "CLI and HTTP use the same catalog and UUIDs. The CLI binds a new conversation to the canonical launch directory.",
+      "statement": "LUNA uses Path.home() / '.luna' for user state and stores sessions under ~/.luna/sessions.",
       "evidence": [
         {
           "resource": "repo://cli/session.py#L143-L146",
           "version": "repo-lines-v1:sha256:7181cdbb8adbae6449440b810f51c6e9592be917ab5daf2f9b63f44eee43cacd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY2ZGRjMWRjZWFiYTc1ZmM3ZThhYWI3MjFiYWFiNGM1NWFhOWJiZjhhMmVmZDE1Y2EzODQ3ODAyM2Y1Yjg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2NGZkYTRlYzFhNWFkYTg2ZmQ2YmI0NDM0MTljMTNjN2M3ZGQwODNiODUyOTEyNmZjNWFkNDA2ZTNkZWUzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFlNzE0NzgwYzcwYjIxMjgyN2JiODI0YmE1MjU0MWFiODA2M2QzZWE0ZWE1MzA0MGRjZDJhODE2OTIxNDY3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://cli/session.py#L17-L43",
-          "version": "repo-lines-v1:sha256:019f602aaa6b8abdba5771d64690dafcadf25f3aa045d3be0f7039196dd53eac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0N2EwZjY4OGI0MjA3M2Y5OTZlNmVkYTJiYjJmZThmYmJmMTlhNzRkMTYzMWQ0M2Q3NGYyMTA5MWU4NDdhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NmY5ZGE1NjU2N2VjODkzYjQwMWI2NmQwMmMwYjVmYzkzMDBjMWY1NGRmNzM0YmM1NjYyMTA4YTZmNDAwNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NjBkNjY2NmE4YmIyZTM2YmIzNTg4Mjg3OGI1Y2ZmNDE0YjZiYjEyYmMwYTUyNDA3OGRmNmFiMzE3NGYzNDcifQ"
+          "resource": "repo://core/config.py#L27-L27",
+          "version": "repo-lines-v1:sha256:e23926545a73bb31046698878d3511158528e5813665fb984e1fb63e5283681c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIzOTI2NTQ1YTczYmIzMTA0NjY5ODg3OGQzNTExMTU4NTI4ZTU4MTM2NjVmYjk4NGUxZmI2M2U1MjgzNjgxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIzOTI2NTQ1YTczYmIzMTA0NjY5ODg3OGQzNTExMTU4NTI4ZTU4MTM2NjVmYjk4NGUxZmI2M2U1MjgzNjgxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk4YjA2M2Q5YjQ3ZTY1Mzc5NjI1NTcyY2NlMTk3NjY5ZDU3NjdlMTJjMThiZTA3NTY1MmI4Y2Q5ODFjZThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk0MjY4M2Y4M2QxMTM3MjcyMmZiYmJiOGJkZWNmNmM4MTliN2Y2NzY0MDE2NDg2NDU4ODMyODUxZDZjYWJiMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f867b8a8a53b441ca35148071ca92cdc",
+      "statement": "The CLI binds a new conversation to the canonical launch directory.",
+      "evidence": [
+        {
+          "resource": "repo://cli/session.py#L143-L146",
+          "version": "repo-lines-v1:sha256:7181cdbb8adbae6449440b810f51c6e9592be917ab5daf2f9b63f44eee43cacd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY2ZGRjMWRjZWFiYTc1ZmM3ZThhYWI3MjFiYWFiNGM1NWFhOWJiZjhhMmVmZDE1Y2EzODQ3ODAyM2Y1Yjg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2NGZkYTRlYzFhNWFkYTg2ZmQ2YmI0NDM0MTljMTNjN2M3ZGQwODNiODUyOTEyNmZjNWFkNDA2ZTNkZWUzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFlNzE0NzgwYzcwYjIxMjgyN2JiODI0YmE1MjU0MWFiODA2M2QzZWE0ZWE1MzA0MGRjZDJhODE2OTIxNDY3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://cli/session.py#L18-L29",
+          "version": "repo-lines-v1:sha256:bd41bf5b57a1daa2ee2cde369dd4bab7040831b22cf6d0ecca20c2633349af71:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwODZhOTI5NTI2MTIzMWNlYWViYjUyNDk0NTlmNzgzM2I3MjBlYmZkMTljZDE1MDcyMzA2MGRiNTcxYTFlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZjAwZmFkNmVkNzIxZWFkNzIzNGE1M2RkZTNlNjdlOGRjNTgyMjQ4YmM5Mzc1ZmVjNmVlYjQzZGE1ZDQ4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlZTlkMzA2ZjY3NDBkMDYxMzU3ODVhMTQzNzRlYjFiNWE5ZTQ4MDFmMzMyMTk5MDVhMWNhNzY4ZGQ5ZTdmMzEifQ"
+        },
+        {
+          "resource": "repo://cli/session.py#L78-L100",
+          "version": "repo-lines-v1:sha256:c4bc10b51c3e64ee7a53e93cd4e9714e7f90d76055f1c1d1d1a939bfccb5bf90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYmY3Zjc2YWZhNjU2Yzc5ZThlYTVkNzMwYmExNTFhYTE5NzczNTEwMTczODU4YTk4MTYyNGE5ZmFlOGM0ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMGRkZjlhMGYwOTYyNTc0ZWEzZGQ5ZmI2NDNlOWI4MGZkZTZjNWExNWQwYWJkM2Y2NTZkZjA0NWJmYWI1MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MzAyN2I0ZmE1ZDc5YzNkM2VlZTJmNWVkNTk3MWIyZDMyM2I4YWFhYWZjMGE4YzVmZjI2ODY3MjFhMTUzMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2OTA1NmFlMGQwMmU3YWJjOGQzMjk3M2RmNTk0ZmFiZGI2NjYyMmY1MGJlOTZmMjJkN2YwNjY4NGY3NDI0ODcifQ"
         }
       ]
     },
@@ -38,15 +46,15 @@
     },
     {
       "id": "claim_dfea088891734d0d970eb97028b00150",
-      "statement": "A managed web chat uses <session>/workspace. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage.",
+      "statement": "A session without an external project uses its own workspace directory. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage.",
       "evidence": [
         {
-          "resource": "repo://core/agent/catalog.py#L29-L49",
-          "version": "repo-lines-v1:sha256:45b7f303e727d9f3ff32d2ba2bb66d1afd5fed7080107cc89b3584a40c2081ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDdjMmYyMDkwNDVjYTJjZGZjNDlkMGRjYjBhNGY4YjhmNTU5NmQ3N2I0NDdkNTkyYWMyOTk5NWE3YTU1M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMDRjY2UyZTY3NjA1ZjFkOTFmYzg3N2VjYjhjYTY1ZjI5ODY3NjljOGY3ZjAwODZjMWY4NzU3ZGYzMzUxMWEifQ"
+          "resource": "repo://core/agent/bootstrap.py#L91-L112",
+          "version": "repo-lines-v1:sha256:020c8bd357fe5d7438b93c3141858915ddc1941133f52154ae860c83b17496bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
         },
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L58-L127",
-          "version": "repo-lines-v1:sha256:733d246dae4376a3df682e8caef55e62af1e2cdd69a6ff9f358cb0725960b62f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzU4NjQ5MTMwZDRmZDQ1NTEzMjM2ZDNlNmI1ZmFmOWZjN2EwYmMyYzFhMzAyZWIzMzFjMmUwYTQ4M2U3OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNGY0NmI1YTY1MjExMWE5ZTJiMWJkYjYxYjk1NGU2MzkyNGRhNThiNjk4NWRhNDVhNmYyZTFiMGI5OThmOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2MGZiYjNmM2NlMDNmYzZmYzM1NjVhMzE2MjM1ODdmNzllNDFiZmI2MzFmYjM4Y2Q4M2NlN2ZhNDkxMTFjMjcifQ"
+          "resource": "repo://core/agent/catalog.py#L29-L48",
+          "version": "repo-lines-v1:sha256:3ee60e05c4e2435a3c4e8ae231698fc9e7f450c8ae50e078334b258c83b22f11:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDdjMmYyMDkwNDVjYTJjZGZjNDlkMGRjYjBhNGY4YjhmNTU5NmQ3N2I0NDdkNTkyYWMyOTk5NWE3YTU1M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YjUxYTYwNDY3YTRhYTNkZjZlMjRmODEwMGE2NGM2YzNjM2E2YjdlYmQyZGQyM2IwNzA0NjI0OTA2NmRmZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NWY0NTZlNmMwYTc3M2JkNDFmNDJlZjIzMjNjMzE2MDA5ZjRkYjkyNTZkNmU1ZTU0ODE4ODBkMmQ4NGZlMTQifQ"
         }
       ]
     },
@@ -65,22 +73,18 @@
       "statement": "AgentSession.events is an endless generator over the session queue that does not stop at turn_done, so one consumer can follow many turns.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L287-L295",
-          "version": "repo-lines-v1:sha256:366985b99f9d12a6088961087f22536f7510ff116912d162015a93bca732ba0e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEyODdmZDY1NTg3NDlhMWY5YWRhZDZiZmIxYTFmMmQ3ODhjYmM3NWFkYjI0ZjA4YmEyNTlmNzY4MWMwNTg1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWEzYjFjZjUyM2I0NWY5ZWJkZTVjNmI2OTEzOWMyYTUyOGQ4ZjgwZjgwZWU4NTI5MGI1ZjQzYzk1YzgzNWZmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlhOTY2ZGNmNmU0OGEwM2JiNDRhN2JiOGI2YjliYWRkMWRiMTY5YzJhNzExYjhmZjYyN2YyMzVmZWM4NTU1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZhNjFlN2U5OTJjODU3MDU2YzRlMzgwMzRkM2I4OGZlNjg0M2UzNzJmZjAxNmVhN2U3Y2ZjNjdkNWRkMzUzZSJ9"
+          "resource": "repo://core/agent/session.py#L278-L282",
+          "version": "repo-lines-v1:sha256:6e41e624c4227ecf232fb8397cabd427144e151b46a67cb35a40b28b2ea06e09:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEyODdmZDY1NTg3NDlhMWY5YWRhZDZiZmIxYTFmMmQ3ODhjYmM3NWFkYjI0ZjA4YmEyNTlmNzY4MWMwNTg1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWEzYjFjZjUyM2I0NWY5ZWJkZTVjNmI2OTEzOWMyYTUyOGQ4ZjgwZjgwZWU4NTI5MGI1ZjQzYzk1YzgzNWZmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlhOTY2ZGNmNmU0OGEwM2JiNDRhN2JiOGI2YjliYWRkMWRiMTY5YzJhNzExYjhmZjYyN2YyMzVmZWM4NTU1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZhNjFlN2U5OTJjODU3MDU2YzRlMzgwMzRkM2I4OGZlNjg0M2UzNzJmZjAxNmVhN2U3Y2ZjNjdkNWRkMzUzZSJ9"
         }
       ]
     },
     {
       "id": "claim_c3973a06561649ceacb036297ce991e8",
-      "statement": "Server startup discovers saved sessions through the catalog. Retiring supported legacy layouts is a separate explicit cutover operation after old writers stop.",
+      "statement": "Retiring supported legacy layouts is a separate explicit cutover operation after old writers stop.",
       "evidence": [
         {
-          "resource": "repo://core/agent/cutover.py",
-          "version": "repo-file-v1:sha256:21a8a5d18a19464eaa8190dc54fbecdd9955fe2756d128de3a79d006df7bae54"
-        },
-        {
-          "resource": "repo://core/app/server.py#L29-L51",
-          "version": "repo-lines-v1:sha256:5314d4e857a165f0f204842c78e3a5e116bdb2a1deeff17e4769126f9e2f773e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZDE3ZTU2OGE3NzkyNjQwNzcxMDY5YzY4ZjZmN2JkNzYwMzE0Nzc2YjI0MmIzZDIzZGNkNDA1YmJkMzU2NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZWIyZGI2OGU5OTU3MmI5OTBmOGY3Mjg4ZmJkOTNjZmEyOGQ1MmEwODBhZGVjM2Y1ZGMzOTRmZmVhZjE4MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxNDJhMTBkZGU0YWEzMzFlNzY1MGM2MGNhY2VjMTljNzkyYmQyM2EzZWZkOTA0MTBmZmM5YzZkOThjZWQzMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MDYzZDc5YWEzZTVhN2MzMzdmNThjZDc4YzE2NTc1M2JjNzRiMDEyNDM4M2M2YWEyYTg2NmY0OGFmMGEzOGEifQ"
+          "resource": "repo://core/agent/cutover.py#L39-L47",
+          "version": "repo-lines-v1:sha256:53c650d73c07f8d9a483cc170182ec38298aa1052bcbcf5c3d74496f8d1650f7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhlOTYxZTk1NGRjNWU0NTVjNzAwZjZkODIxZjRiYjY4OGQ1YjZlMjg3ODU2OGU2MDAxYWYwOTA2NjdlM2RlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM1MzgwZjBjYjI0MDliYzEwZTIwMjVmNmJmMTg4MWFmOGI2ZjczYWRjMjk0ZTY0ZWEyMTdiNDEyM2I1Y2I0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg3OGViNDI5NzgwMWNlMWVjYjQ4YmY2YjFjOTdhNmY0NDllMjgzZjk4NDFhNTFlMmUyM2MyZDQ2MTI4Njk2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
         }
       ]
     },
@@ -99,11 +103,11 @@
       "statement": "Session shutdown cancels and awaits its turn, then closes locally owned shell processes. Manager shutdown closes all locally opened sessions, including conversations the CLI previously selected.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L255-L277",
+          "resource": "repo://core/agent/session.py#L246-L268",
           "version": "repo-lines-v1:sha256:21ff749e72010a9aed36ac6929e6178eefae238e75f88d20bc7edc99bac15fb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzFhMWRlZTMzNGY3NTMwNTkwZjJhZjRhOGI1ZTJjZmQxNmU2ZDlhMzkxMDk0MDNhZWE2ODNlMmNjMzgwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNjhmYTZkN2M3MmI4MTQzZjgzZDc3N2UzYTZhMDNkZjFmOWRmM2M1NmNiNjNkMGM3NDQwMmY0OTQ4MTU1NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkYzZkNTYzNTE3YWZkZTE0MWU1ZmVmYjE2ZTkwMTc2N2U5OTY3OWVkNmU4MjVhODk4NGY4MDIzYTU1NjBiNWUifQ"
         },
         {
-          "resource": "repo://core/agent/session.py#L443-L464",
+          "resource": "repo://core/agent/session.py#L430-L451",
           "version": "repo-lines-v1:sha256:faa8b90983a28a781000afad73d5aea7cafc0a768488fb708acb02d4ce10ce5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzFhMWRlZTMzNGY3NTMwNTkwZjJhZjRhOGI1ZTJjZmQxNmU2ZDlhMzkxMDk0MDNhZWE2ODNlMmNjMzgwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMzFmY2Q5ZDcyYzMxZTNhOWU3ZjA5M2EwZTllMmI0NGQxMWM2OGJiOTY4NzllNzA5ODJkNzA0YjZlMmVlMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMjM2YTM4OGFkMTRjMjQyNjZkYjljOWMxZWFlM2IzN2YxY2NiZDM0MzVmZjFiYzlhYjFlMzg4MDBiYWU2MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -118,13 +122,13 @@
         },
         {
           "resource": "repo://core/agent/session.py",
-          "version": "repo-file-v1:sha256:0a235f4e15a3261eda967e1394fe35378a5f3eea2fa029a530f410ca1e79c285"
+          "version": "repo-file-v1:sha256:32e578cdc576af87eeaa1c1a1389dc501657656042c829787f882f16b8f85971"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T18:36:43.944Z"
+    "at": "2026-12-13T16:54:15.030Z"
   }
 }

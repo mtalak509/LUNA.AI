@@ -1,7 +1,4 @@
-"""CLI `/attach` — the console counterpart of the HTTP upload.
-
-The CLI and HTTP API share the same path policy and size limits.
-"""
+"""CLI attachment handling."""
 
 from __future__ import annotations
 

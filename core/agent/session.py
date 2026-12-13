@@ -1,13 +1,4 @@
-"""
-Раннер `AgentSession` + реестр сессий `SessionManager`
-
-`AgentSession` — развязывает ход агента и потребителя событий. Ход MainAgent крутится
-как `asyncio.Task` (`_pump`), события льются в `asyncio.Queue`;
-
-`SessionManager` — тонкий владелец реестра сессий процесса и корня `/session/` на диске
-(session = поддиректория `/session/<id>/`), БЕЗ HTTP: маршруты `/sessions/*` поверх него —
-server.py.
-"""
+"""AgentSession streams turn events. SessionManager owns the process session registry."""
 
 from __future__ import annotations
 
@@ -235,7 +226,7 @@ class AgentSession:
             self._update_last_activity()
 
     def cancel_turn(self) -> bool:
-        """Отменить активный ход. Вызывается извне (HTTP `/sessions/{id}/cancel` / REPL).
+        """Отменить активный ход. Вызывается извне.
 
         Отменяет Task хода: CancelledError всплывает через run_stream, отрабатывают все finally
         (HITL-future/маркер чистятся, граф закрывается), _pump эмитит turn_cancelled + turn_done.
@@ -276,7 +267,7 @@ class AgentSession:
         self._closed = True
 
     def resolve_hitl(self, hitl_id: str, value: Any) -> None:
-        """Разрешить висящий HITL-вопрос ответом извне (HTTP `/hitl/respond` / REPL).
+        """Разрешить висящий HITL-вопрос ответом извне.
 
         Разблокирует припаркованный тул независимо от того, какой агент создал future
         (main или субагент — тот наследует session_id хода main). Реестр процессный,
@@ -285,11 +276,7 @@ class AgentSession:
         get_hitl_registry().resolve(hitl_id, value, self.session_id)
 
     async def events(self) -> AsyncIterator[StreamEvent]:
-        """Бесконечный async-генератор событий сессии (один SSE-стрим на весь сеанс).
-
-        Не завершается на `turn_done` — тот отдаётся наружу как рядовое control-событие,
-        маркирующее конец хода. `/events` открывается один раз и переживает много ходов.
-        """
+        """Stream session events across turns, including each turn_done marker."""
         while True:
             ev = await self._queue.get()
             yield ev

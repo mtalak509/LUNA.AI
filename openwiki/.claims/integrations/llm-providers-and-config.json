@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d4be20b8eac06e52aa1e78d8bb92ea438fe63427f1333fbadb9257b35cbfc9b5",
+  "pageVersion": "sha256:4b694dcb792cffc5db23c52d9977a7ca79936e3da3a682f4a57c0f33b5abf0cc",
   "claims": [
     {
       "id": "claim_b3f4039f4f1f44298fe2cea6e6e45893",
       "statement": "LUNA reads non-secret turn preferences from `~/.luna/config.toml` and provider keys from `~/.luna/.env`. Process environment variables take precedence over corresponding stored values. The current directory is never consulted for turn settings.",
       "evidence": [
         {
-          "resource": "repo://core/config.py#L202-L246",
+          "resource": "repo://core/config.py#L155-L199",
           "version": "repo-lines-v1:sha256:387ced1fbe4b9aee08c2802bd7beb59e74868a6bb57a152c69563f922869fe88:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZDI2NzkyMDQ5MzRmOWY0Mjg5YWYwZGU4MThkODgwZjk0MzMxNzY1Y2I5YzVkNGFkNjM0ZTRlOGM4NGE2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGZiNTQ4OTBkZWM5NWNkMGM1YjI5ZThmMjMyY2QwMjlkZTQ0M2MwNWQ3NDhiMTZlYTdlNGU4ZWFlNTAwYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -21,7 +21,7 @@
       "statement": "LLM_PROVIDER accepts gpustack, openrouter or ollama with openrouter as the code default, and RAG_ENABLED defaults to false, which adds rag to disabled_features.",
       "evidence": [
         {
-          "resource": "repo://core/config.py#L148-L184",
+          "resource": "repo://core/config.py#L108-L144",
           "version": "repo-lines-v1:sha256:b4e1aec707ddc2d2019b8b0088b33e88e1b018624515ab12db9dc4f9d16315fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Mzg5YjA2YjViNTA5OGMyNjNlM2U2YWVmYzViNjI4OTU0MDBmMzk2ZTg2ZjRhMjQyNTIxMmVjZWIzNTE3MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZDcwZDBjMzgyNjk2NDc1OGU2N2JmMzdlNWMzZDA2OTdmYjIyMzQyYWRhZWY2NzE3YjFlYWI1YWMwMWExZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MDEyOWI4MzQ4MTY1MmM3NDkzYjFmNDYxMzM2Mzk1MTdjN2M2OGNiYzFiMGU3ZDM0ZWU0ZWYzZDA2ZWNkNzgifQ"
         }
       ]
@@ -55,30 +55,10 @@
           "version": "repo-lines-v1:sha256:cf4b3292dc7d000e36f445c798d0242496f9173485bfe391b12b886ac13f49b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk4MWZmN2FkZGI1ZDJkYjAwMjY4ZjFjMTQyZGQ2M2ZlODI5YTkyYmU3YmNjODE2ZmM0NDY2YTg3MzdkZTRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2NDYzYjEwYTFmYzEyNDQzM2FjMjRlNTY5NTBiYzA1MTI3NWI1N2U5MjI0MWE2YzhlNzk1MTYzNzQ0YTA5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRkYjhiYThiNWJhYTIzZGNkY2RiNTMyOThkZDEyODJiMmIzN2Q0MzMzOTdiYWEwOTBjYjFlZTA2OGEyZGQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJhNDQ3NDVhMDRiMGUxY2RiYWUzZmVjMjVlMTI2ZDIzNmNjMjI2ZDJlM2RlNDYxM2EwYjg4YTIwZmQwOWVkOCJ9"
         }
       ]
-    },
-    {
-      "id": "claim_90ae74f4f5b54efd9dc3a00af8f2fbc8",
-      "statement": "The SSE layer extracts reasoning text from streamed chunk content blocks into a separate reasoning field of messages frames.",
-      "evidence": [
-        {
-          "resource": "repo://core/app/sse.py#L21-L59",
-          "version": "repo-lines-v1:sha256:6c823d115c70e9dfc9e09821039b7d6293b4d88978dead97013377f9e68d20b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MWZkNzMyOTY3MTc1NDIyZjk3YmFlZWI0MTFhMTU1YzQxOGU0ZWQ1NzFiNWVmYTc0ZTRlODUzNTVjMzM4NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZTljMTEyMjRkMThkYzY1ZDgzMTIxODVkZTRlMGQ5Y2FkYjNhZTdmNTJlOTNkYmFlZjUzOTc5YWRhODI4NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYjI4Yzk1ZTQ0ODE2MmYyN2IzYWM1NjY5ZThmMjU0NTllMjkyMzViZTIyOTFhZGMyNzEzMzkzYzQ3YzAxNGMifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_463ee855efab47ce8870adb0a4458966",
-      "statement": "ServerSettings reads ALLOWED_ORIGINS as a comma-separated list and exposes a fixed session root that is not read from the environment.",
-      "evidence": [
-        {
-          "resource": "repo://core/config.py#L45-L60",
-          "version": "repo-lines-v1:sha256:38696e27ba672f8f4234796d9c3c7daf811dd11340d4f4f156bbee870f9e13b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NDA0NDI2MGFlZTE1NjUyMDNlYzRlYTExM2EyNTA1MGMyMzRlMmRkZTUwZmJlY2RhNTU3MGFlOWE2ZjVjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YzVkMmU2ODAzYzIwYTQ1M2UxNmNlMmQwZDhiZDA5N2ZmNzhjZmU3MDRlNTBlMTg5Mzc3YTA1NmQ2OTY0ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMjVlNzdkMDIxZWI5N2JiYjk2MzU5ZWNlNDgyN2Q5NzZkNzUzMGQwMDlhMDhkMTRkNDhmODY5NDA0MjI0MmUifQ"
-        }
-      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T18:36:43.944Z"
+    "at": "2026-12-13T16:54:15.030Z"
   }
 }
