@@ -34,7 +34,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
 def _attach(arg: str) -> None:
     """`/attach <path> [--overwrite]` — copy a host file into the session.
 
-    The CLI and HTTP uploads use the same path policy and size limit.
+    WorkspaceManager enforces the path policy and size limit.
     """
     source = arg.strip()
     overwrite = source.startswith("--overwrite ") or source.endswith(" --overwrite")

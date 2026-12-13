@@ -19,5 +19,4 @@ This wiki is LUNA's only project documentation. It replaced the hand-written `do
   private notes. Content outside the repository's public code and docs is out of scope.
 - `planning/` cards may be cited for the reasoning behind a design and for known drift, but the
   wiki describes current behaviour, not plans.
-- `devfront/` (the web UI) is git-ignored while it is being reworked; mention it only where the
-  server's behaviour depends on it.
+- Describe the local CLI and agent runtime. Historical server and browser plans are out of scope.

@@ -1,4 +1,4 @@
-"""Build process resources and turn-scoped agent graphs for the CLI and server."""
+"""Build process resources and turn-scoped agent graphs for the CLI."""
 
 from __future__ import annotations
 
@@ -126,9 +126,7 @@ def build_agent_factory(procedures_root: Path) -> dict[str, Callable[[Path], Ses
 def build_agent(session_root: Path) -> SessionAgent:
     """DEPRECATED: используйте `init_process()` + `build_session_agent()`.
 
-    Переходный шим односессионного режима: корень процесса = корень единственной сессии,
-    init + build одним вызовом. Все входы переведены (прод — server.py/SessionManager в 15.4,
-    дев — REPL/devfront в 15.5); оставлен только для обратной совместимости внешних скриптов.
+    Legacy single-session adapter for external scripts.
     """
     warnings.warn(
         "build_agent() устарел: используйте init_process() + build_session_agent()",

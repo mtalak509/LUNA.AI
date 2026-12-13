@@ -1,11 +1,15 @@
 # 015. Build the luna-web browser client
 
 - id: 015
-- status: shaped
+- status: dropped
 - source: own
 - value: high
 
-## Why
+## Decision
+
+Core runs directly in the terminal. The browser client and HTTP server are outside its scope.
+
+## Original proposal
 
 The previous browser client is unavailable. Users need a browser interface for the
 local FastAPI server and the conversations they start in the CLI.
