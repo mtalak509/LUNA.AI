@@ -94,3 +94,17 @@ def test_dispatch_before_cli_import(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(SystemExit) as exit_info:
         runpy.run_path(str(entry), run_name="__main__")
     assert exit_info.value.code == 42
+
+
+def test_runtime_module_names_are_distinct_from_user_files() -> None:
+    from scripts.build_standalone import check_modules
+
+    check_modules(" requests.sessions\n pygments.lexers.web\n openai.resources.evals\n")
+    for name in (
+        "qdrant_client",
+        "deepeval.metrics",
+        "core.agent.tools.rag_tools",
+        "core.app.server",
+    ):
+        with pytest.raises(ValueError):
+            check_modules(f" {name}\n")

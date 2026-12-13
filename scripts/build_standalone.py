@@ -13,7 +13,7 @@ import tarfile
 from email.parser import BytesParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = {
@@ -52,6 +52,9 @@ def check_member(name: str) -> None:
             "evals",
             "sessions",
             "deepeval",
+            "pytest",
+            "fastapi",
+            "uvicorn",
             "qdrant_client",
             "fastembed",
             "web",
@@ -118,7 +121,7 @@ def package(root: Path, output: Path, host: str, version: str) -> Path:
     archive = output / (f"luna-{version}-{host}" + (".zip" if windows else ".tar.gz"))
     with TemporaryDirectory(dir=output) as temp:
         if windows:
-            with ZipFile(archive, "x", compression=8) as bundle:
+            with ZipFile(archive, "x", compression=ZIP_DEFLATED) as bundle:
                 for name in files:
                     bundle.write(root.parent / name, name)
             with ZipFile(archive) as bundle:
@@ -135,11 +138,26 @@ def package(root: Path, output: Path, host: str, version: str) -> Path:
     return archive
 
 
+def check_modules(listing: str) -> None:
+    for line in listing.splitlines():
+        if not line.startswith(" "):
+            continue
+        # Third-party APIs such as requests.sessions are unrelated to LUNA user data.
+        name = line.strip()
+        package = name.partition(".")[0]
+        if package in {"core", "cli"}:
+            check_member("luna/" + name.replace(".", "/"))
+        else:
+            check_member("luna/" + package)
+
+
 def freeze(work: Path, python: Path, wheel: Path) -> str:
     args = [
         "--console",
         "--onedir",
         "--noupx",
+        "--python-option",
+        "X utf8",
         "--name",
         "luna",
         "--collect-data",
@@ -187,9 +205,7 @@ def freeze(work: Path, python: Path, wheel: Path) -> str:
         cwd=work,
         text=True,
     )
-    for line in modules.splitlines():
-        if line.startswith(" "):
-            check_member("luna/" + line.strip().replace(".", "/"))
+    check_modules(modules)
     return modules
 
 
