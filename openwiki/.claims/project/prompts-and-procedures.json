@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d4e6fb6e4a5a5413082033831829147df9eb151538332696cd3ece77cb2d58e1",
+  "pageVersion": "sha256:3d637d3b03c93e83f1569caf782a0fcd1363ee94ff3749bea6cb914429e49faa",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
-      "statement": "init_process copies the repository's core/procedures into <root>/procedures with dirs_exist_ok on every start, so prompt edits take effect after a restart.",
+      "statement": "On startup, `init_process` refreshes `<root>/procedures` from `core/procedures`. It skips identical files and replaces changed files atomically without copying read-only installation permissions. Bundled prompt edits take effect on restart.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L24-L42",
-          "version": "repo-lines-v1:sha256:3b6c0ba30ad30bdaa9ea7cb1ce2bff3d6e7e91b4a796b543fe8ee9ecb21f741f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZDdiZmY4MTViNzMxZDdiZDlmNTYzNzAzN2Q4NGFhMDMwYTc1NzU5NTI5MzY2ZWIwOTBiOGRkY2Y0YTRhYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YWVkYmJkNGIxOWZkYzUzYjVkZWZkNGFhNmY4NDQwOWJlMzA0M2JkNzFhNGM0ZWZjZjE4MDg1ODU1MTU5NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MWVmOTQ0Yjk4YmM4MzViNjJkMjJhNjA5MjlhZDZlZjQ4ZWZkMjRjNjM1MTg2YzRiYjY1NmY2ZDViOTUxMGQifQ"
+          "resource": "repo://core/agent/bootstrap.py",
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
+        },
+        {
+          "resource": "repo://tests/agent/test_bootstrap.py",
+          "version": "repo-file-v1:sha256:0f20650d49b33365e28055ea2d0401b8b43521dd1c5e82969ab795dd87298661"
         }
       ]
     },
@@ -28,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
@@ -115,6 +119,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-13T18:45:55.489Z"
   }
 }

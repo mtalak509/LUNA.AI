@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:17386df59c8c5f7f347ff0f1f76c91ef48bd74ae266495ab70020ca954b82c5e",
+  "pageVersion": "sha256:fa829d23ae3a6346748a42081ab87177f787681c36447e0dd13aee936f22ae5e",
   "claims": [
     {
       "id": "claim_e26660a374514b8fac3d65e2aba4d016",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
         }
       ]
     },
@@ -70,7 +70,7 @@
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
         }
       ]
     },
@@ -109,6 +109,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-13T18:45:55.489Z"
   }
 }

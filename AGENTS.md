@@ -68,6 +68,22 @@ before proposing anything.
 - `planning/` — idea cards: the decision log of what to build (see `planning/README.md`).
 - `specs/` — specs and implementation plans, one folder per feature (git-ignored, local).
 
+## CLI delivery handoff
+
+Read [016](planning/ideas/016-npm-delivery.md) for current progress and pending release work.
+As of 2026-12-13, 024 and 026 are closed for local Linux delivery. Native Windows
+verification belongs to 025. The next task is [022](planning/ideas/022-luna-setup.md),
+including LangChain provider connections and a fixed model per session.
+
+- `scripts/build_standalone.py` builds a native PyInstaller OneDir archive from Git HEAD.
+  Commit the intended runtime changes before building. Use a fresh output directory.
+- `scripts/pack_npm.py` checks that archive against its report and generates private
+  tarballs. `npm/luna.cjs` launches the matching native executable as `luna`.
+  Package names are `luna-core`, `luna-core-linux-x64` and `luna-core-win32-x64`.
+- Public npm publication and the maintainer update skill are pending under 016.
+  The installed preview can differ from the checkout. Use `python -m cli` for source
+  changes and the installed `luna` command for distribution checks.
+
 ## Commands
 
 ```powershell

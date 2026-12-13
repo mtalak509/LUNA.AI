@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import shutil
+import tempfile
 import warnings
 from collections.abc import AsyncIterator, Callable
 from dataclasses import replace
@@ -29,16 +29,23 @@ _MAIN_PROMPT_REL = "main_agent.ru.md"
 
 
 def _materialize_procedures(root: Path) -> Path:
-    """Скопировать процедурную память репо в root/procedures (дев-шим).
-
-    Делает процедурную память материализованным артефактом ПРОЦЕССА (15.1).
-    Перезаписываем на каждый старт (dirs_exist_ok), чтобы правки
-    промптов в репо подхватывались при перезапуске. Возвращает procedures_root, из которого
-    затем одинаково собираются и MainAgent любой сессии, и субагенты. Имя `procedures`
-    в корне сессий зарезервировано (коллизии с session_id нет — тот uuid4.hex).
-    """
+    """Refresh the bundled prompts without inheriting read-only installation modes."""
     procedures_root = root / "procedures"
-    shutil.copytree(_REPO_PROCEDURES, procedures_root, dirs_exist_ok=True)
+    if not _REPO_PROCEDURES.is_dir():
+        raise FileNotFoundError(_REPO_PROCEDURES)
+    for source in _REPO_PROCEDURES.rglob("*"):
+        if not source.is_file():
+            continue
+        target = procedures_root / source.relative_to(_REPO_PROCEDURES)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = source.read_bytes()
+        if target.is_file() and target.read_bytes() == content:
+            continue
+        # Other CLI processes may read the same prompt during startup.
+        with tempfile.TemporaryDirectory(dir=target.parent) as staging:
+            staged = Path(staging) / source.name
+            staged.write_bytes(content)
+            staged.replace(target)
     return procedures_root
 
 

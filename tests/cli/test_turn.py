@@ -122,3 +122,25 @@ async def test_ctrl_c_in_question_cancels_the_turn(monkeypatch):
     await turn.drive_turn(session, "x", view)
     assert session.cancelled
     assert "turn interrupted" in out.export_text()
+
+
+def test_cancel_keys_keep_terminal_detection_when_live_wraps_stdout(monkeypatch):
+    from unittest.mock import MagicMock
+
+    keyboard = MagicMock()
+    monkeypatch.setattr(turn, "create_input", lambda: keyboard)
+    monkeypatch.setattr(turn, "is_interactive", lambda: True)
+    session = ScriptedSession([])
+    keys = turn.CancelKeys(session.cancel_turn)
+    # Rich Live replaces stdout while rendering and again after a HITL prompt.
+    monkeypatch.setattr(turn, "is_interactive", lambda: False)
+    for key in (turn.Keys.Escape, turn.Keys.ControlC):
+        session.cancelled = False
+        keys.start()
+        keyboard.read_keys.return_value = [MagicMock(key=key)]
+        keyboard.flush_keys.return_value = []
+        keyboard.attach.assert_called_with(keys._on_keys)
+        keyboard.attach.call_args.args[0]()
+        keys.stop()
+        assert session.cancelled
+    assert keyboard.close.call_count == 2

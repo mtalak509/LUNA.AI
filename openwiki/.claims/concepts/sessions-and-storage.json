@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ecfa96c1beb7d21640752ff71ea01ec4cc16b98cfbedcb8cbabd4ef1bc0e676f",
+  "pageVersion": "sha256:7a8a54566795dde1d0d16ca0b5aeea5131d0229eb0a26350cc36f50e4d447a60",
   "claims": [
     {
       "id": "claim_a116e8426a7243f89aeb629984e07a77",
       "statement": "LUNA uses Path.home() / '.luna' for user state and stores sessions under ~/.luna/sessions.",
       "evidence": [
         {
-          "resource": "repo://cli/session.py#L143-L146",
+          "resource": "repo://cli/session.py#L144-L147",
           "version": "repo-lines-v1:sha256:7181cdbb8adbae6449440b810f51c6e9592be917ab5daf2f9b63f44eee43cacd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY2ZGRjMWRjZWFiYTc1ZmM3ZThhYWI3MjFiYWFiNGM1NWFhOWJiZjhhMmVmZDE1Y2EzODQ3ODAyM2Y1Yjg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2NGZkYTRlYzFhNWFkYTg2ZmQ2YmI0NDM0MTljMTNjN2M3ZGQwODNiODUyOTEyNmZjNWFkNDA2ZTNkZWUzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFlNzE0NzgwYzcwYjIxMjgyN2JiODI0YmE1MjU0MWFiODA2M2QzZWE0ZWE1MzA0MGRjZDJhODE2OTIxNDY3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
@@ -21,7 +21,7 @@
       "statement": "The CLI binds a new conversation to the canonical launch directory.",
       "evidence": [
         {
-          "resource": "repo://cli/session.py#L143-L146",
+          "resource": "repo://cli/session.py#L144-L147",
           "version": "repo-lines-v1:sha256:7181cdbb8adbae6449440b810f51c6e9592be917ab5daf2f9b63f44eee43cacd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY2ZGRjMWRjZWFiYTc1ZmM3ZThhYWI3MjFiYWFiNGM1NWFhOWJiZjhhMmVmZDE1Y2EzODQ3ODAyM2Y1Yjg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2NGZkYTRlYzFhNWFkYTg2ZmQ2YmI0NDM0MTljMTNjN2M3ZGQwODNiODUyOTEyNmZjNWFkNDA2ZTNkZWUzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFlNzE0NzgwYzcwYjIxMjgyN2JiODI0YmE1MjU0MWFiODA2M2QzZWE0ZWE1MzA0MGRjZDJhODE2OTIxNDY3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
@@ -29,8 +29,8 @@
           "version": "repo-lines-v1:sha256:bd41bf5b57a1daa2ee2cde369dd4bab7040831b22cf6d0ecca20c2633349af71:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwODZhOTI5NTI2MTIzMWNlYWViYjUyNDk0NTlmNzgzM2I3MjBlYmZkMTljZDE1MDcyMzA2MGRiNTcxYTFlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZjAwZmFkNmVkNzIxZWFkNzIzNGE1M2RkZTNlNjdlOGRjNTgyMjQ4YmM5Mzc1ZmVjNmVlYjQzZGE1ZDQ4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlZTlkMzA2ZjY3NDBkMDYxMzU3ODVhMTQzNzRlYjFiNWE5ZTQ4MDFmMzMyMTk5MDVhMWNhNzY4ZGQ5ZTdmMzEifQ"
         },
         {
-          "resource": "repo://cli/session.py#L78-L100",
-          "version": "repo-lines-v1:sha256:c4bc10b51c3e64ee7a53e93cd4e9714e7f90d76055f1c1d1d1a939bfccb5bf90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYmY3Zjc2YWZhNjU2Yzc5ZThlYTVkNzMwYmExNTFhYTE5NzczNTEwMTczODU4YTk4MTYyNGE5ZmFlOGM0ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMGRkZjlhMGYwOTYyNTc0ZWEzZGQ5ZmI2NDNlOWI4MGZkZTZjNWExNWQwYWJkM2Y2NTZkZjA0NWJmYWI1MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MzAyN2I0ZmE1ZDc5YzNkM2VlZTJmNWVkNTk3MWIyZDMyM2I4YWFhYWZjMGE4YzVmZjI2ODY3MjFhMTUzMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2OTA1NmFlMGQwMmU3YWJjOGQzMjk3M2RmNTk0ZmFiZGI2NjYyMmY1MGJlOTZmMjJkN2YwNjY4NGY3NDI0ODcifQ"
+          "resource": "repo://cli/session.py#L78-L101",
+          "version": "repo-lines-v1:sha256:1f36fa216bea212d0cb34a2cc4ed46a933864f494f485c1bcea11de4f0c6c669:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYmY3Zjc2YWZhNjU2Yzc5ZThlYTVkNzMwYmExNTFhYTE5NzczNTEwMTczODU4YTk4MTYyNGE5ZmFlOGM0ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMGRkZjlhMGYwOTYyNTc0ZWEzZGQ5ZmI2NDNlOWI4MGZkZTZjNWExNWQwYWJkM2Y2NTZkZjA0NWJmYWI1MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MzAyN2I0ZmE1ZDc5YzNkM2VlZTJmNWVkNTk3MWIyZDMyM2I4YWFhYWZjMGE4YzVmZjI2ODY3MjFhMTUzMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2OTA1NmFlMGQwMmU3YWJjOGQzMjk3M2RmNTk0ZmFiZGI2NjYyMmY1MGJlOTZmMjJkN2YwNjY4NGY3NDI0ODcifQ"
         }
       ]
     },
@@ -40,7 +40,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
         }
       ]
     },
@@ -49,7 +49,7 @@
       "statement": "A session without an external project uses its own workspace directory. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L86-L107",
+          "resource": "repo://core/agent/bootstrap.py#L93-L114",
           "version": "repo-lines-v1:sha256:020c8bd357fe5d7438b93c3141858915ddc1941133f52154ae860c83b17496bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
         },
         {
@@ -93,8 +93,8 @@
       "statement": "A fresh CLI launch stays transient until its first turn or attachment. /reset starts another conversation and preserves the old history and project files.",
       "evidence": [
         {
-          "resource": "repo://cli/session.py#L45-L101",
-          "version": "repo-lines-v1:sha256:83055c14d0b04d69102a85b54654a8c6f9faee3bbb3fa4585a895ffeba629544:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYTBhZGE3YTM3MzExZjQyMmJmNzc3YWUwZDQ5NDkyNzQ3NDI4OGJmZWNjMDc5MTkyNDc3YjI2MTNlYzI5OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMWU4NmI4ZGRiZTRkZmZmOTYzYzkzNmI4NTVjNmMyMzQzZGRiNDEzZGRkZDlmMzkxNzA2MzFlNGQ3ODZkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyOTcwYmMzNGZmYzg3Mjg3MzFlMzZjMjI1YmNlNzcxODE4YTBhMzVmOWIzYmUzOWI3ZDg4ZWZkNzNjMzE2YjkifQ"
+          "resource": "repo://cli/session.py#L45-L102",
+          "version": "repo-lines-v1:sha256:5ed244af110ab6ad2d831889fe75ba3078f0856293403af548d70f2b19c02c31:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYTBhZGE3YTM3MzExZjQyMmJmNzc3YWUwZDQ5NDkyNzQ3NDI4OGJmZWNjMDc5MTkyNDc3YjI2MTNlYzI5OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMWU4NmI4ZGRiZTRkZmZmOTYzYzkzNmI4NTVjNmMyMzQzZGRiNDEzZGRkZDlmMzkxNzA2MzFlNGQ3ODZkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyOTcwYmMzNGZmYzg3Mjg3MzFlMzZjMjI1YmNlNzcxODE4YTBhMzVmOWIzYmUzOWI3ZDg4ZWZkNzNjMzE2YjkifQ"
         }
       ]
     },
@@ -129,6 +129,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-13T18:45:55.489Z"
   }
 }

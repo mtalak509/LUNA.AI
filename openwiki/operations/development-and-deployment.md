@@ -18,18 +18,26 @@ sources:
     resource: repo://core/agent/shell/posix_process.py
   - id: openwiki-source-b7a3fbd681395fd1518b26c1
     resource: repo://core/agent/shell/windows_process.py
+  - id: openwiki-source-f3c9ec7ea2affe600a288c94
+    resource: repo://npm/luna.cjs
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-2f4451fe1d240775131e8e4f
+    resource: repo://scripts/build_standalone.py
+  - id: openwiki-source-c25ca2d26e2574407930474f
+    resource: repo://scripts/pack_npm.py
   - id: openwiki-source-9fe3a610596da7b7f2c71115
     resource: repo://setup.py
   - id: openwiki-source-e9e4480e00115fa039bd5f81
     resource: repo://tests/test_core_wheel.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+  - id: openwiki-source-c4c7dbaa8eeb568286094a2c
+    resource: repo://tests/test_pack_npm.py
+generated: { by: "codex", at: "2026-12-13T19:19:43.517Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+    at: 2026-12-13T19:19:43.517Z
 ---
 
 # Development setup, tooling and deployment
@@ -47,6 +55,22 @@ Shell starts Bash without profiles on POSIX and non-interactive profile-free Pow
 ## Packaging
 
 Setuptools stages each build in a temporary directory. The wheel regression test seeds an old build with removed modules and verifies that the new package excludes them.
+
+### Standalone preview
+
+Run `uv run --no-project --python 3.11 scripts/build_standalone.py` on the target x64 Linux or Windows host. The builder takes package sources from Git HEAD, installs a wheel in an isolated environment and freezes it with PyInstaller in console OneDir mode. Use `--output` with a new directory for repeat builds.
+
+The builder compares bundled procedures with the wheel, checks the module inventory, extracts the archive and starts the executable twice in the same disposable home with an empty PATH to check its version, help and restart behavior. `report.json` records the archive digest, sizes, build revision and dependency versions.
+
+Move the entire extracted `luna` directory together. Invoke `luna/luna` on Linux or `luna/luna.exe` on Windows from the project directory. The startup check alone does not verify interactive cancellation, shell commands or provider turns.
+
+### Local npm preview
+
+Run `python3.11 -m scripts.pack_npm dist/linux-x64` on a trusted Linux build. The packer checks the archive digest and bundled version, then writes two private tarballs to `dist/npm`. Use a fresh output directory for each run.
+
+Install both local tarballs together with `npm install --global --prefix "$prefix" --offline --ignore-scripts --no-audit dist/npm/*.tgz` using a fresh temporary prefix. Add `$prefix/bin` to PATH on Linux. The public package named `luna` is unrelated to this preview.
+
+The `luna` command needs Node.js. Its launcher selects the matching x64 package on Linux or Windows, checks its version and starts the native executable with the caller’s arguments, terminal streams and working directory. If the native package is missing, check that optional dependencies are enabled and reinstall both packages. Native Windows validation is pending.
 
 ## Upgrading
 

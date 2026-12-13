@@ -95,3 +95,22 @@ def test_build_agent_shim_warns_and_works(tmp_path, holders_reset, fake_agent_cl
     # эквивалентен паре: корень процесса = корень единственной сессии
     assert (tmp_path / "procedures" / bootstrap._MAIN_PROMPT_REL).is_file()
     assert agent.agent_config.workspace_path == tmp_path / "workspace"
+
+
+def test_readonly_install_does_not_freeze_user_procedures(tmp_path, monkeypatch):
+    source = tmp_path / "bundle"
+    source.mkdir()
+    prompt = source / "main_agent.ru.md"
+    prompt.write_text("first")
+    prompt.chmod(0o444)
+    source.chmod(0o555)
+    monkeypatch.setattr(bootstrap, "_REPO_PROCEDURES", source)
+    try:
+        dest = bootstrap._materialize_procedures(tmp_path / "user")
+        assert dest.stat().st_mode & 0o200
+        assert (dest / prompt.name).stat().st_mode & 0o200
+        bootstrap._materialize_procedures(tmp_path / "user")
+        assert (dest / prompt.name).read_text() == "first"
+    finally:
+        source.chmod(0o755)
+        prompt.chmod(0o644)

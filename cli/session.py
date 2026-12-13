@@ -83,6 +83,7 @@ class ProjectSessions:
             return save(self.manager.catalog.read(self.selected))
 
     def runner(self) -> AgentSession:
+        session: AgentSession | None
         if self.selected is None:
             self.selected, session = self.manager.create_session(
                 "standalone",

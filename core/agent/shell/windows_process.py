@@ -7,6 +7,7 @@ import os
 import shutil
 import sys
 
+from core.agent.shell import _windows_bootstrap
 from core.agent.shell.models import PreparedRun, ShellError
 from core.agent.shell.win_job import WindowsJob
 
@@ -14,33 +15,12 @@ POLL_INTERVAL = 0.02
 STARTUP_TIMEOUT = 10.0
 CREATE_NEW_PROCESS_GROUP = 0x00000200
 
-BOOTSTRAP_CODE = r"""
-import json
-import subprocess
-import sys
 
-sys.stderr.buffer.write(b"READY\n")
-sys.stderr.buffer.flush()
-
-if sys.stdin.buffer.read(1) != b"\x01":
-    raise SystemExit(125)
-
-try:
-    child = subprocess.Popen(
-        json.loads(sys.argv[1]),
-        stdin=subprocess.DEVNULL,
-        stderr=subprocess.STDOUT,
-    )
-except (OSError, ValueError) as exc:
-    message = str(exc).replace("\n", " ").replace("\r", " ")
-    sys.stderr.buffer.write(b"ERROR " + message.encode("utf-8")[:2048] + b"\n")
-    sys.stderr.buffer.flush()
-    raise SystemExit(125)
-
-sys.stderr.buffer.write(b"OK\n")
-sys.stderr.buffer.flush()
-raise SystemExit(child.wait())
-"""
+def _bootstrap_argv(argv: list[str]) -> list[str]:
+    payload = json.dumps(argv)
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--luna-shell-helper", payload]
+    return [sys.executable, "-I", "-S", "-u", _windows_bootstrap.__file__, payload]
 
 
 class WindowsShellProcess:
@@ -84,12 +64,7 @@ def _powershell_argv(executable: str, command: str) -> list[str]:
     encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
     return [
         executable,
-        "-NoLogo",
-        "-NoProfile",
-        "-NonInteractive",
-        "-OutputFormat",
-        "Text",
-        "-EncodedCommand",
+        *_windows_bootstrap.POWERSHELL_FLAGS,
         encoded,
     ]
 
@@ -131,13 +106,7 @@ async def _start(prepared: PreparedRun, executable: str) -> WindowsShellProcess:
     try:
         argv = _powershell_argv(executable, prepared.command)
         process = await asyncio.create_subprocess_exec(
-            sys.executable,
-            "-I",
-            "-S",
-            "-u",
-            "-c",
-            BOOTSTRAP_CODE,
-            json.dumps(argv),
+            *_bootstrap_argv(argv),
             cwd=prepared.cwd,
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,

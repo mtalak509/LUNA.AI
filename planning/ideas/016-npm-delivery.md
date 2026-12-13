@@ -10,6 +10,19 @@
 Users should be able to install LUNA on a clean machine with Node.js and npm, open a project
 and start a conversation without installing Python or cloning the repository.
 
+## Handoff · 2026-12-13
+
+- Done — 024 standalone build and 026 local npm installation on Linux x64.
+  The preview uses the 0.3.1 version string. The v0.3.1 tag predates this packaging work.
+- Next — design and implement [022](022-luna-setup.md). Keep provider integration in
+  LangChain and bind each model to its session. Test two sessions across a restart.
+- Then verify the first real packaged model turn and exercise upgrades and rollbacks
+  with actual profiles. Run native Windows builds and release checks in [025](025-release-builds.md).
+- Before public release, confirm npm ownership and availability for all three names.
+  Keep the preview private until release checks pass and the maintainer approves.
+  Publish and verify both platform packages before the launcher, then check a registry install.
+  The update skill below is still pending.
+
 ## What changes
 
 Use this sequence for the first npm release.
@@ -21,6 +34,20 @@ Use this sequence for the first npm release.
    settings, credentials and session bindings.
 4. Automate [release checks](025-release-builds.md) and publish the verified
    [npm packages](026-npm-packages.md) with maintainer approval.
+
+## Package names
+
+Use `luna-core` for the launcher, `luna-core-linux-x64` and `luna-core-win32-x64`
+for the native packages. Keep the terminal command `luna`. Verify registry availability
+and ownership before the first publication.
+
+## Follow-up for maintainers
+
+- [ ] Create a Codex skill for updating the LUNA npm packages. Use the release checks
+  from [025](025-release-builds.md) and the publication sequence from
+  [026](026-npm-packages.md). Check that all three packages match the maintainer's
+  release version, obtain approval before publishing, verify the native packages
+  before publishing the launcher, then test installation, update and rollback.
 
 ## Why this is LUNA
 

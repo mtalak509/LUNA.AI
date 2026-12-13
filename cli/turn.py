@@ -24,11 +24,13 @@ class CancelKeys:
 
     def __init__(self, on_cancel: Callable[[], Any]) -> None:
         self._on_cancel = on_cancel
+        # Rich Live wraps stdout during rendering, so detect the terminal before it starts.
+        self._interactive = is_interactive()
         self._input: Input | None = None
         self._contexts: list[Any] = []
 
     def start(self) -> None:
-        if self._input is not None or not is_interactive():
+        if self._input is not None or not self._interactive:
             return
         self._input = create_input()
         for ctx in (self._input.raw_mode(), self._input.attach(self._on_keys)):
