@@ -1,5 +1,6 @@
 """Standard-library-only process gate for installed and frozen Windows shells."""
 
+import base64
 import ctypes
 import json
 import os
@@ -76,6 +77,10 @@ def run_frozen_helper(args: list[str]) -> int:
         or Path(argv[0]).name.lower() not in {"powershell.exe", "pwsh.exe"}
         or argv[1:-1] != POWERSHELL_FLAGS
     ):
+        return 125
+    try:
+        base64.b64decode(argv[-1], validate=True).decode("utf-16-le")
+    except ValueError:
         return 125
     return _run(argv, frozen=True)
 

@@ -69,3 +69,12 @@ def test_bundle_paths_are_removed_only_for_child(tmp_path, monkeypatch):
     assert helper._native_environment()["PATH"] == str(host)
     reset.assert_called_once_with()
     assert helper.os.environ["PATH"] == path
+
+
+@pytest.mark.parametrize("encoded", ["!", "YQ==", "ANg="])
+def test_malformed_encoded_command_cannot_reach_gate(monkeypatch, encoded):
+    gate = Mock()
+    monkeypatch.setattr(helper, "_run", gate)
+    argv = ["pwsh.exe", *helper.POWERSHELL_FLAGS, encoded]
+    assert helper.run_frozen_helper([json.dumps(argv)]) == 125
+    gate.assert_not_called()
