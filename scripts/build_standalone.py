@@ -225,11 +225,16 @@ def smoke_test(directory: Path, work: Path, version: str) -> None:
     env = {k: os.environ[k] for k in ("SYSTEMROOT", "TEMP", "TMP") if k in os.environ}
     env.update(HOME=str(home), USERPROFILE=str(home), PATH="", LANG="C.UTF-8")
     exe = directory / ("luna.exe" if os.name == "nt" else "luna")
-    result = subprocess.run(
-        [exe], cwd=cwd, env=env, input=b"/quit\n", capture_output=True, timeout=60
-    )
-    if result.returncode or f"v{version}\n".encode() not in result.stdout.replace(b"\r", b""):
-        raise RuntimeError(f"Standalone startup failed: {result.stdout!r} {result.stderr!r}")
+    for commands in (b"/help\n/quit\n", b"/quit\n"):
+        result = subprocess.run(
+            [exe], cwd=cwd, env=env, input=commands, capture_output=True, timeout=60
+        )
+        if (
+            result.returncode
+            or f"v{version}\n".encode() not in result.stdout.replace(b"\r", b"")
+            or (commands.startswith(b"/help") and b"/sessions" not in result.stdout)
+        ):
+            raise RuntimeError(f"Standalone startup failed: {result.stdout!r} {result.stderr!r}")
 
 
 def main() -> None:
