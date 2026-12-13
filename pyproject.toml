@@ -37,6 +37,8 @@ luna = "cli.app:run"
 
 [project.optional-dependencies]
 dev = [
+    "setuptools>=70.1",
+    "wheel",
     "pytest>=9.0.3",
     "pytest-asyncio>=1.4.0",
     "respx",
