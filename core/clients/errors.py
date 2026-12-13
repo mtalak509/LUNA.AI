@@ -4,8 +4,8 @@ from __future__ import annotations
 class UpstreamError(Exception):
     """Базовая ошибка обращения к внешнему сервису.
 
-      Несёт контекст для логов/сообщений агенту, чтобы верх не угадывал его из текста.
-      """
+    Несёт контекст для логов/сообщений агенту, чтобы верх не угадывал его из текста.
+    """
 
     def __init__(
         self,
@@ -31,8 +31,8 @@ class UpstreamError(Exception):
             parts.append(f"url={self.url}")
         return " | ".join(parts)
 
-
     # --- Транзиентные: имеет смысл ретраить -------------------------------------
+
 
 class UpstreamTransient(UpstreamError):
     """Временная ошибка — кандидат на повтор (ретраит BaseHTTPClient)."""
@@ -51,6 +51,7 @@ class UpstreamServerError(UpstreamTransient):
 
 
 # --- Перманентные: ретрай бессмыслен ----------------------------------------
+
 
 class UpstreamAuthError(UpstreamError):
     """401 / 403 — проблема авторизации, повтор не поможет."""

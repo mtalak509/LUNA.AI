@@ -19,7 +19,7 @@ per-agent whitelist'ов: есть один пул, на каждом туле �
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, overload
 
 from langchain_core.tools import BaseTool, tool
 
@@ -41,6 +41,22 @@ _FS_ZONES_BY_SCOPE: dict[str, set[str]] = {
     "main": {"workspace", "procedures"},
     "subagent": {"subagent", "procedures"},
 }
+
+
+@overload
+def agent_tool(name_or_callable: Callable, **tool_kwargs: Any) -> BaseTool: ...
+
+
+@overload
+def agent_tool(
+    name_or_callable: str | None = None,
+    *,
+    is_write: bool = False,
+    main_only: bool = False,
+    fs_scope: str | None = None,
+    feature: str | None = None,
+    **tool_kwargs: Any,
+) -> Callable[[Callable], BaseTool]: ...
 
 
 def agent_tool(

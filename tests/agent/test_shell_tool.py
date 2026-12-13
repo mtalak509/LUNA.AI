@@ -56,6 +56,7 @@ async def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         return SimpleNamespace(context=active.get())
 
     monkeypatch.setattr(shell_tools, "get_runtime", get_runtime)
+
     async def no_approval(**_kwargs):
         raise AssertionError("This action must not request approval")
 

@@ -33,7 +33,7 @@ class HistoryCompactor:
         summarizer: Summarizer,
         *,
         trigger_tokens: int = 70_000,
-        keep_messages: int = 30,         # ≈ последние 2-3 содержательных хода
+        keep_messages: int = 30,  # ≈ последние 2-3 содержательных хода
     ) -> None:
         self._store = store
         self._summarize = summarizer
@@ -47,7 +47,7 @@ class HistoryCompactor:
 
         split = self._safe_split_index(messages)
         if split <= 0:
-            return messages                              # хвост занимает всё — сжимать нечего
+            return messages  # хвост занимает всё — сжимать нечего
 
         head, tail = messages[:split], messages[split:]
         summary_text = await self._summarize(head)

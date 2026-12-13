@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import builtins
 import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -144,7 +145,7 @@ class WorkspaceManager:
     def open_attachment(self, rel: str) -> Path:
         return self._existing_file(self.resolve_attachment(rel))
 
-    def list_attachments(self) -> list[ListedFile]:
+    def list_attachments(self) -> builtins.list[ListedFile]:
         return list_attachments(self.session_root)
 
     def resolve_attachment(self, rel: str) -> Path:

@@ -4,23 +4,24 @@ from __future__ import annotations
 
 import shutil
 import warnings
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from dataclasses import replace
 from pathlib import Path
-from typing import Callable
 
-from core.config import InfraConfig, get_config
 from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prompt
 from core.agent.pool import FULL_POOL
-from core.agent.tools.fs_paths import validate_project_root
+from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
-from core.agent.tools._clients import from_config, bind_clients
+from core.agent.tools._clients import bind_clients, from_config
+from core.agent.tools._hitl import HitlRegistry, set_hitl_registry
 from core.agent.tools._subagents import (
-    from_config as subagent_factory_from_config,
     bind_subagent_factory,
 )
-from core.agent.tools._hitl import HitlRegistry, set_hitl_registry
-from core.agent.shell.shell_manager import ShellManager
+from core.agent.tools._subagents import (
+    from_config as subagent_factory_from_config,
+)
+from core.agent.tools.fs_paths import validate_project_root
+from core.config import InfraConfig, get_config
 
 # Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
 _REPO_PROCEDURES = Path(__file__).parents[1] / "procedures"

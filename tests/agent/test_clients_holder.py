@@ -51,7 +51,7 @@ def test_set_then_get_returns_same_object():
 
 
 def test_set_overwrites_previous():
-    first = Clients(rag=object())   # type: ignore[arg-type]
+    first = Clients(rag=object())  # type: ignore[arg-type]
     second = Clients(rag=object())  # type: ignore[arg-type]
     set_clients(first)
     set_clients(second)

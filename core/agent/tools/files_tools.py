@@ -13,8 +13,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from langgraph.runtime import get_runtime
-
+from core.agent.runtime import get_runtime
 from core.agent.tools import agent_tool
 from core.agent.tools.fs_paths import FileAccessError, PathScope
 from core.agent.tools.tool_output import cut_window, truncate_output
@@ -83,10 +82,7 @@ async def ls(path: str = ".") -> str:
     if not d.is_dir():
         raise FileAccessError(f"директория не найдена: {path!r}")
     # Directories first, then files; service directories (.runtime/, spilled output) hidden.
-    entries = [
-        child.name + ("/" if child.is_dir() else "")
-        for child in _scope().entries(path)
-    ]
+    entries = [child.name + ("/" if child.is_dir() else "") for child in _scope().entries(path)]
     return "\n".join(entries) if entries else "(пусто)"
 
 

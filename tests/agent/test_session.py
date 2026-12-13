@@ -6,8 +6,8 @@ import asyncio
 
 import pytest
 
-from core.agent.session import AgentSession
 from core.agent.base import StreamEvent
+from core.agent.session import AgentSession
 from core.agent.tools import _hitl
 from core.agent.tools._hitl import HitlError, HitlRegistry, set_hitl_registry
 
@@ -46,6 +46,7 @@ def registry():
 
 
 # --- базовый поток -----------------------------------------------------------
+
 
 async def test_events_flow_to_queue_then_turn_done():
     async def gen(text):
@@ -91,6 +92,7 @@ async def test_concurrent_turn_rejected():
 
 # --- HITL-парковка + внешний резолв ------------------------------------------
 
+
 async def test_resolve_hitl_unblocks_parked_turn(registry):
     async def gen(text):
         hitl_id, fut = registry.register("s1")
@@ -130,6 +132,7 @@ async def test_resolve_hitl_foreign_session_raises(registry):
 
 
 # --- отмена хода (аналог v1 api/chat/stop) ------------------------------------
+
 
 async def test_cancel_turn_emits_cancelled_and_done():
     async def gen(text):

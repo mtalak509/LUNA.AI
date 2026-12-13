@@ -142,7 +142,7 @@ class InfraConfig(BaseSettings):
         return disabled
 
 
-_TURN_GROUPS = {
+_TURN_GROUPS: dict[str, type[BaseSettings]] = {
     "gpustack": GPUStackSettings,
     "openrouter": OpenRouterSettings,
     "ollama": OllamaSettings,

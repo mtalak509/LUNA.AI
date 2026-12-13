@@ -39,6 +39,7 @@ def _manager(tmp_path: Path, gen_factory=_one_event_gen) -> SessionManager:
 
 # --- create -------------------------------------------------------------------
 
+
 def test_create_mints_id_and_dir_and_registers(tmp_path):
     manager = _manager(tmp_path)
     session_id, session = manager.create_session("standalone")
@@ -98,6 +99,7 @@ def test_create_refuses_to_reuse_existing_dir(tmp_path, monkeypatch):
 
 # --- get / list ---------------------------------------------------------------
 
+
 def test_get_unknown_returns_none(tmp_path):
     assert _manager(tmp_path).get_session("nope") is None
 
@@ -121,6 +123,7 @@ def test_list_sessions_empty(tmp_path):
 
 
 # --- delete -------------------------------------------------------------------
+
 
 async def test_delete_removes_registry_and_disk(tmp_path):
     manager = _manager(tmp_path)

@@ -121,3 +121,9 @@ async def test_get_reference_upstream_error_wrapped(rag: AsyncMock) -> None:
     rag.get_reference.side_effect = UpstreamServerError("503", service="rag")
     with pytest.raises(RagError, match="RAG"):
         await knowledge_base_get_reference.ainvoke({"reference_id": "x"})
+
+
+async def test_disabled_rag_reports_tool_error() -> None:
+    with holder.bind_clients(Clients()):
+        with pytest.raises(RagError, match="disabled"):
+            await knowledge_base_search.ainvoke({"query": "test"})

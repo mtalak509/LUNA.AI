@@ -3,27 +3,32 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
-
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, cast
 
-from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
+from langchain.agents.middleware import AgentMiddleware, AgentState, InputAgentState
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.messages.utils import count_tokens_approximately
+from langchain_openai import ChatOpenAI
 from langgraph.errors import GraphRecursionError
-from langchain.agents.middleware import AgentMiddleware
 from openai import APIConnectionError
+from pydantic import SecretStr
 
-from core.config import InfraConfig
-from core.agent.messages import MessageStore
 from core.agent.compaction import HistoryCompactor, Summarizer
-from core.agent.middleware import PermissionMiddleware, DecisionMiddleware, ContextInjectMiddleware, ToolErrorMiddleware
+from core.agent.messages import MessageStore
+from core.agent.middleware import (
+    ContextInjectMiddleware,
+    DecisionMiddleware,
+    PermissionMiddleware,
+    ToolErrorMiddleware,
+)
 from core.agent.patches import install_reasoning_stream_patch
+from core.agent.runtime import AgentRuntimeContext as AgentRuntimeContext
 from core.agent.shell.shell_manager import ShellManager
-
+from core.config import InfraConfig
 
 _logger = logging.getLogger(__name__)
 
@@ -39,13 +44,16 @@ class _NamespaceLogAdapter(logging.LoggerAdapter):
     """
 
     def process(self, msg: str, kwargs: Any) -> tuple[str, Any]:
+        assert self.extra is not None
         return f"[{self.extra['namespace']}] {msg}", kwargs
+
 
 _SUMMARY_PROMPT = (
     "Сожми диалог ниже в краткую сводку для продолжения работы: цель сессии, ключевые "
     "решения и их причины, затронутые артефакты/файлы, что осталось сделать. "
     "Ответь только сводкой, без вступлений."
 )
+
 
 @dataclass(frozen=True)
 class AgentConfig:
@@ -57,19 +65,6 @@ class AgentConfig:
     agent_scope: str
     is_subagent: bool = False
     response_format: Any = None
-    subagent_path: Path | None = None
-    shell_manager: ShellManager | None = None
-
-
-@dataclass
-class AgentRuntimeContext:
-    permission_mode: str
-    decision_mode: str
-    namespace: str      # из AgentConfig, дублируется в runtime для тулов/mw
-    workspace_path: Path
-    session_root: Path
-    agent_scope: str
-    session_id: str     # скоуп HITL-записей; субагент наследует от хода main
     subagent_path: Path | None = None
     shell_manager: ShellManager | None = None
 
@@ -96,7 +91,7 @@ def build_chat_model(cfg: InfraConfig) -> ChatOpenAI:
     if cfg.llm_provider == "openrouter":
         return ChatOpenAI(
             base_url=cfg.openrouter.base_url,
-            api_key=cfg.openrouter.api_key or "EMPTY",
+            api_key=SecretStr(cfg.openrouter.api_key or "EMPTY"),
             model=cfg.openrouter.llm_model,
             use_responses_api=False,
             temperature=0,
@@ -111,7 +106,7 @@ def build_chat_model(cfg: InfraConfig) -> ChatOpenAI:
             base_url = f"{base_url}/v1"
         return ChatOpenAI(
             base_url=base_url,
-            api_key=cfg.ollama.api_key or "EMPTY",
+            api_key=SecretStr(cfg.ollama.api_key or "EMPTY"),
             model=cfg.ollama.llm_model,
             use_responses_api=False,
             temperature=0,
@@ -122,7 +117,7 @@ def build_chat_model(cfg: InfraConfig) -> ChatOpenAI:
     # gpustack (дефолт): Responses API как раньше — поведение не меняется.
     return ChatOpenAI(
         base_url=cfg.gpustack.base_url,
-        api_key=cfg.gpustack.api_key or "EMPTY",
+        api_key=SecretStr(cfg.gpustack.api_key or "EMPTY"),
         model=cfg.gpustack.llm_model,
         use_responses_api=True,
         output_version="responses/v1",
@@ -158,6 +153,7 @@ def load_agent_prompt(procedures_root: Path, rel_path: str) -> str:
     """
     return _strip_frontmatter((procedures_root / rel_path).read_text(encoding="utf-8"))
 
+
 @dataclass
 class StreamEvent:
     """Одно событие стрима наружу, помеченное namespace своего агента.
@@ -165,7 +161,7 @@ class StreamEvent:
     """
 
     namespace: str
-    mode: str   # "messages" | "updates" | "custom" — какой stream_mode породил
+    mode: str  # "messages" | "updates" | "custom" — какой stream_mode породил
     data: Any
 
 
@@ -197,27 +193,28 @@ def _strip_reasoning(messages: list[BaseMessage]) -> list[BaseMessage]:
 
 
 def _is_model_unavailable_error(exc: Exception) -> bool:
-    """Распознать временную недоступность LLM backend по OpenAI-compatible ошибке.
-    """
-    if isinstance(exc, APIConnectionError):     #Проверка доступности сервера vLLM
+    """Распознать временную недоступность LLM backend по OpenAI-compatible ошибке."""
+    if isinstance(exc, APIConnectionError):  # Проверка доступности сервера vLLM
         return True
-    if getattr(exc, "status_code", None) != 404:    #Проверка доступности модели
+    if getattr(exc, "status_code", None) != 404:  # Проверка доступности модели
         return False
     message = str(exc).lower()
-    return (
-        "model not found" in message
-        or "no running instances available" in message
-    )
+    return "model not found" in message or "no running instances available" in message
 
 
 class BaseAgent:
     """Единая runtime-сущность для MainAgent и субагента. Разница — только в AgentConfig.
 
-      Граф create_agent строится ОДИН раз (долгоживущий). Без checkpointer граф между
-      ходами stateless — историю держим сами в self._messages и подаём в astream каждый
-      ход (шаг 4). messages.jsonl — durable-зеркало этой копии (только у MainAgent).
-      """
-    def __init__(self, infra_config: InfraConfig, agent_config: AgentConfig,) -> None:
+    Граф create_agent строится ОДИН раз (долгоживущий). Без checkpointer граф между
+    ходами stateless — историю держим сами в self._messages и подаём в astream каждый
+    ход (шаг 4). messages.jsonl — durable-зеркало этой копии (только у MainAgent).
+    """
+
+    def __init__(
+        self,
+        infra_config: InfraConfig,
+        agent_config: AgentConfig,
+    ) -> None:
         self.infra_config = infra_config
         self.agent_config = agent_config
 
@@ -235,8 +232,8 @@ class BaseAgent:
         self._store = None if agent_config.is_subagent else MessageStore(agent_config.session_root)
         self._messages = self._store.load() if self._store else []
         # Компакция истории — только у MainAgent (субагент эфемерен).
-        self._compactor = None if self._store is None else HistoryCompactor(
-            self._store, self._make_summarizer()
+        self._compactor = (
+            None if self._store is None else HistoryCompactor(self._store, self._make_summarizer())
         )
 
         self._log.info(
@@ -260,9 +257,14 @@ class BaseAgent:
                 return msg.text or ""
         return ""
 
-    def _build_middleware(self) -> list[AgentMiddleware]:
+    def _build_middleware(self) -> list[AgentMiddleware[AgentState, AgentRuntimeContext]]:
         """Построить middleware-стек для агента."""
-        return [ToolErrorMiddleware(),PermissionMiddleware(), DecisionMiddleware(), ContextInjectMiddleware()]
+        return [
+            ToolErrorMiddleware(),
+            PermissionMiddleware(),
+            DecisionMiddleware(),
+            ContextInjectMiddleware(),
+        ]
 
     def _make_summarizer(self) -> Summarizer:
         """Фабрика summarizer для HistoryCompactor: один LLM-вызов → текст сводки."""
@@ -296,7 +298,7 @@ class BaseAgent:
         decision_mode: str,
         session_id: str,
         recursion_limit: int = DEFAULT_RECURSION_LIMIT,
-        ) -> AsyncIterator[StreamEvent]:
+    ) -> AsyncIterator[StreamEvent]:
         """Один ход агента стримом. Async-генератор событий своего namespace.
 
         Граф без checkpointer ничего не помнит между ходами → подаём ВСЮ рабочую копию
@@ -346,22 +348,21 @@ class BaseAgent:
             len(self._messages),
             count_tokens_approximately(self._messages),
         )
-        model_steps = 0      # витки ReAct = число завершений узла model
-        tool_calls = 0       # суммарно tool_calls, запрошенных моделью за ход
+        model_steps = 0  # витки ReAct = число завершений узла model
+        tool_calls = 0  # суммарно tool_calls, запрошенных моделью за ход
         start_len = len(self._messages)
         try:
             async for mode, data in self._graph.astream(
-                {"messages": self._messages},
+                cast(InputAgentState, {"messages": self._messages}),
                 context=context,
                 stream_mode=["messages", "updates", "custom"],
                 config={"recursion_limit": recursion_limit},
             ):
-                yield StreamEvent(
-                    namespace=namespace,
-                    mode=mode,
-                    data=data)
+                yield StreamEvent(namespace=namespace, mode=mode, data=data)
 
                 if mode == "updates":
+                    if not isinstance(data, dict):
+                        raise TypeError("Expected a mapping for graph updates")
                     for source, update in data.items():
                         if not (source in ("model", "tools") and update and update.get("messages")):
                             continue
@@ -403,7 +404,7 @@ class BaseAgent:
                 namespace=namespace,
                 mode="error",
                 data={"error": "recursion limit exceeded", "limit": recursion_limit},
-                )
+            )
         except Exception as e:
             if _is_model_unavailable_error(e):
                 self._log.warning("model unavailable: %s", e)

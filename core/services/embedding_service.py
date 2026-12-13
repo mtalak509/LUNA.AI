@@ -20,8 +20,8 @@ from core.clients.errors import UpstreamBadResponse
 class EmbeddingService(BaseHTTPClient):
     """Async-векторизатор. Создаётся голым конструктором в lifespan процесса:
 
-        EmbeddingService(cfg.embedding.base_url, model=cfg.embedding.model,
-                         api_key=cfg.embedding.api_key or None)
+    EmbeddingService(cfg.embedding.base_url, model=cfg.embedding.model,
+                     api_key=cfg.embedding.api_key or None)
     """
 
     def __init__(
@@ -70,9 +70,7 @@ class EmbeddingService(BaseHTTPClient):
 
         items = data.get("data") if isinstance(data, dict) else None
         if not items:
-            raise UpstreamBadResponse(
-                "no embeddings in response", service=self.service
-            )
+            raise UpstreamBadResponse("no embeddings in response", service=self.service)
         # Восстановить порядок по index (апстрим может вернуть не по порядку).
         ordered = sorted(items, key=lambda d: d.get("index", 0))
         return [item["embedding"] for item in ordered]
@@ -80,6 +78,7 @@ class EmbeddingService(BaseHTTPClient):
 
 if __name__ == "__main__":
     import asyncio
+
     from core.config import get_config
 
     cfg = get_config()
@@ -88,7 +87,7 @@ if __name__ == "__main__":
         embedding_service = EmbeddingService(
             base_url=cfg.embedding.base_url,
             model=cfg.embedding.model,
-            api_key=cfg.embedding.api_key or None
+            api_key=cfg.embedding.api_key or None,
         )
 
         texts = ["Hello, world!", "Hello, world!"]

@@ -18,10 +18,11 @@ from collections.abc import Awaitable
 from typing import Any, TypeVar
 
 from langchain_core.tools import ToolException
+
+from core.agent.tools import agent_tool
 from core.agent.tools._clients import get_clients
 from core.clients.errors import UpstreamError
-from core.agent.tools import agent_tool
-
+from core.services.rag_service import RAGService
 
 _COLLECTION = "knowledge_base"
 _EMPTY = "Ничего не найдено."
@@ -36,12 +37,21 @@ class RagError(ToolException):
     ToolMessage(status="error") → self-correction.
     """
 
+
+def _rag_service() -> RAGService:
+    service = get_clients().rag
+    if service is None:
+        raise RagError("RAG is disabled")
+    return service
+
+
 async def _awrap(coro: Awaitable[_T]) -> _T:
     """Обернуть вызов RAGService в RagError, если он пробрасывает UpstreamError."""
     try:
         return await coro
     except UpstreamError as e:
         raise RagError(f"Ошибка обращения к RAG: {e}") from e
+
 
 def _pack_hit(hit: dict[str, Any]) -> dict[str, Any]:
     """Qdrant-hit → компактное превью БЕЗ полного текста payload (только превью-поля).
@@ -67,7 +77,7 @@ async def knowledge_base_search(query: str, top_k: int = 5) -> Any:
         query: Поисковый запрос на естественном языке
         top_k: Максимальное количество результатов
     """
-    hits = await _awrap(get_clients().rag.search(query, _COLLECTION, top_k))
+    hits = await _awrap(_rag_service().search(query, _COLLECTION, top_k))
     if not hits:
         return _EMPTY
     return [_pack_hit(hit) for hit in hits]
@@ -80,7 +90,7 @@ async def knowledge_base_get_reference(reference_id: str) -> dict[str, Any]:
     Args:
         reference_id: id точки, полученный из knowledge_base_search.
     """
-    data = await _awrap(get_clients().rag.get_reference(_COLLECTION, reference_id))
+    data = await _awrap(_rag_service().get_reference(_COLLECTION, reference_id))
     if data is None:
         raise RagError(f"Справочник не найден: id={reference_id}")
     return data

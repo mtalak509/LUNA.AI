@@ -9,15 +9,18 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from typing import cast
 
-from langchain.agents.middleware import AgentMiddleware, ToolCallRequest
+from langchain.agents.middleware import AgentMiddleware, AgentState, ToolCallRequest
 from langchain_core.messages import ToolMessage
+from langgraph.types import Command
 
+from core.agent.runtime import AgentRuntimeContext
 from core.agent.tools import is_write_tool
 from core.agent.tools._hitl import request_human
 
 
-class DecisionMiddleware(AgentMiddleware):
+class DecisionMiddleware(AgentMiddleware[AgentState, AgentRuntimeContext]):
     """В режиме `confirm` перед исполнением любого write-тула паркует ход на подтверждении
     пользователя; в `accept_all` write-тулы исполняются без вопроса. Не-write тулы проходят
     насквозь в обоих режимах.
@@ -26,15 +29,15 @@ class DecisionMiddleware(AgentMiddleware):
     async def awrap_tool_call(
         self,
         request: ToolCallRequest,
-        handler: Callable[[ToolCallRequest], Awaitable[ToolMessage]]
-    ) -> ToolMessage:
+        handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command]],
+    ) -> ToolMessage | Command:
         if request.tool is None or not is_write_tool(request.tool):
             return await handler(request)
 
-        if request.runtime.context.decision_mode == "accept_all":
+        ctx = cast(AgentRuntimeContext, request.runtime.context)
+        if ctx.decision_mode == "accept_all":
             return await handler(request)
 
-        ctx = request.runtime.context
         action_description = (
             f"Агент хочет вызвать инструмент: {request.tool_call['name']} "
             f"с аргументами {request.tool_call.get('args')}"

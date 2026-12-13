@@ -134,8 +134,13 @@ def test_main_runtime_blocked_both_directions(zones: tuple[Path, Path]) -> None:
 def test_main_can_read_only_published_artifacts(zones: tuple[Path, Path]) -> None:
     workspace, zone = zones
     scope = PathScope(agent_scope="main", workspace_path=workspace, session_root=workspace.parent)
-    assert scope.resolve_read("luna://subagents/abc123/artifacts/report") == zone / "artifacts/report"
-    for address in ("luna://subagents/abc123/notes/report", "luna://subagents/abc123/artifacts/../x"):
+    assert (
+        scope.resolve_read("luna://subagents/abc123/artifacts/report") == zone / "artifacts/report"
+    )
+    for address in (
+        "luna://subagents/abc123/notes/report",
+        "luna://subagents/abc123/artifacts/../x",
+    ):
         with pytest.raises(FileAccessError):
             scope.resolve_read(address)
     with pytest.raises(FileAccessError):
@@ -144,8 +149,12 @@ def test_main_can_read_only_published_artifacts(zones: tuple[Path, Path]) -> Non
 
 def test_worker_shared_workspace_and_spills(zones: tuple[Path, Path]) -> None:
     workspace, zone = zones
-    scope = PathScope(agent_scope="subagent", workspace_path=workspace,
-                      session_root=workspace.parent, subagent_path=zone)
+    scope = PathScope(
+        agent_scope="subagent",
+        workspace_path=workspace,
+        session_root=workspace.parent,
+        subagent_path=zone,
+    )
     assert scope.resolve_read("luna://workspace/report") == workspace / "report"
     assert scope.resolve_write("workspace/report") == zone / "workspace/report"
     assert scope.resolve_write("artifacts/result") == zone / "artifacts/result"

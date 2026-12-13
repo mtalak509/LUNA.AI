@@ -37,6 +37,7 @@ def captured_events(monkeypatch):
 
 # --- реестр ------------------------------------------------------------------
 
+
 def test_get_registry_uninitialized_raises():
     _hitl._registry = None
     with pytest.raises(ToolException):
@@ -77,6 +78,7 @@ async def test_resolve_twice_is_safe(registry):
 
 # --- session-скоуп ------------------------------------------------------
 
+
 @pytest.mark.asyncio
 async def test_resolve_foreign_session_raises_and_keeps_entry(registry):
     """Чужая сессия == неизвестный id; запись НЕ снимается — владелец резолвит позже."""
@@ -99,6 +101,7 @@ async def test_pending_ids_filters_by_session(registry):
 
 
 # --- request_human -----------------------------------------------------------
+
 
 @pytest.mark.asyncio
 async def test_request_human_registers_emits_and_awaits(registry, captured_events, tmp_path):
@@ -152,8 +155,12 @@ async def test_marker_written_for_main_and_cleared(registry, captured_events, tm
     marker = tmp_path / ".runtime" / "hitl_pending.json"
     task = asyncio.create_task(
         request_human(
-            "ask", {"question": "q"},
-            namespace="main", session_id="s1", session_root=tmp_path, write_marker=True,
+            "ask",
+            {"question": "q"},
+            namespace="main",
+            session_id="s1",
+            session_root=tmp_path,
+            write_marker=True,
         )
     )
     await asyncio.sleep(0)
@@ -173,9 +180,12 @@ async def test_marker_written_for_main_and_cleared(registry, captured_events, tm
 async def test_marker_not_written_for_subagent(registry, captured_events, tmp_path):
     task = asyncio.create_task(
         request_human(
-            "ask", {"question": "q"},
-            namespace="subagent.default.abc123", session_id="s1",
-            session_root=tmp_path, write_marker=False,
+            "ask",
+            {"question": "q"},
+            namespace="subagent.default.abc123",
+            session_id="s1",
+            session_root=tmp_path,
+            write_marker=False,
         )
     )
     await asyncio.sleep(0)
@@ -188,8 +198,12 @@ async def test_marker_not_written_for_subagent(registry, captured_events, tmp_pa
 async def test_request_human_cleans_up_on_cancel(registry, captured_events, tmp_path):
     task = asyncio.create_task(
         request_human(
-            "ask", {"question": "q"},
-            namespace="main", session_id="s1", session_root=tmp_path, write_marker=True,
+            "ask",
+            {"question": "q"},
+            namespace="main",
+            session_id="s1",
+            session_root=tmp_path,
+            write_marker=True,
         )
     )
     await asyncio.sleep(0)

@@ -43,7 +43,11 @@ class QdrantService:
         коллекции имеют произвольную схему, напр. `knowledge_base`)."""
         logger.debug(
             "[qdrant] -> search collection=%s top_k=%s dim=%d filter=%s threshold=%s",
-            collection, top_k, len(query_vector), filters is not None, score_threshold,
+            collection,
+            top_k,
+            len(query_vector),
+            filters is not None,
+            score_threshold,
         )
         response = await self._client.query_points(
             collection_name=collection,
@@ -53,9 +57,7 @@ class QdrantService:
             score_threshold=score_threshold,
             with_payload=True,
         )
-        logger.debug(
-            "[qdrant] <- search collection=%s hits=%d", collection, len(response.points)
-        )
+        logger.debug("[qdrant] <- search collection=%s hits=%d", collection, len(response.points))
         return [self._scored_to_dict(point) for point in response.points]
 
     async def get_by_id(self, collection: str, point_id: str | int) -> dict[str, Any] | None:
@@ -69,7 +71,9 @@ class QdrantService:
         )
         logger.debug(
             "[qdrant] <- get_by_id collection=%s id=%s found=%s",
-            collection, point_id, bool(records),
+            collection,
+            point_id,
+            bool(records),
         )
         if not records:
             return None
@@ -85,7 +89,10 @@ class QdrantService:
         Для точного lookup'а по значению поля вместо семантического поиска."""
         logger.debug(
             "[qdrant] -> find_by_field collection=%s field=%s value=%s limit=%d",
-            collection, field, value, limit,
+            collection,
+            field,
+            value,
+            limit,
         )
         scroll_filter = qmodels.Filter(
             must=[qmodels.FieldCondition(key=field, match=qmodels.MatchValue(value=value))]
@@ -97,17 +104,13 @@ class QdrantService:
             with_payload=True,
             with_vectors=False,
         )
-        logger.debug(
-            "[qdrant] <- find_by_field collection=%s hits=%d", collection, len(records)
-        )
+        logger.debug("[qdrant] <- find_by_field collection=%s hits=%d", collection, len(records))
         return [self._record_to_dict(r) for r in records]
 
     async def aclose(self) -> None:
         await self._client.close()
 
-    async def get_all_points(
-        self, collection: str, *, batch: int = 256
-    ) -> list[dict[str, Any]]:
+    async def get_all_points(self, collection: str, *, batch: int = 256) -> list[dict[str, Any]]:
         """Выгрузить все точки коллекции постранично.
 
         `scroll` отдаёт кортеж `(records, next_page_offset)`; крутим, пока offset не None.
@@ -126,9 +129,7 @@ class QdrantService:
             results.extend(self._record_to_dict(r) for r in records)
             if offset is None:
                 break
-        logger.debug(
-            "[qdrant] <- get_all_points collection=%s total=%d", collection, len(results)
-        )
+        logger.debug("[qdrant] <- get_all_points collection=%s total=%d", collection, len(results))
         return results
 
     # --- helpers ------------------------------------------------------------

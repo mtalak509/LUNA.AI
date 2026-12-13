@@ -41,8 +41,12 @@ def hitl_env(monkeypatch, tmp_path):
         kind, payload, *, namespace, session_id, session_root, write_marker
     ):
         captured.update(
-            kind=kind, payload=payload, namespace=namespace, session_id=session_id,
-            session_root=session_root, write_marker=write_marker,
+            kind=kind,
+            payload=payload,
+            namespace=namespace,
+            session_id=session_id,
+            session_root=session_root,
+            write_marker=write_marker,
         )
         return box["value"]
 
@@ -51,6 +55,7 @@ def hitl_env(monkeypatch, tmp_path):
 
 
 # --- ask_user ----------------------------------------------------------------
+
 
 async def test_ask_user_wraps_answer_and_forwards_payload(hitl_env):
     hitl_env.box["value"] = "материал 40Х"
@@ -79,13 +84,16 @@ async def test_ask_user_subagent_scope_no_marker(hitl_env):
 
 # --- select_from_options -----------------------------------------------------
 
+
 async def test_select_selected_passthrough_with_source(hitl_env):
     hitl_env.box["value"] = {"type": "selected", "id": "opt2"}
-    result = await select_from_options.ainvoke({
-        "question": "Выбери класс",
-        "options": [{"id": "opt1", "label": "A"}, {"id": "opt2", "label": "B"}],
-        "source": "knowledge_base_search",
-    })
+    result = await select_from_options.ainvoke(
+        {
+            "question": "Выбери класс",
+            "options": [{"id": "opt1", "label": "A"}, {"id": "opt2", "label": "B"}],
+            "source": "knowledge_base_search",
+        }
+    )
     assert result == {"type": "selected", "id": "opt2", "source": "knowledge_base_search"}
     assert hitl_env.captured["kind"] == "select"
     assert hitl_env.captured["payload"]["source"] == "knowledge_base_search"
@@ -93,11 +101,13 @@ async def test_select_selected_passthrough_with_source(hitl_env):
 
 async def test_select_free_text_passthrough(hitl_env):
     hitl_env.box["value"] = {"type": "free_text", "value": "свой вариант"}
-    result = await select_from_options.ainvoke({
-        "question": "q",
-        "options": [{"id": "1", "label": "A"}],
-        "source": "src",
-    })
+    result = await select_from_options.ainvoke(
+        {
+            "question": "q",
+            "options": [{"id": "1", "label": "A"}],
+            "source": "src",
+        }
+    )
     assert result == {"type": "free_text", "value": "свой вариант", "source": "src"}
 
 
@@ -116,19 +126,23 @@ async def test_select_too_many_options_rejected(hitl_env):
 
 async def test_select_option_missing_fields_rejected(hitl_env):
     with pytest.raises(HitlToolsError):
-        await select_from_options.ainvoke({
-            "question": "q",
-            "options": [{"id": "1"}],  # нет label
-            "source": "s",
-        })
+        await select_from_options.ainvoke(
+            {
+                "question": "q",
+                "options": [{"id": "1"}],  # нет label
+                "source": "s",
+            }
+        )
     assert hitl_env.captured == {}
 
 
 async def test_select_non_dict_response_rejected(hitl_env):
     hitl_env.box["value"] = "не объект"
     with pytest.raises(HitlToolsError):
-        await select_from_options.ainvoke({
-            "question": "q",
-            "options": [{"id": "1", "label": "A"}],
-            "source": "s",
-        })
+        await select_from_options.ainvoke(
+            {
+                "question": "q",
+                "options": [{"id": "1", "label": "A"}],
+                "source": "s",
+            }
+        )

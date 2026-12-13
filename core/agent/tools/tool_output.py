@@ -13,12 +13,12 @@ import functools
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, cast
 from uuid import uuid4
 
 from langgraph.runtime import get_runtime
 
-from core.agent.tools.fs_paths import PathScope
+from core.agent.tools.fs_paths import PathScope, ZoneContext
 
 _logger = logging.getLogger(__name__)
 
@@ -164,7 +164,8 @@ def _spill_hint(full: str, tool: str) -> str:
 
     A failed save does not fail the tool: the cut result is still useful.
     """
-    spill_dir = PathScope.from_context(get_runtime().context).spill_dir
+    context = cast(ZoneContext, get_runtime().context)
+    spill_dir = PathScope.from_context(context).spill_dir
     name = f"{tool}-{uuid4().hex[:12]}.txt"
     try:
         spill_dir.mkdir(parents=True, exist_ok=True)

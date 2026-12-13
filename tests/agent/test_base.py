@@ -15,7 +15,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage
 from langgraph.errors import GraphRecursionError
 
@@ -203,7 +202,9 @@ class _FakeGraph:
             yield item
 
 
-def make_agent(tmp_path, *, is_subagent=False, namespace="main", events=None, raises=None) -> BaseAgent:
+def make_agent(
+    tmp_path, *, is_subagent=False, namespace="main", events=None, raises=None
+) -> BaseAgent:
     """BaseAgent с рабочей зоной в tmp_path и подменённым на `_FakeGraph` графом.
 
     __init__ строит настоящий граф (offline-безопасно), затем мы заменяем его фейком —
@@ -281,7 +282,9 @@ async def test_run_stream_feeds_full_history_and_turn_context(tmp_path) -> None:
     fake = agent._graph
     # Подаётся именно рабочая копия с уже добавленным входным сообщением.
     assert fake.last_payload["messages"] is agent._messages
-    assert any(isinstance(m, HumanMessage) and m.content == "hi" for m in fake.last_payload["messages"])
+    assert any(
+        isinstance(m, HumanMessage) and m.content == "hi" for m in fake.last_payload["messages"]
+    )
 
     ctx = fake.last_kwargs["context"]
     assert ctx.permission_mode == "act"
@@ -354,9 +357,9 @@ def test_strip_reasoning_removes_only_reasoning_blocks() -> None:
     [cleaned] = _strip_reasoning([msg])
 
     types = [b["type"] for b in cleaned.content]
-    assert types == ["text"]                      # reasoning ушёл, text остался
-    assert cleaned.tool_calls == msg.tool_calls   # прочие поля сохранены (model_copy)
-    assert msg.content[0]["type"] == "reasoning"   # исходное сообщение не мутировали
+    assert types == ["text"]  # reasoning ушёл, text остался
+    assert cleaned.tool_calls == msg.tool_calls  # прочие поля сохранены (model_copy)
+    assert msg.content[0]["type"] == "reasoning"  # исходное сообщение не мутировали
 
 
 def test_strip_reasoning_passes_through_plain_messages() -> None:
@@ -435,6 +438,7 @@ async def test_subagent_has_no_store_but_keeps_in_memory_history(tmp_path) -> No
     assert not (tmp_path / ".runtime" / "messages.jsonl").exists()
     assert all(e.namespace == "subagent.rag.run1" for e in events)
 
+
 async def test_completed_write_and_history_survive_cancel(tmp_path, monkeypatch):
     from core.agent.tools import files_tools
 
@@ -443,7 +447,9 @@ async def test_completed_write_and_history_survive_cancel(tmp_path, monkeypatch)
 
     class WritingGraph:
         async def astream(self, payload, *, context, **kwargs):
-            monkeypatch.setattr(files_tools, "get_runtime", lambda: SimpleNamespace(context=context))
+            monkeypatch.setattr(
+                files_tools, "get_runtime", lambda: SimpleNamespace(context=context)
+            )
             await files_tools.write.ainvoke({"path": "result.txt", "content": "saved"})
             yield "updates", {"model": {"messages": [AIMessage(content="written")]}}
             wrote.set()

@@ -45,12 +45,22 @@ def install_reasoning_stream_patch() -> None:
         current_index: int,
         current_output_index: int,
         current_sub_index: int,
+        schema: type | None = None,
+        metadata: dict | None = None,
+        *args: Any,
         **kwargs: Any,
     ) -> tuple[int, int, int, ChatGenerationChunk | None]:
         chunk_type = getattr(chunk, "type", None)
         if chunk_type not in (_REASONING_TEXT_DELTA, _REASONING_TEXT_DONE):
             return original(
-                chunk, current_index, current_output_index, current_sub_index, **kwargs
+                chunk,
+                current_index,
+                current_output_index,
+                current_sub_index,
+                schema,
+                metadata,
+                *args,
+                **kwargs,
             )
 
         # Зеркало `_advance(output_index)` оригинала (без sub_index, как у summary):
@@ -73,7 +83,7 @@ def install_reasoning_stream_patch() -> None:
             ],
             "index": current_index,
         }
-        response_metadata = dict(kwargs.get("metadata") or {})
+        response_metadata = dict(metadata or {})
         response_metadata["model_provider"] = "openai"
         message = AIMessageChunk(content=[block], response_metadata=response_metadata)
         return (

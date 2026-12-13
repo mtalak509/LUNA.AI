@@ -9,7 +9,7 @@ BaseHTTPClient — общий транспорт для сырых HTTP-клие
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Any, TypedDict
 
 import httpx
 from tenacity import (
@@ -31,6 +31,12 @@ from core.clients.errors import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+class _ErrorContext(TypedDict):
+    status_code: int
+    url: str
+    service: str
 
 
 class BaseHTTPClient:
@@ -149,9 +155,7 @@ class BaseHTTPClient:
                 service=self.service,
             ) from e
 
-        logger.debug(
-            "[%s] <- %s %s (%s)", self.service, method, response.url, response.status_code
-        )
+        logger.debug("[%s] <- %s %s (%s)", self.service, method, response.url, response.status_code)
         self._raise_for_status(response)
         return response
 
@@ -163,7 +167,11 @@ class BaseHTTPClient:
         if code < 400:
             return
 
-        ctx = {"status_code": code, "url": str(response.url), "service": self.service}
+        ctx: _ErrorContext = {
+            "status_code": code,
+            "url": str(response.url),
+            "service": self.service,
+        }
         if code in (401, 403):
             raise UpstreamAuthError(f"auth failed ({code})", **ctx)
         if code == 404:

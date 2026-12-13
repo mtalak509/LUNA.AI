@@ -27,6 +27,7 @@ class Clients:
 
     rag: RAGService | None = None
 
+
 _clients: ContextVar[Clients | None] = ContextVar("clients", default=None)
 
 
@@ -56,11 +57,11 @@ def get_clients() -> Clients:
 def from_config(config: InfraConfig) -> Clients:
     """Собрать `Clients` из `InfraConfig` голыми конструкторами (как в lifespan).
 
-      Узкий helper для дев-входов. Полноценный жизненный цикл клиентов (lazy `httpx`,
-      `aclose` в shutdown) проводится в прод-`lifespan` — здесь минимум для обкатки.
+    Узкий helper для дев-входов. Полноценный жизненный цикл клиентов (lazy `httpx`,
+    `aclose` в shutdown) проводится в прод-`lifespan` — здесь минимум для обкатки.
 
-      RAG отключён (`RAG_ENABLED=false`) → embedding/qdrant/rag НЕ строим, отдаём пустой холдер.
-      """
+    RAG отключён (`RAG_ENABLED=false`) → embedding/qdrant/rag НЕ строим, отдаём пустой холдер.
+    """
     if not config.rag_enabled:
         return Clients(rag=None)
 

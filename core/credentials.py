@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import os
 import stat
+import sys
 from pathlib import Path
 
 from dotenv import dotenv_values
 
 
 def _windows_fd(path: Path) -> int:
+    if sys.platform != "win32":
+        raise OSError("Windows file handles are unavailable on this platform")
+
     import msvcrt
 
     import pywintypes
@@ -61,7 +65,7 @@ def _windows_fd(path: Path) -> int:
 def read_credentials(home: Path) -> dict[str, str]:
     home.mkdir(parents=True, exist_ok=True, mode=0o700)
     path = home / ".env"
-    if os.name == "nt":
+    if sys.platform == "win32":
         fd = _windows_fd(path)
     else:
         fd = os.open(path, os.O_RDONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)

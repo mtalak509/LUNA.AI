@@ -3,20 +3,17 @@
 from __future__ import annotations
 
 import asyncio
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any
 
-from langgraph.runtime import get_runtime
 from pydantic import ValidationError
 
+from core.agent.runtime import AgentRuntimeContext, get_runtime
 from core.agent.shell.models import (
     ShellArgs,
     ShellError,
     ShellResult,
 )
 from core.agent.tools import agent_tool
-
-if TYPE_CHECKING:
-    from core.agent.base import AgentRuntimeContext
 
 
 def parse_shell_args(raw: dict[str, Any]) -> ShellArgs:
@@ -41,9 +38,9 @@ async def execute_shell(
         if context.agent_scope == "main":
             default_cwd = context.workspace_path
         elif context.agent_scope == "subagent":
-            default_cwd = context.subagent_path
-            if default_cwd is None:
+            if context.subagent_path is None:
                 raise ShellError("Subagent working directory is unavailable")
+            default_cwd = context.subagent_path
         else:
             raise ShellError(f"Unsupported agent scope: {context.agent_scope}")
 
@@ -109,6 +106,5 @@ async def shell(**raw: Any) -> str:
     if runtime.context is None:
         raise ShellError("Agent runtime context is unavailable")
 
-    context = cast("AgentRuntimeContext", runtime.context)
-    result = await execute_shell(args, context)
+    result = await execute_shell(args, runtime.context)
     return result.model_dump_json()

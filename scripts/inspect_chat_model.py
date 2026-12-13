@@ -82,7 +82,9 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--prompt", default=DEFAULT_PROMPT, help="текст запроса модели")
     parser.add_argument("--raw", action="store_true", help="полный model_dump() каждого чанка")
-    parser.add_argument("--invoke", action="store_true", help="дополнительно нестриминговый ainvoke")
+    parser.add_argument(
+        "--invoke", action="store_true", help="дополнительно нестриминговый ainvoke"
+    )
     args = parser.parse_args()
 
     cfg = get_config()

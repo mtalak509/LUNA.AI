@@ -31,7 +31,12 @@ def zones(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     subagent = tmp_path / "session" / "subagents" / "uid"
     workspace.mkdir(parents=True)
     subagent.mkdir(parents=True)
-    ctx = SimpleNamespace(agent_scope="main", workspace_path=workspace, session_root=workspace.parent, subagent_path=None)
+    ctx = SimpleNamespace(
+        agent_scope="main",
+        workspace_path=workspace,
+        session_root=workspace.parent,
+        subagent_path=None,
+    )
     monkeypatch.setattr(to, "get_runtime", lambda *a, **k: SimpleNamespace(context=ctx))
 
     def as_subagent() -> None:
@@ -135,7 +140,9 @@ async def test_head_spill_note_points_to_full_output_in_workspace(zones) -> None
     assert note.startswith("[вывод обрезан: показано 2000 из 3000 строк")
     spill_rel = next(word for word in note.split() if word.startswith("luna://outputs/"))
     assert spill_rel.startswith("luna://outputs/grep-")
-    assert (zones.workspace.parent / "outputs/main" / spill_rel.removeprefix("luna://outputs/")).read_text(encoding="utf-8") == full
+    assert (
+        zones.workspace.parent / "outputs/main" / spill_rel.removeprefix("luna://outputs/")
+    ).read_text(encoding="utf-8") == full
 
 
 async def test_subagent_spill_goes_to_its_own_zone(zones) -> None:

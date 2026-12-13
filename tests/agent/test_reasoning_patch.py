@@ -11,10 +11,9 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+import langchain_openai.chat_models.base as lcoai_base
 import pytest
 from langchain_core.messages import AIMessageChunk, HumanMessage
-
-import langchain_openai.chat_models.base as lcoai_base
 
 # Импорт core.agent.base устанавливает патч (module-level side effect);
 # тело патча — core/agent/patches/langchain_openai_reasoning.py.
@@ -69,6 +68,7 @@ def _text_delta(delta: str, *, output_index=1, content_index=0):
 
 # --- установка патча -------------------------------------------------------------------
 
+
 def test_patch_installed_on_import():
     """Импорт core.agent.base подменяет module-level конвертер langchain-openai."""
     fn = lcoai_base._convert_responses_chunk_to_generation_chunk
@@ -83,6 +83,7 @@ def test_patch_install_idempotent():
 
 
 # --- reasoning-события -----------------------------------------------------------------
+
 
 def test_reasoning_delta_becomes_reasoning_block():
     """`response.reasoning_text.delta` → чанк с reasoning-блоком эталонной формы."""
@@ -111,9 +112,7 @@ def test_reasoning_done_is_empty_marker():
 def test_reasoning_deltas_share_index_and_aggregate():
     """Дельты одного output item не двигают index → агрегат склеивает текст."""
     idx, out_idx, sub_idx, gen1 = _convert(_reasoning_delta("foo "))
-    idx, out_idx, sub_idx, gen2 = _convert(
-        _reasoning_delta("bar"), idx, out_idx, sub_idx
-    )
+    idx, out_idx, sub_idx, gen2 = _convert(_reasoning_delta("bar"), idx, out_idx, sub_idx)
     assert gen1.message.content[0]["index"] == gen2.message.content[0]["index"] == 0
 
     aggregate: AIMessageChunk = gen1.message + gen2.message
@@ -156,6 +155,7 @@ def test_mixed_stream_aggregates_reasoning_and_text():
 
 # --- прозрачность для не-reasoning событий ----------------------------------------------
 
+
 def test_non_reasoning_events_delegate_to_original():
     """Текстовая дельта проходит через оригинальный конвертер как раньше."""
     idx, out_idx, sub_idx, gen = _convert(_text_delta("hi", output_index=0))
@@ -173,6 +173,7 @@ def test_unknown_event_still_dropped():
 
 # --- живой smoke (GPUStack) --------------------------------------------------------------
 
+
 @pytest.mark.integration
 async def test_astream_yields_reasoning_deltas() -> None:
     """критерий: `model.astream` отдаёт reasoning-дельты в `content_blocks`,
@@ -181,9 +182,7 @@ async def test_astream_yields_reasoning_deltas() -> None:
 
     reasoning_text = ""
     answer_text = ""
-    async for chunk in model.astream(
-        [HumanMessage("Сколько будет 17*23? Ответь одним числом.")]
-    ):
+    async for chunk in model.astream([HumanMessage("Сколько будет 17*23? Ответь одним числом.")]):
         for block in chunk.content_blocks:
             if block.get("type") == "reasoning":
                 for part in block.get("content") or []:
@@ -192,3 +191,11 @@ async def test_astream_yields_reasoning_deltas() -> None:
 
     assert reasoning_text.strip(), "reasoning-дельты не пришли"
     assert "391" in answer_text
+
+
+def test_reasoning_delta_preserves_positional_metadata() -> None:
+    _, _, _, generation = lcoai_base._convert_responses_chunk_to_generation_chunk(
+        _reasoning_delta("text"), -1, -1, -1, None, {"request_id": "example"}
+    )
+    assert generation is not None
+    assert generation.message.response_metadata["request_id"] == "example"

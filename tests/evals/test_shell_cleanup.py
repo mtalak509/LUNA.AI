@@ -51,6 +51,7 @@ async def test_play_turn_closes_background_tasks_on_success_and_agent_error(tmp_
 def test_live_scenarios_share_the_judges_event_loop(tmp_path, monkeypatch):
     from deepeval.dataset import Golden
     from deepeval.utils import get_or_create_event_loop
+
     from tests.evals import harness
 
     (tmp_path / "workspaces/start").mkdir(parents=True)

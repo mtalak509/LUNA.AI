@@ -12,8 +12,6 @@ import pytest
 
 from core.agent import bootstrap
 from core.agent.tools import _clients, _hitl, _subagents
-from core.agent.tools._clients import get_clients
-from core.agent.tools._subagents import get_subagent_factory
 
 
 class FakeBaseAgent:
@@ -39,6 +37,7 @@ def fake_agent_cls(monkeypatch):
 
 # --- init_process (15.1) --------------------------------------------------------
 
+
 def test_init_process_materializes_procedures_and_sets_holders(tmp_path, holders_reset):
     procedures_root = bootstrap.init_process(tmp_path)
 
@@ -58,6 +57,7 @@ def test_init_process_is_rerunnable(tmp_path, holders_reset):
 
 
 # --- build_session_agent (15.1/15.5) ----------------------------------------------
+
 
 def test_build_session_agent_layout_and_config(tmp_path, holders_reset, fake_agent_cls):
     procedures_root = bootstrap.init_process(tmp_path)
@@ -86,6 +86,7 @@ def test_build_session_agent_two_sessions_isolated_layout(tmp_path, holders_rese
 
 
 # --- build_agent: DEPRECATED-шим ----------------------------------------------------
+
 
 def test_build_agent_shim_warns_and_works(tmp_path, holders_reset, fake_agent_cls):
     """Шим жив (обратная совместимость), но кидает DeprecationWarning."""

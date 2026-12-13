@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 from hashlib import sha1
 from pathlib import Path
+from typing import Any
 
 from langchain_core.messages import (
     AIMessage,
@@ -38,13 +39,13 @@ _MAX_INLINE_CHARS = 8192
 
 
 class MessageStore:
-    """Durable-журнал диалога MainAgent на ФС (`messages.jsonl`). Принадлежит и пишет только MainAgent."""
+    """Durable conversation journal (messages.jsonl) written only by the main agent."""
 
     def __init__(self, session_root: Path) -> None:
         runtime_dir = Path(session_root) / ".runtime"
         self._path = runtime_dir / "messages.jsonl"
         self._blobs_dir = runtime_dir / "blobs"
-        self._message_count = 0     # Счётчик сообщений для вычисления head при компакции
+        self._message_count = 0  # Счётчик сообщений для вычисления head при компакции
 
     @property
     def message_count(self) -> int:
@@ -91,10 +92,10 @@ class MessageStore:
         msg_dicts = [r["data"] for r in records if r["kind"] == _KIND_MESSAGE]
 
         if last_summary is None:
-            return messages_from_dict(msg_dicts)    # Весь сырой лог, если нет компакции
+            return messages_from_dict(msg_dicts)  # Весь сырой лог, если нет компакции
 
         summary_msg = messages_from_dict([last_summary["data"]])[0]
-        tail = messages_from_dict(msg_dicts[last_summary["head"]:])
+        tail = messages_from_dict(msg_dicts[last_summary["head"] :])
         return [summary_msg, *tail]
 
     def recover_tail(self) -> None:
@@ -120,30 +121,36 @@ class MessageStore:
             if isinstance(message, ToolMessage):
                 pending[str(message.tool_call_id)] = "answered"
             elif isinstance(message, AIMessage):
-                self.append([
-                    ToolMessage(content="Execution interrupted; outcome unknown.", tool_call_id=call["id"])
-                    for call in message.tool_calls if call.get("id") and call["id"] not in pending
-                ])
+                self.append(
+                    [
+                        ToolMessage(
+                            content="Execution interrupted; outcome unknown.",
+                            tool_call_id=call["id"],
+                        )
+                        for call in message.tool_calls
+                        if call.get("id") and call["id"] not in pending
+                    ]
+                )
                 break
             else:
                 break
 
     def load_ui_messages(self) -> dict:
         """Read-only «вид» журнала для UI: сырые записи без гидратации
-        
+
         Не используется в основном агентном цикле, но нужен для UI.
         """
         records = self._read_tolerant()
         msg_dics = [r["data"] for r in records if r["kind"] == _KIND_MESSAGE]
         last_summary = next(
             (r for r in reversed(records) if r["kind"] == _KIND_SUMMARY),
-            None,   
+            None,
         )
         if last_summary is None:
             return {"summary": None, "messages": msg_dics}
         return {
             "summary": last_summary["data"],
-            "messages": msg_dics[last_summary["head"]:],
+            "messages": msg_dics[last_summary["head"] :],
         }
 
     # --- helpers -------------------------------------------------
@@ -170,7 +177,8 @@ class MessageStore:
         Детектируем по `data:`-URI + порог. На load ссылку НЕ инфлейтим обратно:
         журнал — для аудита, медиа подгружают тулы.
         """
-        def walk(node):
+
+        def walk(node: Any) -> Any:
             if isinstance(node, str):
                 if node.startswith("data:") and len(node) > _MAX_INLINE_CHARS:
                     return self._store_blob(node)
@@ -198,10 +206,7 @@ class MessageStore:
         """
         if not self._path.exists():
             return []
-        lines = [
-            line for line in self._path.read_bytes().splitlines()
-            if line.strip()
-        ]
+        lines = [line for line in self._path.read_bytes().splitlines() if line.strip()]
         records = []
         for i, line in enumerate(lines):
             try:

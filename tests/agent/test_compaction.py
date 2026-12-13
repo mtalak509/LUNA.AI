@@ -37,9 +37,9 @@ async def test_no_op_below_threshold(tmp_path) -> None:
     msgs = [HumanMessage(content="hi"), AIMessage(content="hello")]
     result = await comp.maybe_compact(msgs)
 
-    assert result is msgs                 # та же ссылка — историю не трогали
-    assert calls["n"] == 0                # summarizer не звали
-    assert MessageStore(tmp_path).load() == []   # в журнал ничего не ушло
+    assert result is msgs  # та же ссылка — историю не трогали
+    assert calls["n"] == 0  # summarizer не звали
+    assert MessageStore(tmp_path).load() == []  # в журнал ничего не ушло
 
 
 # --- выше порога: сжатие + персист --------------------------------------------------
@@ -48,11 +48,14 @@ async def test_no_op_below_threshold(tmp_path) -> None:
 async def test_compacts_and_persists_with_correct_head(tmp_path) -> None:
     store = MessageStore(tmp_path)
     msgs = [
-        HumanMessage(content="u1"), AIMessage(content="a1"),
-        HumanMessage(content="u2"), AIMessage(content="a2"),
-        HumanMessage(content="u3"), AIMessage(content="a3"),
+        HumanMessage(content="u1"),
+        AIMessage(content="a1"),
+        HumanMessage(content="u2"),
+        AIMessage(content="a2"),
+        HumanMessage(content="u3"),
+        AIMessage(content="a3"),
     ]
-    store.append(msgs)                    # лог: 6 message-записей, message_count=6
+    store.append(msgs)  # лог: 6 message-записей, message_count=6
 
     summarizer, calls = _fake_summarizer()
     comp = HistoryCompactor(store, summarizer, trigger_tokens=1, keep_messages=2)
@@ -83,14 +86,14 @@ async def test_split_keeps_tool_pair_together(tmp_path) -> None:
     store.append(msgs)
 
     summarizer, _ = _fake_summarizer()
-    # keep=1 → наивная граница = индекс 3 (ToolMessage); должна сдвинуться к 2 (AIMessage с tool_calls)
+    # Keep the tool result together with the AI message that requested it.
     comp = HistoryCompactor(store, summarizer, trigger_tokens=1, keep_messages=1)
 
     result = await comp.maybe_compact(msgs)
 
     tail = result[1:]
-    assert tail[0] is ai_with_tc          # хвост начинается с AIMessage(tool_calls), не с ToolMessage
-    assert tail[1] is tool_msg            # его результат рядом — пара цела
+    assert tail[0] is ai_with_tc  # хвост начинается с AIMessage(tool_calls), не с ToolMessage
+    assert tail[1] is tool_msg  # его результат рядом — пара цела
 
 
 async def test_split_zero_means_no_compaction(tmp_path) -> None:

@@ -1,24 +1,25 @@
 """
-  Холдер реестра HITL-futures + общий async-хелпер `request_human`.
+Холдер реестра HITL-futures + общий async-хелпер `request_human`.
 
-  «Розетка» для HITL в обход графа — прямой аналог `_clients.py`/`_subagents.py`:
-  любой примитив (`ask_user`/`select_from_options`) или `DecisionMiddleware` (программный
-  gate подтверждения write-тулов) создаёт `asyncio.Future`, эмитит событие наружу и
-  паркуется на нём; резолв приходит извне графа (HTTP `/hitl/respond` или REPL) через
-  `resolve(hitl_id, value)`.
+«Розетка» для HITL в обход графа — прямой аналог `_clients.py`/`_subagents.py`:
+любой примитив (`ask_user`/`select_from_options`) или `DecisionMiddleware` (программный
+gate подтверждения write-тулов) создаёт `asyncio.Future`, эмитит событие наружу и
+паркуется на нём; резолв приходит извне графа (HTTP `/hitl/respond` или REPL) через
+`resolve(hitl_id, value)`.
 
-  Инициализируется один раз на старте процесса (`set_hitl_registry`): прод — `lifespan`
-  агентского сервера; дев — `devfront/session.py` / REPL.
-  """
+Инициализируется один раз на старте процесса (`set_hitl_registry`): прод — `lifespan`
+агентского сервера; дев — `devfront/session.py` / REPL.
+"""
 
 from __future__ import annotations
 
 import asyncio
-import logging
 import json
+import logging
 import time
-from uuid import uuid4
+from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from langchain_core.tools import ToolException
 from langgraph.config import get_stream_writer
@@ -30,14 +31,16 @@ _MARKER_REL = ".runtime/hitl_pending.json"
 
 class HitlError(ToolException):
     """Ошибка HITL-канала (напр. резолв неизвестного hitl_id). Как ToolException —
-      внутри тула уходит модели для self-correction; в `/hitl/respond` ловится и
-      маппится в HTTP 404."""
+    внутри тула уходит модели для self-correction; в `/hitl/respond` ловится и
+    маппится в HTTP 404."""
 
-    
+
 class HitlRegistry:
     """Реестр висячих HITL-futures. Один на процесс; записи скоупятся session_id (15.3)."""
 
-    def __init__(self,) -> None:
+    def __init__(
+        self,
+    ) -> None:
         self._pending: dict[str, tuple[asyncio.Future[Any], str]] = {}
 
     def register(self, session_id: str) -> tuple[str, asyncio.Future[Any]]:
@@ -64,11 +67,12 @@ class HitlRegistry:
     def pending_ids(self, session_id: str | None = None) -> list[str]:
         """Список нерезолвленных hitl_id: своей сессии или всего процесса (None, для /health)."""
         return [
-            hid for hid, (_, sid) in self._pending.items()
+            hid
+            for hid, (_, sid) in self._pending.items()
             if session_id is None or sid == session_id
         ]
 
-    
+
 _registry: HitlRegistry | None = None
 
 
@@ -82,9 +86,11 @@ def get_hitl_registry() -> HitlRegistry:
     """Получить холдер. При отсутствии — выбрасывает `ToolException`."""
     if _registry is None:
         raise ToolException(
-            "HITL-реестр не инициализирован: set_hitl_registry(...) не был вызван на старте процесса"
+            "HITL-реестр не инициализирован: "
+            "set_hitl_registry(...) не был вызван на старте процесса"
         )
     return _registry
+
 
 def _emit_hitl_event(payload: dict) -> None:
     """Эмитнуть HITL-событие в custom-стрим для live-preview UI. Best-effort — не роняет тул."""
@@ -104,8 +110,8 @@ async def request_human(
     *,
     namespace: str,
     session_id: str,
-    session_root,
-    write_marker: bool
+    session_root: Path,
+    write_marker: bool,
 ) -> Any:
     """Общий механизм HITL: зарегистрировать future, эмитнуть событие, припарковаться.
 
@@ -126,26 +132,24 @@ async def request_human(
         marker_path = session_root / _MARKER_REL
         marker_path.parent.mkdir(parents=True, exist_ok=True)
         marker_path.write_text(
-            json.dumps({
-                "hitl_id": hitl_id,
-                "kind": kind,
-                "payload": payload,
-                "ts": time.time()
-                },
-            ensure_ascii=False
+            json.dumps(
+                {"hitl_id": hitl_id, "kind": kind, "payload": payload, "ts": time.time()},
+                ensure_ascii=False,
             ),
-        encoding="utf-8"
+            encoding="utf-8",
         )
 
     ev_type = "hitl_confirm" if kind == "confirm" else "hitl_question"
-    
-    _emit_hitl_event({
-        "type": ev_type,
-        "hitl_id": hitl_id,
-        "namespace": namespace,
-        "kind": kind,
-        **payload,
-    })
+
+    _emit_hitl_event(
+        {
+            "type": ev_type,
+            "hitl_id": hitl_id,
+            "namespace": namespace,
+            "kind": kind,
+            **payload,
+        }
+    )
 
     try:
         return await future
@@ -153,4 +157,3 @@ async def request_human(
         registry._pending.pop(hitl_id, None)  # на случай отмены/ошибки — не течём
         if marker_path is not None:
             marker_path.unlink(missing_ok=True)
-

@@ -28,11 +28,18 @@ class _StubSub:
         self.ran_with = None
 
     async def run_stream(
-        self, task_text, *, permission_mode, decision_mode, session_id,
+        self,
+        task_text,
+        *,
+        permission_mode,
+        decision_mode,
+        session_id,
     ):
         self.ran_with = dict(
-            task_text=task_text, permission_mode=permission_mode,
-            decision_mode=decision_mode, session_id=session_id,
+            task_text=task_text,
+            permission_mode=permission_mode,
+            decision_mode=decision_mode,
+            session_id=session_id,
         )
         if self._raises is not None:
             raise self._raises
@@ -66,7 +73,10 @@ class _StubFactory:
     def build(self, *, subagent_type, uid, workspace_path, session_root, zone, shell_manager=None):
         self.build_uid = uid
         self.build_args = dict(
-            subagent_type=subagent_type, uid=uid, workspace_path=workspace_path, zone=zone,
+            subagent_type=subagent_type,
+            uid=uid,
+            workspace_path=workspace_path,
+            zone=zone,
             shell_manager=shell_manager,
         )
         # Привязать artifacts-зону субагента к зоне, которую передал тул.
@@ -84,7 +94,7 @@ def wired(tmp_path, monkeypatch):
     workspace = tmp_path / "project"
     workspace.mkdir(parents=True)
     subagents_root = session_root / "subagents"  # тул выводит её из ctx.workspace_path.parent
-    procedures_root = tmp_path / "procedures"    # process-level, вне сессии
+    procedures_root = tmp_path / "procedures"  # process-level, вне сессии
 
     events: list[dict] = []
 
@@ -152,7 +162,9 @@ async def test_creates_zone(wired):
     sub = _make_sub()
     wired.install_sub(sub)
 
-    await delegate_to_subagent.ainvoke({"subagent_type": "counter-specialist", "task_text": "посчитай"})
+    await delegate_to_subagent.ainvoke(
+        {"subagent_type": "counter-specialist", "task_text": "посчитай"}
+    )
 
     uid = wired.factory.build_uid
     zone = wired.subagents_root / uid
@@ -196,7 +208,9 @@ async def test_multiplexes_events_under_namespace(wired):
     sub = _make_sub(events=[ev1, ev2])
     wired.install_sub(sub)
 
-    await delegate_to_subagent.ainvoke({"subagent_type": "counter-specialist", "task_text": "t", "task_id": "p1"})
+    await delegate_to_subagent.ainvoke(
+        {"subagent_type": "counter-specialist", "task_text": "t", "task_id": "p1"}
+    )
 
     uid6 = wired.factory.build_uid[:6]
     namespace = f"subagent.counter-specialist.{uid6}"
@@ -231,7 +245,9 @@ async def test_empty_artifacts_when_nothing_written(wired):
     sub = _make_sub(final_text="ничего не писал")
     wired.install_sub(sub)
 
-    result = await delegate_to_subagent.ainvoke({"subagent_type": "counter-specialist", "task_text": "t"})
+    result = await delegate_to_subagent.ainvoke(
+        {"subagent_type": "counter-specialist", "task_text": "t"}
+    )
 
     assert result["artifacts"] == []
 
@@ -244,7 +260,9 @@ async def test_subagent_crash_isolated(wired):
     sub = _make_sub(raises=RuntimeError("boom"))
     wired.install_sub(sub)
 
-    result = await delegate_to_subagent.ainvoke({"subagent_type": "counter-specialist", "task_text": "t"})
+    result = await delegate_to_subagent.ainvoke(
+        {"subagent_type": "counter-specialist", "task_text": "t"}
+    )
 
     assert result["artifacts"] == []
     assert result["error"] == "boom"

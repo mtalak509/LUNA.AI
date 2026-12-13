@@ -11,9 +11,9 @@ from pathlib import Path
 from langchain_core.tools import BaseTool, ToolException
 
 from core.agent.base import AgentConfig, BaseAgent, load_agent_prompt
+from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
 from core.config import InfraConfig
-from core.agent.shell.shell_manager import ShellManager
 
 
 def _agent_md_rel(subagent_type: str) -> str:
@@ -31,8 +31,8 @@ class SubagentFactory:
     """
 
     config: InfraConfig
-    full_pool: list[BaseTool]   # общий пул; под субагента вычитается assemble_pool(subagent)
-    procedures_root: Path       # .../procedures/  → agents/<type>/agent.md
+    full_pool: list[BaseTool]  # общий пул; под субагента вычитается assemble_pool(subagent)
+    procedures_root: Path  # .../procedures/  → agents/<type>/agent.md
 
     def resolve_agent_md(self, subagent_type: str) -> Path:
         """Путь к `agent.md` специализации. Существование проверяет вызывающий (6.2)."""

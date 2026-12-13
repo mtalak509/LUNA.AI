@@ -68,7 +68,9 @@ class RAGService:
         limit = top_k if top_k is not None else self._default_top_k
         logger.debug(
             "[rag] -> search collection=%s top_k=%s threshold=%s",
-            collection, limit, score_threshold,
+            collection,
+            limit,
+            score_threshold,
         )
         vector = await self._embeddings.encode_one(query)
         hits = await self._qdrant.search(
@@ -81,9 +83,7 @@ class RAGService:
         logger.debug("[rag] <- search collection=%s hits=%d", collection, len(hits))
         return hits
 
-    async def get_reference(
-        self, collection: str, doc_id: str | int
-    ) -> dict[str, Any] | None:
+    async def get_reference(self, collection: str, doc_id: str | int) -> dict[str, Any] | None:
         """Полный документ по id: `{"id", **payload}` или None, если не найден."""
         return await self._qdrant.get_by_id(collection, doc_id)
 
@@ -96,30 +96,3 @@ class RAGService:
         Тул ходит через холдер (`get_clients().rag`), не зная про Qdrant напрямую.
         """
         return await self._qdrant.find_by_field(collection, field, value, limit=limit)
-
-# if __name__ == "__main__":
-#     import asyncio
-#     from core.config import get_config
-#     from core.services.embedding_service import EmbeddingService
-#     from core.services.qdrant_service import QdrantService
-#     from qdrant_client import AsyncQdrantClient
-
-#     cfg = get_config()
-#     embedding_service = EmbeddingService(
-#         base_url=cfg.gpustack.base_url,
-#         model=cfg.gpustack.embedding_model,
-#         api_key=cfg.gpustack.api_key or None
-#     )
-#     qdrant_service = QdrantService(
-#         client=AsyncQdrantClient(url=f"http://{cfg.qdrant.host}:{cfg.qdrant.port}", prefix=cfg.qdrant.prefix or None)
-#     )
-#     rag_service = RAGService(embedding_service, qdrant_service)
-
-#     async def main() -> None:
-#         result = await rag_service.search("Hello, world!", "knowledge_base")
-#         print(result)
-#         print("-" * 100)
-#         reference = await rag_service.get_reference("knowledge_base", "916967ef-27e4-45f8-9fbd-8c4b372e0806")
-#         print(reference)
-
-#     asyncio.run(main())

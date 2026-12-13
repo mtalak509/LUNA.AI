@@ -26,7 +26,9 @@ class JudgeSettings(BaseSettings):
     No default on purpose: which model grades the agent is a deliberate choice, never implicit.
     """
 
-    model_config = SettingsConfigDict(env_file=LUNA_HOME / ".env", env_prefix="EVAL_JUDGE_", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=LUNA_HOME / ".env", env_prefix="EVAL_JUDGE_", extra="ignore"
+    )
 
     model: str = ""
 

@@ -10,9 +10,10 @@ from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Protocol
 
-from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
+from langchain.agents.middleware import AgentMiddleware, AgentState, ModelRequest, ModelResponse
 from langchain_core.messages import HumanMessage
 
+from core.agent.runtime import AgentRuntimeContext
 from core.agent.workspace import ATTACHMENTS_DIRNAME, list_attachments
 
 # --- Providers --------------------------------------------------------------------------------
@@ -28,7 +29,7 @@ class ContextProvider(Protocol):
 
     tag: str
 
-    async def block(self, ctx) -> str | None:
+    async def block(self, ctx: AgentRuntimeContext) -> str | None:
         """Вернуть текст блока или None/'' — если инжектить нечего."""
 
 
@@ -47,7 +48,7 @@ class AttachmentsContextProvider(ContextProvider):
 
     tag = "attachments"
 
-    async def block(self, ctx) -> str | None:
+    async def block(self, ctx: AgentRuntimeContext) -> str | None:
         session_root = Path(ctx.session_root)
         if not (session_root / ATTACHMENTS_DIRNAME).is_dir():
             return None  # каталога нет — пользователь ничего не прикреплял за сессию
@@ -58,7 +59,9 @@ class AttachmentsContextProvider(ContextProvider):
                 f"Каталог `luna://{ATTACHMENTS_DIRNAME}/` пуст: прикреплённых файлов сейчас нет. "
                 "Если в истории диалога упоминались прикреплённые файлы — их больше нет."
             )
-        listing = "\n".join(f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} байт)" for f in files)
+        listing = "\n".join(
+            f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} байт)" for f in files
+        )
         return (
             f"Пользователь прикрепил эти файлы (содержимое `luna://{ATTACHMENTS_DIRNAME}/` на "
             "текущий момент). Передавай адреса файловым инструментам как "
@@ -81,7 +84,7 @@ _ENVLOPE_MESSAGE = (
 )
 
 
-class ContextInjectMiddleware(AgentMiddleware):
+class ContextInjectMiddleware(AgentMiddleware[AgentState, AgentRuntimeContext]):
     """Appends the main agent's live working context as the last `HumanMessage` of the request.
 
     Collects blocks from the providers, wraps them in a single `<working_context>` envelope
@@ -92,7 +95,9 @@ class ContextInjectMiddleware(AgentMiddleware):
         self.providers = [AttachmentsContextProvider()] if providers is None else providers
 
     async def awrap_model_call(
-        self, request: ModelRequest, handler: Callable[[ModelRequest], Awaitable[ModelResponse]]
+        self,
+        request: ModelRequest[AgentRuntimeContext],
+        handler: Callable[[ModelRequest[AgentRuntimeContext]], Awaitable[ModelResponse]],
     ) -> ModelResponse:
         agent_context = request.runtime.context
         if agent_context.agent_scope != "main":

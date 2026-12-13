@@ -101,7 +101,7 @@ def test_last_summary_wins(tmp_path: Path) -> None:
     store = MessageStore(tmp_path)
     store.append([HumanMessage(f"m{i}") for i in range(4)])  # m0..m3
     store.append_summary(SystemMessage("саммари-1"), head=2)
-    store.append([HumanMessage("m4"), HumanMessage("m5")])   # m4, m5 (индексы 4,5)
+    store.append([HumanMessage("m4"), HumanMessage("m5")])  # m4, m5 (индексы 4,5)
     store.append_summary(SystemMessage("саммари-2"), head=5)
 
     loaded = MessageStore(tmp_path).load()
@@ -118,8 +118,8 @@ def test_heavy_base64_externalized_to_blob(tmp_path: Path) -> None:
     store.append([HumanMessage(content=[{"type": "image_url", "image_url": {"url": big}}])])
 
     raw_log = _jsonl(tmp_path).read_text(encoding="utf-8")
-    assert big not in raw_log               # инлайн base64 в логе НЕ лежит
-    assert "blob:" in raw_log               # вместо него ссылка
+    assert big not in raw_log  # инлайн base64 в логе НЕ лежит
+    assert "blob:" in raw_log  # вместо него ссылка
 
     blobs = list((tmp_path / ".runtime" / "blobs").glob("*.b64"))
     assert len(blobs) == 1
@@ -182,11 +182,16 @@ def test_ui_messages_last_summary_wins(tmp_path: Path) -> None:
 def test_ui_messages_json_clean(tmp_path: Path) -> None:
     """The dicts came from json.loads → serializable back without default=str."""
     store = MessageStore(tmp_path)
-    store.append([AIMessage(
-        content="",
-        tool_calls=[{"name": "edit", "args": {"operations": []}, "id": "c1",
-                     "type": "tool_call"}],
-    )])
+    store.append(
+        [
+            AIMessage(
+                content="",
+                tool_calls=[
+                    {"name": "edit", "args": {"operations": []}, "id": "c1", "type": "tool_call"}
+                ],
+            )
+        ]
+    )
     json.dumps(MessageStore(tmp_path).load_ui_messages())  # не кидает
 
 

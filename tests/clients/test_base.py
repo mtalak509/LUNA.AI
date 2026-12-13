@@ -50,6 +50,7 @@ class CallCounter:
 
 # --- успешный путь ----------------------------------------------------------
 
+
 async def test_get_returns_parsed_json():
     client = make_client(lambda req: httpx.Response(200, json={"ok": True}))
     async with client:
@@ -98,6 +99,7 @@ async def test_auth_header_injected():
 
 # --- маппинг статусов в таксономию ------------------------------------------
 
+
 @pytest.mark.parametrize(
     "status,exc",
     [
@@ -124,6 +126,7 @@ async def test_non_json_body_is_bad_response():
 
 
 # --- ретраи (транзиентные ошибки) -------------------------------------------
+
 
 async def test_5xx_retried_then_raised():
     counter = CallCounter(lambda req: httpx.Response(500, json={}))

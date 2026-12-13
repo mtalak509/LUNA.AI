@@ -49,7 +49,9 @@ async def _main_only_tool() -> str:
     return "ok"
 
 
-def _factory_with_agent_md(tmp_path: Path, *, subagent_type="counter-specialist", body="# sub prompt"):
+def _factory_with_agent_md(
+    tmp_path: Path, *, subagent_type="counter-specialist", body="# sub prompt"
+):
     proc = tmp_path / "procedures"
     (proc / "agents" / subagent_type).mkdir(parents=True)
     (proc / "agents" / subagent_type / "agent.md").write_text(
@@ -108,7 +110,11 @@ def test_build_assembles_subagent_config(tmp_path):
     zone = tmp_path / "session" / "subagents" / "abcdef1234567890"
 
     sub = factory.build(
-        subagent_type="counter-specialist", uid="abcdef1234567890", workspace_path=ws, session_root=ws.parent, zone=zone
+        subagent_type="counter-specialist",
+        uid="abcdef1234567890",
+        workspace_path=ws,
+        session_root=ws.parent,
+        zone=zone,
     )
     cfg = sub.agent_config
 
@@ -122,7 +128,10 @@ def test_build_assembles_subagent_config(tmp_path):
 def test_build_strips_frontmatter(tmp_path):
     factory = _factory_with_agent_md(tmp_path, body="# sub prompt")
     sub = factory.build(
-        subagent_type="counter-specialist", uid="abcdef", workspace_path=tmp_path, session_root=tmp_path,
+        subagent_type="counter-specialist",
+        uid="abcdef",
+        workspace_path=tmp_path,
+        session_root=tmp_path,
         zone=tmp_path / "zone",
     )
     assert sub.agent_config.agent_md == "# sub prompt"
@@ -131,7 +140,10 @@ def test_build_strips_frontmatter(tmp_path):
 def test_build_subtracts_main_only_from_pool(tmp_path):
     factory = _factory_with_agent_md(tmp_path)
     sub = factory.build(
-        subagent_type="counter-specialist", uid="abcdef", workspace_path=tmp_path, session_root=tmp_path,
+        subagent_type="counter-specialist",
+        uid="abcdef",
+        workspace_path=tmp_path,
+        session_root=tmp_path,
         zone=tmp_path / "zone",
     )
     names = {t.name for t in sub.agent_config.tool_pool}
@@ -144,7 +156,10 @@ def test_build_unknown_type_raises_filenotfound(tmp_path):
     factory = _factory_with_agent_md(tmp_path)
     with pytest.raises(FileNotFoundError):
         factory.build(
-            subagent_type="nope", uid="abcdef", workspace_path=tmp_path, session_root=tmp_path,
+            subagent_type="nope",
+            uid="abcdef",
+            workspace_path=tmp_path,
+            session_root=tmp_path,
             zone=tmp_path / "zone",
         )
 

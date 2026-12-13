@@ -18,7 +18,6 @@ from langchain_core.messages import ToolMessage
 
 from core.agent.middleware.decision import DecisionMiddleware
 
-
 # --- фейковые тул/контекст/реквест: ровно тот контракт, что использует middleware ---
 
 
@@ -49,7 +48,12 @@ class _FakeToolCallRequest:
 
 
 def _req(
-    name: str, decision_mode: str, *, is_write: bool, args: dict | None = None, tc_id: str = "call_1"
+    name: str,
+    decision_mode: str,
+    *,
+    is_write: bool,
+    args: dict | None = None,
+    tc_id: str = "call_1",
 ) -> _FakeToolCallRequest:
     return _FakeToolCallRequest(
         tool_call={"name": name, "id": tc_id, "args": args or {}},
@@ -73,12 +77,11 @@ def _make_handler(return_value):
 @pytest.fixture(autouse=True)
 def _no_real_hitl(monkeypatch):
     """By default request_human must not reach the real registry — tests mock it explicitly."""
+
     async def _boom(*args, **kwargs):
         raise AssertionError("request_human не должен вызываться в этой ветке")
 
-    monkeypatch.setattr(
-        "core.agent.middleware.decision.request_human", _boom
-    )
+    monkeypatch.setattr("core.agent.middleware.decision.request_human", _boom)
 
 
 # --- тесты --------------------------------------------------------------------------
@@ -102,9 +105,7 @@ async def test_write_tool_accept_all_passes_through_without_confirm() -> None:
     sentinel = ToolMessage(content="HANDLER", tool_call_id="call_1")
     handler, captured = _make_handler(sentinel)
 
-    result = await mw.awrap_tool_call(
-        _req("write", "accept_all", is_write=True), handler
-    )
+    result = await mw.awrap_tool_call(_req("write", "accept_all", is_write=True), handler)
 
     assert captured["called"] is True
     assert result is sentinel
@@ -124,9 +125,7 @@ async def test_write_tool_confirm_mode_approved_calls_handler(monkeypatch) -> No
         called_with.update(kwargs)
         return True
 
-    monkeypatch.setattr(
-        "core.agent.middleware.decision.request_human", fake_request_human
-    )
+    monkeypatch.setattr("core.agent.middleware.decision.request_human", fake_request_human)
 
     result = await mw.awrap_tool_call(
         _req("edit", "confirm", is_write=True, args={"ops": [1]}), handler
@@ -147,13 +146,9 @@ async def test_write_tool_confirm_mode_rejected_returns_error(monkeypatch) -> No
     async def fake_request_human(kind, payload, **kwargs):
         return False
 
-    monkeypatch.setattr(
-        "core.agent.middleware.decision.request_human", fake_request_human
-    )
+    monkeypatch.setattr("core.agent.middleware.decision.request_human", fake_request_human)
 
-    result = await mw.awrap_tool_call(
-        _req("rm", "confirm", is_write=True, tc_id="call_9"), handler
-    )
+    result = await mw.awrap_tool_call(_req("rm", "confirm", is_write=True, tc_id="call_9"), handler)
 
     assert captured["called"] is False
     assert isinstance(result, ToolMessage)

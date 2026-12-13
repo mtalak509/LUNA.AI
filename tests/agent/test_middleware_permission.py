@@ -15,7 +15,6 @@ from dataclasses import dataclass
 from core.agent.middleware.permission import PermissionMiddleware
 from core.agent.tools import agent_tool
 
-
 # --- настоящие тулы с атрибутами (для is_write_tool) --------------------------------
 
 
@@ -168,3 +167,10 @@ async def test_act_allows_write_tool_execution() -> None:
 
     assert captured["called"] is True
     assert result == "TOOL_EXECUTED"
+
+
+async def test_plan_excludes_unclassified_provider_tools() -> None:
+    handler, captured = _make_handler()
+    request = _FakeModelRequest([read_tool, {"name": "external"}], "plan")
+    await PermissionMiddleware().awrap_model_call(request, handler)
+    assert captured["request"].tools == [read_tool]

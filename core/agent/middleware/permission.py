@@ -3,15 +3,23 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from typing import cast
 
-from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse, ToolCallRequest
+from langchain.agents.middleware import (
+    AgentMiddleware,
+    AgentState,
+    ModelRequest,
+    ModelResponse,
+    ToolCallRequest,
+)
 from langchain_core.messages import ToolMessage
 from langgraph.types import Command
 
+from core.agent.runtime import AgentRuntimeContext
 from core.agent.tools import is_write_tool
 
 
-class PermissionMiddleware(AgentMiddleware):
+class PermissionMiddleware(AgentMiddleware[AgentState, AgentRuntimeContext]):
     """В режиме `plan` запрещает write-тулы двумя слоями, оба per-turn (режим меняется от
     хода к ходу, а граф строится однократно — фильтровать в сборке пула нельзя).
 
@@ -27,31 +35,36 @@ class PermissionMiddleware(AgentMiddleware):
 
     async def awrap_model_call(
         self,
-        request: ModelRequest,
-        handler: Callable[[ModelRequest], Awaitable[ModelResponse]],
+        request: ModelRequest[AgentRuntimeContext],
+        handler: Callable[[ModelRequest[AgentRuntimeContext]], Awaitable[ModelResponse]],
     ) -> ModelResponse:
         if request.runtime.context.permission_mode == "plan":
-            filtred = [tool for tool in request.tools if not is_write_tool(tool)]
-            request = request.override(tools=filtred)
+            request = request.override(
+                tools=[
+                    tool
+                    for tool in request.tools
+                    if not isinstance(tool, dict) and not is_write_tool(tool)
+                ]
+            )
         return await handler(request)
 
     async def awrap_tool_call(
-        self, 
+        self,
         request: ToolCallRequest,
         handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command]],
     ) -> ToolMessage | Command:
         if (
-            request.runtime.context.permission_mode == "plan" and
-            request.tool is not None and
-            is_write_tool(request.tool)
+            cast(AgentRuntimeContext, request.runtime.context).permission_mode == "plan"
+            and request.tool is not None
+            and is_write_tool(request.tool)
         ):
             return ToolMessage(
-                  content=(
-                      f"Инструмент '{request.tool_call['name']}' недоступен в режиме Plan "
-                      "(только чтение). Вызов не выполнен."
-                  ),
-                  tool_call_id=request.tool_call["id"],
-                  name=request.tool_call["name"],
-                  status="error",
-              )
+                content=(
+                    f"Инструмент '{request.tool_call['name']}' недоступен в режиме Plan "
+                    "(только чтение). Вызов не выполнен."
+                ),
+                tool_call_id=request.tool_call["id"],
+                name=request.tool_call["name"],
+                status="error",
+            )
         return await handler(request)

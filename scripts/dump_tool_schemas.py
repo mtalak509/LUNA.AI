@@ -73,11 +73,21 @@ def _flags(t: BaseTool) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("-n", "--name", dest="names", nargs="+", help="сузить до конкретных тулов по имени")
-    parser.add_argument("--scope", choices=["main", "subagent"], help="применить assemble_pool под scope агента")
-    parser.add_argument("--mode", choices=["plan", "act"], help="permission_mode для среза (только со --scope)")
-    parser.add_argument("--names-only", action="store_true", help="только имена + декларативные флаги, без схемы")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "-n", "--name", dest="names", nargs="+", help="сузить до конкретных тулов по имени"
+    )
+    parser.add_argument(
+        "--scope", choices=["main", "subagent"], help="применить assemble_pool под scope агента"
+    )
+    parser.add_argument(
+        "--mode", choices=["plan", "act"], help="permission_mode для среза (только со --scope)"
+    )
+    parser.add_argument(
+        "--names-only", action="store_true", help="только имена + декларативные флаги, без схемы"
+    )
     args = parser.parse_args()
 
     _force_utf8_io()

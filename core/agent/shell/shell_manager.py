@@ -47,7 +47,6 @@ class _TaskRecord:
     owner: asyncio.Task[None] | None = None
 
 
-
 class ShellManager:
     """Own shell tasks for one session and one asyncio event loop."""
 

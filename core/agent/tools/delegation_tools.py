@@ -21,12 +21,11 @@ from uuid import uuid4
 
 from langchain_core.tools import ToolException
 from langgraph.config import get_stream_writer
-from langgraph.runtime import get_runtime
 
-from core.agent.tools.fs_paths import session_directory
-
+from core.agent.runtime import get_runtime
 from core.agent.tools import agent_tool
 from core.agent.tools._subagents import get_subagent_factory
+from core.agent.tools.fs_paths import session_directory
 
 _logger = logging.getLogger(__name__)
 
@@ -61,7 +60,7 @@ def _emit(writer: Callable[[dict], Any] | None, payload: dict) -> None:
 
 
 def _list_artifacts(zone: Path, session_root: Path) -> list[str]:
-    """Publish readable artifact addresses from this delegation. """
+    """Publish readable artifact addresses from this delegation."""
     artifacts_dir = session_directory(session_root, f"subagents/{zone.name}/{_ARTIFACTS_DIR}")
     if not artifacts_dir.is_dir():
         return []
@@ -80,7 +79,8 @@ async def delegate_to_subagent(
 ) -> dict:
     """Делегировать закрытую подзадачу субагенту-специалисту и получить его результат.
 
-    Позволяет делегировать закрытую подзадачу субагенту-специалисту (доступные перечислены в твоём промпте) и получить его результат.
+    Позволяет делегировать закрытую подзадачу субагенту-специалисту
+    (доступные перечислены в твоём промпте) и получить его результат.
     Субагент всегда возвращает ссылки на артифакты и итог своей работы.
 
     Args:
@@ -114,12 +114,15 @@ async def delegate_to_subagent(
         (zone / subdir).mkdir(parents=True, exist_ok=True)
 
     writer = _writer()
-    _emit(writer, {
-        "type": "namespace_open",
-        "namespace": namespace,
-        "subagent_type": subagent_type,
-        "task_id": task_id,
-    })
+    _emit(
+        writer,
+        {
+            "type": "namespace_open",
+            "namespace": namespace,
+            "subagent_type": subagent_type,
+            "task_id": task_id,
+        },
+    )
     error_text: str | None = None
     try:
         # 5. Сборка субагента (зона — аргументом, фабрика сессионных путей не хранит).
@@ -140,13 +143,16 @@ async def delegate_to_subagent(
             decision_mode=ctx.decision_mode,
             session_id=ctx.session_id,
         ):
-            _emit(writer, {
-                "type": "subagent_event",
-                "namespace": namespace,
-                "mode": ev.mode,
-                "data": ev.data,
-                "task_id": task_id,
-            })
+            _emit(
+                writer,
+                {
+                    "type": "subagent_event",
+                    "namespace": namespace,
+                    "mode": ev.mode,
+                    "data": ev.data,
+                    "task_id": task_id,
+                },
+            )
 
         # 7. Сборка контракта: summary — финальное сообщение субагента; artifacts — листинг ФС.
         artifacts = _list_artifacts(zone, session_root)
@@ -161,9 +167,12 @@ async def delegate_to_subagent(
             "error": error_text,
         }
     finally:
-        _emit(writer, {
-            "type": "namespace_close",
-            "namespace": namespace,
-            "task_id": task_id,
-            "error": error_text,
-        })
+        _emit(
+            writer,
+            {
+                "type": "namespace_close",
+                "namespace": namespace,
+                "task_id": task_id,
+                "error": error_text,
+            },
+        )

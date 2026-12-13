@@ -1,19 +1,19 @@
 """
-  HITL-примитивы: ask_user / select_from_options.
+HITL-примитивы: ask_user / select_from_options.
 
-  Тонкие декларации поверх `request_human` (`_hitl.py`): тул упаковывает payload, хелпер
-  регистрирует future, эмитит событие и паркуется до ответа извне (`/hitl/respond` / REPL).
-  Оба — `is_write=False, main_only=False, fs_scope=None`: HITL инициирует любой агент.
+Тонкие декларации поверх `request_human` (`_hitl.py`): тул упаковывает payload, хелпер
+регистрирует future, эмитит событие и паркуется до ответа извне (`/hitl/respond` / REPL).
+Оба — `is_write=False, main_only=False, fs_scope=None`: HITL инициирует любой агент.
 
-  """
+"""
 
 from __future__ import annotations
 
 import logging
 
-from langgraph.runtime import get_runtime
 from langchain_core.tools import ToolException
 
+from core.agent.runtime import get_runtime
 from core.agent.tools import agent_tool
 from core.agent.tools._hitl import request_human
 
@@ -27,6 +27,7 @@ class HitlToolsError(ToolException):
     Обертка над ToolException: ToolErrorMiddleware превратит её в
     ToolMessage(status="error") → self-correction.
     """
+
 
 @agent_tool(is_write=False, main_only=False, fs_scope=None)
 async def ask_user(
@@ -51,16 +52,16 @@ async def ask_user(
     try:
         runtime_context = get_runtime().context
         answer = await request_human(
-        kind="ask",
-        payload={
-            "question": question,
-            "context_for_main": context_for_main,
-            "allow_main_dismissal": allow_main_dismissal,
-        },
-        namespace=runtime_context.namespace,
-        session_id=runtime_context.session_id,
-        session_root=runtime_context.session_root,
-        write_marker=(runtime_context.agent_scope == "main"),
+            kind="ask",
+            payload={
+                "question": question,
+                "context_for_main": context_for_main,
+                "allow_main_dismissal": allow_main_dismissal,
+            },
+            namespace=runtime_context.namespace,
+            session_id=runtime_context.session_id,
+            session_root=runtime_context.session_root,
+            write_marker=(runtime_context.agent_scope == "main"),
         )
         return {"value": answer, "source": "user"}
     except Exception as e:
@@ -77,21 +78,23 @@ async def select_from_options(
 ) -> dict:
     """Предложить пользователю выбор из готовых вариантов и дождаться его решения.
 
-        Позволяет предложить пользователю выбрать один из вариантов, который был получен по результатам работы предыдущего тура.
-        **Варианты формируются только из предыдущих результатов работы инструмента**  — не сочиняй их сам.
+    Позволяет предложить пользователю выбрать один из вариантов,
+    который был получен по результатам работы предыдущего тура.
+    **Варианты формируются только из предыдущих результатов работы инструмента**
+    — не сочиняй их сам.
 
-        Args:
-            question: Что выбираем и зачем.
-            options: 1..10 вариантов, каждый — объект `{"id": ..., "label": ..., "metadata"?: {...}}`.
-                `id` — машинный идентификатор для последующих тулов, `label` — текст для пользователя.
-            source: Имя тула-источника вариантов (напр. "knowledge_base_search").
-            allow_free_text: Разрешить ответ свободным текстом помимо вариантов.
-            allow_main_dismissal: True по умолчанию, всегда форвардится пользователю.
+    Args:
+        question: Что выбираем и зачем.
+        options: 1..10 вариантов, каждый — объект `{"id": ..., "label": ..., "metadata"?: {...}}`.
+            `id` — машинный идентификатор для последующих тулов, `label` — текст для пользователя.
+        source: Имя тула-источника вариантов (напр. "knowledge_base_search").
+        allow_free_text: Разрешить ответ свободным текстом помимо вариантов.
+        allow_main_dismissal: True по умолчанию, всегда форвардится пользователю.
 
-        Возвращает либо: 
-        - `{"type": "selected", "id": <id варианта>, "source": ...}`;
-        - либо (при `allow_free_text`): `{"type": "free_text", "value": <текст>, "source": ...}`.
-        """
+    Возвращает либо:
+    - `{"type": "selected", "id": <id варианта>, "source": ...}`;
+    - либо (при `allow_free_text`): `{"type": "free_text", "value": <текст>, "source": ...}`.
+    """
     if not options:
         raise HitlToolsError("select_from_options: options пуст — нужен хотя бы один вариант")
     if len(options) > _MAX_OPTIONS:
@@ -102,9 +105,9 @@ async def select_from_options(
     for option in options:
         if not (isinstance(option, dict) and "id" in option and "label" in option):
             raise HitlToolsError(
-                  "select_from_options: каждый вариант — объект с полями 'id' и 'label' "
-                  "(опционально 'metadata')"
-              )
+                "select_from_options: каждый вариант — объект с полями 'id' и 'label' "
+                "(опционально 'metadata')"
+            )
 
     runtime_context = get_runtime().context
     _logger.debug("select_from_options: source=%s options=%d", source, len(options))
@@ -121,9 +124,9 @@ async def select_from_options(
         session_id=runtime_context.session_id,
         session_root=runtime_context.session_root,
         write_marker=(runtime_context.agent_scope == "main"),
-        )
+    )
     if not isinstance(response, dict):
         raise HitlToolsError(
-                    f"select_from_options: ожидался объект-ответ, получено {type(response).__name__}"
-                )
+            f"select_from_options: ожидался объект-ответ, получено {type(response).__name__}"
+        )
     return {**response, "source": source}

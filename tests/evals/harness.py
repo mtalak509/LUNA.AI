@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Any
 
 from deepeval.dataset import Golden
-from deepeval.utils import get_or_create_event_loop
 from deepeval.test_case import LLMTestCase, ToolCall
+from deepeval.utils import get_or_create_event_loop
 from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 
 from core.agent.bootstrap import build_session_agent, init_process
@@ -79,7 +79,9 @@ class ScenarioRunner:
         procedures_root = init_process(root)
         session = AgentSession(
             build_session_agent(
-                session_root, procedures_root, workspace_path=workspace if external_project else None
+                session_root,
+                procedures_root,
+                workspace_path=workspace if external_project else None,
             ),
             session_id=self._session_id,
             profile="standalone",
