@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af566e6b121d70a556a6d60c53675a60de7236fcbef8c437c14532fce0d53bc8",
+  "pageVersion": "sha256:64a27fcc47d29ab42049e17061fbbf6da3036ea12f444adff29d923709cff086",
   "claims": [
     {
       "id": "claim_a8f095be6f7246a4bfcd7c11ae948446",
@@ -32,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/middleware/tool_error.py",
-          "version": "repo-file-v1:sha256:30120dbde7be8ea3e6cf77e9613a014b3c459bf1e13b5efa93aae0582d5de0f0"
+          "version": "repo-file-v1:sha256:ffb454bc4d75cb95109f8fdceb225c7cd7ade2af0866311afc4e766e65548b41"
         },
         {
           "resource": "repo://core/agent/tools/fs_paths.py#L15-L51",
@@ -64,7 +64,7 @@
         },
         {
           "resource": "repo://core/agent/tools/tool_output.py",
-          "version": "repo-file-v1:sha256:c8a5988e37ddaed9b275bac54b5f168febf63b0b09a9417e3d9f6af5e407edae"
+          "version": "repo-file-v1:sha256:133e8593f1345081cc1e913378a61ca8c127173e9a815ddb87fbe63bee41a11c"
         }
       ]
     },
@@ -73,11 +73,11 @@
       "statement": "WorkspaceManager shares the resolver with agent tools and checks attachment names and confinement before reading or writing files.",
       "evidence": [
         {
-          "resource": "repo://core/agent/workspace.py#L138-L169",
-          "version": "repo-lines-v1:sha256:37d290ca85454a1711bdeab733425539faee84088bd3066d10fa9f0452e4e331:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWZhNDU1YTM4NmQzMGQ2ZjhkZTBhOTNhNjc2ZDU1N2ZmM2M4NTAzM2E5Mzg4Y2ExYjQxOGViY2U0MGIzYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2M2UwMzdjY2MzZjBiM2Y4ZjIzODNiMTEzNTQ0YzNmZDAxZjY0MTljNzFjYTM4MjgxNzA1ZGYzYTQ2OGU5NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTBhYmZiZDNhMzEwMjA0OWFmMDY4NDkwM2FlYzljZjRhYzcyZjhlNjc4ZjRkMzU2YTZiN2U0ZmRkMTQyMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyYjdkMTdmODBhZjJjMGE5ZDJkYmM2Y2Y1M2FjMzcyZGU0ZmNkODcyMmFmNWE2NDRkODhiMzgyZmMxZTI0M2EifQ"
+          "resource": "repo://core/agent/workspace.py#L139-L170",
+          "version": "repo-lines-v1:sha256:de9bb654f8d0e5aee71f7d9e9c0340c89b90ad882e7785e23031a81e8256f163:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWZhNDU1YTM4NmQzMGQ2ZjhkZTBhOTNhNjc2ZDU1N2ZmM2M4NTAzM2E5Mzg4Y2ExYjQxOGViY2U0MGIzYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2M2UwMzdjY2MzZjBiM2Y4ZjIzODNiMTEzNTQ0YzNmZDAxZjY0MTljNzFjYTM4MjgxNzA1ZGYzYTQ2OGU5NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTBhYmZiZDNhMzEwMjA0OWFmMDY4NDkwM2FlYzljZjRhYzcyZjhlNjc4ZjRkMzU2YTZiN2U0ZmRkMTQyMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyYjdkMTdmODBhZjJjMGE5ZDJkYmM2Y2Y1M2FjMzcyZGU0ZmNkODcyMmFmNWE2NDRkODhiMzgyZmMxZTI0M2EifQ"
         },
         {
-          "resource": "repo://core/agent/workspace.py#L75-L106",
+          "resource": "repo://core/agent/workspace.py#L76-L107",
           "version": "repo-lines-v1:sha256:1251745fc5747039267fbb4ee988eccbfbee476c390a7a685be5601b6ee5ec2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNTM2YzI4MTBiMzU3YWUxMzdmZDJjYTIyZGRlNjFmM2MxOGYwMTYzMzgzODA2ZmExMmU2MmRjNzk2MmQ0MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MDdiYzE5ZGVkMGNjZjcyNDU4OGVlZWYzNTIyYzQ2OTk2YmJmMTkwMDU5YTBmNzllOWU0MDBlM2I3ZjdkZWQifQ"
         }
       ]
@@ -87,11 +87,11 @@
       "statement": "User uploads live under the UUID's attachments directory, have a 20 MiB cap and require explicit overwrite to replace a file.",
       "evidence": [
         {
-          "resource": "repo://core/agent/workspace.py#L108-L172",
-          "version": "repo-lines-v1:sha256:10584a1d0e62c63e0ebf5bb26fd749a5d687a3069800f6a3bd33b2fc96af4406:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzVkMzM5YzljNTlkYzFmMGQwYWE2YTNmNjVjYTkyZDM0YTRjYWE5OTdiZDNlZGVjMDAzMDI1MmI5YmE3ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNWI1YWUxYTY0MjhlMDM5ZGM1YjM4OWNlZmFjMDE5OWNhYTQyMzcyNzFmMTc2NDlkMTRhMDQ1ZGQzM2QyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMzRkNWZkMDBjMzY3OTM5MWFjNTM4ZGM1YzY2NGY2NGQyMjY4MzczNjlkYWM1ZmFlOTM5OGIwNTU5OWVhMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNmRlNGEwM2E2ZDg0ZTgxZjUxYWY2Zjg5NGYxODE3NzBmZDlmNzM4MDg1ZmE4ZDdmOTQxYWNjMzEwOGEyMDgifQ"
+          "resource": "repo://core/agent/workspace.py#L109-L173",
+          "version": "repo-lines-v1:sha256:c65875a5b8d2c9ace9ed9a053170eadcc4d1d8fda55e9d15805cc2b2a4bdea56:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzVkMzM5YzljNTlkYzFmMGQwYWE2YTNmNjVjYTkyZDM0YTRjYWE5OTdiZDNlZGVjMDAzMDI1MmI5YmE3ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNWI1YWUxYTY0MjhlMDM5ZGM1YjM4OWNlZmFjMDE5OWNhYTQyMzcyNzFmMTc2NDlkMTRhMDQ1ZGQzM2QyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMzRkNWZkMDBjMzY3OTM5MWFjNTM4ZGM1YzY2NGY2NGQyMjY4MzczNjlkYWM1ZmFlOTM5OGIwNTU5OWVhMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNmRlNGEwM2E2ZDg0ZTgxZjUxYWY2Zjg5NGYxODE3NzBmZDlmNzM4MDg1ZmE4ZDdmOTQxYWNjMzEwOGEyMDgifQ"
         },
         {
-          "resource": "repo://core/agent/workspace.py#L15-L38",
+          "resource": "repo://core/agent/workspace.py#L16-L39",
           "version": "repo-lines-v1:sha256:065d73f5fb9bd707e0d22506343ab5f481a6e2c6d90a689f7e096198f6a9eeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NTk0MjQ2MjQwYzcwMzdlNDA4YjIxYTM5Y2E0NmY0ZTRlNjUzZTM4NjBmNDhkMWFmYjFmOWU3OTEwZDVkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWRmNjE5ZDBkMzM1Y2MxY2JjYzhhN2VhMWYzMzNjNDczYjkwMzUyYWFjZmMyMjFlNWNlYjY5YTRhMWM4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0Yzg4MGRhYzBmZGMwNjQ3YjVmYjNkNWJlZWI1MGFmMmMyZmNhZjc5ZmViYmVmYWY0NzQ5MDc4YmZhOGQzNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YjAwMzI0OTk0YzhjZWQ4ZTRlMjMyOTBiNDkyZGNiNmU2NTI5MjMzOTg0Y2FiMWIxY2MxZTEyYWY2M2IyNDQifQ"
         }
       ]
@@ -101,8 +101,8 @@
       "statement": "The file tools obtain a PathScope from the calling agent's runtime context.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/files_tools.py#L16-L40",
-          "version": "repo-lines-v1:sha256:cca77cb24ca319bdf6c1e381f4c3c378d559c08aacf91099495fbfb04847f1d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YmM2ZDU5YzlmNzNhYjA0MjZhN2M0OTMzMzU3M2Y4NmY5Nzk1ODI0ZjRjMmJlNzllMjA1YTU5ZDI5ODhlMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWY5NGE3NzQzMzc2YzE4MWFkOTNlM2Y0M2JhMGQ4MmU4YjM3N2FlY2VjZmZhZjc4NGYzODlmZWI1NTZmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZGUzZWY2NTllYWZmNWJkMjQ2ZDU2MGQ2YTlkZjMyYmZkMjRmNGQyZGFkZDUwMDU5NzAyYmM2MjYwMjcxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWI1NGY4ZmQ4ODk1MTU4NDQzNDk5OGFmODkxNzM4MjliOTFhNDFhYzU2NzA1NjBjZWJmNjRkZDFmNGE2ODUifQ"
+          "resource": "repo://core/agent/tools/files_tools.py#L16-L39",
+          "version": "repo-lines-v1:sha256:d40ad4b25590ca43b88c1dd6fcf2945b20450ee48967fac9b20bde8def8454de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMTEwZjAwMTNiZGEwMTk1NGYwY2QwZDRlYmJmZGY0YTU3MzU2NmJiODYyY2FkNDZkODU3ZTcxODQwZTgxMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWY5NGE3NzQzMzc2YzE4MWFkOTNlM2Y0M2JhMGQ4MmU4YjM3N2FlY2VjZmZhZjc4NGYzODlmZWI1NTZmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZGUzZWY2NTllYWZmNWJkMjQ2ZDU2MGQ2YTlkZjMyYmZkMjRmNGQyZGFkZDUwMDU5NzAyYmM2MjYwMjcxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWI1NGY4ZmQ4ODk1MTU4NDQzNDk5OGFmODkxNzM4MjliOTFhNDFhYzU2NzA1NjBjZWJmNjRkZDFmNGE2ODUifQ"
         },
         {
           "resource": "repo://core/agent/tools/fs_paths.py#L87-L101",
@@ -119,8 +119,8 @@
           "version": "repo-lines-v1:sha256:14976696a4e6cb705da9cfb78eb49ff5cba03b6fc1591aeebf1b4c42a392f33f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGM3ZGI2YzBkN2M3OWY1MjcwODg4MmNhZDcyMjAyZWY5YTBkZmI3NGE1MzVjNGI4OWRlOGRhNGUwZGQ1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZmQwNDVjODJjN2RlNTNiN2NkNjA0ZjBiNDZmNTg4NmU0NGI2NGQ2YmVhODA0MWE2NTkwYWU2OGQ0OWYzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2YxYTRhMDRhZTBiMzkyZDA0OGVlMGY3MzMwNjNhMTg1MDZmYzE1ODAwNDU0YzVkMGQ4MzkwMjY3ZjU5NWYifQ"
         },
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L40-L58",
-          "version": "repo-lines-v1:sha256:d3b406b36bb0611db707ca12e4fe717931f000a3310e55771e6e4e09111e5805:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTVhYmY2OTY2Mzg0YjI1MjY5YWU0Y2MzZjhhYTc4MjcyNDc3MzA2M2RlYTc5ZTVkYTNiOGY1MGQ2YWUyMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODlkYzAwZTU5MjQ4MzAwZTQ2NWJhYTJmOWQxY2M2Yjg3YzU4MTllODc5MDI4ZDc1MmY1NDNjNTJmNTIzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YTc5NDIzZDI5NTU1Mzc2MjY4Zjc2ZDAyNDQ4NTMwMTlhNTlkZDg2NWU0OTJiNmQ3ZjI1NDQzMjJlODRkMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2I4YWU5NjNkZTk5NjIxZjVhM2QxZmI5MWU4MmZlMjY0Y2Y3MmUyYzdlNjFhOGFhZGUyZTQ3NTdkODViMjYifQ"
+          "resource": "repo://core/agent/tools/shell_tools.py#L37-L55",
+          "version": "repo-lines-v1:sha256:90d4ea18ad0e5cee4f021182e1be4fa4d408ccb54f0f3257853c63dd50af2bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTVhYmY2OTY2Mzg0YjI1MjY5YWU0Y2MzZjhhYTc4MjcyNDc3MzA2M2RlYTc5ZTVkYTNiOGY1MGQ2YWUyMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODlkYzAwZTU5MjQ4MzAwZTQ2NWJhYTJmOWQxY2M2Yjg3YzU4MTllODc5MDI4ZDc1MmY1NDNjNTJmNTIzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YTc5NDIzZDI5NTU1Mzc2MjY4Zjc2ZDAyNDQ4NTMwMTlhNTlkZDg2NWU0OTJiNmQ3ZjI1NDQzMjJlODRkMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2I4YWU5NjNkZTk5NjIxZjVhM2QxZmI5MWU4MmZlMjY0Y2Y3MmUyYzdlNjFhOGFhZGUyZTQ3NTdkODViMjYifQ"
         }
       ]
     },
@@ -137,6 +137,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T18:36:43.944Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }

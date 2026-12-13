@@ -7,7 +7,7 @@ import tomllib
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, Field, ValidationError
+from pydantic import AfterValidator, Field, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.credentials import read_credentials
@@ -57,20 +57,6 @@ class OpenRouterSettings(BaseSettings):
     retries: int = 2
 
 
-class EmbeddingSettings(BaseSettings):
-    """Embedding-эндпоинт (OpenAI-совместимый `/embeddings`).
-
-    Отдельная группа от `GPUSTACK_*`: LLM и embedding-модель живут на РАЗНЫХ
-    серверах с разными ключами — свой base_url и api_key обязательны.
-    """
-
-    model_config = SettingsConfigDict(**_ENV, env_prefix="EMBEDDING_")
-
-    base_url: BaseUrl = "http://localhost:8080/v1"  # ← EMBEDDING_BASE_URL
-    api_key: str = Field(default="", repr=False)  # ← EMBEDDING_API_KEY
-    model: str = "nomic-embed-text-v2-moe:latest"  # ← EMBEDDING_MODEL
-
-
 class OllamaSettings(BaseSettings):
     """LLM через Ollama. Выступает в качестве fallback для GPUStack."""
 
@@ -79,24 +65,12 @@ class OllamaSettings(BaseSettings):
     base_url: BaseUrl = "http://localhost:11434"
     api_key: str = Field(default="", repr=False)
     llm_model: str = "qwen3.6-35b-a3b-awq-4bit"
-    embedding_model: str = "nomic-embed-text-v2-moe:latest"
     timeout: int = 60
     retries: int = 2
-    embed_keep_alive: str = "-1m"
-
-
-class QdrantSettings(BaseSettings):
-    model_config = SettingsConfigDict(**_ENV, env_prefix="QDRANT_")
-
-    host: str = "qdrant"  # ← QDRANT_HOST
-    port: int = 6333  # ← QDRANT_PORT
-    use_ssl: bool = False  # ← QDRANT_USE_SSL
-    prefix: str = ""  # ← QDRANT_PREFIX
-    # vector_dimension: int = Field(default=384, validation_alias="VECTOR_DIMENSION")
 
 
 class HTTPSettings(BaseSettings):
-    """Дефолты транспорта для BaseHTTPClient (embedding-endpoint и внешние HTTP-клиенты)."""
+    """Дефолты транспорта для BaseHTTPClient."""
 
     model_config = SettingsConfigDict(**_ENV, env_prefix="HTTP_")
 
@@ -111,43 +85,37 @@ class InfraConfig(BaseSettings):
     Использование:
         from core.config import get_config
         cfg = get_config()
-        cfg.qdrant.host, cfg.gpustack.base_url, cfg.http.timeout_s
+        cfg.gpustack.base_url, cfg.http.timeout_s
     """
 
     model_config = _ENV
 
     gpustack: GPUStackSettings = Field(default_factory=GPUStackSettings)
     openrouter: OpenRouterSettings = Field(default_factory=OpenRouterSettings)
-    embedding: EmbeddingSettings = Field(default_factory=EmbeddingSettings)
     ollama: OllamaSettings = Field(default_factory=OllamaSettings)
-    qdrant: QdrantSettings = Field(default_factory=QdrantSettings)
     http: HTTPSettings = Field(default_factory=HTTPSettings)
 
-    # Выбор LLM-провайдера для сборки чат-модели (build_chat_model). Только LLM —
-    # embedding-эндпоинт (EMBEDDING_*) не зависит от этого флага.
+    # Выбор LLM-провайдера для сборки чат-модели (build_chat_model).
     llm_provider: Literal["gpustack", "openrouter", "ollama"] = Field(
         default="openrouter", validation_alias="LLM_PROVIDER"
     )
 
-    # Feature-флаги отключаемых подсистем (проводка сохранена, активация гейтится флагом).
-    rag_enabled: bool = Field(default=False, validation_alias="RAG_ENABLED")
     enabled_tools: list[str] | None = None
 
-    @property
-    def disabled_features(self) -> set[str]:
-        """Подсистемы, вычитаемые из пула тулов при сборке (см. `assemble_pool`)."""
-        disabled: set[str] = set()
-        if not self.rag_enabled:
-            disabled.add("rag")
-        return disabled
+    @field_validator("enabled_tools")
+    @classmethod
+    def filter_retired_tools(cls, tools: list[str] | None) -> list[str] | None:
+        # An empty allowlist must stay empty even when all its tools were retired.
+        if tools is None:
+            return None
+        retired = {"knowledge_base_search", "knowledge_base_get_reference"}
+        return [name for name in tools if name not in retired]
 
 
 _TURN_GROUPS: dict[str, type[BaseSettings]] = {
     "gpustack": GPUStackSettings,
     "openrouter": OpenRouterSettings,
     "ollama": OllamaSettings,
-    "qdrant": QdrantSettings,
-    "embedding": EmbeddingSettings,
     "http": HTTPSettings,
 }
 
@@ -168,7 +136,14 @@ def get_config() -> InfraConfig:
     prefs = _preferences(LUNA_HOME)
     credentials = read_credentials(LUNA_HOME)
     env = {key.upper(): value for key, value in os.environ.items()}
-    scalar_keys = {"llm_provider", "rag_enabled"}
+    # Ignore pre-migration settings without rewriting the user's config.
+    for key in ("rag_enabled", "embedding", "qdrant"):
+        prefs.pop(key, None)
+    ollama = prefs.get("ollama")
+    if isinstance(ollama, dict):
+        ollama.pop("embedding_model", None)
+        ollama.pop("embed_keep_alive", None)
+    scalar_keys = {"llm_provider"}
     if prefs.keys() - (_TURN_GROUPS.keys() | scalar_keys | {"enabled_tools"}):
         raise ValueError("Unknown section in ~/.luna/config.toml")
     settings = {

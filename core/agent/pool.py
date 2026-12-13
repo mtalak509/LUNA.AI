@@ -18,10 +18,6 @@ from core.agent.tools.hitl_tools import (
     ask_user,
     select_from_options,
 )
-from core.agent.tools.rag_tools import (
-    knowledge_base_get_reference,
-    knowledge_base_search,
-)
 from core.agent.tools.shell_tools import shell
 
 FULL_POOL = [
@@ -32,8 +28,6 @@ FULL_POOL = [
     find,
     grep,
     rm,
-    knowledge_base_search,
-    knowledge_base_get_reference,
     delegate_to_subagent,
     ask_user,
     select_from_options,

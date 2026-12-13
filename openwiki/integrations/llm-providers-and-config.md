@@ -6,16 +6,20 @@ tags: [configuration, llm, providers, openai, vllm]
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
+  - id: openwiki-source-9cae2963ffbc49ec962d3395
+    resource: repo://core/agent/bootstrap.py
   - id: openwiki-source-bddb0b8dc08e88549b6fd6f0
     resource: repo://core/agent/patches/langchain_openai_reasoning.py
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
   - id: openwiki-source-ad790b282340d8b7d69fbf00
     resource: repo://core/credentials.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+  - id: openwiki-source-0142f61d6953fcfd87265988
+    resource: repo://tests/agent/test_user_settings.py
+generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T16:54:15.030Z
+    at: 2026-12-13T17:57:01.149Z
 ---
 
 # LLM providers and configuration
@@ -26,7 +30,7 @@ Each turn takes a fresh snapshot of model settings. Configure the assistant once
 
 LUNA reads non-secret turn preferences from `~/.luna/config.toml` and provider keys from `~/.luna/.env`. Process environment variables take precedence over corresponding stored values. The current directory is never consulted for turn settings.
 
-LLM_PROVIDER accepts gpustack, openrouter or ollama with openrouter as the code default, and RAG_ENABLED defaults to false, which adds rag to disabled_features.
+`LLM_PROVIDER` accepts `gpustack`, `openrouter` (the default) or `ollama`. Core ignores retired RAG, Qdrant and embedding settings. It skips `knowledge_base_search` and `knowledge_base_get_reference` in `enabled_tools` without changing the file. If those were the only entries, the agent has no tools.
 
 ## Model adapters and streaming
 

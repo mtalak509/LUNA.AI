@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- Removed built-in knowledge base search and reference retrieval from Core, along with
+  the Qdrant client and FastEmbed dependencies. Existing RAG settings are ignored.
+  Local file search remains available.
+
 ## [0.3.0] — 2026-12-13
 
 LUNA Core now runs directly in your project directory through the CLI. You can close the

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2c56012adc1b40e8dd381d9d721b655b4e70f18157d91fd40c56983e0cbe6369",
+  "pageVersion": "sha256:d4e6fb6e4a5a5413082033831829147df9eb151538332696cd3ece77cb2d58e1",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -17,7 +17,7 @@
       "statement": "load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L135-L159",
+          "resource": "repo://core/agent/base.py#L130-L154",
           "version": "repo-lines-v1:sha256:fb5c9ada44c78c7f6313806e8a6fc0d364f233f9ee019de8dc88f079f700c95f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDllZDExOGQwMDA3NTVjYTRkNGJhZmY5ZDRhNWJlMDhmNzE0MThhNGE1OTU5Mjg2ZWFlN2M1ZGI0ZWViNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzZmNGEwMDExYjIwMGIxODY1NjFjNzEzNmM0ZjE4MTE4OTI3NGVjYzRlMGZhYzBkNTU3MmRmM2RkMGNhN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiOTRhZTIwOWE2MDU4ZTJmZDY3N2VhNTUyMmVkMjJmNTU2YjEwZmRhMjYxNjU2NWU2OTJlMDkxNWY1ZjViZTIifQ"
         }
       ]
@@ -27,16 +27,12 @@
       "statement": "The main agent always loads main_agent.ru.md, while a subagent of a given type loads agents/<type>/agent.md from the same procedures root.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L25-L29",
-          "version": "repo-lines-v1:sha256:4f8f7ac8d0fcfcc2fbf1abdbb3c13fef1e178e81f597fac12b805463360e8bb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZiMTQ5ZmNkYTYwNWJiM2Y2ODgyMWY2YTc2NWVmZjFjODZlN2E4NThmYzkwOTUyYWJiOGUwYjkwNjhlMTVmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTExOThhOWM4ZDY1NDg0ZWFhYWQwODZlZTE1ZTdmOGU5NGMwN2NmODBiZDFkZmE0OThiMDMxYjFhZmNkMjFlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI1NmJiOWE1YzY5OTQzN2NhYzYzZTk5Y2E2YzExNTgxYTkyMGJmZWFhOTdkMjRiNmY3ZTQ3MTVmZGVmYjcwZCJ9"
+          "resource": "repo://core/agent/bootstrap.py",
+          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py#L91-L106",
-          "version": "repo-lines-v1:sha256:20cfb9cb521a72f422f7a1db9c05aa437440e890538d3bde55af8e94fd2e42b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMjg3ZDUwZmJmNTQzNDMwNDBkNGYzNzJhNzQ5NDM2Nzk5YzEzMTE1ZWMyMTc3YzYwMjAyYjM3MzBiZDBiMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4YjcwYWRmMjQ2OGJhZDc1NjMyZjg1YTljNWUwOGFjZTFkYTBkMGEwOGM4M2YyYjhkMzBkMmNhNDhhYzY3NWQifQ"
-        },
-        {
-          "resource": "repo://core/agent/tools/_subagents.py#L19-L61",
-          "version": "repo-lines-v1:sha256:cf33baa5072fe1d1a237c0f12d78afebbd98dcc2358eae93efcfecb859f51e43:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllN2U1MmY0MGMzZWUwMjJjNTY5OWViN2U1ZTdjMjQwYjViYjA3YjY0ZDgyM2M4ZDg4OTY1MGM3NjcyZWNjNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMjMxMmIwMGQxZTA5ZDY3ZWFjYjczYTE5MmRjYTQ5OGUzZmNkNzU1NzA1OTQ2ZWY3M2QyODllM2Y1NThiY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlYzI0NTFhYjk4YzUzZmE3NmExOTI1ZjZkYmNjNjFiYWNhM2NiYzAyMjA3NmRjNTg5NjlhOTdhYjhmMDVjYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZGYxNTJkNzA5NDVmYTZiMmZjNzk5MzdkY2FjN2IyYzY0NDNlOGYzNTU4MWQzMWZkZDc5NzZjNjhhYjQ1ZDkifQ"
+          "resource": "repo://core/agent/tools/_subagents.py",
+          "version": "repo-file-v1:sha256:862c26d0ec70087a9fc11eb2a0a143e2975900c2e85f871c0d9ddd307736e27b"
         }
       ]
     },
@@ -56,11 +52,11 @@
       "evidence": [
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:078882f037163e88b3655a9a82d7325ac730e30feab434d5be70fc5eacb36f86"
+          "version": "repo-file-v1:sha256:01b19fbaa551489392fdf2d44d1cbe7be3c86c29ba8b2d07c1ba232951af6dcb"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:b47d8adc2a9265b99fc2e440ef388c00129ab80cb69c71e952f415e97d4ab7bd"
+          "version": "repo-file-v1:sha256:db8b0a4b950ac0e0552190218abccaa0324488a33fd30c8240280b1a46ea8ccd"
         }
       ]
     },
@@ -69,7 +65,7 @@
       "statement": "The main prompt designates default-subagent as a technical placeholder. It asks the main agent to read the returned artifact, review it, and author the final edit. Delegated instructions must specify what changes are permitted through shell.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L93-L108",
+          "resource": "repo://core/procedures/main_agent.ru.md#L86-L101",
           "version": "repo-lines-v1:sha256:daaa4fb02a7e8b593d6f883625ed005267046af04ade62adf59a3e9dc34f14e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYWM5OGJmYjQ5YjQ1ZmY1MDkxNWVjOTQzNGI4YjZhMTAwZDEyNDkzOTU3MWIzMDdhOWRlN2ZkODQ0M2M1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NmZkZjJmM2RhMTM4MTBmZTMzZDk3MmFmY2IwNjU3MzFhOWY5YWM5ZGFiNDU1ZGE5Y2I0NDVmYzhiNWI2ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMzhiZGUwYmE4MDI5Y2I0NGMzNTIyMTExMzUxZDRiOTI2MGVlNzllMDVkYWU2NDRhMjVlYTU4MzFjMDQ0OTYifQ"
         }
       ]
@@ -93,11 +89,11 @@
           "version": "repo-file-v1:sha256:eae80ae27f0590f30f9c1ad3a97daf2296d73b70cea3f49121a6d677c20df295"
         },
         {
-          "resource": "repo://core/procedures/main_agent.en.md#L70-L89",
+          "resource": "repo://core/procedures/main_agent.en.md#L63-L82",
           "version": "repo-lines-v1:sha256:9b30b0213d2968d116f8f136acda57b7b7f73c58647057239174ab905d7ea769:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDYwZTMwOTJkMThhYzhiOTJmNmQ0N2Y5MGVlNmZjMDgwMTJkMTI2ZDA1MGU2ZjlmNDZjODUwMzRlOTg0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NWMyNjA4Y2RmYjcxZGM2OWMyMGZkZGZmNzBiODYwMTM4NWNiZTE1ZGQxZGU2YWY1YjUyMDE3MzU2MDcwMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOTIyYTQ3N2IyMjExYWJlZDFhYWRhN2Y1NTRjZWZlOGU1OWE3MzY4YTBkMDEwMzNhMTA3ODVjMjY2YmY1NmIifQ"
         },
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L70-L89",
+          "resource": "repo://core/procedures/main_agent.ru.md#L63-L82",
           "version": "repo-lines-v1:sha256:ebe0cd1bf335f7d259da8e6de1f1077b1c014831df808cc0500f0a4c08d49690:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMzdjN2FmZGEzZjUyMjc2MDE2YWY3YTE4ZTg5MjJkYWQ5ZTMxYzg5ZGVjYzIzZTg1YmNhNGU4ZThkNTdkYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ODdiYzE0YTJiNjY0ZjIyNTkzNzRlZTMzYTdmMTVkY2ViNGM0YTE3YTRjZjNkZGU5M2Y3YTY0MDljOTgxNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZDc1MjE2M2FhYmJkZDI0N2E1MDY1ZjFiN2RiMjgzYzQ5NDljZTk0NzMzOWExMzAzNmMxZjViMzA0MjBjZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3NmZkZjJmM2RhMTM4MTBmZTMzZDk3MmFmY2IwNjU3MzFhOWY5YWM5ZGFiNDU1ZGE5Y2I0NDVmYzhiNWI2ZTcifQ"
         }
       ]
@@ -119,6 +115,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-08T18:36:43.944Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }

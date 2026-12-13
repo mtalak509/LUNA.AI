@@ -39,3 +39,16 @@ def test_wheel_ignores_previous_build(tmp_path: Path) -> None:
         (scripts,) = (name for name in files if name.endswith(".dist-info/entry_points.txt"))
         assert b"luna = cli.app:run" in archive.read(scripts)
         assert b"luna-web" not in archive.read(scripts)
+        (metadata,) = (name for name in files if name.endswith(".dist-info/METADATA"))
+        deps = archive.read(metadata).decode().lower().splitlines()
+        assert not any(
+            line.startswith(("requires-dist: qdrant-client", "requires-dist: fastembed"))
+            for line in deps
+        )
+        assert "core/agent/tools/rag_tools.py" not in files
+        assert "core/agent/tools/_clients.py" not in files
+        assert not any(name.startswith("core/services/") for name in files)
+        for language in ("en", "ru"):
+            assert b"knowledge_base_" not in archive.read(
+                f"core/procedures/main_agent.{language}.md"
+            )

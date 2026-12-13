@@ -63,7 +63,6 @@ class SubagentFactory:
             tool_pool=assemble_pool(
                 self.full_pool,
                 agent_scope="subagent",
-                disabled_features=self.config.disabled_features,
             ),
             namespace=f"subagent.{subagent_type}.{uid[:6]}",
             workspace_path=workspace_path,
@@ -110,7 +109,6 @@ def from_config(
 ) -> SubagentFactory:
     """Собрать `SubagentFactory` из готовых частей.
 
-    По образцу `_clients.from_config`: прод-`lifespan` собирает ту же фабрику.
     `procedures_root` — общая материализованная процедурная память ПРОЦЕССА,
     из которой так же грузится промпт MainAgent (`build_session_agent`) — main и
     субагенты собираются из ОДНОЙ папки. Материализацию делает вход: копия репо

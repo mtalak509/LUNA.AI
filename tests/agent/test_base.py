@@ -66,14 +66,14 @@ def test_agent_config_holds_all_fields() -> None:
     config = make_main_config(
         agent_md="# sub",
         tool_pool=pool,
-        namespace="subagent.rag.run1",
+        namespace="subagent.worker.run1",
         agent_scope="subagent",
         is_subagent=True,
         response_format=object(),  # плейсхолдер ToolStrategy(ResultModel)
     )
     assert config.agent_md == "# sub"
     assert config.tool_pool is pool
-    assert config.namespace == "subagent.rag.run1"
+    assert config.namespace == "subagent.worker.run1"
     assert config.agent_scope == "subagent"
     assert config.is_subagent is True
     assert config.response_format is not None
@@ -424,7 +424,7 @@ async def test_subagent_has_no_store_but_keeps_in_memory_history(tmp_path) -> No
     agent = make_agent(
         tmp_path,
         is_subagent=True,
-        namespace="subagent.rag.run1",
+        namespace="subagent.worker.run1",
         events=[("updates", {"model": {"messages": [AIMessage(content="done")]}})],
     )
 
@@ -436,7 +436,7 @@ async def test_subagent_has_no_store_but_keeps_in_memory_history(tmp_path) -> No
     # История в памяти наполнилась, но на диск ничего не ушло.
     assert any(isinstance(m, AIMessage) and m.content == "done" for m in agent._messages)
     assert not (tmp_path / ".runtime" / "messages.jsonl").exists()
-    assert all(e.namespace == "subagent.rag.run1" for e in events)
+    assert all(e.namespace == "subagent.worker.run1" for e in events)
 
 
 async def test_completed_write_and_history_survive_cancel(tmp_path, monkeypatch):

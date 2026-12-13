@@ -73,14 +73,17 @@ The CLI reads `~/.luna/config.toml` at the start of each turn. For example:
 
 ```toml
 llm_provider = "openrouter"
-rag_enabled = false
 
 [openrouter]
 llm_model = "qwen/qwen3-235b-a22b"
 ```
 
 An optional top-level `enabled_tools` array selects tool names. By default the agent uses
-the full pool allowed by its scope and enabled integrations. Provider keys such as
+the full pool allowed by its scope. Core ignores legacy RAG, Qdrant and embedding settings
+and skips `knowledge_base_search` and `knowledge_base_get_reference` in old tool lists.
+An empty list keeps all tools disabled. Your configuration files are left unchanged.
+
+Provider keys such as
 `OPENROUTER_API_KEY` belong in `~/.luna/.env`. On POSIX the credentials file must be
 owner-only (mode 0600). On Windows, grant access only to the current user. Process environment variables take precedence, including
 `LLM_PROVIDER`, `OPENROUTER_LLM_MODEL`, and provider keys.

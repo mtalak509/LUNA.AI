@@ -43,8 +43,6 @@ before proposing anything.
 - **Middleware stack:** Permission Mode (plan/act — hides+gates write tools), Decision Mode
   (confirm/accept-all — gates any `is_write=True` tool), context injection (working-context
   envelope in the message tail), history compaction (custom step, no checkpointer).
-- **RAG:** optional two-step Qdrant knowledge-base search (preview → full), disabled by default;
-  vectors come from the separate OpenAI-compatible `EMBEDDING_*` endpoint. No local embedding backend.
 - **Shell:** one `shell` tool (`run`, `status`, `output`, `stop`) for main and subagents, backed
   by a session-owned manager. Bash on POSIX / PowerShell on Windows runs with host-user access,
   outside PathScope and without checkpoints. Plan blocks every action; Confirm gates every
@@ -55,9 +53,9 @@ before proposing anything.
 ## Repository layout
 
 - `core/agent/` — agent core: `base.py` (BaseAgent / `run_stream`), `middleware/`, `tools/`
-  (flat pool: files, RAG, HITL, delegation, shell), `shell/` (process ownership and logs),
+  (flat pool: files, HITL, delegation, shell), `shell/` (process ownership and logs),
   `compaction.py`, `catalog.py` and `ownership.py`.
-- `core/services/` — RAG, embedding, Qdrant services. `core/clients/` — HTTP clients.
+- `core/clients/` — HTTP clients.
 - `core/procedures/` — agent prompts (`main_agent.*.md`, subagent `agent.md`s).
 - `cli/` — self-contained CLI REPL package (`python -m cli` / `luna`): drives one in-process
   session through `AgentSession` directly, no HTTP. Shared build code lives in
@@ -139,7 +137,7 @@ type(scope): short imperative summary
 ```
 
 - `type` ∈ `feat` | `fix` | `refactor` | `chore` | `docs` | `test` | `perf` | `build` | `ci`.
-- `scope` — the affected area (e.g. `attachments`, `middleware`, `app`, `tools`, `rag`, `docs`,
+- `scope` — the affected area (e.g. `attachments`, `middleware`, `app`, `tools`, `docs`,
   `release`).
 - Summary — imperative mood, lowercase, no trailing period, English.
 - **No co-authorship or attribution, ever.** Never add `Co-Authored-By:` trailers,

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:71fa99c83b0ba9b55ecbc7a3bccad4bee370b156aa40484a7d59a4a4e47a9eba",
+  "pageVersion": "sha256:c550352fc8fd407aedcda3d02b8edceb352f44a5586b333c5ea1fa5ffe8bd249",
   "claims": [
     {
       "id": "claim_593cface45da43718cd8a5882915ff47",
       "statement": "Every BaseAgent uses the same middleware list in the order ToolErrorMiddleware, PermissionMiddleware, DecisionMiddleware, ContextInjectMiddleware, with ToolErrorMiddleware first so it is outermost in the tool-call chain.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L263-L265",
-          "version": "repo-lines-v1:sha256:12f72c369b7b794c1af765aa0186ffb1d85b8cb9cbb5cccae7b7ef6a54b22283:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU3ZTUxOTcxNjg5Zjg1ZTI0MGNjZWZjY2RiOWU1MDFlZWFmNDI5Y2Q5N2Q5ZDE1OTY4NzcyYzhkNmRlODYwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlNjc4YmIyMThmMmJiOTg1ZWQ1YzhiOWExNjkwYzliMGM0YTE0MWY4M2NjMmFhNzdmNDIzMTNhNDkwOWI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
+          "resource": "repo://core/agent/base.py#L260-L267",
+          "version": "repo-lines-v1:sha256:73dbad593c915f5f7301aa86a82d3a6441774b88595d755ca3cffc52cf978e65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
         },
         {
-          "resource": "repo://core/agent/middleware/tool_error.py#L15-L26",
-          "version": "repo-lines-v1:sha256:78c05cd632e301ba6011eb7dabe36a5145804b705cb20fc3982b0a57b8b7445d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MmRkOTg2MmQ0YjY1YTRjNGMyZTEyMTRiNTliZThkNjUyZGE5OGNkNGM1MDZiN2YxZTBjYmEyMzliZmUwOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiN2Y4NTc4NzhlYWQ1ODExODAyYjM3MjMwNDE2ZTAzMzE2ZmY5MDk1ZjRiNTkwNGFkOGRjZWEwM2MwNzgzNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZWM5OTQwYWQ2NGNjNjJmYWYzZWQzYmMxYmYxZWE3OTQwYWUwMDU2MGEyNTA1YmIxOGM2NmYzZTRmMDc0ZjUifQ"
+          "resource": "repo://core/agent/middleware/tool_error.py#L18-L29",
+          "version": "repo-lines-v1:sha256:e398c2b43e2cb15b621d6471b571d87ec0987f0279ebbd93bc91353e80e59908:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNDEyMjgyNDgyMjk2ZTg0NDgxNjUxNDk5ZTUxMjQ0YzdiMjIyZjdkMGM2NTczZGNhMzUyYzU4ZGNiZWE3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiN2Y4NTc4NzhlYWQ1ODExODAyYjM3MjMwNDE2ZTAzMzE2ZmY5MDk1ZjRiNTkwNGFkOGRjZWEwM2MwNzgzNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZWM5OTQwYWQ2NGNjNjJmYWYzZWQzYmMxYmYxZWE3OTQwYWUwMDU2MGEyNTA1YmIxOGM2NmYzZTRmMDc0ZjUifQ"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "statement": "ToolErrorMiddleware converts any Exception from a tool call into a ToolMessage with status error, logging ToolException quietly at debug and other exceptions as warnings with traceback.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/tool_error.py#L27-L45",
-          "version": "repo-lines-v1:sha256:7b59d8db3f8e96e575b7acf28e231beec8b7e3afac2c905577c1923752cbdaf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZTg2ODliZTQyMjM3MDk4YmUwMjEwNTQxNzIyMTExM2Y2Y2ZhZDk1YWViZjZkMDMyYmY0YWE4NGYyMzM2ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOTQzNTM1Y2E1ZjMxYzM0YmE3YjNiN2MxZDgzNGQ0N2Q1N2M3YWM4MTk2ODg0YzlmYWIzZGM0NDJiZjNjOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/tool_error.py#L30-L48",
+          "version": "repo-lines-v1:sha256:a4a7a3b05f9fdf3455786b6bd76649052c92bfc251e60bf16d194f1db926057d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOTQzNTM1Y2E1ZjMxYzM0YmE3YjNiN2MxZDgzNGQ0N2Q1N2M3YWM4MTk2ODg0YzlmYWIzZGM0NDJiZjNjOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -31,8 +31,8 @@
       "statement": "In plan mode PermissionMiddleware removes is_write tools from the model request and short-circuits any write tool call into an error ToolMessage without executing it.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/permission.py#L28-L57",
-          "version": "repo-lines-v1:sha256:7540b7b39a94cf18de5dc17fc89671f44e6954223860abfca95e8dde7c9fbab8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGU3NjliN2Q5ODVjMTZkZjcyN2U3OWFlY2Y0ODY1NTBhMWQxMzMxNTE0MTRjNzE3NTg5ZGVjZmUxMGE1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZjJmNzNkMmRlZmFjYjBlZDMyYTE3ZWNiY2I0MWQyMWNhYTBmOWQ0YWEyMjFiZjFlNDMwM2JjNmZmZDlhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1OTg2MWY1NmVhNDViODYwMThiYmE4YWNlOGQzNDVjZDBjYjVmZjQ1MmVlNTc1YzhlMGY2NmQxMWY4NzI5ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/permission.py#L36-L70",
+          "version": "repo-lines-v1:sha256:71379435ba6c7a18eec4afc5754a1bd04ccd88ace93fbc7abd22a3c3b37820a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGU3NjliN2Q5ODVjMTZkZjcyN2U3OWFlY2Y0ODY1NTBhMWQxMzMxNTE0MTRjNzE3NTg5ZGVjZmUxMGE1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1OTg2MWY1NmVhNDViODYwMThiYmE4YWNlOGQzNDVjZDBjYjVmZjQ1MmVlNTc1YzhlMGY2NmQxMWY4NzI5ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -41,8 +41,8 @@
       "statement": "In confirm mode DecisionMiddleware parks every write tool call on request_human with an action description built from the tool name and arguments, returning an error ToolMessage when the user declines; non-write tools and accept_all mode pass through.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/decision.py#L26-L57",
-          "version": "repo-lines-v1:sha256:6a33b68e2fbc1300dc965bf911aad777b779047a41ebe72166471871bacda50f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/decision.py#L29-L60",
+          "version": "repo-lines-v1:sha256:f08cb280004b420280e644e83532c1a18d57c11a4a1fa3af959a01059c8f0f17:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -51,8 +51,8 @@
       "statement": "ContextInjectMiddleware applies only to the main agent and appends one HumanMessage wrapped in a working_context envelope containing XML-tagged provider sections at the end of the model request.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L73-L115",
-          "version": "repo-lines-v1:sha256:9a67444c23c4876d9280728b957b296a191d71da3315ac822de81ec4475814a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3M2QxMWVlZjU0ZmNhYWYxZDY4YTQ5YjI2ODA3MTQ5NTIzOGI0ODhlYTZmMTA4OTQ3MDA5ODNjOTA2NmE3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYTFjYzlkMDA5NmQ0M2Y5YzA4YmRkOGExYWU4OTVjNDhkOTBmNDM5YTIyNmM4NmQzOWY3N2I2YTUyYmQ5ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py#L76-L120",
+          "version": "repo-lines-v1:sha256:9c3f734213ef505014dd7dcaa67fd5660e2841a1dd4da3ab8606b6e525b17abc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3M2QxMWVlZjU0ZmNhYWYxZDY4YTQ5YjI2ODA3MTQ5NTIzOGI0ODhlYTZmMTA4OTQ3MDA5ODNjOTA2NmE3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYTFjYzlkMDA5NmQ0M2Y5YzA4YmRkOGExYWU4OTVjNDhkOTBmNDM5YTIyNmM4NmQzOWY3N2I2YTUyYmQ5ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -61,12 +61,8 @@
       "statement": "The default provider lists session attachments as luna://attachments/ addresses and reports an existing empty directory explicitly. Decision notes are ordinary project files.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L35-L68",
-          "version": "repo-lines-v1:sha256:ac86fe6bec7bff70347e69d9a15f8b03847aa0766dd466648d8b94f5f17f3e45:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YTRmMDcyZTc1MzgxYTk2MWVjOGYzZDVmMmQ2YmJlYWViNmI1NjI3NTEzZWY3ZmMxOGI5NmU2NjZlYmUyNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMTMyYjI0ZjA0ZDI3N2NiNDhmZmExM2ZiODAxYjJhYmJjYzc3YWM4OTIxZTBkZWJjOGVjMGVlNGRiNzA1MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2OWUwYjE5ZjZjMWNkNmMyY2FjMDVhNjk4Y2VkZDFhZGEyNDkxNzI3ZmI4N2U2ODgwNWZmYjA4ZTY4MmU4ZGIifQ"
-        },
-        {
-          "resource": "repo://core/agent/middleware/context_inject.py#L85-L107",
-          "version": "repo-lines-v1:sha256:aa47e62c42e4e2978cfbd22434164505d0066c2a94c4980062347d07e91a2085:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjQ3NzE3NjcxYjc3NjZlYjY3MzVjZDliYjM3MWM5OTczZmQ3ZmM5ZDUwODU2MGE1NmFkYzg3Mjc0ZGUwMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMmM2M2Y0MWU0MDkyYTY2ZDRmMTY2MWRmY2JhMGQ1MTE2NTA2NzFkOTMyNzA2ODMzYmU1OGYyNTAxZmVmYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNjZiODk0YjI0Y2Q5ZmUyNTlmYmYxODQxMTI4ZWU1Y2FhMzhiMzljYWQ0NzAwZjQ3M2FkNTQ0YTczMjUxNTkifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py",
+          "version": "repo-file-v1:sha256:7f30a521fb3102c2f0d4e13852d60f892758f1ab05c03ecf3a7b6991e380533c"
         }
       ]
     },
@@ -75,12 +71,12 @@
       "statement": "Subagents inherit their parent's decision mode, so DecisionMiddleware gates their write tools and shell invocations in Confirm mode.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/decision.py#L26-L57",
-          "version": "repo-lines-v1:sha256:6a33b68e2fbc1300dc965bf911aad777b779047a41ebe72166471871bacda50f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/decision.py#L29-L60",
+          "version": "repo-lines-v1:sha256:f08cb280004b420280e644e83532c1a18d57c11a4a1fa3af959a01059c8f0f17:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L137-L158",
-          "version": "repo-lines-v1:sha256:5ae6070276791cd707a38dec0d8be5a1546e7cd8aad39c32bbbf633ad2e20b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDIyZTVlNjBlNmMzZWI0YTM2M2FmODAwNzJmNThjN2JkMDkwM2M3ODExYWQ3NGUwMGVjN2EwNzM5OTY3NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NTI5NDIwNGZiYTRhNDlmZWQ3ZGZlZjIwYmQ5ZjgzZGFiYWE3MmQyYzlkNDdlNzZkZjdiMDc5NjM4MmM5NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMWVlZmEzNjg2M2VlMDliMGEyZTc3MzAzNGFiNTA3ZmQzZDk1MDkyNWZlMTFmZGNlNjY1MjlkZjhiYWQyMjcifQ"
+          "resource": "repo://core/agent/tools/delegation_tools.py#L140-L164",
+          "version": "repo-lines-v1:sha256:11d3ce8de3bf537357b2379d38c2df9f4a31806584b376606a5f692a47be83d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDIyZTVlNjBlNmMzZWI0YTM2M2FmODAwNzJmNThjN2JkMDkwM2M3ODExYWQ3NGUwMGVjN2EwNzM5OTY3NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NTI5NDIwNGZiYTRhNDlmZWQ3ZGZlZjIwYmQ5ZjgzZGFiYWE3MmQyYzlkNDdlNzZkZjdiMDc5NjM4MmM5NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMWVlZmEzNjg2M2VlMDliMGEyZTc3MzAzNGFiNTA3ZmQzZDk1MDkyNWZlMTFmZGNlNjY1MjlkZjhiYWQyMjcifQ"
         }
       ]
     },
@@ -89,26 +85,26 @@
       "statement": "All shell actions use one is_write tool and are hidden and blocked in Plan and confirmed individually in Confirm, while CLI list/stop task controls call the manager directly.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L128-L154",
-          "version": "repo-lines-v1:sha256:45eb23a4121c3f48ba10aa966cde61c692aa0904e66417ccefc1149e0f896eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMGFmNWU3MjM1ZmU3MGNlMTkyMzc1YWMxNDBkYTVhOGNjMzc0MDZlOTM0ZWNhMGZlYTIzYzI5Y2M4ZmQxMmQifQ"
+          "resource": "repo://cli/commands.py",
+          "version": "repo-file-v1:sha256:dd552085ff9ecb5a3934018da978d427cc1347342866d40ae1a4c72c394c8f39"
         },
         {
-          "resource": "repo://core/agent/middleware/decision.py#L28-L45",
-          "version": "repo-lines-v1:sha256:9a1c0c669ea478e729af75688668edebba4f1b94bf28974f9dab9a78a7491eb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZjE4NjE3NmRkZDBjNTdmM2EzNzhhYmQwMDc2MjBjNWI5OGE2OGExNGM2YzhkZjU3YmNjNjcyZjUwZmRiNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1M2Q5NzY1YjU3Mjk1MTY1NGE3NzYzYzFmODRiZGIxNzU0M2E4M2IwOTVmOTI0ZDIxNWU4NGI2ZmE3NTA2MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkMzljOTgwOTA2NDFmNWU4NGRkY2QyZTJkYmVlNjZkNWJjNGY1OTQ4YjVlYWY0ZWZjODlkZWE0NTIwYmIzMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZDc1NjM2MTBjYzM1YmJlNDVkMjI5NzdlMjYwZDgzZDJmN2Q4MWVhZjc0YzVhYjYwOTlmMDNiZjRkODE4MmIifQ"
+          "resource": "repo://core/agent/middleware/decision.py",
+          "version": "repo-file-v1:sha256:3424a6bdbf893dfa61025cb1dfebc08dcbce57251d6076a11d72a7fb25b69238"
         },
         {
-          "resource": "repo://core/agent/middleware/permission.py#L32-L49",
-          "version": "repo-lines-v1:sha256:eefed8c239b092204ae41f63db72badb384fca17a379366772d55260e71465a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNzc1ZWMzNGJhMzNhN2FlOWQ0YjI1MWY3MzliMDAwZjk0MGFlZjQyMmM2MjYzOWEyYjUzYTEzZjIxY2VhZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MTNkYTBlYjc5ZTUzMTAyZDI2Y2MyNDc1OTVjOTIxMzhkYTQ2OWE5MjllMTE2N2I1NjJlNGFhOTlkZTc5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNzJjNzgwNDMxYmFjOWI1NzEwZDczMzJmYzgwNjk2YjI1OTk4NDJhMTQwMDQ4NTFiNjQ0ODBkYTA5MGQxMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3Y2M5ZmQzZDlmNTZmZTYyZThjYzI2YmIzOGNmZmQ1ZWQxN2ZkZjk1ZDkwNmI1MzIyNzU4NjNmNjU4ODRkMTgifQ"
+          "resource": "repo://core/agent/middleware/permission.py",
+          "version": "repo-file-v1:sha256:77a11e74268482328d3d53ec2ea6cf4339f3ea70084d16305e02cac8d5037445"
         },
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L75-L91",
-          "version": "repo-lines-v1:sha256:2abae2569744cb8e24f2d1f5602bedea62c88a75ad55b0fdd4b0fa4b08f12d78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTNjOWFiMTBlOWYwNjllNDA3ODA2YmFjNWU3OGQ0MGI3YjQxZTdjYjg2YWZiNTg4MDJhZjU3NWQ2MmVlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYTBlNDc1MTk1MjNiNjE0ODRmOTQ2ZTI5NzBkMzc0NDk4Y2UzYjIyZDI4N2FjZGE5ZDQ3NDM0Y2VkYjA2ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYWZhYmM4MDNhODdiY2I0NTJhNWE0MGM5MzM1N2ExZTA4YjgyOTZkNWZmMTVmZjAwYWFmYzU3NzQzOGM3NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNjk4N2E2YWI5ZGQ4MmQ4ZmU1NmMzZmZiYTkxZjg0N2NlNzYxYzQ4ODIyZjQzM2Y5MzhiMDhlZTliZTg3ZjkifQ"
+          "resource": "repo://core/agent/tools/shell_tools.py",
+          "version": "repo-file-v1:sha256:1d7e03e7e3c49658daa2c92f5f3e53effccab3eb634aa3012d841dc7c71dee99"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T16:54:15.030Z"
+    "at": "2026-12-13T17:57:01.149Z"
   }
 }

@@ -54,7 +54,7 @@ async def test_open_session_refreshes_on_turn_only(user_home, tmp_path, monkeypa
     class Graph:
         async def astream(self, *args, **kwargs):
             factory = get_subagent_factory()
-            observed.append((factory.config.openrouter.llm_model, factory.config.rag_enabled))
+            observed.append((factory.config.openrouter.llm_model, factory.config.enabled_tools))
             yield "custom", {}
             assert get_subagent_factory() is factory
 
@@ -71,9 +71,7 @@ async def test_open_session_refreshes_on_turn_only(user_home, tmp_path, monkeypa
     modes = dict(session_id="abc", permission_mode="act", decision_mode="confirm")
     turn = agent.run_stream("first", **modes)
     await anext(turn)
-    prefs.write_text(
-        'enabled_tools = ["read"]\nrag_enabled = true\n[openrouter]\nllm_model = "b"\n'
-    )
+    prefs.write_text('enabled_tools = ["read"]\n[openrouter]\nllm_model = "b"\n')
     async for _ in turn:
         pass
     async for _ in agent.run_stream("second", **modes):
@@ -81,7 +79,7 @@ async def test_open_session_refreshes_on_turn_only(user_home, tmp_path, monkeypa
     assert models == ["a", "b"]
     assert "write" in pools[0]
     assert pools[1] == ["read"]
-    assert observed == [("a", False), ("b", True)]
+    assert observed == [("a", None), ("b", ["read"])]
     prefs.write_text('llm_provider = "sensitive-invalid-value"')
     with pytest.raises(ValueError, match="llm_provider") as error:
         await anext(agent.run_stream("bad", **modes))
@@ -140,3 +138,31 @@ async def test_admission_freezes_settings_and_modes_before_scheduling(
         assert modes == [("act", "confirm"), ("plan", "accept_all")]
     finally:
         await manager.close()
+
+
+@pytest.mark.parametrize(
+    ("tools", "remaining"),
+    [(["read", "knowledge_base_search"], ["read"]), (["knowledge_base_get_reference"], [])],
+)
+def test_retired_settings_preserve_tool_restrictions(user_home, monkeypatch, tools, remaining):
+    monkeypatch.setenv("RAG_ENABLED", "true")
+    monkeypatch.delenv("OLLAMA_LLM_MODEL", raising=False)
+    prefs = user_home / "config.toml"
+    prefs.write_text(
+        f"enabled_tools = {tools!r}\n"
+        'rag_enabled = true\n[qdrant]\nhost = "example.invalid"\n'
+        '[embedding]\nmodel = "old"\n[ollama]\nllm_model = "local"\n'
+        'embedding_model = "old"\nembed_keep_alive = "-1m"\n'
+    )
+    original = prefs.read_bytes()
+    cfg = config.get_config()
+    assert cfg.enabled_tools == remaining
+    assert cfg.ollama.llm_model == "local"
+    assert prefs.read_bytes() == original
+    assert not any(tool.name.startswith("knowledge_base_") for tool in bootstrap.FULL_POOL)
+
+
+def test_unknown_settings_still_rejected(user_home):
+    (user_home / "config.toml").write_text('rag_enabled = true\n[ollama]\nllm_modle = "typo"\n')
+    with pytest.raises(ValueError, match="ollama"):
+        config.get_config()
