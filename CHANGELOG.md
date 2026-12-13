@@ -7,12 +7,66 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- Launch `luna` inside a project and resume saved conversations with `/sessions`.
-- Removed the local HTTP server, `luna-web` entry point and Docker deployment from Core.
-- Configure models and tools per user in `~/.luna/config.toml` and provider keys in
-  `~/.luna/.env`. Each turn reads the current settings.
-- Filesystem checkpoints, restore controls and automatic decision notes have been retired.
-  See the README for the one-time cleanup of legacy sessions.
+## [0.3.0] — 2026-12-13
+
+LUNA Core now runs directly in your project directory through the CLI. You can close the
+terminal, return to the same project and pick up a saved conversation with `/sessions`.
+
+### Upgrade from 0.2.1 or earlier
+
+**Back up any workspaces and attachments you want to keep.** Stop all running LUNA
+CLIs and servers before switching versions. The one-time cleanup command
+`python -m core.agent.cutover --retire-legacy` **deletes** recognized legacy
+conversations, including their workspaces and attachments. It does not import them
+into the new session catalog. See the [upgrade instructions](README.md#how-to-run).
+
+### Added
+
+- **Project sessions.** The first message or successful attachment saves a conversation
+  under `~/.luna/sessions/<uuid>/`. Use `/sessions` to list conversations for the current
+  project, `/sessions --all` to search across projects and `/history` to review the
+  selected conversation.
+- **Moved projects.** Use `/rebind [directory]` to confirm a new project location while
+  keeping the conversation history and attachments.
+- **Per-user settings.** Choose a provider, model and enabled tools in
+  `~/.luna/config.toml`. Store provider keys in an owner-only `~/.luna/.env` file.
+  Environment variables take precedence. LUNA reads settings at the start of each turn.
+
+### Changed
+
+- **File access.** Relative paths now refer to the project you launched LUNA in.
+  Attachments and saved tool output stay outside the project and are available through
+  `luna://attachments/` and `luna://outputs/`.
+- **Session lifecycle.** `/reset` starts a new conversation and keeps the previous one.
+  Background tasks in the previous session can keep running until stopped or the CLI exits.
+  Only one process can run a turn in a given conversation at a time.
+- **Installation.** Run `python -m pip install -r requirements.txt` from the repository
+  root. This installs LUNA and resolves the runtime dependencies declared in
+  `pyproject.toml` instead of using a frozen list of packages.
+
+### Fixed
+
+- **Interrupted turns.** LUNA recovers incomplete journal entries and records interrupted
+  tool calls so reopening a conversation does not replay them.
+- **CLI version.** Editable installs now display the version from the checkout even
+  when launched outside the repository.
+- **Package builds.** Rebuilding a wheel no longer includes deleted modules left in a
+  previous build directory.
+
+### Security
+
+- **Provider credentials.** LUNA checks that only the current user can access
+  `~/.luna/.env`. On Linux and macOS, use `chmod 600 ~/.luna/.env`. On Windows,
+  restrict file permissions to your account. LUNA no longer loads provider keys from
+  a project's `.env` file.
+
+### Removed
+
+- **Server distribution.** Core no longer ships the `luna-web` command, FastAPI server,
+  HTTP and SSE endpoints, Dockerfile or Docker Compose configuration.
+- **Checkpoints and automatic decision notes.** File changes no longer create snapshots.
+  The `/cp` and `/undo` commands have been removed. Use version control or backups to
+  recover earlier file contents.
 
 ## [0.2.1] — 2026-11-10
 
@@ -133,6 +187,9 @@ files.
   read from installed metadata (`cli/banner.py`), with `pyproject.toml` as the single source of
   truth.
 
+[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.0
+[0.2.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.1
 [0.2.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.0
 [0.1.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.1.1
 [0.1.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.1.0
