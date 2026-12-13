@@ -2,6 +2,7 @@ import asyncio
 import os
 import shutil
 import signal
+import sys
 from pathlib import Path
 
 from core.agent.shell.models import PreparedRun, ShellError
@@ -118,6 +119,15 @@ async def spawn_posix_shell(prepared: PreparedRun) -> PosixShellProcess:
     if executable is None:
         raise ShellError("bash executable was not found")
 
+    env = None
+    if sys.platform == "linux" and getattr(sys, "frozen", False):
+        env = os.environ.copy()
+        original = env.get("LD_LIBRARY_PATH_ORIG")
+        if original is None:
+            env.pop("LD_LIBRARY_PATH", None)
+        else:
+            env["LD_LIBRARY_PATH"] = original
+
     try:
         process = await asyncio.create_subprocess_exec(
             executable,
@@ -126,6 +136,7 @@ async def spawn_posix_shell(prepared: PreparedRun) -> PosixShellProcess:
             "-c",
             prepared.command,
             cwd=prepared.cwd,
+            env=env,
             stdin=asyncio.subprocess.DEVNULL,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.STDOUT,

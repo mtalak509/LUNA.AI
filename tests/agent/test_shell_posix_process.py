@@ -146,3 +146,24 @@ async def test_missing_bash_reports_tool_error(
 
     with pytest.raises(ShellError):
         await spawn_posix_shell(prepared)
+
+
+@pytest.mark.parametrize(
+    ("frozen", "original", "expected"),
+    [(True, "/host", b"/host"), (True, None, b"unset"), (False, "/host", b"/bundle")],
+)
+async def test_bash_uses_host_libraries(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    frozen: bool,
+    original: str | None,
+    expected: bytes,
+) -> None:
+    monkeypatch.setattr("sys.frozen", frozen, raising=False)
+    monkeypatch.setenv("LD_LIBRARY_PATH", "/bundle")
+    monkeypatch.delenv("LD_LIBRARY_PATH_ORIG", raising=False)
+    if original:
+        monkeypatch.setenv("LD_LIBRARY_PATH_ORIG", original)
+    async with running('printf "%s" "${LD_LIBRARY_PATH-unset}"', tmp_path) as process:
+        assert await asyncio.wait_for(process.stdout.read(), timeout=3) == expected
+    assert os.environ["LD_LIBRARY_PATH"] == "/bundle"
