@@ -1,7 +1,6 @@
 """Windows execution plus the platform-independent startup gate protocol."""
 
 import asyncio
-import json
 import os
 import sys
 from collections.abc import AsyncIterator
@@ -12,8 +11,8 @@ import pytest
 
 from core.agent.shell.models import PreparedRun, ShellError
 from core.agent.shell.windows_process import (
-    BOOTSTRAP_CODE,
     WindowsShellProcess,
+    _bootstrap_argv,
     spawn_windows_shell,
 )
 
@@ -21,13 +20,7 @@ from core.agent.shell.windows_process import (
 @asynccontextmanager
 async def bootstrap(command: list[str]) -> AsyncIterator[asyncio.subprocess.Process]:
     process = await asyncio.create_subprocess_exec(
-        sys.executable,
-        "-I",
-        "-S",
-        "-u",
-        "-c",
-        BOOTSTRAP_CODE,
-        json.dumps(command),
+        *_bootstrap_argv(command),
         stdin=asyncio.subprocess.PIPE,
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
