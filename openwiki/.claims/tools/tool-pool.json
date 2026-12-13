@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:31938e34e061bfe17607bab5c93a63388140fb966ddf2ab7504a88276fbb2f6c",
+  "pageVersion": "sha256:f6ded21dbcfff3944945f575640cfb1feb6c1784bc6b5d549703859dc35393d4",
   "claims": [
     {
       "id": "claim_940dc48d798a4d44bd192dd963e5de60",
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
         },
         {
           "resource": "repo://core/agent/middleware/permission.py",
@@ -84,7 +84,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:f59bb70843945d559fd330b6697a654355c65212ed276e74939b479e3bc7523b"
+          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
         },
         {
           "resource": "repo://core/agent/tools/_hitl.py",
@@ -105,7 +105,7 @@
           "version": "repo-file-v1:sha256:258838638fd2de65f49033a0672cb5474fbbcdcde91dc5277902599e8d6bdd67"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py#L86-L107",
+          "resource": "repo://core/agent/bootstrap.py#L93-L114",
           "version": "repo-lines-v1:sha256:020c8bd357fe5d7438b93c3141858915ddc1941133f52154ae860c83b17496bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MmZhZjI2NDU4NmNlNjliMGIxYTZhYmQyNjMxMTRmZDZkMGU5YmEwMjViYTg0MGE1MDNkOTNkNmQ4MDg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
         },
         {
@@ -117,6 +117,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-13T18:45:55.489Z"
   }
 }

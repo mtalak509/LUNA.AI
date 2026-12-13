@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:412270f9522c31957e63f0c3fd042147fe0ef39cb04910fb4ca3e3ca0d45a8f2",
+  "pageVersion": "sha256:819f7fd23137c842e69ca8cb021d54d48f34449a5aaa95d932830a9c9277aada",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -140,21 +140,17 @@
         },
         {
           "resource": "repo://scripts/build_standalone.py",
-          "version": "repo-file-v1:sha256:d828c39516b07937348eead320ecf2c9bf1b3a7a123dd9b038f120335233c678"
+          "version": "repo-file-v1:sha256:575760a541948d10b70d32879faf9714f30b407e7b964aa61a68160ccf82aaa4"
         }
       ]
     },
     {
       "id": "claim_6a3995434ccf4c0892120d0b73a9a2b8",
-      "statement": "The builder compares bundled procedures with the wheel, checks the module inventory, extracts the archive and starts the executable with an empty PATH to check its version. `report.json` records the archive digest, sizes, build revision and dependency versions.",
+      "statement": "The builder compares bundled procedures with the wheel, checks the module inventory, extracts the archive and starts the executable twice in the same disposable home with an empty PATH to check its version, help and restart behavior. `report.json` records the archive digest, sizes, build revision and dependency versions.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:92aebdbd5bc2ff7908e4d4018f06e950e7d0302ee3bc71b9347182bc2b4c4092"
-        },
-        {
           "resource": "repo://scripts/build_standalone.py",
-          "version": "repo-file-v1:sha256:d828c39516b07937348eead320ecf2c9bf1b3a7a123dd9b038f120335233c678"
+          "version": "repo-file-v1:sha256:575760a541948d10b70d32879faf9714f30b407e7b964aa61a68160ccf82aaa4"
         }
       ]
     },
@@ -168,13 +164,13 @@
         },
         {
           "resource": "repo://scripts/build_standalone.py",
-          "version": "repo-file-v1:sha256:d828c39516b07937348eead320ecf2c9bf1b3a7a123dd9b038f120335233c678"
+          "version": "repo-file-v1:sha256:575760a541948d10b70d32879faf9714f30b407e7b964aa61a68160ccf82aaa4"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T18:42:53.735Z"
+    "at": "2026-12-13T18:45:55.489Z"
   }
 }

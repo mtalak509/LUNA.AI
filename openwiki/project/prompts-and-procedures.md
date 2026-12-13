@@ -18,10 +18,12 @@ sources:
     resource: repo://core/procedures/main_agent.en.md
   - id: openwiki-source-11ae840fe50156aa29722dff
     resource: repo://core/procedures/main_agent.ru.md
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
+  - id: openwiki-source-26c6b18186bea1910acc990b
+    resource: repo://tests/agent/test_bootstrap.py
+generated: { by: "codex", at: "2026-12-13T18:45:55.489Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+    at: 2026-12-13T18:45:55.489Z
 ---
 
 # Agent prompts (procedures)
@@ -30,7 +32,7 @@ Procedures hold the persistent instructions that the agent receives before the u
 
 ## Loading a procedure
 
-init_process copies the repository's core/procedures into <root>/procedures with dirs_exist_ok on every start, so prompt edits take effect after a restart. load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.
+On startup, `init_process` refreshes `<root>/procedures` from `core/procedures`. It skips identical files and replaces changed files atomically without copying read-only installation permissions. Bundled prompt edits take effect on restart. load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.
 
 The main agent always loads main_agent.ru.md, while a subagent of a given type loads agents/<type>/agent.md from the same procedures root. Delegating to a subagent type with no agent.md file raises a DelegationError telling the model to use types listed in its prompt.
 

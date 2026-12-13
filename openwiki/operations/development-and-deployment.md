@@ -28,10 +28,10 @@ sources:
     resource: repo://setup.py
   - id: openwiki-source-e9e4480e00115fa039bd5f81
     resource: repo://tests/test_core_wheel.py
-generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
+generated: { by: "codex", at: "2026-12-13T18:45:55.489Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T18:42:53.735Z
+    at: 2026-12-13T18:45:55.489Z
 ---
 
 # Development setup, tooling and deployment
@@ -54,7 +54,7 @@ Setuptools stages each build in a temporary directory. The wheel regression test
 
 Run `uv run --no-project --python 3.11 scripts/build_standalone.py` on the target x64 Linux or Windows host. The builder takes package sources from Git HEAD, installs a wheel in an isolated environment and freezes it with PyInstaller in console OneDir mode. Use `--output` with a new directory for repeat builds.
 
-The builder compares bundled procedures with the wheel, checks the module inventory, extracts the archive and starts the executable with an empty PATH to check its version. `report.json` records the archive digest, sizes, build revision and dependency versions.
+The builder compares bundled procedures with the wheel, checks the module inventory, extracts the archive and starts the executable twice in the same disposable home with an empty PATH to check its version, help and restart behavior. `report.json` records the archive digest, sizes, build revision and dependency versions.
 
 Move the entire extracted `luna` directory together. Invoke `luna/luna` on Linux or `luna/luna.exe` on Windows from the project directory. The startup check alone does not verify interactive cancellation, shell commands or provider turns.
 
