@@ -3,6 +3,9 @@ type: quickstart
 title: LUNA quickstart and task map
 description: What LUNA is, how to run it, and a routing map from common development tasks to the wiki pages and source files that own them.
 tags: [quickstart, overview, navigation, onboarding]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -26,10 +29,7 @@ sources:
     resource: repo://core/agent/tools/shell_tools.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # LUNA quickstart and task map
@@ -47,12 +47,11 @@ Start with the [architecture overview](architecture/overview.md).
 ```powershell
 py -3.11 -m venv .venv ; .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
-$env:OPENROUTER_API_KEY = "<your key>"
 luna                        # CLI REPL  (python -m cli)
 pytest                      # offline tests
 ```
 
-Python 3.11 only. `LLM_PROVIDER` is `openrouter` (code default), `gpustack` or `ollama`. See
+Python 3.11 only. On the first interactive launch, choose a provider and a model in the setup wizard. Run `luna setup` from a terminal or `/setup` inside LUNA to change the default for new conversations. Saved conversations keep their model. See
 [development and deployment](operations/development-and-deployment.md) and
 [LLM providers and configuration](integrations/llm-providers-and-config.md).
 
@@ -73,7 +72,7 @@ Python 3.11 only. `LLM_PROVIDER` is `openrouter` (code default), `gpustack` or `
 | change agent questions / confirmations | [modes and HITL](workflows/modes-and-hitl.md) | `core/agent/tools/_hitl.py`, `hitl_tools.py` |
 | edit the agent's instructions | [prompts and procedures](project/prompts-and-procedures.md) | `core/procedures/main_agent.ru.md` |
 | touch the CLI | [CLI](interfaces/cli.md) | `cli/` |
-| switch or debug the LLM provider | [LLM providers](integrations/llm-providers-and-config.md) | `build_chat_model`, `core/agent/patches/` |
+| configure a provider and default model | [LLM providers](integrations/llm-providers-and-config.md) | `cli/setup/flow.py`, `core/providers/registry.py` |
 | write tests or a live scenario | [tests and evals](testing/tests-and-live-evals.md) | `tests/`, `tests/evals/` |
 | propose a new feature | [planning and design rules](project/planning-and-direction.md) | `planning/` |
 | update this documentation | [development and deployment](operations/development-and-deployment.md#documentation-and-releases) | `openwiki/INSTRUCTIONS.md`, `.openwikiignore` |

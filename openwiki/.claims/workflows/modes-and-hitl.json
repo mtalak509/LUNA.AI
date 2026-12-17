@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7528888c709fb1b0ec04c047af43311090a83b1c922c5a2d8813ef3a31b55ca2",
+  "pageVersion": "sha256:b5e9780da381f62a1419ae48fd363e0aeede8664f5d937150b02d7fe0913b7f9",
   "claims": [
     {
       "id": "claim_d89d297e7a614724a3b1640990499570",
@@ -61,7 +61,7 @@
       "statement": "AgentSession.resolve_hitl resolves through the process registry scoped to the session.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L269-L277",
+          "resource": "repo://core/agent/session.py#L270-L278",
           "version": "repo-lines-v1:sha256:36ad323e7e7acb36812f076dde5592b6ee6a097229c8ac8c32435c6a764acb54:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDljYjc0NTAxYzRjNGQ1Y2NkZTM4ZDliYmY2YWQzNWYzODQzMDdmYWZiNGYzOWIyNjc3ZGM3ZTdkN2E1YWYwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM3MThiMjA5NTliY2ZmZDkzNjYzMDYzZDVmOTdkMTViYTAyMjI5ZDE0ZmIyMDFjZDE2ZTkyMjdlYWIzNTQ4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA5MzI2N2U1YTA5ZTZlZjZkYTE2NmQ3MjMxNDkzNTNiOTc5NDIzNWM0YTJjNmRkZjFjNWZhMTliZDc3ZDViZCJ9"
         },
         {
@@ -75,11 +75,11 @@
       "statement": "The catalog persists modes. A competing process needs the session lease to update them. Each turn uses the modes it started with.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L118-L150",
+          "resource": "repo://core/agent/session.py#L119-L151",
           "version": "repo-lines-v1:sha256:75577b1306a03d076730d4be4ba995e7e27dedf6cfcf112a322a3ca99dd834b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NjlmYjIyZDdlOGQ3MWRlNDc3NTAxOTk4ZDZmMWJkZWRlM2I0MDM0M2M1YTA2NDgwZjhlOTk0YjdkMmI1NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTVkMDkyYjZiMzkwYjRkMTlmMDkyODc1NTk3NDk5Mjg3MzRhNDExN2FlMjU3NWQ5YWI4OTlkNGU3YjU5NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZDA4M2E1NjIxNWIxMjA0OTIyM2RhNDRhMjMxZjU2MzEyNjljZTgxOWNhZTQxZWJlMzEyYTBlZThkNzVmMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwYjNlOWQ5YWM1MTg2ZDFhNTg1NDVkOGMwYjNhYmRhZTM1OWZkYThkMTEwZTZiZTYyNjI3NWJhYmRkY2Q3NzkifQ"
         },
         {
-          "resource": "repo://core/agent/session.py#L77-L102",
+          "resource": "repo://core/agent/session.py#L78-L103",
           "version": "repo-lines-v1:sha256:4b14fadfda085a574fce85df77f1edba7bf6de9dd909e71ad634256bb9965f26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTFkMjBhMDI3ZWI2ZTg5ZTM5NzI5MjA5N2Q5ZDMyOWJlM2NkNGY4ZjQyMzI3Yzc3MmU3MGI1ODc5MzEwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyOTYwODhlNDNlMzk5OTU0ZGIyNzAzY2JkODI0YTI0OTBhMDY1YzE2NWVlM2RjMDdlNTk0NDU5ZmY2MTZjMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMjZkYTJkM2VhNDlkODU1YWI5NWI0ZGYwZTc5YWYzN2U1N2Q2NjE1NmE4YTE5YmQyN2Q4ZWExMjljZjVjYmUifQ"
         }
       ]
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:dd552085ff9ecb5a3934018da978d427cc1347342866d40ae1a4c72c394c8f39"
+          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
@@ -105,6 +105,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:097c33dcdd085f0d597c6841e1cc7a3296a69cd357bc68f9553110a4d21a51b1",
+  "pageVersion": "sha256:b13956abe8fcb7dbf22068e6eb6cc8ff46c8412c4dbae87386514b53573b2536",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
       "statement": "The CLI logs to `~/.luna/cli/repl.log`, routes slash commands separately from turns, and closes its session manager on exit.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L35-L98",
-          "version": "repo-lines-v1:sha256:810701c490cad05dce23ca5291a58855c947ae4d6511ec9324ede1158fcdcab7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MzRjNWI3NWY4NjI0MzE5YWI5OTAzNmNlZDA1MGQxMjhmN2NmYWY2MGUxZGQ1N2M2NjI4Y2FlN2FkNmRhOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkZDU2MTk2ZjRkMDc0MzBmZjgzMWJhZjg4YmU4YjFiYWQ2NGYxODRkYzE3MGU5YjZlNWMxNTIyN2IzYzRkNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZDVlYWI1ZjAyOGRiNDgxZTRiNTg5Y2ViMGE3NjQ5ZjEwNTg3ZjUwOGE0NmM2ZTkwMDBiNTJiYzQ2ZGQxYTYifQ"
+          "resource": "repo://cli/app.py",
+          "version": "repo-file-v1:sha256:377592bf16b80f0cddde74b10427d62e2083dc8bec325cbc4f5b99ce688f924c"
         },
         {
           "resource": "repo://cli/config.py",
@@ -18,15 +18,15 @@
     },
     {
       "id": "claim_1b90cc95c00e4ee9a8d85bb1610c7207",
-      "statement": "A new conversation starts in the launch directory with transient mode state. Sending its first prompt or successfully attaching its first file creates its catalog record.",
+      "statement": "Save and start creates the first conversation immediately. On later launches the CLI waits for a prompt or successful attachment before persisting a new conversation in the launch directory.",
       "evidence": [
         {
-          "resource": "repo://cli/config.py",
-          "version": "repo-file-v1:sha256:ad805ef55c21bd3e746225b75c0c6ceb999dffbcb704f2e83fa386280ba03bd5"
+          "resource": "repo://cli/app.py#L47-L85",
+          "version": "repo-lines-v1:sha256:1b82eaff1b1b03d9abbc8d44825a5edbafec994f4ecc4130f5d20f65141a3f6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjc2OWI5NmJmMjY2ZDNjNDViMjAwNTVlZDk4NzUyMWViNmI3ZjlhMDEyODIyNmMyZWVjOTJkNTg2NzA3MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MGRhMDMyZmJmZGJkMWI0MjRlODE0YzIxMmFlNTg0ODRlNzZmNTdkYzU2ZGJmZDEzYmY4MDM3MzZkMzI0YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMjhhMDU5NjMzYzVlNmIwZDA0NmUzNzAxNmRmMTQwMWM1ZWRkZGQwMDBmYzA5MGUwNTJlZDcwMmNjMjQ4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MGUxZDQzMTBjMjJjZjRlZGM5ZWIzMjZiNDk4YTVkMTQ1NzYwNTRjOGZjYmQyZDQ2YmNjYjIzNWM2ZTY5ZjkifQ"
         },
         {
-          "resource": "repo://cli/session.py",
-          "version": "repo-file-v1:sha256:383f30ec03fd7192755121f335f9f92ed554158356f0b4cab277b67649847605"
+          "resource": "repo://cli/session.py#L51-L106",
+          "version": "repo-lines-v1:sha256:bd8b1fd53a8554d59f664df33549f0c6c5ee5cdfecc800947695e09ca7966337:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYWU2YjFkYzFhNDVmMjgwNmU4NDQyMjNjM2EwNDk0OTRiMWZjNTI0YjM2MDc1YjY3MTFkZGMwNTU4NzYxMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYmRjY2QzM2YwYjQ4YjVhYTJkN2IyOTczZjgzZGUzNTQ5ZDdkNDYzZWZlZmQwOWMzZWY3ODU2MDg2NDE0MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYzMyNjMzN2Q3N2Y2MTFmY2VmM2I3MmVlNzY3M2VmZjdlZGQ4YWE2NzE3OTBlYjk5OWEyZjVjMDViODBjYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNWFiNGE5Y2RhYzQ0NzhmMjM2MzBiNjFjMjFkZTg3NDMzNTY5Yzc2N2FkNzIxZjBhNmNlMGY4YjEwMzEzODkifQ"
         }
       ]
     },
@@ -42,11 +42,11 @@
     },
     {
       "id": "claim_4ed84aea75074bd6b81e7793c298de67",
-      "statement": "LUNA detects the terminal before Rich wraps the output stream. During a turn, Esc or Ctrl+C cancels the turn. The listener pauses for interactive questions and stays off when input or output is redirected.",
+      "statement": "During a turn, Esc or Ctrl+C cancels the turn. The listener pauses for interactive questions and stays off when input or output is redirected.",
       "evidence": [
         {
-          "resource": "repo://cli/prompt.py",
-          "version": "repo-file-v1:sha256:f73deae09e3bbb9092c3057b2cbe53e6a31b795400430fe4cce5891079de6c03"
+          "resource": "repo://cli/prompt.py#L47-L51",
+          "version": "repo-lines-v1:sha256:e1abe6b147acd70d12176fa4b6379fe31810e8a8bcbcd5f344c8ce32093fcb03:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJmOGVkNjg1MDM3MDI0OGUzNGJkYzBlNDcwZDA4MTRlM2NlM2ZiZWRkMWMxMGRiNjY1YTMyNjA5MTQxYmNhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAzNGI1NzEyNGE2YjUwODkzMDlhYjhhNDUyNTBkYjQ5ZjY5NjMxMjFjYjdiOGE2MjM2NTU2MDQzNDgxNDgwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk4YjA2M2Q5YjQ3ZTY1Mzc5NjI1NTcyY2NlMTk3NjY5ZDU3NjdlMTJjMThiZTA3NTY1MmI4Y2Q5ODFjZThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUyODBiODdjYTM4ZDU0ZDVlMzQ0ZmZkY2ZmM2E2NzE0YmM3OTA3ZWNiZTM1MTg3NjQ3ODViYjlhM2YzMDQ2OSJ9"
         },
         {
           "resource": "repo://cli/turn.py",
@@ -83,12 +83,12 @@
       "statement": "`/fs [path]` lists accessible files, `/attach <path> [--overwrite]` copies a file to `luna://attachments/`, and `/reset` leaves the saved conversation intact and starts a fresh one. `/plan`, `/act`, `/confirm`, and `/accept` select the execution modes.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L155-L194",
-          "version": "repo-lines-v1:sha256:338200a7079ddde9918e98f3e244db355ed8ebb20565f076f11dc85342058ec8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGNjMzM3NWVjZjlmYTRmMDk5MTQ2MzMyY2JiMzAxM2NiZDIwN2YzNWYzMjdkZTE3OGNhNWYwNDJmMzEyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZGRiZmUzNTYyZjZjZmY3MGI5MzFmMGQ3ZDQ5ZjcxNzdmMzQ0MWMzZDE0NTE0N2Q0Mjc1ZmMxY2M0NGNiZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NzdiYjcwZWQ2NTJhMDhiMjM1OWZkZjI3NTgzNzEyZWUwOWIxMmY0N2MwODUyMDRkMjBiMmZlZWFjYzA3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTI3OWIzZTYyOTQ3Mjk5MGFhMDYwMTM4MDI3Zjc4MmQ3ZmZiYTVhNTUwNTA1MGY4ZjA4OGI2ZjdjZDEzMzgifQ"
+          "resource": "repo://cli/commands.py#L14-L55",
+          "version": "repo-lines-v1:sha256:9ce4dabc000616eef8da74a610b56979e5fb600dc7c615c32e2e43394797cbdd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZTVlM2M3YWRjOTljMDYxMmQ3ZGUyZGRhOTVlZDkyMjQ0NWE1NGE3YmY4MDYwYWQxOTg2NjEwNzkzYWQ4MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NjY5NmFkMWUwYzU1ZDQ1NTQ4Y2U0MjJlYjc0NjNlMmUwYmQ0NzYwNTNkMmExMjAxZjJjODExYjI0NTMwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZmQ0NWVmM2ViZWEzZjUzOTY2ZjQ2ZTYzMTFhMzM1ZjY1MDJlZmNhMDFmNjIwMDExNzE3NWM4ODFkM2EwNjkifQ"
         },
         {
-          "resource": "repo://cli/commands.py#L18-L51",
-          "version": "repo-lines-v1:sha256:0813d86ef3a7b25cf27401d9539a3a638fdbb2dc951aa97b2d8bba6dab843ea1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlM2QzYWMwMzJlNTk4NjZhM2M3ZjlhOGZkZDAyNjllOTU3OTlkNmMxYWNhZTIxMjljZWY1NzFjNzBkNWI4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MjYzMmZjODJkNGIyYzM0MGY0MjU1OGJhM2RmYTMxYzc2NTVkZjZmY2MxNjhiNGZkY2U1N2ZhYzYwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZWFmMjllMDFhMDJjNzFhMTk4N2NjYjk3YzY5ODI2ZTEyYzg1ZTJmODVmOWM4Y2EwMGNhM2RiYjFlMTVkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAifQ"
+          "resource": "repo://cli/commands.py#L158-L204",
+          "version": "repo-lines-v1:sha256:cbcd3d0643c36e2518de8169dfe2d43163c2ac2cd6bc0ad95154883e5522f7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGNjMzM3NWVjZjlmYTRmMDk5MTQ2MzMyY2JiMzAxM2NiZDIwN2YzNWYzMjdkZTE3OGNhNWYwNDJmMzEyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZGRiZmUzNTYyZjZjZmY3MGI5MzFmMGQ3ZDQ5ZjcxNzdmMzQ0MWMzZDE0NTE0N2Q0Mjc1ZmMxY2M0NGNiZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NzdiYjcwZWQ2NTJhMDhiMjM1OWZkZjI3NTgzNzEyZWUwOWIxMmY0N2MwODUyMDRkMjBiMmZlZWFjYzA3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTI3OWIzZTYyOTQ3Mjk5MGFhMDYwMTM4MDI3Zjc4MmQ3ZmZiYTVhNTUwNTA1MGY4ZjA4OGI2ZjdjZDEzMzgifQ"
         }
       ]
     },
@@ -139,7 +139,7 @@
       "statement": "`/shell tasks` lists shell tasks and `/shell stop <id>` stops one in the selected session, including in Plan mode. Shell result rendering puts metadata before the output preview.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L128-L154",
+          "resource": "repo://cli/commands.py#L131-L157",
           "version": "repo-lines-v1:sha256:45eb23a4121c3f48ba10aa966cde61c692aa0904e66417ccefc1149e0f896eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMGFmNWU3MjM1ZmU3MGNlMTkyMzc1YWMxNDBkYTVhOGNjMzc0MDZlOTM0ZWNhMGZlYTIzYzI5Y2M4ZmQxMmQifQ"
         },
         {
@@ -154,11 +154,11 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:dd552085ff9ecb5a3934018da978d427cc1347342866d40ae1a4c72c394c8f39"
+          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
         },
         {
           "resource": "repo://cli/session.py",
-          "version": "repo-file-v1:sha256:383f30ec03fd7192755121f335f9f92ed554158356f0b4cab277b67649847605"
+          "version": "repo-file-v1:sha256:bdc43ef36532ca0b086f692510bb9ef5b4a5541ef12ab45b4385b15fa787199c"
         }
       ]
     },
@@ -167,14 +167,36 @@
       "statement": "An unavailable project can still have readable history. `/rebind [directory]` displays the old and new paths and asks for confirmation before updating the binding.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L86-L125",
-          "version": "repo-lines-v1:sha256:87049493f595497e49a81fc3814d62d9e750f0f6af8eb704a3add96c2ab2187c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzcxNDk3Y2ZjODJlNmZlMGZmZmYwYjA2MjM2NWVmNDk3MTUzODhhNjU0N2I5N2ExMzAwZjdlZWEyOGYwMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMGU0NTg3NTlkZDU1NTYxZmM2YWViMjVhMDRjODcwZjg4OTdlNjk1MWMzOGY5NzcyZjcyOGZjYzVjZTI2NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhOTM5ZTJjZmIwN2MwMDQ5NjlhNjk2OTA1MmM3NGUxMjhmNDY0Y2I0ZmI3N2RiZjBmNWMyNTg1YTg4YTQzODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5Njk4ZGEyNTIwZjM5MzNhZjAwOTJmMDA1NjVlOTM1YWNjNzI2Y2Y5NjZjMDE3NTEyMGVjZDhmMzgzYzk5MTgifQ"
+          "resource": "repo://cli/commands.py#L92-L130",
+          "version": "repo-lines-v1:sha256:e94b95b259047984efbdd16dadaa78c8a5f718dba042becf6cfde415238c623f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzY2Q1MjAwYTg1ZjhkYTNkZDMzYTIwM2EyN2YyZWFkN2RiODcxYWVjMjdkZDM0MTViY2I0YTY5ZGY4MWQ2MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNzE1YzE2ZmJiYmNkMTQ4OTEzZWI5NmQxN2Q0YTRkYzNiMzY5OGI2YjFjMjQwYjEyYTgwZjAyYTJjZTFjMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxOTZhMDcwNjdmMmUzMjU0ODlkMDM1OTVkZmY4MDVkNDkzNzhkNWY3NzdjYzhhNmIyYmJkNTgxZDczYmM4NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b126449cc6141e9b63ffa231e0a3a5e",
+      "statement": "On first interactive launch, choose **Get started** and follow the [provider setup guide](../integrations/llm-providers-and-config.md). Run `luna setup` from the terminal or use `/setup` inside the REPL to change the default for future conversations. With redirected input the CLI skips the wizard. `/help` and `/quit` work without credentials.",
+      "evidence": [
+        {
+          "resource": "repo://cli/app.py",
+          "version": "repo-file-v1:sha256:377592bf16b80f0cddde74b10427d62e2083dc8bec325cbc4f5b99ce688f924c"
+        },
+        {
+          "resource": "repo://cli/commands.py",
+          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
+        },
+        {
+          "resource": "repo://cli/setup/flow.py",
+          "version": "repo-file-v1:sha256:ad5d1ac1caa51aa98513209902a634ba7388754cc0eac80fdc2bd6bdd0d63e33"
+        },
+        {
+          "resource": "repo://tests/cli/test_setup_flow.py",
+          "version": "repo-file-v1:sha256:1f47dcb04975cc54b607577e5854ab16f2ddb21fb2ce9da097d74b72f244bee6"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T18:45:55.489Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }

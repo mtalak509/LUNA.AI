@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3d637d3b03c93e83f1569caf782a0fcd1363ee94ff3749bea6cb914429e49faa",
+  "pageVersion": "sha256:d82f32a0753c45191ae972d6d866f4bc961389cfd478291defd241a98746c0fa",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
+          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
         },
         {
           "resource": "repo://tests/agent/test_bootstrap.py",
-          "version": "repo-file-v1:sha256:0f20650d49b33365e28055ea2d0401b8b43521dd1c5e82969ab795dd87298661"
+          "version": "repo-file-v1:sha256:fc2e52c48c97c4ceada44c19d81f8e6a79cc1b8ace070d657665b63442e0a2cc"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "statement": "load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L130-L154",
-          "version": "repo-lines-v1:sha256:fb5c9ada44c78c7f6313806e8a6fc0d364f233f9ee019de8dc88f079f700c95f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDllZDExOGQwMDA3NTVjYTRkNGJhZmY5ZDRhNWJlMDhmNzE0MThhNGE1OTU5Mjg2ZWFlN2M1ZGI0ZWViNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzZmNGEwMDExYjIwMGIxODY1NjFjNzEzNmM0ZjE4MTE4OTI3NGVjYzRlMGZhYzBkNTU3MmRmM2RkMGNhN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiOTRhZTIwOWE2MDU4ZTJmZDY3N2VhNTUyMmVkMjJmNTU2YjEwZmRhMjYxNjU2NWU2OTJlMDkxNWY1ZjViZTIifQ"
+          "resource": "repo://core/agent/base.py#L69-L82",
+          "version": "repo-lines-v1:sha256:49acdadf33f91c8dc71ed71d993971331693af24b8a36c4b3914e9d1f298a563:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDllZDExOGQwMDA3NTVjYTRkNGJhZmY5ZDRhNWJlMDhmNzE0MThhNGE1OTU5Mjg2ZWFlN2M1ZGI0ZWViNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzZmNGEwMDExYjIwMGIxODY1NjFjNzEzNmM0ZjE4MTE4OTI3NGVjYzRlMGZhYzBkNTU3MmRmM2RkMGNhN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNjY1ZmYxOTc0MTNiYjc4YzNjN2IxNzFmNjU5ZDJmYzcxZjViZWE2MTNiMmY2ZmI2NTYzMzI1MWJlODk1YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMWYwMmZkN2VjMWQ0NjJjMGNiODE4Yjk0OGZmZTRmNzE1YjJjMmM0MzI2MzBjMjMyZGZlMzRkNDI3NDNmYTkifQ"
         }
       ]
     },
@@ -32,11 +32,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
+          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:862c26d0ec70087a9fc11eb2a0a143e2975900c2e85f871c0d9ddd307736e27b"
+          "version": "repo-file-v1:sha256:57c2759c77694cb527b4fbcac95d2997b1db7da5dcc6672fc2efe3b69e7d19f7"
         }
       ]
     },
@@ -119,6 +119,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T18:45:55.489Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }

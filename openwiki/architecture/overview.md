@@ -3,6 +3,9 @@ type: architecture
 title: Architecture overview
 description: The big picture of LUNA — a thin harness around one self-driving LangChain agent, a flat shared tool pool, filesystem-first state with no database or checkpointer, in-process subagents, and the local CLI.
 tags: [architecture, overview, agent, filesystem, langchain]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -18,16 +21,17 @@ sources:
     resource: repo://core/agent/shell/models.py
   - id: openwiki-source-b3b30b817c9c2ba06d7f090a
     resource: repo://core/agent/shell/posix_process.py
+  - id: openwiki-source-77582883137c489d92067600
+    resource: repo://core/agent/tools/_subagents.py
   - id: openwiki-source-277976f7cb0a0aa61d455571
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
+  - id: openwiki-source-373836ae53305510d1eb9182
+    resource: repo://core/providers/registry.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T18:45:55.489Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # Architecture overview
@@ -36,16 +40,16 @@ LUNA turns a request about files into model calls and tool results. The CLI runs
 
 ## From interface to session
 
-The CLI opens the session catalog under `~/.luna/sessions` and closes its session manager on exit. The REPL starts in the exact launch directory and drives AgentSession directly. A new selection becomes durable on its first message or attachment.
+The CLI opens the session catalog under `~/.luna/sessions` and closes its session manager on exit. The REPL opens in the launch directory and drives AgentSession directly. Save and start creates the first session during onboarding. Later prospective conversations become durable on the first message or attachment.
 
 Process startup materializes prompts and initializes the HITL registry. A SessionAgent retains its shell manager between turns and binds the subagent factory for each turn.
 
 ## From turn to tools
 
-The main turn and delegated tasks use BaseAgent with a LangChain create_agent graph and no graph checkpointer. The main graph is assembled at each turn so it sees the latest settings and journal. All agents draw from FULL_POOL, which contains file tools, delegate_to_subagent, two HITL tools and shell.
+Main and delegated agents use LangChain `create_agent` without a checkpointer. Each turn reloads the journal and settings, checks the saved destination and supplies the same resolved model to the graph, delegated agents and summarizer. All agents draw from FULL_POOL, which contains file tools, delegate_to_subagent, two HITL tools and shell.
 
 A subagent is launched from the delegate_to_subagent tool inside the main agent's task and returns a summary plus a list of artifact files from its own zone. Shell uses the session's shared manager and resolves a working directory without PathScope; commands run under the host user's filesystem and network permissions.
 
 ## Runtime dependencies
 
-The project dependencies include langchain, langchain-openai and langgraph but no LangGraph checkpoint package.
+LangChain and LangGraph drive the agent. The OpenAI and Anthropic integrations supply chat models. See the [provider setup guide](../integrations/llm-providers-and-config.md) for endpoint and streaming limits.

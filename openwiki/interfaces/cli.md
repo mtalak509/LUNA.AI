@@ -3,6 +3,9 @@ type: interface
 title: CLI REPL
 description: "Run the CLI in a project directory, save or reopen conversations, manage modes, attach files and read history."
 tags: [cli, repl, interface, prompt-toolkit, rich]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -18,14 +21,15 @@ sources:
     resource: repo://cli/render.py
   - id: openwiki-source-7d64ce77652175af9c727d3b
     resource: repo://cli/session.py
+  - id: openwiki-source-5b57ef5e189991710fc2438c
+    resource: repo://cli/setup/flow.py
   - id: openwiki-source-f2e780a6899504a6a25fdf90
     resource: repo://cli/turn.py
+  - id: openwiki-source-5ecac3b6e4007e4dfce2ac20
+    resource: repo://tests/cli/test_setup_flow.py
   - id: openwiki-source-3c2908565fce6eea1dea5dfa
     resource: repo://tests/cli/test_turn.py
-generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T18:45:55.489Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # CLI REPL
@@ -34,7 +38,9 @@ Run `luna` or `python -m cli` in the project directory. The CLI drives the agent
 
 ## Starting and resuming
 
-The CLI logs to `~/.luna/cli/repl.log`, routes slash commands separately from turns, and closes its session manager on exit. A new conversation starts in the launch directory with transient mode state. Sending its first prompt or successfully attaching its first file creates its catalog record.
+On first interactive launch, choose **Get started** and follow the [provider setup guide](../integrations/llm-providers-and-config.md). Run `luna setup` from the terminal or use `/setup` inside the REPL to change the default for future conversations. With redirected input the CLI skips the wizard. `/help` and `/quit` work without credentials.
+
+The CLI logs to `~/.luna/cli/repl.log`, routes slash commands separately from turns, and closes its session manager on exit. Save and start creates the first conversation immediately. On later launches the CLI waits for a prompt or successful attachment before persisting a new conversation in the launch directory.
 
 `/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` observes the selected session, repairs its journal after an owner exits and prints its current turn status.
 
@@ -46,7 +52,7 @@ An unavailable project can still have readable history. `/rebind [directory]` di
 
 ## Driving a turn
 
-drive_turn starts the turn on the AgentSession runner, drains events until turn_done, intercepts HITL events to ask the user and resolve them while the turn is parked, and on its own failure cancels the turn and drains leftover events. LUNA detects the terminal before Rich wraps the output stream. During a turn, Esc or Ctrl+C cancels the turn. The listener pauses for interactive questions and stays off when input or output is redirected.
+drive_turn starts the turn on the AgentSession runner, drains events until turn_done, intercepts HITL events to ask the user and resolve them while the turn is parked, and on its own failure cancels the turn and drains leftover events. During a turn, Esc or Ctrl+C cancels the turn. The listener pauses for interactive questions and stays off when input or output is redirected.
 
 CLI confirm prompts offer yes, yes-and-stop-asking and no; the middle option switches the CLI state and the live session to accept_all, and select answers are returned as selected id or free_text value. HITL extraction in the CLI unwraps exactly one level of subagent_event so subagent questions are answered the same way.
 

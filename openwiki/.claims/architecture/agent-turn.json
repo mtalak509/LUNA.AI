@@ -1,18 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fa829d23ae3a6346748a42081ab87177f787681c36447e0dd13aee936f22ae5e",
+  "pageVersion": "sha256:0c25a2b2adda7b2db2b4c026407d61cb8038b5009e84e38ec0c47381c47426c4",
   "claims": [
     {
       "id": "claim_e26660a374514b8fac3d65e2aba4d016",
-      "statement": "SessionAgent reads the current user configuration and builds a fresh main graph for each admitted turn. BaseAgent loads the main conversation from the session journal. Subagents start with an empty message list.",
+      "statement": "SessionAgent checks the saved provider, endpoint and protocol before building a model for the session’s original ID. The main graph, delegated agents and summarizer share that turn’s model. BaseAgent loads the main conversation from the journal. Subagents start with an empty history.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:258838638fd2de65f49033a0672cb5474fbbcdcde91dc5277902599e8d6bdd67"
+          "resource": "repo://core/agent/base.py#L130-L205",
+          "version": "repo-lines-v1:sha256:4c2a129777a847ff3524a281aff9ea5b8fdf2a84334aafb75d2ba18177cdda7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZWNmMDE4NmRjNTJhYzgyMTYzNDdhOTJhY2JjMDU2NTA1MGFlNjQ1MzhiN2M0MTBkNTcxZTNmMDI4N2U2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwOTNmMGE1ZTk3OTliMzEzMDAwMjBkMGUzYWUyODMyNTZlNGJiNGY0NmM0NDhkNDY5OTk1MjllNDkzNTE0YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTA2YjA2MzRjNmVmMzkxODViYTRjZDU1N2NmZjdmNWJlMzM1ZGYzZDhhZWQ2YWQ2N2JkNjA1ZGIyYTkwMmUifQ"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
+          "resource": "repo://core/agent/bootstrap.py#L73-L111",
+          "version": "repo-lines-v1:sha256:13e69db16c6efc2c80e445419ea480d4779f2c88435acd428beea3b5d5e6be6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkYWU0MmVmYzBiMGNkNTFlOWI1MDM5NWQ4OGEzYzVmNTM1MDJjNWEyNzM3NGY3NzljNzZlNWU2M2M5MWQ5MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMjY0NTJkNzhhY2M4NzUyYWIxZDQyMzA3Y2EyZGRmZjg2YTFhN2NjZDllZjliOWE3MWRkNTA0YTM0NzgxNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMjdkMTFkODM0MDI1N2QzYzVhYmQ5ZGJiNWM3ZWVhM2RlNjg0Yzg3ZWY2ZjlkMzEyN2U3ZGQ2YTUzMDhhMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmIyMzg3NWQ3MjYwODBmZTIzNTIzM2JjZjZkYTZhYjAxYzJmZjU3MzgxM2IzOGFkMDRkNDFhMTM3YmMwNDAifQ"
+        },
+        {
+          "resource": "repo://core/agent/tools/_subagents.py#L58-L76",
+          "version": "repo-lines-v1:sha256:c4a580a93297fd35e4701aa4cfc116e4118b378b193c928ce5fec65a9a079294:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZDI4NGIxMGY2NDliMDBiYWQzNjg2MTVlYjE2NjAyOWQwNmE3YTkwOGZiZTQ1NmJkYzBhMjU1MzBlNzE4YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMDg0ZDUwZTMxNTY5YzM2NzIxY2Y0ZGI4M2VmOTY0NGQ1NGZlM2Y3ZjA2YjAzZTQ2MWFhYjZlY2JhNWJlNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMzFkNjJhNDliMGE0MDUxZGQ4ZWE5Mzk0MGQyMjY0MzlkOTcwOTJjMjdlMjRlMDM4NDJhMmZmMmMzZjEwZTMifQ"
         }
       ]
     },
@@ -21,7 +25,7 @@
       "statement": "The turn context supplies modes, session identity and directory, workspace, agent role, subagent zone and the shell manager.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L298-L327",
+          "resource": "repo://core/agent/base.py#L218-L247",
           "version": "repo-lines-v1:sha256:cd7262a59b2c2e46bf1eef0cac1148dfb5d8e67af767e5984eae640b3c1cb415:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzc5ZmM5MGUxOWRmMjIzNzhjNWI1ZGYwMjc1MjI4MmU2NTI5MzA0NzJlY2QzZDdiODk2MWY4ODcxMGQwMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZDJkOWVmNDlhYmI5OWNmYTEzNTY4NmFiYWU3MTY5M2E2NWY2MzU1OTZmOGZjNTk5OTg5NTg3NGQ3OWQ5YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMjg4ZTdiMjcxMWUzODM4OGM1Yzg1OTRmOWYyMjk2N2Y1MzhmOGU3ZGE0YTliOWNhNDFkMTBlOThjNzJiMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMjI3ZTk4MmUzMGM2MjE4ZTgyNmU0NWM1Y2MxMzMyODgwMjI3ZDI3NjBlY2YzYzI3ZjNhNDlhNTU0ZjY5NmQifQ"
         }
       ]
@@ -32,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:258838638fd2de65f49033a0672cb5474fbbcdcde91dc5277902599e8d6bdd67"
+          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
         }
       ]
     },
@@ -42,21 +46,21 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:258838638fd2de65f49033a0672cb5474fbbcdcde91dc5277902599e8d6bdd67"
+          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
         }
       ]
     },
     {
       "id": "claim_30f795dccfb44c16b9eb76908548c006",
-      "statement": "A GraphRecursionError becomes an error StreamEvent, a connection error or 404 model-not-found / no-running-instances becomes an error event with code model_unavailable, and any other exception is logged and re-raised.",
+      "statement": "Graph recursion limits produce an error event. An OpenAI connection failure or HTTP 404 yields `model_unavailable`. Other unexpected graph failures surface as a generic runtime error to avoid exposing provider details.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L195-L202",
-          "version": "repo-lines-v1:sha256:7c5da641df3cfdaf9409e48ee7401d91b503aebedb6549782ef7cc9ad1e32324:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E3YmM2NGFhYTI0MTFkNGMxZjFjMTAzNTEzYjJjM2ZjYWFhM2NlYTQ2NDllODRjODY1YzQ0MjRkNjA0YWM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY4NzdlNThjODNmNjkyZmYxZDlhZTA1YmZiM2FiYzZjZWMyZTE1OGFlYzQ0MDhhNDM1MDEzMDYxNTExZDUwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBjODNhZWJiNjA1MGEyZjQyODM0ZDg4OGE1ZGI5YmUxNWNiYzA4MmY1ZGVlMTY2MDBhNTMzMGI4MDljZWZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTkwODM4YWI1ZjZiY2ZmMjMyMGM2NjllMGE2ZTkwYWE2MDc0M2RhNTA1OWQzNGQ1NWFjOGQyMTYzMzY3NDU4OSJ9"
+          "resource": "repo://core/agent/base.py#L123-L126",
+          "version": "repo-lines-v1:sha256:c38f0b2ff10d8d0d3b3982284468fc74a7400f27478600d975077f53af7b124e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E3YmM2NGFhYTI0MTFkNGMxZjFjMTAzNTEzYjJjM2ZjYWFhM2NlYTQ2NDllODRjODY1YzQ0MjRkNjA0YWM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBjODNhZWJiNjA1MGEyZjQyODM0ZDg4OGE1ZGI5YmUxNWNiYzA4MmY1ZGVlMTY2MDBhNTMzMGI4MDljZWZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA5M2YwYTVlOTc5OWIzMTMwMDAyMGQwZTNhZTI4MzI1NmU0YmI0ZjQ2YzQ0OGQ0Njk5OTUyOWU0OTM1MTRhYiJ9"
         },
         {
-          "resource": "repo://core/agent/base.py#L399-L421",
-          "version": "repo-lines-v1:sha256:753162108b17d64308a6ab97e0ebba852cd56af55aa86e4020933a68d56c5e73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYmJmMzY2MzQ4MmU0YjJiYjhkMzI3YzM3ZDZjMTdkM2E3ZmQzOWU3NTFmODQzMjJhYmU5ZDBiMmZkYzhiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyOWM1MjQ0MzRjMDA5YWFmMGQ3ZmU5ZTJmZmU3MjJiMTcwY2Y4ZWIxYzhjMTU3NWU0ZTNiZDUxZTkyNmM3MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NzZjZDljODllMzg4MDgyYmUxMTk5MTRlOWZmNzVjOTNiOWEwMzQwMmM4MjM0ZjNiZTk4OTcxNThjOTc3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/base.py#L319-L345",
+          "version": "repo-lines-v1:sha256:0da7ec9b41695d291471d13d2bc1e3729dba508a8fbd00f915c9eb3cf63a8616:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYmJmMzY2MzQ4MmU0YjJiYjhkMzI3YzM3ZDZjMTdkM2E3ZmQzOWU3NTFmODQzMjJhYmU5ZDBiMmZkYzhiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MmY3NThkNDc0YTRkMzUzMTUxMDM0YTNhZjI4MjNjYmU3ZGFiMDQ0ODk1YjZiYWZkNGQ4ZmRmMWE4ZTRlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NzZjZDljODllMzg4MDgyYmUxMTk5MTRlOWZmNzVjOTNiOWEwMzQwMmM4MjM0ZjNiZTk4OTcxNThjOTc3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -66,11 +70,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:258838638fd2de65f49033a0672cb5474fbbcdcde91dc5277902599e8d6bdd67"
+          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
+          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
         }
       ]
     },
@@ -79,16 +83,12 @@
       "statement": "AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner records the terminal status before releasing the lease. If replacing the session record fails, it attempts to leave a turn-specific outcome marker for recovery.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py",
-          "version": "repo-file-v1:sha256:32e578cdc576af87eeaa1c1a1389dc501657656042c829787f882f16b8f85971"
+          "resource": "repo://core/agent/session.py#L119-L182",
+          "version": "repo-lines-v1:sha256:71fca782f867afb1b87dcad3cfa1c10c72234adc914b4b6c4f3955046ca51477:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NjlmYjIyZDdlOGQ3MWRlNDc3NTAxOTk4ZDZmMWJkZWRlM2I0MDM0M2M1YTA2NDgwZjhlOTk0YjdkMmI1NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYzc4YzEzZDYzYzA4YWVhOTIzYWE4NGE3MjJkMzExZWFiOWY2OTU5MGM2MWZmMWYzZmM5MGE1YjZjYmJlMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZDA4M2E1NjIxNWIxMjA0OTIyM2RhNDRhMjMxZjU2MzEyNjljZTgxOWNhZTQxZWJlMzEyYTBlZThkNzVmMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMzY1YTM1YjMxMDZhZDdiYTBlMmQ1NjhmZDEzNWJkNGM2MThkOGY3MDI5ZWMzYTcwYjMzMDY1ZjBlM2UxZTYifQ"
         },
         {
-          "resource": "repo://core/agent/session.py#L150-L176",
-          "version": "repo-lines-v1:sha256:b2ef23c7abf8201ac91456a750d9e9bea9648c1bf591c7304cd51f7b30356373:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTVkMDkyYjZiMzkwYjRkMTlmMDkyODc1NTk3NDk5Mjg3MzRhNDExN2FlMjU3NWQ5YWI4OTlkNGU3YjU5NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTBmMjExYzBkYmNlNWQxM2EyNGZiMDRkMDFhOWE5OGRiNWVmNDJkZjExMDUwOTI2NjE5OTQzNjA4MzA1YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOTQ1NjY0MzczM2JmNzFhMzVkMzRjODY1M2E2YWUyYzk4Yjk1OWExNWU1Zjk0NGZlMmFiZDU1MDNlNTYzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMDAwN2ViNWRlYWI2YWI3NWU0NTFkZjQ5ZTJmYTJkNmJmOGJmZDhkMmFiMzNhYjk3YzI3NzA0NzRlNTIyNzUifQ"
-        },
-        {
-          "resource": "repo://core/agent/session.py#L349-L377",
-          "version": "repo-lines-v1:sha256:803fe3984fe392bd95b73147a83e0ff0c5b25191ec5ba740a85a0ba61c6b94c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNjM0MDY2YzQ4ZTNkYWNmMGI5YjU0Y2YzZGVmYWQ3NTQ4NDZmYTBhOGI4Yjg4YjIzZjRlNjFmMzNmZjI5YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Y2U3NDJkOGJmOWQ4ODIyYzEyYjkzNGI1ZjBmOTRmNjM1NjE0OGIyZGU2OWNmOTY3NTc3NTIyZDkwYTI2NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MTU3MDIwMjBiZjc5Y2YwYWUwNDgxMTA0YjhkODhjZTQ2NDJkMWUxMjRjYzg4ODVjMTgyMTU1M2Q1MzU1NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2OTU5ZmI2YjM3OTI4NTU5NjkxYmVhYWQ4YjYzMzYzYzU1NDY0NmVhYjBlZjdlODQ4MDlmZTM2MDRjM2FjYjAifQ"
+          "resource": "repo://core/agent/session.py#L368-L414",
+          "version": "repo-lines-v1:sha256:32411d2b3cf0261e52fff4ee3dc62be845e133d5008ae16a3f930ad5cfc535b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzFiM2Y3MDUwOGU4N2UxZGE4M2IwZTcxZTI0YjkwMGMyY2Q5ZGY5N2JjMDFmYzI1MmEwZDQ0ZDI4YmVmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MDA0N2I5ZDhiYWNkYTIzNDc5ZjRiN2IzNzJlNjgwMmM0ZGI3OTczOWFhZTI3Zjk5MDg4MTU2NGY5NzNhZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MGI1YjU5NDljNWVkNjkxMWYxY2NhMTA1YWQ0MzRjY2YxODdkMTk5Y2Q0OTFkZTQyNjllN2Q4YjI2OWE5ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1OTIxYTFiYTUxYWUxZjM0Y2ZkMDZlNDk0ZGJkZWMwN2UwNjM1NGE4YzU3OWZhYTRjOTFhM2IyZGJiZjViZTYifQ"
         }
       ]
     },
@@ -97,7 +97,7 @@
       "statement": "Foreground shell calls stop their task when the awaiting turn is cancelled, while background tasks remain session-owned until explicitly stopped or the session closes.",
       "evidence": [
         {
-          "resource": "repo://core/agent/session.py#L246-L267",
+          "resource": "repo://core/agent/session.py#L247-L268",
           "version": "repo-lines-v1:sha256:3d3e8288b87b60bb2aceb0b2ac90556e6ce0c9614f2be47177abc78644a57589:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzFhMWRlZTMzNGY3NTMwNTkwZjJhZjRhOGI1ZTJjZmQxNmU2ZDlhMzkxMDk0MDNhZWE2ODNlMmNjMzgwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMzFmY2Q5ZDcyYzMxZTNhOWU3ZjA5M2EwZTllMmI0NGQxMWM2OGJiOTY4NzllNzA5ODJkNzA0YjZlMmVlMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNjhmYTZkN2M3MmI4MTQzZjgzZDc3N2UzYTZhMDNkZjFmOWRmM2M1NmNiNjNkMGM3NDQwMmY0OTQ4MTU1NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NDkwNmE4MzNiZWM3MDI2OThmNDcyZDRiYjZhMGZkMDM4NDA3ZmFjODRjYTMzMzA1NzEwNDIxOTc2ZmI4M2IifQ"
         },
         {
@@ -109,6 +109,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T18:45:55.489Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }
