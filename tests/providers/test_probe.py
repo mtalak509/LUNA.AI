@@ -70,3 +70,25 @@ async def test_error_redaction_and_cancellation():
     provider.build_model.side_effect = asyncio.CancelledError
     with pytest.raises(asyncio.CancelledError):
         await probe(provider, "model", confirmed=True)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("second_id", ["abc", "other"])
+async def test_streamed_call_identity(second_id):
+    turns = []
+    provider = Mock()
+
+    async def stream(messages):
+        turns.append(list(messages))
+        if len(turns) == 1:
+            yield call('{"value":')
+            yield call('"ping"}', None, second_id)
+        else:
+            yield AIMessageChunk(content="done")
+
+    provider.build_model.return_value.bind_tools.return_value.astream = stream
+    result = await probe(provider, "model", confirmed=True)
+    if second_id == "abc":
+        assert result.status == "ok" and turns[1][-1].tool_call_id == "abc"
+    else:
+        assert result.status == "tool_error" and len(turns) == 1

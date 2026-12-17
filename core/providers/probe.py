@@ -27,9 +27,15 @@ def echo(value: str) -> str:
 
 async def _reply(model: Runnable, messages: list[BaseMessage]) -> AIMessageChunk | None:
     result = None
+    streamed_id = None
     async for chunk in model.astream(messages):
         if not isinstance(chunk, AIMessageChunk):
             return None
+        for part in chunk.tool_call_chunks:
+            if call_id := part.get("id"):
+                if streamed_id is not None and streamed_id != call_id:
+                    return None
+                streamed_id = call_id
         result = chunk if result is None else result + chunk
     return result
 
