@@ -1,8 +1,4 @@
-"""Диагностика ChatOpenAI-клиента с патчем reasoning-дельт.
-
-Собирает модель через `build_chat_model` (импорт `core.agent.base` ставит патч
-конвертера из `core/agent/patches/`), гоняет один запрос и показывает, какие поля
-отдаёт ChatOpenAI:
+"""Inspect LangChain streaming and invocation for the configured default model.
 
 - стрим `astream`: компактная строка на каждый чанк (типы content-блоков, дельты
   текста/reasoning, tool_call_chunks); `--raw` — полный `model_dump()` каждого чанка;
@@ -28,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 
 from langchain_core.messages import BaseMessage, HumanMessage  # noqa: E402
 
-from core.agent.base import build_chat_model  # noqa: E402  (импорт ставит патч)
-from core.config import get_config  # noqa: E402
+from core.config import get_config, require_default  # noqa: E402
+from core.providers.registry import resolve  # noqa: E402
 
 DEFAULT_PROMPT = "Сколько будет 17*23? Ответь одним числом."
 
@@ -88,8 +84,9 @@ async def main() -> None:
     args = parser.parse_args()
 
     cfg = get_config()
-    model = build_chat_model(cfg)
-    print(f"model={cfg.gpustack.llm_model}  base_url={cfg.gpustack.base_url}")
+    binding = require_default(cfg)
+    model = resolve(cfg, binding).build_model(binding.model_id)
+    print(f"model={binding.model_id}  base_url={binding.base_url}")
     print(f"prompt={args.prompt!r}")
 
     messages = [HumanMessage(args.prompt)]
@@ -122,4 +119,7 @@ async def _enumerate_aiter(ait):
 if __name__ == "__main__":
     # Windows-консоль по умолчанию не UTF-8 — иначе кириллица в дампах ломается.
     sys.stdout.reconfigure(encoding="utf-8")
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except Exception:
+        sys.exit("Cannot inspect the default model. Check luna setup and the connection.")

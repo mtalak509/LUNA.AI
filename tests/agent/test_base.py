@@ -3,7 +3,7 @@ Unit-тесты структур `AgentConfig`/`AgentRuntimeContext` и `run_str
 
 Без сети и без живого LLM: логика `run_stream` проверяется на подменённом графе
 (`_FakeGraph`), который отдаёт заранее заданные стрим-события или бросает
-`GraphRecursionError`. Единственный сетевой тест — `test_build_chat_model_single_call` —
+`GraphRecursionError`. Единственный сетевой тест — `test_default_model_single_call` —
 помечен `integration` и по умолчанию исключён.
 """
 
@@ -15,6 +15,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage
 from langgraph.errors import GraphRecursionError
 
@@ -25,10 +26,8 @@ from core.agent.base import (
     BaseAgent,
     StreamEvent,
     _strip_reasoning,
-    build_chat_model,
 )
 from core.agent.messages import MessageStore
-from core.config import InfraConfig, get_config
 
 
 def make_main_config(**overrides) -> AgentConfig:
@@ -116,63 +115,28 @@ def test_runtime_context_is_mutable() -> None:
     assert ctx.permission_mode == "act"
 
 
-# --- build_chat_model: живой smoke против GPUStack (Responses API) -------------------
-# Помечен `integration`: ходит в сеть на cfg.gpustack.base_url, по умолчанию исключён.
-# Запуск вручную:  pytest tests/agent/test_base.py -s -m integration
-
-
 @pytest.mark.integration
-async def test_build_chat_model_single_call() -> None:
-    """Один живой вызов: фабрика поднимает рабочую модель, Responses API отвечает,
-    reasoning доезжает нативно (content_blocks), msg.text чистый, usage присутствует."""
-    model = build_chat_model(get_config())
+async def test_default_model_single_call() -> None:
+    from core.config import get_config, require_default
+    from core.providers.registry import resolve
 
+    cfg = get_config()
+    binding = require_default(cfg)
+    model = resolve(cfg, binding).build_model(binding.model_id)
     msg = await model.ainvoke([HumanMessage("Reply with exactly one word: ping")])
-
-    # Чистый ответ — без портянки размышлений (заслуга output_version="responses/v1").
-    print("\ntext   :", repr(msg.text))
-    # Reasoning приходит отдельным блоком, не в .text.
-    block_types = [b.get("type") for b in (msg.content_blocks or [])]
-    print("blocks :", block_types)
-    print("usage  :", msg.usage_metadata)
-
-    assert msg.text.strip(), "ожидали непустой текстовый ответ"
-    # Серверное состояние Responses API не используется — история на ФС (Ф2).
-    assert msg.response_metadata.get("previous_response_id") is None
+    assert msg.text.strip()
 
 
-# --- build_chat_model: выбор провайдера (офлайн, без сети) --------------------------
+async def test_standard_stream_and_converter(tmp_path):
+    from langchain_openai.chat_models import base
 
-
-def test_build_chat_model_gpustack_uses_responses_api() -> None:
-    """Дефолтный провайдер — GPUStack на Responses API (поведение не изменилось)."""
-    cfg = InfraConfig(LLM_PROVIDER="gpustack")
-    model = build_chat_model(cfg)
-
-    assert cfg.llm_provider == "gpustack"
-    assert model.use_responses_api is True
-    assert model.model_name == cfg.gpustack.llm_model
-    assert str(model.openai_api_base) == cfg.gpustack.base_url
-
-
-def test_build_chat_model_openrouter_chat_completions() -> None:
-    """OpenRouter — Chat Completions (не Responses), свой base_url и модель."""
-    cfg = InfraConfig(LLM_PROVIDER="openrouter")
-    model = build_chat_model(cfg)
-
-    assert model.use_responses_api is False
-    assert model.model_name == cfg.openrouter.llm_model
-    assert str(model.openai_api_base) == cfg.openrouter.base_url
-
-
-def test_build_chat_model_ollama_appends_v1_suffix() -> None:
-    """Ollama — Chat Completions; /v1 добавляется к base_url автоматически."""
-    cfg = InfraConfig(LLM_PROVIDER="ollama")
-    model = build_chat_model(cfg)
-
-    assert model.use_responses_api is False
-    assert model.model_name == cfg.ollama.llm_model
-    assert str(model.openai_api_base).endswith("/v1")
+    converter = base._convert_responses_chunk_to_generation_chunk
+    assert converter.__module__ == base.__name__
+    chunk = AIMessageChunk(content="ok")
+    agent = make_agent(tmp_path, events=[("messages", (chunk, {}))])
+    events = await _drain(agent)
+    assert events[0].data[0] is chunk
+    assert base._convert_responses_chunk_to_generation_chunk is converter
 
 
 # --- run_stream на подменённом графе (без сети) -------------------------------------
@@ -219,7 +183,7 @@ def make_agent(
         agent_scope="subagent" if is_subagent else "main",
         is_subagent=is_subagent,
     )
-    agent = BaseAgent(get_config(), config)
+    agent = BaseAgent(FakeListChatModel(responses=["ok"]), config)
     agent._graph = _FakeGraph(events=events, raises=raises)
     return agent
 
@@ -324,16 +288,17 @@ async def test_run_stream_maps_model_unavailable_404_to_error_event(tmp_path) ->
     assert events[0].namespace == "main"
     assert events[0].data == {
         "code": "model_unavailable",
-        "error": "Модель недоступна",
+        "error": "Модель недоступна. Восстановите подключение или начните новую сессию.",
     }
 
 
 async def test_run_stream_reraises_unexpected_errors(tmp_path) -> None:
-    """Неизвестные ошибки model node остаются fail-fast и логируются с traceback."""
+
     agent = make_agent(tmp_path, raises=RuntimeError("boom"))
 
-    with pytest.raises(RuntimeError, match="boom"):
+    with pytest.raises(RuntimeError, match="session model") as error:
         await _drain(agent)
+    assert "boom" not in str(error.value)
 
 
 # --- reasoning не персистится в канон ----------------------------------------

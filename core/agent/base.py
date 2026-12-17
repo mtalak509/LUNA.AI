@@ -10,12 +10,11 @@ from typing import Any, cast
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware, AgentState, InputAgentState
+from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.messages.utils import count_tokens_approximately
-from langchain_openai import ChatOpenAI
 from langgraph.errors import GraphRecursionError
 from openai import APIConnectionError
-from pydantic import SecretStr
 
 from core.agent.compaction import HistoryCompactor, Summarizer
 from core.agent.messages import MessageStore
@@ -25,10 +24,8 @@ from core.agent.middleware import (
     PermissionMiddleware,
     ToolErrorMiddleware,
 )
-from core.agent.patches import install_reasoning_stream_patch
 from core.agent.runtime import AgentRuntimeContext as AgentRuntimeContext
 from core.agent.shell.shell_manager import ShellManager
-from core.config import InfraConfig
 
 _logger = logging.getLogger(__name__)
 
@@ -69,64 +66,6 @@ class AgentConfig:
     shell_manager: ShellManager | None = None
 
 
-# Патч конвертера langchain-openai (reasoning-дельты vLLM) обязан встать ДО первой
-# сборки модели — ставим при импорте, рядом с build_chat_model. Тело — в patches/.
-install_reasoning_stream_patch()
-
-
-def build_chat_model(cfg: InfraConfig) -> ChatOpenAI:
-    """Построить Langchain-совместимую ChatOpenAI-модель для агента.
-
-    Провайдер выбирается флагом `LLM_PROVIDER` (`cfg.llm_provider`):
-
-    - `gpustack`  — vLLM через GPUStack на **Responses API** (нативная проводка,
-      сюда же завязан reasoning-патч стрима);
-    - `openrouter`— публичный OpenAI-совместимый шлюз на **Chat Completions**;
-    - `ollama`    — локальный Ollama через его OpenAI-совместимый эндпоинт
-      (`OLLAMA_BASE_URL` + `/v1`), тоже **Chat Completions**.
-
-    Все три — OpenAI-совместимы, поэтому строятся одним `ChatOpenAI`; различие
-    только в `use_responses_api` и наборе полей провайдера.
-    """
-    if cfg.llm_provider == "openrouter":
-        return ChatOpenAI(
-            base_url=cfg.openrouter.base_url,
-            api_key=SecretStr(cfg.openrouter.api_key or "EMPTY"),
-            model=cfg.openrouter.llm_model,
-            use_responses_api=False,
-            temperature=0,
-            timeout=cfg.openrouter.timeout,
-            max_retries=cfg.openrouter.retries,
-        )
-
-    if cfg.llm_provider == "ollama":
-        # У Ollama OpenAI-совместимый слой висит на /v1; base_url в конфиге — без него.
-        base_url = cfg.ollama.base_url
-        if not base_url.endswith("/v1"):
-            base_url = f"{base_url}/v1"
-        return ChatOpenAI(
-            base_url=base_url,
-            api_key=SecretStr(cfg.ollama.api_key or "EMPTY"),
-            model=cfg.ollama.llm_model,
-            use_responses_api=False,
-            temperature=0,
-            timeout=cfg.ollama.timeout,
-            max_retries=cfg.ollama.retries,
-        )
-
-    # gpustack (дефолт): Responses API как раньше — поведение не меняется.
-    return ChatOpenAI(
-        base_url=cfg.gpustack.base_url,
-        api_key=SecretStr(cfg.gpustack.api_key or "EMPTY"),
-        model=cfg.gpustack.llm_model,
-        use_responses_api=True,
-        output_version="responses/v1",
-        temperature=0,
-        timeout=cfg.gpustack.timeout,
-        max_retries=cfg.gpustack.retries,
-    )
-
-
 def _strip_frontmatter(text: str) -> str:
     """Срезать YAML-frontmatter из agent.md (метаданные модели не нужны в system prompt).
 
@@ -139,18 +78,7 @@ def _strip_frontmatter(text: str) -> str:
 
 
 def load_agent_prompt(procedures_root: Path, rel_path: str) -> str:
-    """Единый загрузчик промпта агента из процедурной памяти (срез frontmatter).
-
-    Парный к `build_chat_model`: тот строит модель, этот — `system_prompt`; вместе это два
-    входа `create_agent`. Один путь сборки для MainAgent (`build_session`) и субагента
-    (`SubagentFactory.build`): оба читают `agent.md` из одного материализованного
-    `procedures_root` одинаково. `rel_path` — относительный (`main_agent.ru.md` |
-    `agents/<type>/agent.md`). Нет файла → `FileNotFoundError` (обработчик делегации
-    конвертирует в `DelegationError`).
-
-    Источник материализации `procedures_root` — забота входа, не рантайма: копия репо в
-    `procedures/` под корнем процесса.
-    """
+    """Единый загрузчик промпта агента из процедурной памяти (срез frontmatter)."""
     return _strip_frontmatter((procedures_root / rel_path).read_text(encoding="utf-8"))
 
 
@@ -194,32 +122,22 @@ def _strip_reasoning(messages: list[BaseMessage]) -> list[BaseMessage]:
 
 def _is_model_unavailable_error(exc: Exception) -> bool:
     """Распознать временную недоступность LLM backend по OpenAI-compatible ошибке."""
-    if isinstance(exc, APIConnectionError):  # Проверка доступности сервера vLLM
-        return True
-    if getattr(exc, "status_code", None) != 404:  # Проверка доступности модели
-        return False
-    message = str(exc).lower()
-    return "model not found" in message or "no running instances available" in message
+    return isinstance(exc, APIConnectionError) or getattr(exc, "status_code", None) == 404
 
 
 class BaseAgent:
-    """Единая runtime-сущность для MainAgent и субагента. Разница — только в AgentConfig.
-
-    Граф create_agent строится ОДИН раз (долгоживущий). Без checkpointer граф между
-    ходами stateless — историю держим сами в self._messages и подаём в astream каждый
-    ход (шаг 4). messages.jsonl — durable-зеркало этой копии (только у MainAgent).
-    """
+    """Run a graph with a turn-scoped model and persist only main-agent history."""
 
     def __init__(
         self,
-        infra_config: InfraConfig,
+        model: BaseChatModel,
         agent_config: AgentConfig,
     ) -> None:
-        self.infra_config = infra_config
+        self.model = model
         self.agent_config = agent_config
 
         self._graph = create_agent(
-            model=build_chat_model(infra_config),
+            model=model,
             tools=agent_config.tool_pool,
             system_prompt=agent_config.agent_md,
             middleware=self._build_middleware(),
@@ -276,12 +194,14 @@ class BaseAgent:
                 len(messages),
                 approx_tokens,
             )
-            model = build_chat_model(self.infra_config)
             rendered = "\n\n".join(f"{m.type}: {m.text}" for m in messages)
-            resp = await model.ainvoke(
-                [SystemMessage(content=_SUMMARY_PROMPT), HumanMessage(content=rendered)]
-            )
-            summary = resp.text
+            try:
+                resp = await self.model.ainvoke(
+                    [SystemMessage(content=_SUMMARY_PROMPT), HumanMessage(content=rendered)]
+                )
+                summary = resp.text
+            except Exception:
+                raise RuntimeError("Cannot summarize history with the session model.") from None
             self._log.info(
                 "summarizer done: summary_chars=%d",
                 len(summary),
@@ -407,15 +327,19 @@ class BaseAgent:
             )
         except Exception as e:
             if _is_model_unavailable_error(e):
-                self._log.warning("model unavailable: %s", e)
+                self._log.warning("model unavailable")
                 yield StreamEvent(
                     namespace=namespace,
                     mode="error",
-                    data={"code": "model_unavailable", "error": "Модель недоступна"},
+                    data={
+                        "code": "model_unavailable",
+                        "error": (
+                            "Модель недоступна. Восстановите подключение "
+                            "или начните новую сессию."
+                        ),
+                    },
                 )
                 return
 
-            # Прочие исключения: логируем с traceback и пробрасываем — контракт наружу
-            # (кто потребляет стрим) не меняем, глушить нельзя.
-            self._log.exception("turn failed with unexpected error")
-            raise
+            self._log.error("turn failed with unexpected error")
+            raise RuntimeError("Turn failed. Check the session model and connection.") from None

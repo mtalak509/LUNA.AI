@@ -18,7 +18,6 @@ from core.agent.messages import MessageStore
 from core.agent.ownership import SessionBusy
 from core.agent.session import SessionManager
 from core.agent.shell.models import PreparedRun
-from core.config import InfraConfig
 
 _REPO = Path(__file__).resolve().parents[2]
 
@@ -52,11 +51,7 @@ class OfflineGraph:
 
 @contextmanager
 def offline_graph():
-    with (
-        patch("core.agent.base.build_chat_model", return_value=object()),
-        patch("core.agent.base.create_agent", return_value=OfflineGraph()),
-        patch.object(bootstrap, "get_config", return_value=InfraConfig()),
-    ):
+    with patch("core.agent.base.create_agent", return_value=OfflineGraph()):
         yield
 
 

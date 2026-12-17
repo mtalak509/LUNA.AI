@@ -8,6 +8,8 @@ from collections.abc import AsyncIterator, Callable
 from dataclasses import replace
 from pathlib import Path
 
+from langchain_core.language_models import BaseChatModel
+
 from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prompt
 from core.agent.pool import FULL_POOL
 from core.agent.shell.shell_manager import ShellManager
@@ -17,10 +19,11 @@ from core.agent.tools._subagents import (
     bind_subagent_factory,
 )
 from core.agent.tools._subagents import (
-    from_config as subagent_factory_from_config,
+    from_model as subagent_factory_from_model,
 )
 from core.agent.tools.fs_paths import validate_project_root
-from core.config import InfraConfig, ModelBinding, get_config
+from core.config import InfraConfig, ModelBinding, load_settings
+from core.providers.registry import resolve
 
 # Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
 _REPO_PROCEDURES = Path(__file__).parents[1] / "procedures"
@@ -59,18 +62,40 @@ def init_process(root: Path) -> Path:
 class SessionAgent:
     """Session resources persist while each turn builds a graph with current preferences."""
 
-    def __init__(self, agent_config: AgentConfig, procedures_root: Path) -> None:
+    def __init__(
+        self,
+        agent_config: AgentConfig,
+        procedures_root: Path,
+        config_home: Path,
+        model_binding: ModelBinding | None,
+    ) -> None:
         self.agent_config = agent_config
-        self.model_binding: ModelBinding | None = None
+        self.model_binding = model_binding
+        self.config_home = config_home
         self.procedures_root = procedures_root
 
     def run_stream(
         self, text: str, *, permission_mode: str, decision_mode: str, session_id: str
     ) -> AsyncIterator[StreamEvent]:
-        return self._stream(get_config(), text, permission_mode, decision_mode, session_id)
+        binding = self.model_binding
+        if binding is None:
+            raise ValueError("This session is view-only. Start a new session to continue.")
+        cfg = load_settings(self.config_home, binding=binding)
+        provider = resolve(cfg, binding)
+        try:
+            model = provider.build_model(binding.model_id)
+        except Exception:
+            raise ValueError("Cannot initialize the session model. Check setup.") from None
+        return self._stream(cfg, model, text, permission_mode, decision_mode, session_id)
 
     async def _stream(
-        self, cfg: InfraConfig, text: str, permission_mode: str, decision_mode: str, session_id: str
+        self,
+        cfg: InfraConfig,
+        model: BaseChatModel,
+        text: str,
+        permission_mode: str,
+        decision_mode: str,
+        session_id: str,
     ) -> AsyncIterator[StreamEvent]:
         tools = FULL_POOL
         if cfg.enabled_tools is not None:
@@ -79,8 +104,8 @@ class SessionAgent:
                 raise ValueError("Unknown tool name in config.toml enabled_tools")
             tools = [tool for tool in tools if tool.name in enabled]
         pool = assemble_pool(tools, agent_scope="main")
-        agent = BaseAgent(cfg, replace(self.agent_config, tool_pool=pool))
-        factory = subagent_factory_from_config(cfg, tools, self.procedures_root)
+        agent = BaseAgent(model, replace(self.agent_config, tool_pool=pool))
+        factory = subagent_factory_from_model(model, tools, self.procedures_root)
         with bind_subagent_factory(factory):
             async for event in agent.run_stream(
                 text,
@@ -92,7 +117,12 @@ class SessionAgent:
 
 
 def build_session_agent(
-    session_root: Path, procedures_root: Path, *, workspace_path: Path | None = None
+    session_root: Path,
+    procedures_root: Path,
+    *,
+    workspace_path: Path | None = None,
+    model_binding: ModelBinding | None = None,
+    config_home: Path | None = None,
 ) -> SessionAgent:
     """Build the main agent with session storage independent of its working zone."""
     if workspace_path is None:
@@ -111,7 +141,9 @@ def build_session_agent(
         subagent_path=None,
         shell_manager=ShellManager(session_root),
     )
-    return SessionAgent(agent_config, procedures_root)
+    return SessionAgent(
+        agent_config, procedures_root, config_home or session_root.parent.parent, model_binding
+    )
 
 
 def build_agent_factory(procedures_root: Path) -> dict[str, Callable[[Path], SessionAgent]]:

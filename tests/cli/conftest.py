@@ -29,7 +29,12 @@ async def client(tmp_path: Path, monkeypatch):
     save_settings(home, draft)
 
     def factory(root: Path, *, workspace_path=None):
-        return SessionAgent(SimpleNamespace(shell_manager=ShellManager(root)), home / "procedures")
+        return SessionAgent(
+            SimpleNamespace(shell_manager=ShellManager(root)),
+            home / "procedures",
+            config_home=home,
+            model_binding=None,
+        )
 
     manager = SessionManager(tmp_path / "home/sessions", {"standalone": factory})
     current = ProjectSessions(manager, Path.cwd())

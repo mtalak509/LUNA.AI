@@ -1,29 +1,21 @@
-"""
-Тесты холдера фабрики субагента.
-
-Холдер — мутабельный модульный синглтон: autouse-fixture сбрасывает
-`_factory` до и после каждого теста, чтобы он не протекал между тестами.
-
-Сети/LLM нет: `build()` строит граф create_agent оффлайн-безопасно (build_chat_model лишь
-конструирует ChatOpenAI без запроса). Проверяем сборку `AgentConfig` и вычитание `main_only`.
-"""
+"""Exercise delegated graph construction and context-local factory lookup."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 import pytest
+from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from langchain_core.tools import ToolException
 
 import core.agent.tools._subagents as holder
 from core.agent.tools import agent_tool
 from core.agent.tools._subagents import (
     SubagentFactory,
-    from_config,
+    from_model,
     get_subagent_factory,
     set_subagent_factory,
 )
-from core.config import get_config
 
 
 @pytest.fixture(autouse=True)
@@ -58,7 +50,7 @@ def _factory_with_agent_md(
         f"---\nname: {subagent_type}\ndescription: x\n---\n{body}\n", encoding="utf-8"
     )
     return SubagentFactory(
-        config=get_config(),
+        model=FakeListChatModel(responses=["ok"]),
         full_pool=[_plain_tool, _main_only_tool],
         procedures_root=proc,
     )
@@ -79,7 +71,7 @@ def test_error_message_points_to_set():
 
 def test_set_then_get_returns_same():
     fake = SubagentFactory(
-        config=object(),  # type: ignore[arg-type]
+        model=object(),  # type: ignore[arg-type]
         full_pool=[],
         procedures_root=Path("."),
     )
@@ -164,23 +156,20 @@ def test_build_unknown_type_raises_filenotfound(tmp_path):
         )
 
 
-# --- from_config --------------------------------------------------------------
+# --- from_model --------------------------------------------------------------
 
 
-def test_from_config_wires_parts(tmp_path):
-    cfg = get_config()
+def test_from_model_wires_parts(tmp_path):
+    model = FakeListChatModel(responses=["ok"])
     procedures_root = tmp_path / "procedures"
-    factory = from_config(cfg, [_plain_tool], procedures_root)
+    factory = from_model(model, [_plain_tool], procedures_root)
 
-    assert factory.config is cfg
+    assert factory.model is model
     assert factory.full_pool == [_plain_tool]
-    # procedures_root — общая материализованная папка ПРОЦЕССА (наполняется входом,
-    # не from_config); main и субагенты собираются из неё ОДИНАКОВО. Сессионных путей
-    # в фабрике нет.
     assert factory.procedures_root == procedures_root
 
 
-def test_from_config_result_usable_via_holder(tmp_path):
-    factory = from_config(get_config(), [], tmp_path / "procedures")
+def test_from_model_result_usable_via_holder(tmp_path):
+    factory = from_model(FakeListChatModel(responses=["ok"]), [], tmp_path / "procedures")
     set_subagent_factory(factory)
     assert get_subagent_factory() is factory

@@ -16,7 +16,6 @@ from pydantic import (
     ConfigDict,
     Field,
     SecretStr,
-    ValidationError,
     field_validator,
     model_validator,
 )
@@ -25,67 +24,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from core.credentials import credential_text, read_credentials, scoped_key
 from core.settings_store import commit_settings, revision, settings_lock
 
-BaseUrl = Annotated[str, AfterValidator(lambda v: v.rstrip("/"))]
-
-
-# Общие настройки чтения окружения для всех групп.
-_ENV = SettingsConfigDict(
-    env_file=None,
-    env_file_encoding="utf-8",
-    extra="ignore",  # лишние переменные окружения не валят старт
-    case_sensitive=False,
-)
-
-
 LUNA_HOME = Path.home() / ".luna"
-
-
-class GPUStackSettings(BaseSettings):
-    """LLM через GPUStack / vLLM по OpenAI-совместимому протоколу (ChatOpenAI)."""
-
-    model_config = SettingsConfigDict(**_ENV, env_prefix="GPUSTACK_")
-
-    base_url: BaseUrl = "http://localhost:8080/v1"
-    api_key: str = Field(default="", repr=False)
-    llm_model: str = "qwen3.6-35b-a3b-awq-4bit"
-
-    timeout: int = 120
-    retries: int = 2
-
-
-class OpenRouterSettings(BaseSettings):
-    """LLM через OpenRouter (OpenAI-совместимый API, Chat Completions).
-
-    Публичный шлюз к множеству моделей под одним ключом. В отличие от GPUStack
-    работает по Chat Completions, а не Responses API (см. `build_chat_model`).
-    """
-
-    model_config = SettingsConfigDict(**_ENV, env_prefix="OPENROUTER_")
-
-    base_url: BaseUrl = "https://openrouter.ai/api/v1"
-    api_key: str = Field(default="", repr=False)
-    llm_model: str = "qwen/qwen3-235b-a22b"
-
-    timeout: int = 120
-    retries: int = 2
-
-
-class OllamaSettings(BaseSettings):
-    """LLM через Ollama. Выступает в качестве fallback для GPUStack."""
-
-    model_config = SettingsConfigDict(**_ENV, env_prefix="OLLAMA_")
-
-    base_url: BaseUrl = "http://localhost:11434"
-    api_key: str = Field(default="", repr=False)
-    llm_model: str = "qwen3.6-35b-a3b-awq-4bit"
-    timeout: int = 60
-    retries: int = 2
 
 
 class HTTPSettings(BaseSettings):
     """Дефолты транспорта для BaseHTTPClient."""
 
-    model_config = SettingsConfigDict(**_ENV, env_prefix="HTTP_")
+    model_config = SettingsConfigDict(env_prefix="HTTP_", extra="ignore")
 
     timeout_s: float = 30.0  # ← HTTP_TIMEOUT_S
     retries: int = 3  # ← HTTP_RETRIES
@@ -174,15 +119,7 @@ class InfraConfig(BaseModel):
     revision: bytes = Field(default=b"", repr=False, exclude=True)
     preferences: dict[str, Any] = Field(default_factory=dict, repr=False, exclude=True)
 
-    # Legacy runtime fields until the agent switches to bound models.
-    gpustack: GPUStackSettings = Field(default_factory=GPUStackSettings, exclude=True)
-    openrouter: OpenRouterSettings = Field(default_factory=OpenRouterSettings, exclude=True)
-    ollama: OllamaSettings = Field(default_factory=OllamaSettings, exclude=True)
     http: HTTPSettings = Field(default_factory=HTTPSettings)
-
-    llm_provider: Literal["gpustack", "openrouter", "ollama"] = Field(
-        default="openrouter", validation_alias="LLM_PROVIDER"
-    )
 
     enabled_tools: list[str] | None = None
 
@@ -196,11 +133,12 @@ class InfraConfig(BaseModel):
         return [name for name in tools if name not in retired]
 
 
-_TURN_GROUPS: dict[str, type[BaseSettings]] = {
-    "gpustack": GPUStackSettings,
-    "openrouter": OpenRouterSettings,
-    "ollama": OllamaSettings,
-    "http": HTTPSettings,
+_LEGACY_FIELDS = {"base_url", "llm_model", "timeout", "retries"}
+_LEGACY_SECTIONS = {
+    "gpustack": _LEGACY_FIELDS,
+    "openrouter": _LEGACY_FIELDS,
+    "ollama": _LEGACY_FIELDS | {"embedding_model", "embed_keep_alive"},
+    "http": set(HTTPSettings.model_fields),
 }
 
 
@@ -217,52 +155,7 @@ def _preferences(home: Path) -> dict[str, Any]:
 
 def get_config() -> InfraConfig:
     """Read turn settings once, without mutating the environment or reading the CWD."""
-    with settings_lock(LUNA_HOME):
-        return _get_config()
-
-
-def _get_config() -> InfraConfig:
-    prefs = _preferences(LUNA_HOME)
-    credentials = read_credentials(LUNA_HOME)
-    env = {key.upper(): value for key, value in os.environ.items()}
-    # Ignore pre-migration settings without rewriting the user's config.
-    for key in ("rag_enabled", "embedding", "qdrant"):
-        prefs.pop(key, None)
-    ollama = prefs.get("ollama")
-    if isinstance(ollama, dict):
-        ollama.pop("embedding_model", None)
-        ollama.pop("embed_keep_alive", None)
-    scalar_keys = {"llm_provider"}
-    if prefs.keys() - (_TURN_GROUPS.keys() | scalar_keys | {"enabled_tools"}):
-        raise ValueError("Unknown section in ~/.luna/config.toml")
-    settings = {
-        key.upper(): env.get(key.upper(), prefs[key]) for key in scalar_keys if key in prefs
-    }
-    if "LLM_PROVIDER" in env:
-        settings["LLM_PROVIDER"] = env["LLM_PROVIDER"]
-    if "enabled_tools" in prefs:
-        settings["enabled_tools"] = prefs["enabled_tools"]
-    try:
-        for name, group in _TURN_GROUPS.items():
-            section = prefs.get(name, {})
-            if not isinstance(section, dict) or section.keys() - group.model_fields.keys():
-                raise ValueError(f"Invalid [{name}] section in ~/.luna/config.toml")
-            if "api_key" in section:
-                raise ValueError(f"Store {name.upper()}_API_KEY in ~/.luna/.env")
-            values = dict(section)
-            for field in group.model_fields:
-                variable = f"{name}_{field}".upper()
-                if variable in env:
-                    values[field] = env[variable]
-                elif field == "api_key" and variable in credentials:
-                    values[field] = credentials[variable]
-            settings[name] = group(**values)
-        return InfraConfig(**settings)
-    except ValidationError as error:
-        field_name = ".".join(str(part) for part in error.errors()[0]["loc"]).lower()
-        raise ValueError(
-            f"Invalid user setting for {field_name}; check config.toml and environment"
-        ) from None
+    return load_settings(LUNA_HOME)
 
 
 def _stored_connection(provider: ProviderId, data: dict[str, Any]) -> ProviderSettings:
@@ -278,12 +171,16 @@ def _stored_connection(provider: ProviderId, data: dict[str, Any]) -> ProviderSe
     return ProviderSettings.model_validate({**defaults, **data, "provider": provider})
 
 
+def _destination(stored: ProviderSettings, env: dict[str, str]) -> ProviderSettings:
+    prefix = stored.provider.upper()
+    url = normalize_url(env.get(f"{prefix}_BASE_URL", stored.base_url))
+    return stored.model_copy(update={"base_url": url})
+
+
 def _effective_connection(
     stored: ProviderSettings, env: dict[str, str], credentials: dict[str, str]
 ) -> ProviderSettings:
-    prefix = stored.provider.upper()
-    url = normalize_url(env.get(f"{prefix}_BASE_URL", stored.base_url))
-    effective = stored.model_copy(update={"base_url": url})
+    effective = _destination(stored, env)
     return effective.model_copy(update={"api_key": scoped_key(effective, env, credentials)})
 
 
@@ -298,32 +195,28 @@ def _reject_credentials(value: object) -> None:
             _reject_credentials(item)
 
 
-def load_settings(home: Path) -> InfraConfig:
+def load_settings(home: Path, *, binding: ModelBinding | None = None) -> InfraConfig:
     """Load v2 settings without importing legacy providers or changing the default."""
     with settings_lock(home):
-        return _load_settings(home)
+        return _load_settings(home, binding=binding)
 
 
-def _load_settings(home: Path) -> InfraConfig:
+def _load_settings(home: Path, *, binding: ModelBinding | None = None) -> InfraConfig:
     prefs = _preferences(home)
     if "format" in prefs and prefs["format"] != FORMAT:
         raise ValueError("Unsupported config.toml format")
     if "format" not in prefs:
         _reject_credentials(prefs)
         allowed = {"enabled_tools", "llm_provider", "rag_enabled", "embedding", "qdrant"}
-        if prefs.keys() - allowed - _TURN_GROUPS.keys():
+        if prefs.keys() - allowed - _LEGACY_SECTIONS.keys():
             raise ValueError("Unknown legacy config.toml section")
-        for name, group in _TURN_GROUPS.items():
+        for name, fields in _LEGACY_SECTIONS.items():
             section = prefs.get(name, {})
-            retired = {"embedding_model", "embed_keep_alive"} if name == "ollama" else set()
-            if not isinstance(section, dict) or section.keys() - (
-                (group.model_fields.keys() - {"api_key"}) | retired
-            ):
+            if not isinstance(section, dict) or section.keys() - fields:
                 raise ValueError(f"Invalid [{name}] section in config.toml")
     elif prefs.keys() - {"format", "enabled_tools", "http", "providers", "default_model"}:
         raise ValueError("Unknown config.toml section")
     env = dict(os.environ)
-    credentials = read_credentials(home) if (home / ".env").exists() else {}
     try:
         http = prefs.get("http", {})
         if not isinstance(http, dict) or http.keys() - HTTPSettings.model_fields.keys():
@@ -335,8 +228,18 @@ def _load_settings(home: Path) -> InfraConfig:
         if not isinstance(providers, dict):
             raise ValueError("Invalid providers")
         stored = {name: _stored_connection(name, data) for name, data in providers.items()}
+        destinations = {name: _destination(item, env) for name, item in stored.items()}
+    except ValueError:
+        raise ValueError("Invalid user settings in config.toml or environment") from None
+    if binding is not None:
+        destination = destinations.get(binding.provider)
+        if destination is None or destination.bind(binding.model_id) != binding:
+            raise ValueError("Restore the session connection in setup or start a new session")
+    credentials = read_credentials(home) if (home / ".env").exists() else {}
+    try:
         effective = {
-            name: _effective_connection(item, env, credentials) for name, item in stored.items()
+            name: item.model_copy(update={"api_key": scoped_key(item, env, credentials)})
+            for name, item in destinations.items()
         }
         sources = {}
         for name, item in effective.items():
@@ -358,9 +261,6 @@ def _load_settings(home: Path) -> InfraConfig:
             default_model=prefs.get("default_model"),
             stored_providers=stored,
             providers=effective,
-            gpustack=GPUStackSettings.model_construct(),
-            ollama=OllamaSettings.model_construct(),
-            openrouter=OpenRouterSettings.model_construct(),
         )
     except ValueError:
         raise ValueError("Invalid user settings in config.toml or environment") from None
