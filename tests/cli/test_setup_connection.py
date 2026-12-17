@@ -49,6 +49,7 @@ async def test_protocol_and_back(monkeypatch: pytest.MonkeyPatch) -> None:
     assert draft.requires_reselection and draft.connection().api_type == "responses"
     assert "OPENAI_COMPATIBLE_BASE_URL" in str(menu.await_args_list)
     assert "patches" in str(menu.await_args_list)
+    assert "OpenAI Compatible" in str(menu.await_args_list)
 
 
 class Terminal(DummyOutput):
@@ -97,3 +98,17 @@ async def test_retry_probe(monkeypatch: pytest.MonkeyPatch) -> None:
     assert not await probe.offer_test(provider, "m")
     assert test.await_count == 2
     test.assert_awaited_with(provider, "m", confirmed=True)
+
+
+@pytest.mark.parametrize("name", ["openai_compatible", "openai", "ollama"])
+async def test_invalid_override(monkeypatch: pytest.MonkeyPatch, name: str) -> None:
+    variable = f"{name.upper()}_BASE_URL"
+    monkeypatch.setenv(variable, "https://user:private@host.test/v1")
+    menu = AsyncMock(return_value="back")
+    monkeypatch.setattr(connection, "choose", menu)
+    assert not await connection.edit_connection(SetupDraft(InfraConfig()), name)
+    menu.assert_awaited_once()
+    assert menu.await_args
+    assert variable in menu.await_args.args[0]
+    assert "private" not in str(menu.await_args)
+    assert menu.await_args.args[1] == [("back", "Back")]

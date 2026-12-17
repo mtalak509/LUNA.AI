@@ -1,5 +1,6 @@
 """Offer an optional paid request with explicit consent."""
 
+from cli.setup.connection import PROVIDER_LABELS
 from cli.setup.navigation import choose
 from core.providers.base import BaseProvider
 from core.providers.probe import test_connection
@@ -7,7 +8,7 @@ from core.providers.registry import connect
 
 
 async def offer_test(provider: BaseProvider, model_id: str) -> bool:
-    title = f"Test connection · {provider.settings.provider} · {model_id}\n"
+    title = f"Test connection · {PROVIDER_LABELS[provider.settings.provider]} · {model_id}\n"
     title += "A live test may cost money. No session data will be sent."
     error = ""
     while True:

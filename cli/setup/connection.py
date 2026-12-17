@@ -6,9 +6,18 @@ from typing import cast, get_args
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import DummyHistory
 from prompt_toolkit.key_binding import KeyBindings, KeyPressEvent
+from pydantic import ValidationError
 
 from cli.setup.navigation import choose
 from core.config import ProviderId, ProviderSettings, SetupDraft, normalize_url
+
+PROVIDER_LABELS: dict[ProviderId, str] = {
+    "openai": "OpenAI",
+    "anthropic": "Anthropic",
+    "openrouter": "OpenRouter",
+    "ollama": "Ollama",
+    "openai_compatible": "OpenAI Compatible",
+}
 
 
 async def read_field(label: str, *, secret: bool = False, default: str = "") -> str | None:
@@ -76,12 +85,21 @@ async def edit_connection(draft: SetupDraft, provider: str) -> bool:
     name = cast(ProviderId, provider)
     url_var = f"{provider.upper()}_BASE_URL"
     compatible = name == "openai_compatible"
+    override = os.environ.get(url_var)
+    if override is not None:
+        try:
+            normalize_url(override)
+        except ValueError:
+            await choose(f"Invalid server address. Correct or unset {url_var}.", [("back", "Back")])
+            return False
     try:
         draft.edit(name)
-    except ValueError:
-        if not compatible:
+    except ValidationError as exc:
+        if not compatible or not any(
+            e["loc"] == ("base_url",) and e["type"] == "missing" for e in exc.errors()
+        ):
             raise
-        root = os.environ.get(url_var) or await _url()
+        root = override or await _url()
         if root is None:
             return False
         draft.edit(name, base_url=root)
@@ -90,7 +108,7 @@ async def edit_connection(draft: SetupDraft, provider: str) -> bool:
     error = ""
     while True:
         item = draft.edit(name)
-        lines = [f"Configure {provider} · {item.base_url}"]
+        lines = [f"Configure {PROVIDER_LABELS[name]} · {item.base_url}"]
         options = []
         if compatible:
             lines.append("Streaming and tools may need server-specific patches or adapters.")

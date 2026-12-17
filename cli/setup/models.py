@@ -1,6 +1,6 @@
 """Search verified models or explicitly enter an unverified ID."""
 
-from cli.setup.connection import read_field
+from cli.setup.connection import PROVIDER_LABELS, read_field
 from cli.setup.navigation import choose
 from core.providers.base import BaseProvider, ModelInfo
 from core.providers.registry import connect
@@ -24,7 +24,7 @@ async def pick_model(provider: BaseProvider, *, selected_id: str | None = None) 
                 entries = []
                 error = "Cannot load models. Check the connection or retry."
             refresh = None
-        lines = [f"Models · {name}"]
+        lines = [f"Models · {PROVIDER_LABELS[name]}"]
         if provider.warning:
             lines.append(provider.warning)
         choices = []
