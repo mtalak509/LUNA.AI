@@ -85,5 +85,6 @@ def test_welcome_banner_without_checkout(monkeypatch: pytest.MonkeyPatch, tmp_pa
     monkeypatch.setattr(banner, "__file__", str(tmp_path / "cli" / "banner.py"))
     monkeypatch.setattr(banner, "version", lambda _name: "1.2.3")
     text = banner.welcome_banner()
-    assert "▒▓███▓▒" in text and "· v1.2.3 ·" in text
+    assert text.startswith(banner.print_banner())
+    assert "v1.2.3" in text
     assert "Welcome to LUNA" in text and "Let’s set up your LUNA." in text

@@ -71,16 +71,4 @@ def print_banner() -> str:
 
 def welcome_banner() -> str:
     """First-run greeting bundled with the CLI."""
-    return f"""  ·    *      ·        *      ·      *        ·         *      ·     *   ·
-      *     ·        *      ·       * ██╗      ██╗   ██╗ ███╗   ██╗  █████╗     ·  *
-  *     ·  ▒▓███▓▒  ·       *         ██║      ██║   ██║ ████╗  ██║ ██╔══██╗   *   ·
-   ·  *  ▓██▓▒▓███▓    *      ·       ██║      ██║   ██║ ██╔██╗ ██║ ███████║      ·   *
- ·      ▓███▒▒█████▓      ·           ██║      ██║   ██║ ██║╚██╗██║ ██╔══██║  *     ·
-   *    ▓█▒▓███████▓     *     ·      ███████╗ ╚██████╔╝ ██║ ╚████║ ██║  ██║    ·    *
-    ·    ▓██▓▒▓███▓   ·     *         ╚══════╝  ╚═════╝  ╚═╝  ╚═══╝ ╚═╝  ╚═╝  ·   *
- *    ·    ▒▓███▓▒    ·      *           *   ·
-   ·    *     ·       *      ·     *    ·           · v{get_version()} ·    ·      *
-       *      ·      *        ·        *       ·       *      ·      *
-
-Welcome to LUNA
-Let’s set up your LUNA."""
+    return f"{print_banner()}\nWelcome to LUNA\nLet’s set up your LUNA."
