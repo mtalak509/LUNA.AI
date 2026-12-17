@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal, Self, get_args
 from urllib.parse import urlsplit
 
+import tomli_w
 from pydantic import (
     AfterValidator,
     BaseModel,
@@ -21,7 +22,8 @@ from pydantic import (
 )
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from core.credentials import read_credentials
+from core.credentials import credential_text, read_credentials, scoped_key
+from core.settings_store import commit_settings, revision, settings_lock
 
 BaseUrl = Annotated[str, AfterValidator(lambda v: v.rstrip("/"))]
 
@@ -143,6 +145,7 @@ class ProviderSettings(_Endpoint):
     api_key: SecretStr | None = Field(default=None, exclude=True, repr=False)
     credential_source: Literal["file", "environment", "anonymous"] = "anonymous"
     credential_url: Endpoint | None = None
+    allow_environment: bool = True
 
     def bind(self, model_id: str) -> ModelBinding:
         return ModelBinding(
@@ -166,6 +169,10 @@ class InfraConfig(BaseModel):
     default_model: ModelBinding | None = None
     providers: dict[ProviderId, ProviderSettings] = Field(default_factory=dict)
     stored_providers: dict[ProviderId, ProviderSettings] = Field(default_factory=dict, exclude=True)
+
+    active_sources: dict[ProviderId, tuple[str, ...]] = Field(default_factory=dict, exclude=True)
+    revision: bytes = Field(default=b"", repr=False, exclude=True)
+    preferences: dict[str, Any] = Field(default_factory=dict, repr=False, exclude=True)
 
     # Legacy runtime fields until the agent switches to bound models.
     gpustack: GPUStackSettings = Field(default_factory=GPUStackSettings, exclude=True)
@@ -210,6 +217,11 @@ def _preferences(home: Path) -> dict[str, Any]:
 
 def get_config() -> InfraConfig:
     """Read turn settings once, without mutating the environment or reading the CWD."""
+    with settings_lock(LUNA_HOME):
+        return _get_config()
+
+
+def _get_config() -> InfraConfig:
     prefs = _preferences(LUNA_HOME)
     credentials = read_credentials(LUNA_HOME)
     env = {key.upper(): value for key, value in os.environ.items()}
@@ -271,13 +283,8 @@ def _effective_connection(
 ) -> ProviderSettings:
     prefix = stored.provider.upper()
     url = normalize_url(env.get(f"{prefix}_BASE_URL", stored.base_url))
-    key = None
-    if stored.credential_url == url and stored.credential_source != "anonymous":
-        name = f"{prefix}_API_KEY"
-        key = env.get(name)
-        if key is None and stored.credential_source == "file":
-            key = credentials.get(name)
-    return stored.model_copy(update={"base_url": url, "api_key": SecretStr(key) if key else None})
+    effective = stored.model_copy(update={"base_url": url})
+    return effective.model_copy(update={"api_key": scoped_key(effective, env, credentials)})
 
 
 def _reject_credentials(value: object) -> None:
@@ -293,6 +300,11 @@ def _reject_credentials(value: object) -> None:
 
 def load_settings(home: Path) -> InfraConfig:
     """Load v2 settings without importing legacy providers or changing the default."""
+    with settings_lock(home):
+        return _load_settings(home)
+
+
+def _load_settings(home: Path) -> InfraConfig:
     prefs = _preferences(home)
     if "format" in prefs and prefs["format"] != FORMAT:
         raise ValueError("Unsupported config.toml format")
@@ -310,8 +322,8 @@ def load_settings(home: Path) -> InfraConfig:
                 raise ValueError(f"Invalid [{name}] section in config.toml")
     elif prefs.keys() - {"format", "enabled_tools", "http", "providers", "default_model"}:
         raise ValueError("Unknown config.toml section")
-    env = {key.upper(): value for key, value in os.environ.items()}
-    credentials = read_credentials(home)
+    env = dict(os.environ)
+    credentials = read_credentials(home) if (home / ".env").exists() else {}
     try:
         http = prefs.get("http", {})
         if not isinstance(http, dict) or http.keys() - HTTPSettings.model_fields.keys():
@@ -323,14 +335,29 @@ def load_settings(home: Path) -> InfraConfig:
         if not isinstance(providers, dict):
             raise ValueError("Invalid providers")
         stored = {name: _stored_connection(name, data) for name, data in providers.items()}
+        effective = {
+            name: _effective_connection(item, env, credentials) for name, item in stored.items()
+        }
+        sources = {}
+        for name, item in effective.items():
+            prefix = name.upper()
+            sources[name] = tuple(
+                variable
+                for variable, active in (
+                    (f"{prefix}_BASE_URL", True),
+                    (f"{prefix}_API_KEY", item.api_key is not None and item.allow_environment),
+                )
+                if active and variable in env
+            )
         return InfraConfig(
+            revision=revision(home),
+            preferences=prefs,
+            active_sources=sources,
             http=HTTPSettings(**values),
             enabled_tools=prefs.get("enabled_tools"),
             default_model=prefs.get("default_model"),
             stored_providers=stored,
-            providers={
-                name: _effective_connection(item, env, credentials) for name, item in stored.items()
-            },
+            providers=effective,
             gpustack=GPUStackSettings.model_construct(),
             ollama=OllamaSettings.model_construct(),
             openrouter=OpenRouterSettings.model_construct(),
@@ -347,7 +374,160 @@ def require_default(cfg: InfraConfig) -> ModelBinding:
             anonymous = (
                 binding.provider in ("ollama", "openai_compatible")
                 and connection.credential_source == "anonymous"
+                and connection.credential_url in (None, connection.base_url)
             )
             if anonymous or connection.api_key:
                 return binding
     raise ValueError("Configure a default model and credentials with luna setup")
+
+
+class SetupDraft:
+    """Pending edits. Only connection() yields a connection ready for discovery."""
+
+    def __init__(self, settings: InfraConfig) -> None:
+        self.revision = settings.revision
+        self.legacy = "format" not in settings.preferences
+        self._preferences = settings.preferences
+        self._stored = settings.stored_providers.copy()
+        self._effective = settings.providers.copy()
+        self.default_model = settings.default_model
+        self.key_changes: dict[str, SecretStr | None] = {}
+        self._selected: ProviderId | None = None
+        self._existing = set(settings.providers)
+        self._detached = {
+            p for p, item in self._effective.items() if item.credential_url != item.base_url
+        }
+
+    @property
+    def requires_reselection(self) -> bool:
+        binding = self.default_model
+        if not binding:
+            return False
+        current = self._effective.get(binding.provider)
+        return current is None or current.bind(binding.model_id) != binding
+
+    @property
+    def _provider(self) -> ProviderId:
+        if self._selected is None:
+            raise ValueError("Choose a provider")
+        return self._selected
+
+    @property
+    def credential_state(self) -> str:
+        p = self._provider
+        return "detached" if p in self._detached else self._effective[p].credential_source
+
+    def edit(
+        self, provider: ProviderId, base_url: str | None = None, api_type: ApiType | None = None
+    ) -> ProviderSettings:
+        previous = self._effective.get(provider)
+        data = self._stored[provider].model_dump(exclude={"provider"}) if previous else {}
+        if base_url is not None:
+            data["base_url"] = base_url
+        if api_type is not None:
+            data["api_type"] = api_type
+        stored = _stored_connection(provider, data)
+        prefix = provider.upper()
+        url = normalize_url(os.environ.get(f"{prefix}_BASE_URL", stored.base_url))
+        if previous is None or previous.base_url != url:
+            self._detached.add(provider)
+            stored = stored.model_copy(update={"credential_url": None})
+            effective = stored.model_copy(update={"base_url": url})
+        else:
+            effective = previous.model_copy(update={"api_type": stored.api_type})
+        self._stored[provider] = stored
+        self._effective[provider] = effective
+        self._selected = provider
+        return effective
+
+    def _authorize(
+        self, source: Literal["file", "environment", "anonymous"], key: SecretStr | None = None
+    ) -> None:
+        p = self._provider
+        current = self._effective[p]
+        name = f"{p.upper()}_API_KEY"
+        if source == "anonymous" and p not in ("ollama", "openai_compatible"):
+            raise ValueError("API key required")
+        if source == "environment" and not os.environ.get(name):
+            raise ValueError(f"Set {name} first")
+        # Typing a fresh key after an address change does not authorize forwarding
+        # a previous environment credential, even after the next restart.
+        allow_env = source == "environment" or (
+            source == "file"
+            and name not in os.environ
+            and (p not in self._existing or (p not in self._detached and current.allow_environment))
+        )
+        stored = self._stored[p].model_copy(
+            update={
+                "credential_source": source,
+                "credential_url": current.base_url,
+                "allow_environment": allow_env,
+            }
+        )
+        credentials = {name: key.get_secret_value()} if key else {}
+        effective = _effective_connection(stored, dict(os.environ), credentials)
+        if effective.base_url != current.base_url:
+            raise ValueError("Environment changed. Reopen setup.")
+        self.key_changes[name] = key
+        self._stored[p] = stored
+        self._effective[p] = effective
+        self._detached.discard(p)
+
+    def set_key(self, key: str) -> None:
+        if not key.strip() or not key.isprintable():
+            raise ValueError("Invalid API key")
+        self._authorize("file", SecretStr(key))
+
+    def use_environment(self) -> None:
+        self._authorize("environment")
+
+    def use_anonymous(self) -> None:
+        self._authorize("anonymous")
+
+    def connection(self) -> ProviderSettings:
+        item = self.edit(self._provider)
+        if self.credential_state == "detached" or (
+            not item.api_key and item.credential_source != "anonymous"
+        ):
+            raise ValueError("Choose credentials for this endpoint")
+        return item
+
+    def select_default(self, model_id: str) -> None:
+        self.default_model = self.connection().bind(model_id)
+
+    def remove(self, provider: ProviderId) -> None:
+        if self.default_model and self.default_model.provider == provider:
+            raise ValueError("Select another default before removing this provider")
+        del self._stored[provider]
+        del self._effective[provider]
+        self._detached.discard(provider)
+        self.key_changes[f"{provider.upper()}_API_KEY"] = None
+        if self._selected == provider:
+            self._selected = None
+
+    def serialize_credentials(self, raw: bytes) -> bytes:
+        return credential_text(raw, self.key_changes)
+
+    def serialize(self) -> bytes:
+        for provider, stored in self._stored.items():
+            url = normalize_url(os.environ.get(f"{provider.upper()}_BASE_URL", stored.base_url))
+            if url != self._effective[provider].base_url:
+                raise ValueError("Environment changed. Reopen setup.")
+        if self.requires_reselection:
+            raise ValueError("Please select a model for this connection")
+        if self._detached:
+            raise ValueError("Choose credentials for the changed endpoint")
+        prefs = {k: v for k, v in self._preferences.items() if k in ("enabled_tools", "http")}
+        prefs["format"] = FORMAT
+        prefs["providers"] = {
+            p: item.model_dump(exclude={"provider"}, exclude_none=True)
+            for p, item in self._stored.items()
+        }
+        if self.default_model:
+            prefs["default_model"] = self.default_model.model_dump()
+        return tomli_w.dumps(prefs).encode()
+
+
+def save_settings(home: Path, draft: SetupDraft) -> InfraConfig:
+    commit_settings(home, draft)
+    return load_settings(home)

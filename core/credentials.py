@@ -3,80 +3,85 @@
 from __future__ import annotations
 
 import os
-import stat
-import sys
+import tomllib
+from io import StringIO
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from dotenv import dotenv_values
+from dotenv.parser import parse_stream
+from pydantic import SecretStr
+
+from core.settings_store import read_private, settings_lock
+
+if TYPE_CHECKING:
+    from core.config import ProviderSettings
 
 
-def _windows_fd(path: Path) -> int:
-    if sys.platform != "win32":
-        raise OSError("Windows file handles are unavailable on this platform")
-
-    import msvcrt
-
-    import pywintypes
-    import win32api
-    import win32con
-    import win32file
-    import win32security
-
-    token = win32security.OpenProcessToken(win32api.GetCurrentProcess(), win32con.TOKEN_QUERY)
-    user, _ = win32security.GetTokenInformation(token, win32security.TokenUser)
-    sid = win32security.ConvertSidToStringSid(user)
-    security = pywintypes.SECURITY_ATTRIBUTES()
-    from_sddl = win32security.ConvertStringSecurityDescriptorToSecurityDescriptor
-    security.SECURITY_DESCRIPTOR = from_sddl(
-        f"O:{sid}D:P(A;;FA;;;{sid})", win32security.SDDL_REVISION_1
-    )
-    handle = win32file.CreateFile(
-        str(path),
-        win32con.GENERIC_READ | win32con.READ_CONTROL,
-        win32con.FILE_SHARE_READ | win32con.FILE_SHARE_WRITE | win32con.FILE_SHARE_DELETE,
-        security,
-        win32con.OPEN_ALWAYS,
-        win32con.FILE_FLAG_OPEN_REPARSE_POINT,
-        None,
-    )
+def credential_text(raw: bytes, changes: dict[str, SecretStr | None]) -> bytes:
     try:
-        descriptor = win32security.GetSecurityInfo(
-            handle,
-            win32security.SE_FILE_OBJECT,
-            win32security.OWNER_SECURITY_INFORMATION | win32security.DACL_SECURITY_INFORMATION,
-        )
-        acl = descriptor.GetSecurityDescriptorDacl()
-        if (
-            descriptor.GetSecurityDescriptorOwner() != user
-            or acl is None
-            or any(
-                acl.GetAce(i)[0][0] != win32security.ACCESS_ALLOWED_ACE_TYPE
-                or acl.GetAce(i)[2] != user
-                for i in range(acl.GetAceCount())
-            )
-        ):
-            raise ValueError(f"{path} must grant access only to the current Windows user")
-        return msvcrt.open_osfhandle(handle.Detach(), os.O_RDONLY | os.O_BINARY)
-    finally:
-        if handle:
-            handle.Close()
+        text = raw.decode()
+    except UnicodeError:
+        raise ValueError("Invalid credentials file") from None
+    lines = []
+    for item in parse_stream(StringIO(text)):
+        if item.error:
+            raise ValueError("Invalid credentials file")
+        if not item.key or item.key.upper() not in changes:
+            lines.append(item.original.string)
+    result = "".join(lines)
+    for name, key in changes.items():
+        if key is not None:
+            if result and not result.endswith("\n"):
+                result += "\n"
+            escaped = key.get_secret_value().replace("\\", "\\\\").replace("'", "\\'")
+            result += f"{name}='{escaped}'\n"
+    return result.encode()
 
 
 def read_credentials(home: Path) -> dict[str, str]:
     home.mkdir(parents=True, exist_ok=True, mode=0o700)
-    path = home / ".env"
-    if sys.platform == "win32":
-        fd = _windows_fd(path)
-    else:
-        fd = os.open(path, os.O_RDONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
-    with os.fdopen(fd, encoding="utf-8") as stream:
-        info = os.fstat(stream.fileno())
-        if not stat.S_ISREG(info.st_mode):
-            raise ValueError(f"{path} must be a regular file")
-        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
-            raise ValueError(f"{path} must belong to the current user with mode 0600")
-        return {
-            key.upper(): value
-            for key, value in dotenv_values(stream=stream, interpolate=False).items()
-            if value is not None
-        }
+    raw = credential_text(read_private(home / ".env"), {})
+    return {
+        item.key.upper(): item.value
+        for item in parse_stream(StringIO(raw.decode()))
+        if item.key and item.value is not None
+    }
+
+
+def scoped_key(
+    settings: ProviderSettings, env: dict[str, str], credentials: dict[str, str]
+) -> SecretStr | None:
+    if settings.credential_url != settings.base_url or settings.credential_source == "anonymous":
+        return None
+    name = f"{settings.provider.upper()}_API_KEY"
+    key = env.get(name) if settings.allow_environment else None
+    if key is None and settings.credential_source == "file":
+        key = credentials.get(name)
+    return SecretStr(key) if key else None
+
+
+def resolve_key(settings: ProviderSettings, home: Path) -> SecretStr | None:
+    if settings.credential_source == "anonymous":
+        return None
+    with settings_lock(home):
+        path = home / "config.toml"
+        if not path.exists():
+            return None
+        try:
+            with path.open("rb") as stream:
+                stored = tomllib.load(stream)["providers"][settings.provider]
+            if (
+                stored.get("credential_source") != settings.credential_source
+                or stored.get("credential_url", "").rstrip("/") != settings.base_url
+                or stored.get("allow_environment", True) != settings.allow_environment
+            ):
+                return None
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return None
+        env = dict(os.environ)
+        url = env.get(
+            f"{settings.provider.upper()}_BASE_URL", stored.get("base_url", settings.base_url)
+        )
+        if not isinstance(url, str) or url.rstrip("/") != settings.base_url:
+            return None
+        return scoped_key(settings, env, read_credentials(home))
