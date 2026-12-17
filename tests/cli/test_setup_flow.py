@@ -1,13 +1,19 @@
 """Offline CLI setup through real draft, menu and persistence boundaries."""
 
+import asyncio
 import io
+from unittest.mock import AsyncMock
 
 import pytest
+from prompt_toolkit.application import create_app_session
+from prompt_toolkit.input import create_pipe_input
+from prompt_toolkit.output import DummyOutput
 
 from cli import app, commands, prompt, session
 from cli.setup import connection, models, probe
 from core import config
 from core.config import SetupDraft, load_settings, save_settings
+from core.providers.probe import ProbeResult
 
 
 @pytest.fixture
@@ -71,7 +77,7 @@ async def test_setup_lifecycle(home, monkeypatch, capsys):
         "continue",
         "skip",
         "back",
-        "back",
+        ("back", "skip"),
         "skip",
         "save",
         "providers",
@@ -128,8 +134,9 @@ async def test_pipe(home, monkeypatch, line, capsys):
         await app.main()
         assert "/setup" in capsys.readouterr().out
     else:
-        with pytest.raises(SystemExit, match="luna setup"):
+        with pytest.raises(SystemExit, match="luna setup") as error:
             await app.main()
+        assert str(error.value).count("luna setup") == 1
     assert not (home / "config.toml").exists()
 
 
@@ -277,3 +284,31 @@ async def test_back_to_connection_preserves_edits_and_cursor(home, monkeypatch):
     )
     await app.main()
     assert not pending and not (home / "config.toml").exists()
+
+
+@pytest.mark.parametrize("key", ["\x03", "\x04"])
+@pytest.mark.parametrize("path", ["\r\r", "\r\r\r\rpartial"])
+async def test_nested_interrupt_exits_setup(home, key, path):
+    from cli.setup import flow
+
+    with create_pipe_input() as pipe, create_app_session(input=pipe, output=DummyOutput()):
+        pipe.send_text(path + key)
+        assert not await asyncio.wait_for(flow.run_setup(onboarding=True), timeout=1.5)
+    assert not (home / "config.toml").exists() and not (home / ".env").exists()
+
+
+@pytest.mark.parametrize(("key", "requests"), [("\t", 0), ("", 1)])
+async def test_summary_back_restores_choice_without_new_request(home, monkeypatch, key, requests):
+    from cli.setup import flow
+
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.use_anonymous()
+    test = AsyncMock(return_value=ProbeResult("ok", "Success"))
+    monkeypatch.setattr(probe, "test_connection", test)
+    monkeypatch.setattr(flow, "pick_model", AsyncMock(return_value="m"))
+    with create_pipe_input() as pipe, create_app_session(input=pipe, output=DummyOutput()):
+        pipe.send_text(key + "\r\t\r\r\r")
+        assert await asyncio.wait_for(flow._select_default(draft, first=True), timeout=2)
+    assert test.await_count == requests
+    assert load_settings(home).default_model.model_id == "m"

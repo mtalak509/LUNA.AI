@@ -45,9 +45,12 @@ async def choose(
     def activate(event: KeyPressEvent) -> None:
         event.app.exit(result=items[index][0])
 
-    @bindings.add("escape")
     @bindings.add("c-c")
     @bindings.add("c-d")
+    def interrupt(event: KeyPressEvent) -> None:
+        event.app.exit(exception=EOFError)
+
+    @bindings.add("escape")
     def cancel(event: KeyPressEvent) -> None:
         event.app.exit()
 

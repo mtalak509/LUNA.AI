@@ -25,17 +25,19 @@ async def read_field(label: str, *, secret: bool = False, default: str = "") -> 
 
     @keys.add("escape")
     def cancel(event: KeyPressEvent) -> None:
+        event.app.exit()
+
+    @keys.add("c-c")
+    @keys.add("c-d")
+    def interrupt(event: KeyPressEvent) -> None:
         event.app.exit(exception=EOFError)
 
     session: PromptSession[str] = PromptSession(
         is_password=secret, history=DummyHistory(), key_bindings=keys, erase_when_done=True
     )
-    try:
-        return await session.prompt_async(
-            f"{label}  (Enter to apply, Esc to cancel)\n❯ ", default=default
-        )
-    except (KeyboardInterrupt, EOFError):
-        return None
+    return await session.prompt_async(
+        f"{label}  (Enter to apply, Esc to cancel)\n❯ ", default=default
+    )
 
 
 async def _url() -> str | None:

@@ -122,7 +122,7 @@ async def _run_repl() -> None:
             continue
         except ValueError as exc:
             if not prompt.is_interactive():
-                raise SystemExit(f"{exc}. Check settings with luna setup.") from None
+                raise SystemExit(str(exc)) from None
             console.print(Text(str(exc), style="bold red"))
         except Exception as e:
             console.print(Text(f"\n[error] {type(e).__name__}: {e}", style="bold red"))

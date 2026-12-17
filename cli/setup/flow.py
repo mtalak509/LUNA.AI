@@ -7,7 +7,7 @@ from cli.banner import welcome_banner
 from cli.setup.connection import PROVIDER_LABELS, edit_connection
 from cli.setup.models import pick_model
 from cli.setup.navigation import choose
-from cli.setup.probe import offer_test
+from cli.setup.probe import TestChoice, offer_test
 from core import config
 from core.config import (
     InfraConfig,
@@ -37,7 +37,12 @@ async def _select_default(draft: SetupDraft, *, first: bool = False) -> bool:
     old = draft.default_model
     selected = old.model_id if old and old == item.bind(old.model_id) else None
     while selected := await pick_model(provider, selected_id=selected):
-        while not first or await offer_test(provider, selected):
+        choice: TestChoice | None = None
+        while True:
+            if first:
+                choice = await offer_test(provider, selected, selected_id=choice)
+                if choice is None:
+                    break
             summary = f"{PROVIDER_LABELS[item.provider]} · {selected} for new sessions\n"
             summary += f"{item.base_url} · {item.api_type}"
             action = await choose(summary, [("save", "Save and start" if first else "Save"), BACK])
