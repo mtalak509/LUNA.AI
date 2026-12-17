@@ -67,6 +67,10 @@ def _write(path: Path, raw: bytes) -> None:
         name.unlink(missing_ok=True)
 
 
+def _valid_etag(value: object) -> bool:
+    return isinstance(value, str) and value.isascii() and value.isprintable()
+
+
 class ModelsCatalog:
     def __init__(
         self,
@@ -78,9 +82,13 @@ class ModelsCatalog:
         self.client = client
         self.clock = clock
 
-    def _cached(self) -> tuple[CatalogSnapshot, bytes, str | None]:
-        raw = (self.directory / "catalog.json").read_bytes()
-        meta = json.loads((self.directory / "metadata.json").read_bytes())
+    def _cached(self, *, recover: bool = False) -> tuple[CatalogSnapshot, bytes, str | None]:
+        if recover:
+            metadata, raw = (self.directory / "last-valid").read_bytes().split(b"\n", 1)
+        else:
+            raw = (self.directory / "catalog.json").read_bytes()
+            metadata = (self.directory / "metadata.json").read_bytes()
+        meta = json.loads(metadata)
         if (
             not isinstance(meta, dict)
             or meta["source"] != SOURCE
@@ -94,7 +102,7 @@ class ModelsCatalog:
         if (
             checked.utcoffset() != timedelta(0)
             or updated.utcoffset() != timedelta(0)
-            or (etag is not None and not isinstance(etag, str))
+            or (etag is not None and not _valid_etag(etag))
         ):
             raise ValueError("Invalid cache metadata")
         return CatalogSnapshot(_models(raw), checked, updated), raw, etag
@@ -122,7 +130,8 @@ class ModelsCatalog:
                 response.raise_for_status()
                 raw = response.content
                 snapshot = CatalogSnapshot(_models(raw), now, now)
-                etag = response.headers.get("etag")
+                candidate = response.headers.get("etag")
+                etag = candidate if _valid_etag(candidate) else None
                 _write(self.directory / "catalog.json", raw)
             metadata = dict(
                 source=SOURCE,
@@ -131,9 +140,17 @@ class ModelsCatalog:
                 last_checked_at=now.isoformat(),
                 last_updated_at=snapshot.last_updated_at.isoformat(),
             )
-            _write(self.directory / "metadata.json", json.dumps(metadata).encode())
+            encoded = json.dumps(metadata).encode()
+            _write(self.directory / "metadata.json", encoded)
+            # A single atomic record survives interrupted or interleaved pair replacements.
+            _write(self.directory / "last-valid", encoded + b"\n" + raw)
             return snapshot
         except (ValueError, OSError, httpx.HTTPError):
+            if cached is None:
+                try:
+                    cached, _, _ = self._cached(recover=True)
+                except (ValueError, TypeError, OSError, KeyError):
+                    pass
             if cached:
                 return replace(cached, warning="Using stale models.dev data. Retry to refresh.")
             raise CatalogError("Could not load models.dev data. Retry discovery.") from None

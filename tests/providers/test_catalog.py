@@ -81,3 +81,54 @@ async def test_invalid_refresh_retains_last_valid_snapshot(tmp_path):
         assert stale.models == fresh.models
         assert stale.warning
         assert not (await catalog.load()).warning
+
+
+@pytest.mark.asyncio
+async def test_interrupted_replace(tmp_path, monkeypatch):
+    import core.providers.catalog as module
+
+    payload = {"openai": {"models": {}}}
+    responses = iter(
+        [
+            httpx.Response(200, json=payload),
+            httpx.Response(200, json={**payload, "other": {"models": {}}}),
+            httpx.Response(503),
+        ]
+    )
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda _: next(responses))
+    ) as client:
+        catalog = ModelsCatalog(tmp_path, client)
+        original = await catalog.load()
+        write = module._write
+
+        def fail_metadata(path, raw):
+            if path.name == "metadata.json":
+                raise OSError("interrupted")
+            write(path, raw)
+
+        monkeypatch.setattr(module, "_write", fail_metadata)
+        assert (await catalog.load(refresh=True)).warning
+        recovered = await ModelsCatalog(tmp_path, client).load()
+        assert recovered.warning
+        assert recovered.last_updated_at == original.last_updated_at
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("etag", ["é", "tag\nvalue"])
+async def test_invalid_cached_etag(tmp_path, etag):
+    headers = []
+
+    def respond(request):
+        headers.append(request.headers.get("if-none-match"))
+        return httpx.Response(200, json={"openai": {"models": {}}})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        catalog = ModelsCatalog(tmp_path, client)
+        await catalog.load()
+        path = catalog.directory / "metadata.json"
+        meta = json.loads(path.read_bytes())
+        meta["etag"] = etag
+        path.write_text(json.dumps(meta))
+        await catalog.load()
+        assert headers == [None, None]
