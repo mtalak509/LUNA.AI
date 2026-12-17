@@ -9,6 +9,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Configure OpenAI, Anthropic, OpenRouter, Ollama or an OpenAI-compatible server
+  in the first-run wizard, `luna setup` or `/setup`. Each new session keeps its model.
+  Run setup again for legacy configurations. Unbound sessions open for viewing.
+- GPUStack and vLLM share the compatible connection. The previous vLLM reasoning
+  stream patch has been removed. See the [compatibility warning](openwiki/integrations/llm-providers-and-config.md).
+
 - Install a private npm preview from local tarballs and start the bundled CLI with
   `luna` from the project directory. Linux x64 has been tested locally.
 

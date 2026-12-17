@@ -30,6 +30,8 @@ __pycache__/
 
 # Specs and plans
 specs/
+.superpowers/brainstorm/
+/references/
 
 # Local notes (not for the repo)
 notes/
