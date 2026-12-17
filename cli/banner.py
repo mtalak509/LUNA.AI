@@ -69,7 +69,7 @@ def build_banner(*, welcome: bool = False) -> Text:
     ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝
     """
     text = Text()
-    text.append(f"{banner}\n    v{get_version()}\n", style="#bbabff")
+    text.append(f"{banner}\n    v{get_version()}\n", style="yellow")
     if welcome:
         text.append("\nWelcome to LUNA\nLet’s set up your LUNA.")
     return text

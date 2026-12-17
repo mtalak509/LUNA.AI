@@ -91,9 +91,9 @@ def test_welcome_banner_without_checkout(monkeypatch: pytest.MonkeyPatch, tmp_pa
 
 
 @pytest.mark.parametrize("welcome", [False, True])
-def test_logo_and_version_use_preview_color(welcome: bool) -> None:
+def test_logo_and_version_use_terminal_yellow(welcome: bool) -> None:
     text = banner.build_banner(welcome=welcome)
     (logo,) = text.spans
-    assert logo.style == "#bbabff"
+    assert logo.style == "yellow"
     assert text.plain[logo.start : logo.end] == banner.build_banner().plain
     assert text.plain[logo.end :].strip().startswith("Welcome") == welcome
