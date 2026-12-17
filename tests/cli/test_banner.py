@@ -78,3 +78,12 @@ def test_missing_package_metadata_falls_back(monkeypatch: pytest.MonkeyPatch) ->
 
     monkeypatch.setattr(banner, "version", _missing)
     assert banner.get_version() == "0.0.0+dev"
+
+
+def test_welcome_banner_without_checkout(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(banner, "__file__", str(tmp_path / "cli" / "banner.py"))
+    monkeypatch.setattr(banner, "version", lambda _name: "1.2.3")
+    text = banner.welcome_banner()
+    assert "▒▓███▓▒" in text and "· v1.2.3 ·" in text
+    assert "Welcome to LUNA" in text and "Let’s set up your LUNA." in text
