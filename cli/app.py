@@ -24,7 +24,7 @@ import time
 from rich.text import Text
 
 from cli import prompt
-from cli.banner import print_banner
+from cli.banner import build_banner
 from cli.commands import ensure_workspace, handle_command
 from cli.config import CLI_ROOT, state
 from cli.prompt import Prompter
@@ -68,7 +68,7 @@ async def main(*, setup: bool = False) -> None:
         ) from None
 
     if not onboarding:
-        console.print(Text(print_banner(), style="yellow"))
+        console.print(build_banner())
 
     current = bootstrap_process()
     state["projects"] = current
