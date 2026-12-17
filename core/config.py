@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import tomllib
 from pathlib import Path
 from typing import Annotated, Any, Literal, Self, get_args
@@ -101,7 +102,7 @@ def normalize_url(value: str) -> str:
         or not url.hostname
         or url.username is not None
         or url.port == 0
-        or url.netloc.endswith(":")
+        or not re.fullmatch(r"(?:[\w.-]+|\[[0-9a-fA-F:.]+\])(?::[0-9]+)?", url.netloc)
         or any(c in value for c in "?#\\")
         or any(c.isspace() or not c.isprintable() for c in value)
     ):
@@ -343,6 +344,10 @@ def require_default(cfg: InfraConfig) -> ModelBinding:
     if binding is not None:
         connection = cfg.providers.get(binding.provider)
         if connection and binding == connection.bind(binding.model_id):
-            if binding.provider in ("ollama", "openai_compatible") or connection.api_key:
+            anonymous = (
+                binding.provider in ("ollama", "openai_compatible")
+                and connection.credential_source == "anonymous"
+            )
+            if anonymous or connection.api_key:
                 return binding
     raise ValueError("Configure a default model and credentials with luna setup")

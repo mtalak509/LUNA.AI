@@ -269,3 +269,23 @@ def test_binding_malformed(user_home, raw):
 )
 def test_binding_provider_defaults(provider, api_type):
     assert config.provider_defaults(provider).api_type == api_type
+
+
+@pytest.mark.parametrize("source", ["file", "environment"])
+def test_binding_missing_selected_key(user_home, monkeypatch, source):
+    monkeypatch.delenv("OPENAI_COMPATIBLE_BASE_URL", raising=False)
+    monkeypatch.delenv("OPENAI_COMPATIBLE_API_KEY", raising=False)
+    path = user_home / "config.toml"
+    path.write_text(V2.replace("environment", source))
+    with pytest.raises(ValueError, match="setup"):
+        config.require_default(config.load_settings(user_home))
+    path.write_text(V2.replace("environment", "anonymous"))
+    assert config.require_default(config.load_settings(user_home)).model_id == "namespace/Model"
+
+
+def test_binding_ipv6_authority():
+    assert config.normalize_url("https://[::1]:443/v1/") == "https://[::1]:443/v1"
+    with pytest.raises(ValueError):
+        config.normalize_url("https://[::1]suffix/v1")
+    with pytest.raises(ValueError):
+        config.normalize_url("https://bad|host/v1")
