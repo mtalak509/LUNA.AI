@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import tempfile
-import warnings
 from collections.abc import AsyncIterator, Callable
 from dataclasses import replace
 from pathlib import Path
@@ -156,17 +155,3 @@ def build_agent_factory(procedures_root: Path) -> dict[str, Callable[[Path], Ses
         return build_session_agent(session_root, procedures_root, workspace_path=workspace_path)
 
     return {"standalone": _build}
-
-
-def build_agent(session_root: Path) -> SessionAgent:
-    """DEPRECATED: используйте `init_process()` + `build_session_agent()`.
-
-    Legacy single-session adapter for external scripts.
-    """
-    warnings.warn(
-        "build_agent() устарел: используйте init_process() + build_session_agent()",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    procedures_root = init_process(session_root)
-    return build_session_agent(session_root, procedures_root)

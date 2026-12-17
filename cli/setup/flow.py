@@ -25,7 +25,10 @@ BACK = ("back", "Back")
 def _save(draft: SetupDraft) -> bool:
     try:
         save_settings(config.LUNA_HOME, draft)
-    except (ValueError, OSError):
+    except ValueError:
+        print("Could not save settings. Reopen setup and check the connection and model.")
+        return False
+    except OSError:
         print("Could not save settings. Check file permissions and reopen setup.")
         return False
     return True
@@ -39,18 +42,15 @@ async def _select_default(draft: SetupDraft, *, first: bool = False) -> bool:
     while selected := await pick_model(provider, selected_id=selected):
         choice: TestChoice | None = None
         while True:
-            if first:
-                choice = await offer_test(provider, selected, selected_id=choice)
-                if choice is None:
-                    break
+            choice = await offer_test(provider, selected, selected_id=choice)
+            if choice is None:
+                break
             summary = f"{PROVIDER_LABELS[item.provider]} · {selected} for new sessions\n"
             summary += f"{item.base_url} · {item.api_type}"
             action = await choose(summary, [("save", "Save and start" if first else "Save"), BACK])
             if action == "save":
                 draft.select_default(selected)
                 return _save(draft)
-            if not first:
-                break
     return False
 
 

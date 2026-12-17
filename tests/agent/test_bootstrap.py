@@ -1,9 +1,7 @@
-"""Тесты сборки процесса/сессии: init_process, build_session_agent,
-DEPRECATED-шим build_agent.
+"""Tests for process and session bootstrap.
 
-Реальный BaseAgent (граф + ChatOpenAI) в тестах не собираем — monkeypatch'им его фейком
-и проверяем ФС-эффекты + собранный AgentConfig. init_process гоняем настоящий: клиенты
-строятся конструкторами без сети, холдеры — module-level.
+Use real process initialization and a fake agent to exercise filesystem and
+configuration behavior without making requests.
 """
 
 from __future__ import annotations
@@ -82,19 +80,6 @@ def test_build_session_agent_two_sessions_isolated_layout(tmp_path, holders_rese
     a1 = bootstrap.build_session_agent(tmp_path / "s1", procedures_root)
     a2 = bootstrap.build_session_agent(tmp_path / "s2", procedures_root)
     assert a1.agent_config.workspace_path != a2.agent_config.workspace_path
-
-
-# --- build_agent: DEPRECATED-шим ----------------------------------------------------
-
-
-def test_build_agent_shim_warns_and_works(tmp_path, holders_reset, fake_agent_cls):
-    """Шим жив (обратная совместимость), но кидает DeprecationWarning."""
-    with pytest.warns(DeprecationWarning, match="init_process"):
-        agent = bootstrap.build_agent(tmp_path)
-
-    # эквивалентен паре: корень процесса = корень единственной сессии
-    assert (tmp_path / "procedures" / bootstrap._MAIN_PROMPT_REL).is_file()
-    assert agent.agent_config.workspace_path == tmp_path / "workspace"
 
 
 def test_readonly_install_does_not_freeze_user_procedures(tmp_path, monkeypatch):

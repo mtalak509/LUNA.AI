@@ -89,6 +89,7 @@ async def test_setup_lifecycle(home, monkeypatch, capsys):
         "back",
         "default",
         "anthropic",
+        "skip",
         "save",
         "exit",
     )
@@ -177,7 +178,7 @@ async def test_reselect_changed_default_and_cancel(home, monkeypatch):
         return next(ids)
 
     monkeypatch.setattr(flow, "pick_model", model)
-    for actions, expected in [(("back", "back"), "old"), (("save",), "new")]:
+    for actions, expected in [(("back", "back"), "old"), (("skip", "save"), "new")]:
         pending = menus(
             monkeypatch,
             "providers",
@@ -312,3 +313,57 @@ async def test_summary_back_restores_choice_without_new_request(home, monkeypatc
         assert await asyncio.wait_for(flow._select_default(draft, first=True), timeout=2)
     assert test.await_count == requests
     assert load_settings(home).default_model.model_id == "m"
+
+
+async def test_decline_repair_keeps_healthy_session_accessible(home, monkeypatch):
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.use_anonymous()
+    draft.select_default("healthy")
+    save_settings(home, draft)
+    current = session.bootstrap_process()
+    try:
+        current.runner()
+        healthy = current.selected
+    finally:
+        await current.manager.close()
+    draft = SetupDraft(load_settings(home))
+    draft.edit("openai")
+    draft.set_key("lost")
+    draft.select_default("unavailable")
+    save_settings(home, draft)
+    (home / ".env").unlink()
+    menus(monkeypatch, "exit")
+
+    async def repl():
+        current = session.projects()
+        with pytest.raises(ValueError, match="setup"):
+            current.runner()
+        current.select(healthy)
+        current.print_history()
+        assert current.runner() and current.current_binding().model_id == "healthy"
+
+    run = AsyncMock(side_effect=repl)
+    monkeypatch.setattr(app, "_run_repl", run)
+    await app.main()
+    run.assert_awaited_once()
+
+
+async def test_test_candidate_on_same_provider(home, monkeypatch):
+    from cli.setup import flow
+
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.use_anonymous()
+    draft.select_default("old")
+    save_settings(home, draft)
+    test = AsyncMock(return_value=ProbeResult("ok", "Success"))
+    monkeypatch.setattr(probe, "test_connection", test)
+    monkeypatch.setattr(flow, "pick_model", AsyncMock(return_value="candidate"))
+    pending = menus(
+        monkeypatch, "default", "ollama", "test", "back", ("test", "test"), "save", "exit"
+    )
+    await app.main(setup=True)
+    assert not pending and test.await_count == 1
+    assert test.await_args.args[1] == "candidate"
+    assert load_settings(home).default_model.model_id == "candidate"

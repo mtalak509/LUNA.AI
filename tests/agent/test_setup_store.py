@@ -285,3 +285,60 @@ def test_anonymous_requires_authorized_destination(home):
     assert draft.credential_state == "detached"
     with pytest.raises(ValueError):
         draft.connection()
+
+
+def test_removed_provider_requires_fresh_environment_consent(home, monkeypatch):
+    monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    monkeypatch.setenv(KEY, "previous")
+    draft = config.SetupDraft(config.load_settings(home))
+    draft.edit(P)
+    draft.use_environment()
+    draft.edit("ollama")
+    draft.use_anonymous()
+    draft.select_default("local")
+    config.save_settings(home, draft)
+    draft = config.SetupDraft(config.load_settings(home))
+    draft.remove(P)
+    config.save_settings(home, draft)
+
+    monkeypatch.delenv(KEY)
+    draft = config.SetupDraft(config.load_settings(home))
+    draft.edit(P, B)
+    draft.set_key("replacement")
+    config.save_settings(home, draft)
+    monkeypatch.setenv(KEY, "previous")
+    cfg = config.load_settings(home)
+    item = cfg.providers[P]
+    assert KEY not in cfg.active_sources[P]
+    assert item.api_key.get_secret_value() == "replacement"
+    assert resolve_key(item, home) == item.api_key
+
+
+@pytest.mark.parametrize("default_first", [True, False])
+def test_repair_overrides_independently(home, monkeypatch, default_first):
+    monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    draft = config.SetupDraft(config.load_settings(home))
+    draft.edit("ollama")
+    draft.set_key("local")
+    original = config.save_settings(home, draft)
+    monkeypatch.setenv(URL, B)
+    monkeypatch.setenv("OLLAMA_BASE_URL", C)
+    order = [P, "ollama"] if default_first else ["ollama", P]
+    for index, provider in enumerate(order):
+        draft = config.SetupDraft(config.load_settings(home))
+        assert draft.edit(provider).api_key is None
+        draft.use_anonymous()
+        assert draft.requires_reselection == (provider == P)
+        if provider == P:
+            with pytest.raises(ValueError, match="select"):
+                config.save_settings(home, draft)
+            draft.select_default("updated")
+        cfg = config.save_settings(home, draft)
+        if index == 0:
+            other = order[1]
+            assert cfg.stored_providers[other] == original.stored_providers[other]
+            assert cfg.providers[other].api_key is None
+            if not default_first:
+                with pytest.raises(ValueError):
+                    config.require_default(cfg)
+    assert config.require_default(cfg).base_url == B

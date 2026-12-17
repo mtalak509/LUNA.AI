@@ -115,6 +115,7 @@ class InfraConfig(BaseModel):
     providers: dict[ProviderId, ProviderSettings] = Field(default_factory=dict)
     stored_providers: dict[ProviderId, ProviderSettings] = Field(default_factory=dict, exclude=True)
 
+    removed_providers: set[ProviderId] = Field(default_factory=set, exclude=True)
     active_sources: dict[ProviderId, tuple[str, ...]] = Field(default_factory=dict, exclude=True)
     revision: bytes = Field(default=b"", repr=False, exclude=True)
     preferences: dict[str, Any] = Field(default_factory=dict, repr=False, exclude=True)
@@ -214,7 +215,14 @@ def _load_settings(home: Path, *, binding: ModelBinding | None = None) -> InfraC
             section = prefs.get(name, {})
             if not isinstance(section, dict) or section.keys() - fields:
                 raise ValueError(f"Invalid [{name}] section in config.toml")
-    elif prefs.keys() - {"format", "enabled_tools", "http", "providers", "default_model"}:
+    elif prefs.keys() - {
+        "format",
+        "enabled_tools",
+        "http",
+        "providers",
+        "default_model",
+        "removed_providers",
+    }:
         raise ValueError("Unknown config.toml section")
     env = dict(os.environ)
     try:
@@ -260,6 +268,7 @@ def _load_settings(home: Path, *, binding: ModelBinding | None = None) -> InfraC
             enabled_tools=prefs.get("enabled_tools"),
             default_model=prefs.get("default_model"),
             stored_providers=stored,
+            removed_providers=prefs.get("removed_providers", []),
             providers=effective,
         )
     except ValueError:
@@ -293,7 +302,8 @@ class SetupDraft:
         self.default_model = settings.default_model
         self.key_changes: dict[str, SecretStr | None] = {}
         self._selected: ProviderId | None = None
-        self._previously_authorized = set(settings.providers)
+        self._edited: set[ProviderId] = set()
+        self._previously_authorized = settings.removed_providers.union(settings.providers)
         self._detached = {
             p for p, item in self._effective.items() if item.credential_url != item.base_url
         }
@@ -301,7 +311,7 @@ class SetupDraft:
     @property
     def requires_reselection(self) -> bool:
         binding = self.default_model
-        if not binding:
+        if not binding or binding.provider not in self._edited:
             return False
         current = self._effective.get(binding.provider)
         return current is None or current.bind(binding.model_id) != binding
@@ -335,6 +345,7 @@ class SetupDraft:
             effective = stored.model_copy(update={"base_url": url})
         else:
             effective = previous.model_copy(update={"api_type": stored.api_type})
+        self._edited.add(provider)
         self._stored[provider] = stored
         self._effective[provider] = effective
         self._selected = provider
@@ -402,6 +413,7 @@ class SetupDraft:
     def remove(self, provider: ProviderId) -> None:
         if self.default_model and self.default_model.provider == provider:
             raise ValueError("Select another default before removing this provider")
+        self._edited.discard(provider)
         del self._stored[provider]
         del self._effective[provider]
         self._detached.discard(provider)
@@ -413,16 +425,20 @@ class SetupDraft:
         return credential_text(raw, self.key_changes)
 
     def serialize(self) -> bytes:
-        for provider, stored in self._stored.items():
+        for provider in self._edited:
+            stored = self._stored[provider]
             url = normalize_url(os.environ.get(f"{provider.upper()}_BASE_URL", stored.base_url))
             if url != self._effective[provider].base_url:
                 raise ValueError("Environment changed. Reopen setup.")
         if self.requires_reselection:
             raise ValueError("Please select a model for this connection")
-        if self._detached:
+        if self._detached & self._edited:
             raise ValueError("Choose credentials for the changed endpoint")
         prefs = {k: v for k, v in self._preferences.items() if k in ("enabled_tools", "http")}
         prefs["format"] = FORMAT
+        # A later setup may run in a shell where a previously authorized key is absent.
+        if removed := self._previously_authorized.difference(self._stored):
+            prefs["removed_providers"] = sorted(removed)
         prefs["providers"] = {
             p: item.model_dump(exclude={"provider"}, exclude_none=True)
             for p, item in self._stored.items()

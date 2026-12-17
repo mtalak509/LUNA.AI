@@ -62,7 +62,6 @@ async def main(*, setup: bool = False) -> None:
                     require_default(cfg)
                 except ValueError:
                     await run_setup(onboarding=False)
-                    require_default(get_config())
     except (ValueError, OSError):
         raise SystemExit(
             "Check config.toml, .env permissions and environment settings, then run luna setup."
