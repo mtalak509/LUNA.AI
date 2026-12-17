@@ -20,7 +20,7 @@ from core.agent.tools._subagents import (
     from_config as subagent_factory_from_config,
 )
 from core.agent.tools.fs_paths import validate_project_root
-from core.config import InfraConfig, get_config
+from core.config import InfraConfig, ModelBinding, get_config
 
 # Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
 _REPO_PROCEDURES = Path(__file__).parents[1] / "procedures"
@@ -61,6 +61,7 @@ class SessionAgent:
 
     def __init__(self, agent_config: AgentConfig, procedures_root: Path) -> None:
         self.agent_config = agent_config
+        self.model_binding: ModelBinding | None = None
         self.procedures_root = procedures_root
 
     def run_stream(

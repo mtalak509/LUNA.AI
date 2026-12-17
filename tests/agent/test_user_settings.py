@@ -126,7 +126,8 @@ async def test_admission_freezes_settings_and_modes_before_scheduling(
     )
     procedures = bootstrap.init_process(tmp_path)
     manager = SessionManager(tmp_path / "sessions", bootstrap.build_agent_factory(procedures))
-    _, session = manager.create_session("standalone")
+    binding = config.provider_defaults("openrouter").bind("accepted")
+    _, session = manager.create_session("standalone", model_binding=binding)
     try:
         session.run_turn("first")
         prefs.write_text('[openrouter]\nllm_model = "later"\n')

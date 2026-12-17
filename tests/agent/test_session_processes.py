@@ -109,8 +109,8 @@ async def remote_owner(
             await proc.wait()
 
 
-async def test_crashed_turn_reopens_once_then_continues_with_valid_history(tmp_path):
-    manager = manager_for(tmp_path / "home/sessions")
+async def test_crashed_turn_reopens_once_then_continues_with_valid_history(tmp_path, session_root):
+    manager = manager_for(session_root)
     project = tmp_path / "project"
     moved = tmp_path / "moved"
     project.mkdir()
@@ -144,8 +144,8 @@ async def test_crashed_turn_reopens_once_then_continues_with_valid_history(tmp_p
         await manager.close()
 
 
-async def test_remote_background_job_blocks_rebind_and_delete_after_turn(tmp_path):
-    manager = manager_for(tmp_path / "home/sessions")
+async def test_remote_background_job_blocks_rebind_and_delete_after_turn(tmp_path, session_root):
+    manager = manager_for(session_root)
     project = tmp_path / "project"
     project.mkdir()
     session_id, _ = manager.create_session("standalone", project)

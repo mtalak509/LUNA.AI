@@ -11,7 +11,7 @@ from core.agent.messages import MessageStore
 from core.agent.session import AgentSession, SessionManager
 from core.agent.tools.fs_paths import PathScope
 from core.agent.workspace import SavedFile, WorkspaceError, WorkspaceManager
-from core.config import LUNA_HOME
+from core.config import LUNA_HOME, ModelBinding, load_settings
 
 
 class ProjectSessions:
@@ -26,6 +26,12 @@ class ProjectSessions:
     @property
     def entry(self) -> CatalogEntry | None:
         return self.manager.catalog.read(self.selected) if self.selected is not None else None
+
+    def current_binding(self) -> ModelBinding | None:
+        entry = self.entry
+        if entry is not None:
+            return entry.model_binding
+        return load_settings(self.manager.catalog.root.parent).default_model
 
     @property
     def workspace(self) -> Path:

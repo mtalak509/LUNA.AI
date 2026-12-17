@@ -148,13 +148,13 @@ async def test_cancelled_close_waits_for_shell_cleanup(
 
 
 async def test_delete_stops_processes_before_removing_session_files(
-    tmp_path: Path,
+    session_root: Path,
     resources,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    registry = SessionManager(tmp_path, {"standalone": resources.agent})
+    registry = SessionManager(session_root, {"standalone": resources.agent})
     session_id, session = registry.create_session("standalone")
-    root = tmp_path / session_id
+    root = session_root / session_id
     shell = session._agent.agent_config.shell_manager
     task = await start_background(shell, root)
     remove = session_module.shutil.rmtree
@@ -175,13 +175,13 @@ async def test_delete_stops_processes_before_removing_session_files(
 
 
 async def test_failed_delete_keeps_registry_and_files_for_retry(
-    tmp_path: Path,
+    session_root: Path,
     resources,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    registry = SessionManager(tmp_path, {"standalone": resources.agent})
+    registry = SessionManager(session_root, {"standalone": resources.agent})
     session_id, session = registry.create_session("standalone")
-    root = tmp_path / session_id
+    root = session_root / session_id
     shell = session._agent.agent_config.shell_manager
     task = await start_background(shell, root)
     await shell.stop(task.task_id)
@@ -206,17 +206,17 @@ async def test_failed_delete_keeps_registry_and_files_for_retry(
 
 
 async def test_registry_shutdown_attempts_all_sessions_and_can_retry(
-    tmp_path: Path,
+    session_root: Path,
     resources,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    registry = SessionManager(tmp_path, {"standalone": resources.agent})
+    registry = SessionManager(session_root, {"standalone": resources.agent})
     first_id, first = registry.create_session("standalone")
     second_id, second = registry.create_session("standalone")
     first_shell = first._agent.agent_config.shell_manager
     second_shell = second._agent.agent_config.shell_manager
-    first_task = await start_background(first_shell, tmp_path / first_id)
-    second_task = await start_background(second_shell, tmp_path / second_id)
+    first_task = await start_background(first_shell, session_root / first_id)
+    second_task = await start_background(second_shell, session_root / second_id)
     original = first_shell.close
     failed = False
 

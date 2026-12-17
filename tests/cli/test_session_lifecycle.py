@@ -203,3 +203,39 @@ async def test_history_recovers_selected_session_after_owner_exits(client, capsy
     await commands.handle_command("/history")
     assert "(interrupted)" in capsys.readouterr().out
     assert isinstance(store.load()[-1], ToolMessage)
+
+
+async def test_attachment_fixes_model_before_first_message(client, tmp_path, monkeypatch):
+    from core.agent.base import StreamEvent
+    from core.agent.bootstrap import SessionAgent
+    from core.config import SetupDraft, load_settings, save_settings
+
+    home = client.manager.catalog.root.parent
+    source = tmp_path / "first.txt"
+    source.write_text("example")
+    a = client.current_binding()
+    assert a.model_id == "first"
+    client.attach(source, overwrite=False)
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.select_default("second")
+    save_settings(home, draft)
+    assert client.current_binding() == a
+    received = []
+
+    async def stream(self, *args, **kwargs):
+        received.append(self.model_binding)
+        yield StreamEvent("main", "messages", {"chunk": "ok"})
+
+    monkeypatch.setattr(SessionAgent, "run_stream", stream)
+    runner = client.runner()
+    runner.run_turn("read first.txt")
+    await runner.wait_turn()
+    assert received == [a]
+    await commands.handle_command("/reset")
+    assert client.selected is None
+    assert client.current_binding().model_id == "second"
+    client.runner()
+    assert client.entry.model_binding.model_id == "second"
+    client.select(runner.session_id)
+    assert client.current_binding() == a

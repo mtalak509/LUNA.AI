@@ -5,8 +5,8 @@ import pytest
 from core.agent.catalog import Catalog, cleanup_legacy
 
 
-def test_project_listing_rebind_delete(tmp_path):
-    home = tmp_path / ".luna"
+def test_project_listing_rebind_delete(tmp_path, session_home):
+    home = session_home
     project = tmp_path / "p"
     project.mkdir()
     root = home / "sessions"
@@ -18,15 +18,16 @@ def test_project_listing_rebind_delete(tmp_path):
     assert [r.session_id for r in catalog.list(project)] == [second.session_id, first.session_id]
     moved = project.rename(tmp_path / "moved")
     assert not catalog.read(first.session_id).workspace.is_dir()
-    catalog.rebind(first.session_id, moved)
+    rebound = catalog.rebind(first.session_id, moved)
+    assert rebound.model_binding == first.model_binding
     catalog.delete(first.session_id)
     assert moved.is_dir() and catalog.read(second.session_id).workspace == project
     with pytest.raises(KeyError):
         catalog.read("../sessions")
 
 
-def test_legacy_cleanup_preserves_new_and_unrecognised(tmp_path):
-    home = tmp_path / "home"
+def test_legacy_cleanup_preserves_new_and_unrecognised(session_home):
+    home = session_home
     catalog = Catalog(home / "sessions")
     new = catalog.create("standalone")
     old = catalog.root / uuid.uuid4().hex
@@ -41,13 +42,13 @@ def test_legacy_cleanup_preserves_new_and_unrecognised(tmp_path):
     assert not old.exists() and not (home / "cli/dev").exists()
 
 
-def test_abandoned_turn_is_recovered_once(tmp_path):
+def test_abandoned_turn_is_recovered_once(session_home):
     import subprocess
     import sys
 
     from core.agent.ownership import Ownership
 
-    catalog = Catalog(tmp_path / "home/sessions")
+    catalog = Catalog(session_home / "sessions")
     record = catalog.create("standalone")
     script = """
 from core.agent.catalog import Catalog
@@ -82,10 +83,10 @@ os._exit(9)
         process.wait()
 
 
-def test_cutover_recovers_quarantined_data_and_preserves_other_files(tmp_path):
+def test_cutover_recovers_quarantined_data_and_preserves_other_files(session_home):
     from core.agent.cutover import retire_legacy
 
-    home = tmp_path / "home"
+    home = session_home
     catalog = Catalog(home / "sessions")
     entry = catalog.create("standalone")
     old = catalog.root / uuid.uuid4().hex
@@ -104,3 +105,50 @@ def test_cutover_recovers_quarantined_data_and_preserves_other_files(tmp_path):
     assert (home / "cli/keep.txt").read_text() == "keep"
     assert not staging.exists()
     assert entry.workspace.is_dir() and not old.exists() and not tomb.exists()
+
+
+def test_binding_lifecycle(tmp_path, monkeypatch):
+    import json
+
+    from core.config import SetupDraft, load_settings, save_settings
+
+    monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    monkeypatch.delenv("OLLAMA_API_KEY", raising=False)
+    home = tmp_path / "catalog-home"
+    catalog = Catalog(home / "sessions")
+    with pytest.raises(ValueError, match="luna setup"):
+        catalog.create("standalone")
+    assert not catalog.list()
+
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.use_anonymous()
+    draft.select_default("a/full:id")
+    a = save_settings(home, draft).default_model
+    with catalog.creating("standalone") as first_attachment:
+        pass
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.select_default("b")
+    b = save_settings(home, draft).default_model
+    first_turn = catalog.update(catalog.read(first_attachment.session_id), permission_mode="plan")
+    reopened = Catalog(catalog.root).read(first_turn.session_id)
+    reset_session = catalog.create("standalone")
+    assert first_attachment.model_binding == first_turn.model_binding == a
+    assert reopened.model_binding == a and reset_session.model_binding == b
+
+    path = reopened.root / "session.json"
+    data = json.loads(path.read_text())
+    assert data["format"] == "luna.session.v2"
+    assert set(data["model_binding"]) == {"provider", "model_id", "api_type", "base_url"}
+    del data["model_binding"]["model_id"]
+    path.write_text(json.dumps(data))
+    with pytest.raises(KeyError):
+        catalog.read(first_turn.session_id)
+    del data["model_binding"]
+    data["format"] = "luna.session.v1"
+    path.write_text(json.dumps(data))
+    legacy = catalog.read(first_turn.session_id)
+    assert legacy.model_binding is None
+    catalog.update(legacy, turn_status="interrupted")
+    assert catalog.read(first_turn.session_id).model_binding is None
