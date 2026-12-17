@@ -26,6 +26,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/history": ("", "show the saved conversation"),
     "/rebind": ("[directory]", "confirm a new project directory"),
     "/reset": ("", "start a fresh conversation and keep saved history"),
+    "/setup": ("", "configure providers and the default model"),
     "/help": ("", "this help"),
     "/quit": ("", "quit"),
 }
@@ -88,7 +89,7 @@ async def _sessions(arg: str) -> None:
     if session_id is not None:
         current.select(session_id)
         current.print_history()
-        if not current.workspace.is_dir():
+        if not current.view_only and not current.workspace.is_dir():
             await ensure_workspace()
 
 
@@ -117,6 +118,8 @@ async def _rebind(arg: str) -> bool:
 
 async def ensure_workspace() -> bool:
     current = projects()
+    if current.view_only:
+        raise ValueError("Legacy conversation is view-only. Use /reset to start a new session.")
     if current.workspace.is_dir():
         return True
     if current.selected is None:
@@ -157,7 +160,14 @@ async def handle_command(line: str) -> bool:
     cmd, *rest = line.split(maxsplit=1)
     arg = rest[0].strip() if rest else ""
 
-    if cmd in ("/plan", "/act"):
+    if cmd in ("/attach", "/rebind", "/shell") and projects().view_only:
+        print("Legacy conversation is view-only. Use /reset to start a new session.")
+        return True
+    if cmd == "/setup":
+        from cli.setup.flow import run_setup
+
+        await run_setup(onboarding=False)
+    elif cmd in ("/plan", "/act"):
         set_modes(permission_mode=cmd[1:])
     elif cmd == "/confirm":
         set_modes(decision_mode="confirm")

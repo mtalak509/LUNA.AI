@@ -34,6 +34,10 @@ class ProjectSessions:
         return load_settings(self.manager.catalog.root.parent).default_model
 
     @property
+    def view_only(self) -> bool:
+        return self.selected is not None and self.current_binding() is None
+
+    @property
     def workspace(self) -> Path:
         entry = self.entry
         return entry.workspace if entry else self.project
@@ -129,6 +133,9 @@ class ProjectSessions:
 def set_modes(*, permission_mode: str | None = None, decision_mode: str | None = None) -> None:
     current: ProjectSessions | None = state["projects"]
     if current is not None and current.selected is not None:
+        if current.view_only:
+            print("Legacy conversation is view-only. Use /reset to start a new session.")
+            return
         session = current.manager.get_session(current.selected)
         if session is None:
             raise KeyError("Session no longer exists")

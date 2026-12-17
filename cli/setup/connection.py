@@ -79,7 +79,9 @@ def _key_label(draft: SetupDraft, item: ProviderSettings) -> str:
     return "••••••••"
 
 
-async def edit_connection(draft: SetupDraft, provider: str) -> bool:
+async def edit_connection(
+    draft: SetupDraft, provider: str, *, selected_id: str | None = None
+) -> bool:
     if provider not in get_args(ProviderId):
         raise ValueError("Unknown provider")
     name = cast(ProviderId, provider)
@@ -104,7 +106,7 @@ async def edit_connection(draft: SetupDraft, provider: str) -> bool:
             return False
         draft.edit(name, base_url=root)
 
-    selected = None
+    selected = selected_id
     error = ""
     while True:
         item = draft.edit(name)

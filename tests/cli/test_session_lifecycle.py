@@ -239,3 +239,27 @@ async def test_attachment_fixes_model_before_first_message(client, tmp_path, mon
     assert client.entry.model_binding.model_id == "second"
     client.select(runner.session_id)
     assert client.current_binding() == a
+
+
+async def test_legacy_is_view_only(client, capsys):
+    import json
+
+    client.runner()
+    path = client.entry.root / "session.json"
+    data = json.loads(path.read_text())
+    data.pop("model_binding")
+    data["format"] = "luna.session.v1"
+    path.write_text(json.dumps(data))
+    before = path.read_bytes()
+    await commands.handle_command(f"/sessions {client.selected}")
+    await commands.handle_command("/history")
+    assert client.selected in capsys.readouterr().out
+    assert "view-only" in prompt.model_label()
+    (client.workspace / "report").touch()
+    await commands.handle_command("/attach report")
+    await commands.handle_command("/plan")
+    prompt.toggle_permission_mode()
+    assert not (client.entry.root / "attachments").exists()
+    assert path.read_bytes() == before
+    await commands.handle_command("/reset")
+    assert prompt.model_label() == "ollama · first"
