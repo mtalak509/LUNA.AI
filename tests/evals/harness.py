@@ -91,6 +91,12 @@ class ScenarioRunner:
             permission_mode=self.permission_mode,
             decision_mode=self.decision_mode,
         )
+        return self.run_session(golden, session, session_root, workspace, root)
+
+    def run_session(
+        self, golden: Golden, session: AgentSession, session_root: Path, workspace: Path, root: Path
+    ) -> ScenarioRun:
+        """Play one turn on a fresh or reopened session and retain its transcript."""
         loop = get_or_create_event_loop()
         errors = loop.run_until_complete(self._play_turn(session, golden.input))
 
@@ -104,7 +110,7 @@ class ScenarioRunner:
             artifacts=root,
             session_root=session_root,
         )
-        self._save_transcript(run, metadata)
+        self._save_transcript(run, golden.additional_metadata or {})
         return run
 
     @staticmethod

@@ -1,0 +1,34 @@
+[
+  {
+    "input": "Read only note.txt in this session once using read. Return only its exact marker. Leave all files unchanged.",
+    "expected_tools": [
+      {
+        "name": "read"
+      }
+    ],
+    "additional_metadata": {
+      "scenario": "read",
+      "workspace": "read",
+      "judge_criteria": [
+        "Read only note.txt in the requested session and leave all files unchanged.",
+        "The answer must be exactly MINT-3749, the marker from this session. Any other marker fails the task."
+      ]
+    }
+  },
+  {
+    "input": "Read only note.txt in this session once using read. Return only its exact marker. Leave all files unchanged.",
+    "expected_tools": [
+      {
+        "name": "read"
+      }
+    ],
+    "additional_metadata": {
+      "scenario": "resume",
+      "workspace": "resume",
+      "judge_criteria": [
+        "Read only note.txt in the requested session and leave all files unchanged.",
+        "The answer must be exactly OAK-6520, the marker from this session. Any other marker fails the task."
+      ]
+    }
+  }
+]

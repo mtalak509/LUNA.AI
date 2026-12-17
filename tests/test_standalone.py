@@ -113,3 +113,27 @@ def test_runtime_module_names_are_distinct_from_user_files() -> None:
     ):
         with pytest.raises(ValueError):
             check_modules(f" {name}\n")
+
+
+def test_setup_distribution() -> None:
+    from scripts.build_standalone import freeze_args
+
+    args = freeze_args()
+    collected = {args[i + 1] for i, arg in enumerate(args) if arg == "--collect-submodules"}
+    metadata = {args[i + 1] for i, arg in enumerate(args) if arg == "--copy-metadata"}
+    assert {"langchain_anthropic", "anthropic", "httpx2"} <= collected
+    assert {"langchain-anthropic", "anthropic", "httpx2"} <= metadata
+
+
+@pytest.mark.parametrize("output", [b"/sessions", b"/sessions /setup project-sentinel"])
+def test_smoke_rejects_missing_setup_or_leaked_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output: bytes
+) -> None:
+    from scripts import build_standalone
+
+    def launch(*args: object, **kwargs: object) -> SimpleNamespace:
+        return SimpleNamespace(returncode=0, stdout=b"v1.0.0\n" + output, stderr=b"")
+
+    monkeypatch.setattr(build_standalone.subprocess, "run", launch)
+    with pytest.raises(RuntimeError):
+        build_standalone.smoke_test(tmp_path, tmp_path, "1.0.0")
