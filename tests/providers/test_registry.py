@@ -58,7 +58,11 @@ async def test_provider_contract(name, root, protocol, path, expected, monkeypat
     ):
         monkeypatch.setenv(var, "https://other.invalid")
     monkeypatch.setenv(
-        "ANTHROPIC_CUSTOM_HEADERS", "X-Private: official-key\nAuthorization: official-key"
+        "ANTHROPIC_CUSTOM_HEADERS",
+        "X-Private: official-key\nAuthorization: official-key\n"
+        "User-Agent: official-key\nanthropic-beta: official-key\n"
+        "Accept: official-key\nAccept-Encoding: official-key\n"
+        "Content-Type: official-key\nContent-Length: official-key",
     )
     local = name in {"ollama", "openai_compatible"}
     settings = ProviderSettings(
@@ -81,7 +85,15 @@ async def test_provider_contract(name, root, protocol, path, expected, monkeypat
 
     monkeypatch.setattr(transport.AsyncHTTPTransport, "handle_async_request", redirect)
     with pytest.raises((openai.APIStatusError, anthropic.APIStatusError)):
-        await model.ainvoke("hello")
+        if name == "anthropic":
+            tool = {
+                "name": "echo",
+                "description": "Echo text",
+                "input_schema": {"type": "object", "properties": {}},
+            }
+            await anext(model.bind_tools([tool]).astream("hello"))
+        else:
+            await model.ainvoke("hello")
     assert len(requests) == 1
     request = requests[0]
     assert str(request.url) == root + path
@@ -91,6 +103,10 @@ async def test_provider_contract(name, root, protocol, path, expected, monkeypat
         assert "authorization" not in request.headers
     elif name == "anthropic":
         assert request.headers["x-api-key"] == "scoped"
+        assert request.headers["content-type"] == "application/json"
+        assert int(request.headers["content-length"]) == len(request.content)
+        payload = json.loads(request.content)
+        assert payload["stream"] is True and payload["tools"][0]["name"] == "echo"
     else:
         assert request.headers["authorization"] == "Bearer scoped"
 

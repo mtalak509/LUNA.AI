@@ -61,20 +61,19 @@ class BaseProvider(ABC):
             or not request.url.raw_path.startswith(root.raw_path.rstrip(b"/") + b"/")
         ):
             raise ValueError("Request outside the configured provider endpoint")
-        # SDKs can add organization, project and arbitrary custom headers from the host.
-        for key in list(request.headers):
-            if key not in {
-                "accept",
-                "accept-encoding",
-                "content-type",
-                "content-length",
-                "host",
-                "user-agent",
-                "anthropic-beta",
-            }:
-                del request.headers[key]
-        request.headers["host"] = request.url.netloc.decode()
-        request.headers.update(self.headers())
+        # SDK environment overrides can replace even standard headers. Inference
+        # sends a buffered JSON body for both regular and streamed responses.
+        request.headers.clear()
+        request.headers.update(
+            {
+                "host": request.url.netloc.decode(),
+                "content-type": "application/json",
+                "content-length": str(len(request.content)),
+                "accept": "application/json, text/event-stream",
+                "user-agent": "LUNA",
+                **self.headers(),
+            }
+        )
 
     async def _scope_async_headers(self, request: httpx.Request | httpx2.Request) -> None:
         self._scope_headers(request)
