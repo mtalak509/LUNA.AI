@@ -5,9 +5,19 @@ from __future__ import annotations
 import os
 import tomllib
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, Self, get_args
+from urllib.parse import urlsplit
 
-from pydantic import AfterValidator, Field, ValidationError, field_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    SecretStr,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.credentials import read_credentials
@@ -79,23 +89,89 @@ class HTTPSettings(BaseSettings):
     backoff_base_s: float = 0.5  # ← HTTP_BACKOFF_BASE_S
 
 
-class InfraConfig(BaseSettings):
-    """Корневой инфраструктурный конфиг. Композиция доменных групп.
+ProviderId = Literal["openai", "anthropic", "openrouter", "ollama", "openai_compatible"]
+ApiType = Literal["responses", "messages", "chat_completions"]
+FORMAT = "luna.config.v2"
 
-    Использование:
-        from core.config import get_config
-        cfg = get_config()
-        cfg.gpustack.base_url, cfg.http.timeout_s
-    """
 
-    model_config = _ENV
+def normalize_url(value: str) -> str:
+    url = urlsplit(value)
+    if (
+        url.scheme not in ("http", "https")
+        or not url.hostname
+        or url.username is not None
+        or url.port == 0
+        or url.netloc.endswith(":")
+        or any(c in value for c in "?#\\")
+        or any(c.isspace() or not c.isprintable() for c in value)
+    ):
+        raise ValueError("Expected an HTTP(S) API root without credentials, query or fragment")
+    return value.rstrip("/")
 
-    gpustack: GPUStackSettings = Field(default_factory=GPUStackSettings)
-    openrouter: OpenRouterSettings = Field(default_factory=OpenRouterSettings)
-    ollama: OllamaSettings = Field(default_factory=OllamaSettings)
+
+Endpoint = Annotated[str, AfterValidator(normalize_url)]
+_DEFAULTS: dict[ProviderId, tuple[str, ApiType]] = {
+    "openai": ("https://api.openai.com/v1", "responses"),
+    "anthropic": ("https://api.anthropic.com", "messages"),
+    "openrouter": ("https://openrouter.ai/api/v1", "chat_completions"),
+    "ollama": ("http://localhost:11434", "chat_completions"),
+}
+
+
+class _Endpoint(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
+    provider: ProviderId
+    base_url: Endpoint
+    api_type: ApiType
+
+    @model_validator(mode="after")
+    def validate_protocol(self) -> Self:
+        if self.provider == "openai_compatible":
+            if self.api_type == "messages":
+                raise ValueError("Unsupported compatible API type")
+        elif self.api_type != _DEFAULTS[self.provider][1]:
+            raise ValueError("Unsupported provider API type")
+        return self
+
+
+class ModelBinding(_Endpoint):
+    model_id: str = Field(pattern=r"\S")
+
+
+class ProviderSettings(_Endpoint):
+    api_key: SecretStr | None = Field(default=None, exclude=True, repr=False)
+    credential_source: Literal["file", "environment", "anonymous"] = "anonymous"
+    credential_url: Endpoint | None = None
+
+    def bind(self, model_id: str) -> ModelBinding:
+        return ModelBinding(
+            provider=self.provider,
+            base_url=self.base_url,
+            api_type=self.api_type,
+            model_id=model_id,
+        )
+
+
+def provider_defaults(provider: ProviderId) -> ProviderSettings:
+    if provider not in _DEFAULTS:
+        raise ValueError("Specify an API root for OpenAI Compatible")
+    url, protocol = _DEFAULTS[provider]
+    return ProviderSettings(provider=provider, base_url=url, api_type=protocol)
+
+
+class InfraConfig(BaseModel):
+    """Effective settings for a single turn, with stored connections kept for setup."""
+
+    default_model: ModelBinding | None = None
+    providers: dict[ProviderId, ProviderSettings] = Field(default_factory=dict)
+    stored_providers: dict[ProviderId, ProviderSettings] = Field(default_factory=dict, exclude=True)
+
+    # Legacy runtime fields until the agent switches to bound models.
+    gpustack: GPUStackSettings = Field(default_factory=GPUStackSettings, exclude=True)
+    openrouter: OpenRouterSettings = Field(default_factory=OpenRouterSettings, exclude=True)
+    ollama: OllamaSettings = Field(default_factory=OllamaSettings, exclude=True)
     http: HTTPSettings = Field(default_factory=HTTPSettings)
 
-    # Выбор LLM-провайдера для сборки чат-модели (build_chat_model).
     llm_provider: Literal["gpustack", "openrouter", "ollama"] = Field(
         default="openrouter", validation_alias="LLM_PROVIDER"
     )
@@ -149,6 +225,8 @@ def get_config() -> InfraConfig:
     settings = {
         key.upper(): env.get(key.upper(), prefs[key]) for key in scalar_keys if key in prefs
     }
+    if "LLM_PROVIDER" in env:
+        settings["LLM_PROVIDER"] = env["LLM_PROVIDER"]
     if "enabled_tools" in prefs:
         settings["enabled_tools"] = prefs["enabled_tools"]
     try:
@@ -172,3 +250,99 @@ def get_config() -> InfraConfig:
         raise ValueError(
             f"Invalid user setting for {field_name}; check config.toml and environment"
         ) from None
+
+
+def _stored_connection(provider: ProviderId, data: dict[str, Any]) -> ProviderSettings:
+    if provider not in get_args(ProviderId) or not isinstance(data, dict):
+        raise ValueError("Invalid provider")
+    if "api_key" in data or "provider" in data:
+        raise ValueError("Invalid provider field")
+    defaults = (
+        {"api_type": "chat_completions"}
+        if provider == "openai_compatible"
+        else provider_defaults(provider).model_dump(exclude={"provider"})
+    )
+    return ProviderSettings.model_validate({**defaults, **data, "provider": provider})
+
+
+def _effective_connection(
+    stored: ProviderSettings, env: dict[str, str], credentials: dict[str, str]
+) -> ProviderSettings:
+    prefix = stored.provider.upper()
+    url = normalize_url(env.get(f"{prefix}_BASE_URL", stored.base_url))
+    key = None
+    if stored.credential_url == url and stored.credential_source != "anonymous":
+        name = f"{prefix}_API_KEY"
+        key = env.get(name)
+        if key is None and stored.credential_source == "file":
+            key = credentials.get(name)
+    return stored.model_copy(update={"base_url": url, "api_key": SecretStr(key) if key else None})
+
+
+def _reject_credentials(value: object) -> None:
+    if isinstance(value, dict):
+        for name, child in value.items():
+            if name.lower().endswith(("api_key", "password", "secret", "token", "api-key")):
+                raise ValueError("Store credentials outside config.toml")
+            _reject_credentials(child)
+    elif isinstance(value, list):
+        for item in value:
+            _reject_credentials(item)
+
+
+def load_settings(home: Path) -> InfraConfig:
+    """Load v2 settings without importing legacy providers or changing the default."""
+    prefs = _preferences(home)
+    if "format" in prefs and prefs["format"] != FORMAT:
+        raise ValueError("Unsupported config.toml format")
+    if "format" not in prefs:
+        _reject_credentials(prefs)
+        allowed = {"enabled_tools", "llm_provider", "rag_enabled", "embedding", "qdrant"}
+        if prefs.keys() - allowed - _TURN_GROUPS.keys():
+            raise ValueError("Unknown legacy config.toml section")
+        for name, group in _TURN_GROUPS.items():
+            section = prefs.get(name, {})
+            retired = {"embedding_model", "embed_keep_alive"} if name == "ollama" else set()
+            if not isinstance(section, dict) or section.keys() - (
+                (group.model_fields.keys() - {"api_key"}) | retired
+            ):
+                raise ValueError(f"Invalid [{name}] section in config.toml")
+    elif prefs.keys() - {"format", "enabled_tools", "http", "providers", "default_model"}:
+        raise ValueError("Unknown config.toml section")
+    env = {key.upper(): value for key, value in os.environ.items()}
+    credentials = read_credentials(home)
+    try:
+        http = prefs.get("http", {})
+        if not isinstance(http, dict) or http.keys() - HTTPSettings.model_fields.keys():
+            raise ValueError("Invalid HTTP settings")
+        values: dict[str, Any] = {
+            key: env.get(f"HTTP_{key.upper()}", value) for key, value in http.items()
+        }
+        providers = prefs.get("providers", {})
+        if not isinstance(providers, dict):
+            raise ValueError("Invalid providers")
+        stored = {name: _stored_connection(name, data) for name, data in providers.items()}
+        return InfraConfig(
+            http=HTTPSettings(**values),
+            enabled_tools=prefs.get("enabled_tools"),
+            default_model=prefs.get("default_model"),
+            stored_providers=stored,
+            providers={
+                name: _effective_connection(item, env, credentials) for name, item in stored.items()
+            },
+            gpustack=GPUStackSettings.model_construct(),
+            ollama=OllamaSettings.model_construct(),
+            openrouter=OpenRouterSettings.model_construct(),
+        )
+    except ValueError:
+        raise ValueError("Invalid user settings in config.toml or environment") from None
+
+
+def require_default(cfg: InfraConfig) -> ModelBinding:
+    binding = cfg.default_model
+    if binding is not None:
+        connection = cfg.providers.get(binding.provider)
+        if connection and binding == connection.bind(binding.model_id):
+            if binding.provider in ("ollama", "openai_compatible") or connection.api_key:
+                return binding
+    raise ValueError("Configure a default model and credentials with luna setup")

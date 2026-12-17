@@ -166,3 +166,106 @@ def test_unknown_settings_still_rejected(user_home):
     (user_home / "config.toml").write_text('rag_enabled = true\n[ollama]\nllm_modle = "typo"\n')
     with pytest.raises(ValueError, match="ollama"):
         config.get_config()
+
+
+V2 = """format = "luna.config.v2"
+enabled_tools = ["knowledge_base_search"]
+[http]
+timeout_s = 17
+[default_model]
+provider = "openai_compatible"
+base_url = "https://host/demo/v1/"
+api_type = "responses"
+model_id = "namespace/Model"
+[providers.openai_compatible]
+base_url = "https://host/demo/v1///"
+api_type = "responses"
+credential_source = "environment"
+credential_url = "https://host/demo/v1"
+"""
+
+
+def test_binding(user_home, monkeypatch):
+    monkeypatch.setenv("OPENAI_COMPATIBLE_API_KEY", "dummy-secret")
+    monkeypatch.delenv("OPENAI_COMPATIBLE_BASE_URL", raising=False)
+    monkeypatch.delenv("HTTP_TIMEOUT_S", raising=False)
+    (user_home / "config.toml").write_text(V2)
+    cfg = config.load_settings(user_home)
+    binding = config.require_default(cfg)
+    connection = cfg.providers["openai_compatible"]
+    assert cfg.default_model == binding == connection.bind("namespace/Model")
+    assert cfg.enabled_tools == [] and cfg.http.timeout_s == 17
+    assert binding.base_url == "https://host/demo/v1"
+    with pytest.raises(ValueError):
+        binding.model_id = "other"
+    assert connection.api_key.get_secret_value() == "dummy-secret"
+    assert "dummy-secret" not in repr(cfg)
+    assert "api_key" not in cfg.model_dump_json()
+
+
+def test_binding_override_does_not_redirect_default(user_home, monkeypatch):
+    (user_home / "config.toml").write_text(V2)
+    monkeypatch.setenv("OPENAI_COMPATIBLE_API_KEY", "dummy-secret")
+    monkeypatch.setenv("OPENAI_COMPATIBLE_BASE_URL", "http://host:7777/Case/")
+    cfg = config.load_settings(user_home)
+    assert cfg.stored_providers["openai_compatible"].base_url == "https://host/demo/v1"
+    assert cfg.providers["openai_compatible"].base_url == "http://host:7777/Case"
+    assert cfg.providers["openai_compatible"].api_key is None
+    with pytest.raises(ValueError, match="setup"):
+        config.require_default(cfg)
+
+
+def test_binding_missing(user_home):
+    cfg = config.load_settings(user_home)
+    assert cfg.default_model is None and not cfg.providers
+    with pytest.raises(ValueError, match="setup"):
+        config.require_default(cfg)
+
+
+def test_binding_legacy(user_home):
+    path = user_home / "config.toml"
+    raw = 'enabled_tools = []\n[openrouter]\nllm_model = "old"\n'
+    path.write_text(raw)
+    legacy = config.load_settings(user_home)
+    assert legacy.default_model is None and not legacy.providers
+    assert legacy.enabled_tools == [] and path.read_text() == raw
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "[bad",
+        'format = "future"',
+        'format = "luna.config.v2"\n[providers.fake]',
+        V2 + 'api_key = "dummy-secret"',
+        '[openrouter]\napi_key = "dummy-secret"',
+        '[qdrant]\napi_key = "dummy-secret"',
+        V2.replace("responses", "messages"),
+        V2.replace("namespace/Model", " "),
+        V2.replace("https://host", "https://dummy-secret@host"),
+        V2.replace("https://host", "https://host:65536"),
+        V2.replace("https://host", "https://"),
+        V2.replace("https://host", "https://host?dummy-secret"),
+        V2.replace("https://host", "https://host#"),
+        V2.replace("https://host", "ftp://host"),
+        V2.replace("https://host", "https://bad host"),
+    ],
+)
+def test_binding_malformed(user_home, raw):
+    (user_home / "config.toml").write_text(raw)
+    with pytest.raises(ValueError) as error:
+        config.load_settings(user_home)
+    assert "dummy-secret" not in str(error.value)
+
+
+@pytest.mark.parametrize(
+    "provider, api_type",
+    [
+        ("openai", "responses"),
+        ("anthropic", "messages"),
+        ("ollama", "chat_completions"),
+        ("openrouter", "chat_completions"),
+    ],
+)
+def test_binding_provider_defaults(provider, api_type):
+    assert config.provider_defaults(provider).api_type == api_type

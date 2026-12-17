@@ -20,6 +20,7 @@ dependencies = [
     "pydantic>=2.13.4",
     "pydantic-settings>=2.0",     
     "python-dotenv>=1.2.2",         
+    "tomli-w>=1,<2",
 
     "pywin32>=306; sys_platform == 'win32'",
 
