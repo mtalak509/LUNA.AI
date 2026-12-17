@@ -115,7 +115,7 @@ async def test_interrupted_replace(tmp_path, monkeypatch):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("etag", ["é", "tag\nvalue"])
+@pytest.mark.parametrize("etag", ["é", "tag\nvalue", " tag", "tag ", "", " "])
 async def test_invalid_cached_etag(tmp_path, etag):
     headers = []
 

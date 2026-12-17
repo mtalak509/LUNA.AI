@@ -68,7 +68,13 @@ def _write(path: Path, raw: bytes) -> None:
 
 
 def _valid_etag(value: object) -> bool:
-    return isinstance(value, str) and value.isascii() and value.isprintable()
+    return (
+        isinstance(value, str)
+        and bool(value)
+        and value == value.strip()
+        and value.isascii()
+        and value.isprintable()
+    )
 
 
 class ModelsCatalog:
