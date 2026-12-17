@@ -374,7 +374,7 @@ def require_default(cfg: InfraConfig) -> ModelBinding:
             anonymous = (
                 binding.provider in ("ollama", "openai_compatible")
                 and connection.credential_source == "anonymous"
-                and connection.credential_url in (None, connection.base_url)
+                and connection.credential_url == connection.base_url
             )
             if anonymous or connection.api_key:
                 return binding
@@ -393,7 +393,7 @@ class SetupDraft:
         self.default_model = settings.default_model
         self.key_changes: dict[str, SecretStr | None] = {}
         self._selected: ProviderId | None = None
-        self._existing = set(settings.providers)
+        self._previously_authorized = set(settings.providers)
         self._detached = {
             p for p, item in self._effective.items() if item.credential_url != item.base_url
         }
@@ -455,7 +455,10 @@ class SetupDraft:
         allow_env = source == "environment" or (
             source == "file"
             and name not in os.environ
-            and (p not in self._existing or (p not in self._detached and current.allow_environment))
+            and (
+                p not in self._previously_authorized
+                or (p not in self._detached and current.allow_environment)
+            )
         )
         stored = self._stored[p].model_copy(
             update={
@@ -472,6 +475,7 @@ class SetupDraft:
         self._stored[p] = stored
         self._effective[p] = effective
         self._detached.discard(p)
+        self._previously_authorized.add(p)
 
     def set_key(self, key: str) -> None:
         if not key.strip() or not key.isprintable():

@@ -243,3 +243,45 @@ def test_corrupt_journal_fails_closed(home):
     with pytest.raises(ValueError, match="journal"):
         config.load_settings(home)
     assert (home / "config.toml").exists()
+
+
+def test_new_provider_changed_before_first_save(tmp_path, monkeypatch):
+    monkeypatch.delenv(URL, raising=False)
+    monkeypatch.setenv(KEY, "previous")
+    draft = config.SetupDraft(config.load_settings(tmp_path))
+    draft.edit(P, A)
+    draft.use_environment()
+    original = draft.connection()
+    monkeypatch.delenv(KEY)
+    draft.edit(P, B)
+    draft.set_key("replacement")
+    draft.select_default("new")
+    config.save_settings(tmp_path, draft)
+    monkeypatch.setenv(KEY, "previous")
+    reloaded = config.load_settings(tmp_path)
+    connection = reloaded.providers[P]
+    assert connection.api_key.get_secret_value() == "replacement"
+    assert resolve_key(connection, tmp_path) == connection.api_key
+    assert resolve_key(original, tmp_path) is None
+    assert KEY not in reloaded.active_sources[P]
+
+
+def test_anonymous_requires_authorized_destination(home):
+    draft = config.SetupDraft(config.load_settings(home))
+    draft.edit(P)
+    draft.use_anonymous()
+    config.save_settings(home, draft)
+    path = home / "config.toml"
+    path.write_text(
+        "\n".join(
+            line for line in path.read_text().splitlines() if not line.startswith("credential_url")
+        )
+    )
+    cfg = config.load_settings(home)
+    with pytest.raises(ValueError, match="setup"):
+        config.require_default(cfg)
+    draft = config.SetupDraft(cfg)
+    draft.edit(P)
+    assert draft.credential_state == "detached"
+    with pytest.raises(ValueError):
+        draft.connection()
