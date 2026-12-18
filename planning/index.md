@@ -25,3 +25,4 @@
 | 027 | Separate LUNA Core and Enterprise | done | own |
 | 028 | Move built-in RAG to Enterprise | done | own |
 | 029 | Organize session logs and add developer mode | shaped | own |
+| 030 | Let providers prepare session history for storage and replay | accepted | own |
