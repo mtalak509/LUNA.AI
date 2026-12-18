@@ -73,13 +73,14 @@ before proposing anything.
 
 Read [016](planning/ideas/016-npm-delivery.md) for current progress and pending release work.
 Local Linux packaging and [022](planning/ideas/022-luna-setup.md) are implemented.
-Live provider verification, upgrade and rollback checks remain. Native Windows
-verification belongs to 025.
+Linux preview checks covered OpenRouter, upgrade and rollback. Native Windows
+smoke tests passed under 025. Interactive Windows checks remain open.
 
 - `scripts/build_standalone.py` builds a native PyInstaller OneDir archive from Git HEAD.
   Commit the intended runtime changes before building. Use a fresh output directory.
-- `scripts/pack_npm.py` checks that archive against its report and generates private
-  tarballs. `npm/luna.cjs` launches the matching native executable as `luna`.
+- `scripts/pack_npm.py` checks the archive against its report. Tarballs are private
+  unless the release build passes `--publishable`.
+  `npm/luna.cjs` launches the matching native executable as `luna`.
   Package names are `luna-core`, `luna-core-linux-x64` and `luna-core-win32-x64`.
 - Public npm publication and the maintainer update skill are pending under 016.
   The installed preview can differ from the checkout. Use `python -m cli` for source
@@ -181,10 +182,11 @@ chore(docs): update project documentation
 > **Releases are performed by the maintainer, manually. Never cut a release automatically —
 > no version bump+tag, no `chore(release)` commit, no `git tag` — except on an explicit request.**
 
-Current version: **0.3.1**.
+Current version: **0.4.0**.
 
 Release history (one line each; full detail in `CHANGELOG.md`):
 
+- **0.4.0** — standalone and npm packages for Linux and Windows x64, provider setup and per-session models
 - **0.3.1** — remove built-in RAG and its dependencies from Core
 - **0.3.0** — local CLI project sessions and separation of server components
 - **0.2.1** — host shell for main agents and subagents, with CLI and HTTP task controls

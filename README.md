@@ -32,7 +32,20 @@ action; Confirm asks before each call. Users can list or stop existing tasks wit
 and `/shell stop <task_id>`, including in Plan. Closing the session stops its tasks. See the
 [shell reference](openwiki/tools/host-shell.md) for output pagination and limits.
 
-## Standalone build preview
+## Install LUNA
+
+Download the Linux x64 or Windows x64 archive from [GitHub Releases](https://github.com/mtalak509/LUNA.AI/releases).
+Extract the entire archive and keep the executable beside its support files.
+Run the executable from your project directory. The archive includes Python. You can run it without Node.js.
+
+For versions published to npm, install the launcher with `npm install -g luna-core`
+and run `luna` from your project directory. npm selects the matching x64 package.
+
+Follow the setup wizard on first launch. If you used the configuration format
+from before 0.4.0, run `luna setup` again. Use `/sessions` to open saved history.
+Conversations without a model binding are available for viewing only.
+
+## Build a standalone archive
 
 From the repository root on Linux x64 or Windows x64, with Git, uv and native
 Python 3.11 available, build the committed revision in a fresh environment.

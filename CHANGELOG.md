@@ -7,29 +7,38 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-18
+
+### Upgrading
+
+Run `luna setup` if you used the previous configuration format. Open existing
+conversations with `/sessions`. You can read conversations without a saved model
+binding and start a new session to continue working.
+
 ### Added
 
-- Verify standalone and npm builds for Linux and Windows x64 in GitHub Actions.
-  A matching release tag prepares a draft with checksums. GitHub and npm
-  publication each require a separate manual action.
+- Download a standalone archive for Linux x64 or Windows x64 from the release
+  assets. Extract the entire archive and run `luna/luna` or `luna\luna.exe` from
+  your project directory. The archive includes Python and the CLI dependencies.
+  Use `SHA256SUMS` to verify the download.
+- Package the CLI for npm as `luna-core` with a matching native dependency for
+  each platform. Once published to npm, install with `npm install -g luna-core@0.4.0`
+  and run `luna`.
+- Connect OpenAI, Anthropic, OpenRouter, Ollama or an OpenAI-compatible server
+  in the first-run wizard, `luna setup` or `/setup`. Each new session keeps its
+  provider, endpoint, protocol and model when you change the default.
+- Verify archives, shell execution, session replay and npm installs on native
+  Linux and Windows runners before preparing a draft GitHub Release.
 
-- Configure OpenAI, Anthropic, OpenRouter, Ollama or an OpenAI-compatible server
-  in the first-run wizard, `luna setup` or `/setup`. Each new session keeps its model.
-  Run setup again for legacy configurations. Unbound sessions open for viewing.
-- GPUStack and vLLM share the compatible connection. The previous vLLM reasoning
-  stream patch has been removed. See the [compatibility warning](openwiki/integrations/llm-providers-and-config.md).
+### Changed
 
-- Install a private npm preview from local tarballs and start the bundled CLI with
-  `luna` from the project directory. Linux x64 has been tested locally.
-
-- Preview a standalone CLI build from a committed Core wheel with a bundled Python
-  runtime, prompts, an archive checksum and a dependency report.
+- GPUStack and vLLM share the OpenAI Compatible connection. The previous vLLM
+  reasoning stream patch has been removed. See the [compatibility warning](https://github.com/mtalak509/LUNA.AI/blob/v0.4.0/openwiki/integrations/llm-providers-and-config.md).
 
 ### Fixed
 
 - Open private settings files on Windows using the correct pywin32 flag and
   include the timezone module required by the frozen executable.
-
 - Keep Esc and Ctrl+C available during a turn when the live renderer wraps terminal output.
 
 ### Removed
@@ -225,7 +234,8 @@ files.
   read from installed metadata (`cli/banner.py`), with `pyproject.toml` as the single source of
   truth.
 
-[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.0
 [0.3.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.1
 [0.3.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.0
 [0.2.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.1
