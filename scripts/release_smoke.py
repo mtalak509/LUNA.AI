@@ -69,6 +69,7 @@ class SmokeServer(BaseHTTPRequestHandler):
             delta = {"content": "SMOKE_OK"}
             reason = "stop"
         else:
+            self.log_error("Unexpected response to local test: %s", message)
             self.send_error(400, "Missing shell result")
             return
         self.send_response(200)
@@ -121,6 +122,9 @@ base_url = "{url}/v1"
         npm_config_update_notifier="false",
     )
 
+    if WINDOWS:
+        env.update(APPDATA=str(work / "Roaming"), LOCALAPPDATA=str(work / "Local"))
+
     def run(args: list[str], commands: str, *markers: str) -> None:
         result = subprocess.run(
             args, cwd=project, env=env, input=commands.encode(), capture_output=True, timeout=120
@@ -161,7 +165,7 @@ def main(builds: Path) -> None:
         },
     }
     with TemporaryDirectory() as temp, ThreadingHTTPServer(("127.0.0.1", 0), SmokeServer) as server:
-        work = Path(temp)
+        work = Path(temp).resolve()
         if WINDOWS:
             with ZipFile(archive) as zipped:
                 zipped.extractall(work)

@@ -173,6 +173,9 @@ def freeze_args() -> list[str]:
         "--collect-submodules",
         "tiktoken_ext",
     ]
+    if sys.platform == "win32":
+        # pywin32 imports this dynamically when converting file timestamps.
+        args.extend(["--hidden-import", "win32timezone"])
     for package_name in (
         "langchain_core",
         "langchain_openai",
