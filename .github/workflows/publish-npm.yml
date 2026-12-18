@@ -20,7 +20,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'mtalak509/LUNA.AI'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     environment: npm
     env:
       TAG: ${{ inputs.tag }}

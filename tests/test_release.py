@@ -57,17 +57,49 @@ set -eu
 if [[ $1 == publish ]]; then
     echo "$2" >> log
     touch "$2.published"
+elif [[ $3 == versions ]]; then
+    if [[ -e unauthorized ]]; then
+        echo '{"error":{"code":"E403"}}'
+        exit 1
+    elif [[ -e "$2-1.2.3.tgz.published" ]]; then
+        echo '["1.2.3"]'
+    elif [[ -e "$2.pending" ]]; then
+        echo '["0.0.0-stage"]'
+    else
+        echo '{"error":{"code":"E404"}}'
+        exit 1
+    fi
 else
     file="${2/@/-}.tgz"
+    if [[ -e "${2%@*}.pending" ]]; then
+        if [[ $(wc -l < waits) -lt 6 ]]; then exit 1; fi
+        touch "$file.published"
+    fi
     test -e "$file.published" || exit 1
+    if [[ -e mismatch ]]; then echo sha512-wrong; exit 0; fi
     echo "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
 fi
 """)
+    sleep = tmp_path / "sleep"
+    sleep.write_text('#!/bin/bash\necho "$1" >> waits\n')
+    sleep.chmod(0o755)
     stub.chmod(0o755)
     monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")
     command = ["bash", "scripts/publish_npm.sh", str(npm), "1.2.3"]
-    subprocess.run(command, check=True)
-    subprocess.run(command, check=True)
+    (npm / "unauthorized").touch()
+    assert subprocess.run(command).returncode != 0
+    assert not (npm / "log").exists()
+    (npm / "unauthorized").unlink()
+    subprocess.run(command, check=True, timeout=15)
+    (npm / "luna-core-linux-x64-1.2.3.tgz.published").unlink()
+    (npm / "luna-core-linux-x64.pending").touch()
+    (npm / "waits").write_text("")
+    subprocess.run(command, check=True, timeout=15)
+    assert sum(map(int, (npm / "waits").read_text().splitlines())) > 30
+    (npm / "mismatch").touch()
+    result = subprocess.run(command, capture_output=True, timeout=15)
+    assert result.returncode != 0 and b"integrity mismatch" in result.stderr
+    (npm / "mismatch").unlink()
     assert (npm / "log").read_text().splitlines() == [
         "./luna-core-linux-x64-1.2.3.tgz",
         "./luna-core-win32-x64-1.2.3.tgz",

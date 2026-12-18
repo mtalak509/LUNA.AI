@@ -12,18 +12,42 @@ for package in "${packages[@]}"; do
     '.name == $name and .version == $v and .private == false'
 done
 
+registry_view() {
+  npm view "$@" --prefer-online --fetch-retries=0 --fetch-timeout=10000
+}
+
 for package in "${packages[@]}"; do
   file="$package-$version.tgz"
   expected="sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
-  if ! npm view "$package@$version" dist.integrity > /dev/null; then
+  if ! versions=$(registry_view "$package" versions --json); then
+    if ! jq -e '.error.code == "E404"' <<<"$versions" >/dev/null; then
+      echo "Cannot determine registry state for $package" >&2
+      exit 1
+    fi
+    versions='[]'
+  fi
+  # A new name may have only a placeholder while npm processes the upload.
+  state=$(jq -er --arg v "$version" '
+    if type == "string" then [.] elif type == "array" then . else error("Invalid versions") end
+    | if index($v) then "published"
+      elif index("0.0.0-stage") then "pending"
+      else "missing" end' <<<"$versions")
+  if [[ "$state" == missing ]]; then
     npm publish "./$file" --access public --ignore-scripts
   fi
-  for delay in 0 2 4 8 16; do
-    sleep "$delay"
-    actual=$(npm view "$package@$version" dist.integrity) && break
+
+  deadline=$((SECONDS + 600))
+  until actual=$(registry_view "$package@$version" dist.integrity 2>/dev/null) && [[ -n "$actual" ]]; do
+    if (( SECONDS >= deadline )); then
+      echo "Timed out waiting for $package@$version. Check npm processing and Staged Packages." >&2
+      exit 1
+    fi
+    echo "Waiting for $package@$version to become available on npm..."
+    sleep 15
   done
   if [[ "$actual" != "$expected" ]]; then
-    echo "Unable to verify $package@$version on npm" >&2
+    echo "Registry integrity mismatch for $package@$version" >&2
     exit 1
   fi
+  echo "Verified $package@$version"
 done
