@@ -1,4 +1,4 @@
-"""Prepare private npm tarballs from a trusted standalone build directory."""
+"""Prepare npm tarballs from a trusted standalone build directory."""
 
 import argparse
 import json
@@ -62,7 +62,9 @@ def npm_pack(directory: Path, output: Path, manifest: dict) -> None:
     if not npm:
         raise RuntimeError("Install Node.js and npm before packing LUNA")
     shutil.copyfile(ROOT / "LICENSE", directory / "LICENSE")
-    (directory / "package.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (directory / "package.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     result = subprocess.run(
         [npm, "pack", "--json", "--offline", "--ignore-scripts", "--pack-destination", str(output)],
         cwd=directory,
@@ -78,7 +80,7 @@ def npm_pack(directory: Path, output: Path, manifest: dict) -> None:
     print(record["filename"])
 
 
-def pack(source: Path, output: Path, version: str) -> None:
+def pack(source: Path, output: Path, version: str, *, publishable: bool = False) -> None:
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
     output.parent.mkdir(exist_ok=True, parents=True)
@@ -94,7 +96,12 @@ def pack(source: Path, output: Path, version: str) -> None:
         entry.chmod(0o755)
         dist = work / "dist"
         dist.mkdir()
-        common = {"version": version, "license": "MIT", "private": True}
+        common = {
+            "version": version,
+            "license": "MIT",
+            "private": not publishable,
+            "repository": {"type": "git", "url": "git+https://github.com/mtalak509/LUNA.AI.git"},
+        }
         npm_pack(
             native,
             dist,
@@ -124,9 +131,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="024 output directory containing report.json")
     parser.add_argument("--output", type=Path, default=ROOT / "dist/npm")
+    parser.add_argument("--publishable", action="store_true", help="Prepare a release candidate")
     args = parser.parse_args()
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    pack(args.source, args.output, project["project"]["version"])
+    pack(args.source, args.output, project["project"]["version"], publishable=args.publishable)
 
 
 if __name__ == "__main__":
