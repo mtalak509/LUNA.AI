@@ -9,6 +9,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Verify standalone and npm builds for Linux and Windows x64 in GitHub Actions.
+  A matching release tag prepares a draft with checksums. GitHub and npm
+  publication each require a separate manual action.
+
 - Configure OpenAI, Anthropic, OpenRouter, Ollama or an OpenAI-compatible server
   in the first-run wizard, `luna setup` or `/setup`. Each new session keeps its model.
   Run setup again for legacy configurations. Unbound sessions open for viewing.
@@ -22,6 +26,9 @@ and this project follows [Semantic Versioning](https://semver.org/).
   runtime, prompts, an archive checksum and a dependency report.
 
 ### Fixed
+
+- Open private settings files on Windows using the correct pywin32 flag and
+  include the timezone module required by the frozen executable.
 
 - Keep Esc and Ctrl+C available during a turn when the live renderer wraps terminal output.
 

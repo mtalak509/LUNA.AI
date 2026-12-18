@@ -1,7 +1,6 @@
 name: Release builds
 on:
   push:
-    branches: [feat/025-release-builds]
     tags: ['v*']
   workflow_dispatch:
 

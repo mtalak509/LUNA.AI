@@ -13,8 +13,8 @@ npm needs a runnable payload that includes Python and runtime dependencies.
 
 Completed the PyInstaller OneDir build tooling for Linux x64 and Windows x64.
 The Linux archive passed offline checks on Ubuntu 24.04 x64 without a separate Python installation.
-The Windows ZIP and executable have yet to be built and tested on Windows.
-[025](025-release-builds.md) covers that native verification.
+[025](025-release-builds.md) verified the Windows ZIP, executable and PowerShell on
+a native Windows runner. Interactive Windows terminal checks remain open.
 
 ## Build requirements
 

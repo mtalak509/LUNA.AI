@@ -10,14 +10,15 @@
 Users should be able to install LUNA on a clean machine with Node.js and npm, open a project
 and start a conversation without installing Python or cloning the repository.
 
-## Handoff · 2026-12-17
+## Handoff · 2026-12-18
 
 - Done — 024 standalone build and 026 local npm installation on Linux x64.
   The preview uses the 0.3.1 version string. The v0.3.1 tag predates this packaging work.
 - [022](022-luna-setup.md) adds provider setup and session bindings. Offline tests
   cover two defaults across a restart and both compatible protocols.
 - Next, verify the first real packaged model turn and exercise upgrades and rollbacks
-  with actual profiles. Run native Windows builds and release checks in [025](025-release-builds.md).
+  with actual profiles. [025](025-release-builds.md) passed a Linux and Windows
+  release rehearsal. Interactive Windows checks and the first tagged run remain open.
 - Before public release, confirm npm ownership and availability for all three names.
   Keep the preview private until release checks pass and the maintainer approves.
   Publish and verify both platform packages before the launcher, then check a registry install.
@@ -27,7 +28,7 @@ and start a conversation without installing Python or cloning the repository.
 
 Use this sequence for the first npm release.
 
-1. Prove standalone packaging ([024](024-standalone-cli.md)) and a local npm install ([026](026-npm-packages.md)) first on Linux x64. Verify Windows x64 through 025 as soon as the build recipe is ready.
+1. Prove standalone packaging ([024](024-standalone-cli.md)) and a local npm install ([026](026-npm-packages.md)) first on Linux x64. Repeat native Windows checks through 025.
 2. Verify [luna setup](022-luna-setup.md) with provider connections, model selection
    and a fixed model per session. Start with OpenRouter and Ollama for the install test.
 3. Verify the first successful turn, then check that upgrades and rollbacks preserve
