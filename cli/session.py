@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from cli.config import state
+from cli.history import render_history
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
@@ -122,12 +123,7 @@ class ProjectSessions:
             return
         entry = self.manager.ownership.observe(self.selected)
         print(f"Session {entry.session_id} ({entry.turn_status})\nWorkspace: {entry.workspace}")
-        history = MessageStore(entry.root).load_ui_messages()
-        if history["summary"]:
-            print(f"summary: {history['summary']['data']['content']}")
-        for item in history["messages"]:
-            content = item["data"].get("content", "")
-            print(f"{item['type']}: {content}")
+        render_history(MessageStore(entry.root).load_ui_messages())
 
 
 def set_modes(*, permission_mode: str | None = None, decision_mode: str | None = None) -> None:

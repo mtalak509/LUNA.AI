@@ -126,6 +126,51 @@ def _indent(line: list[Segment]) -> Text:
     return text
 
 
+def markdown_lines(out: Console, text: str, *, preserve_breaks: bool = False) -> list[Text]:
+    """Lay out an answer at the current terminal width."""
+    markdown = Markdown(text)
+    if preserve_breaks:
+        # Preserve source line breaks without modifying code blocks or list syntax.
+        for token in markdown.parsed:
+            for child in token.children or ():
+                if child.type == "softbreak":
+                    child.type = "hardbreak"
+    options = out.options.update(width=max(20, out.width - 2))
+    lines: list[Text] = []
+    for segments in out.render_lines(markdown, options, pad=False):
+        line = _indent(segments)
+        if line.plain.strip() or (lines and lines[-1].plain.strip()):
+            lines.append(line)
+    return lines
+
+
+def tool_call_lines(name: str, args: Any, zone: tuple[str, str] = MAIN) -> list[Text]:
+    prefix, color = zone
+    diff = edit_diff(name, args)
+    skip = ("old_string", "new_string") if diff else ()
+    call = Text.assemble(
+        (prefix, color),
+        ("● ", color),
+        (name, "bold"),
+        (f"({summarize_args(args, skip=skip)})", "dim"),
+    )
+    return [call, *(Text.assemble((prefix, color), "    ", line) for line in diff)]
+
+
+def tool_result_lines(
+    content: Any, name: str | None, failed: bool, zone: tuple[str, str] = MAIN
+) -> list[Text]:
+    lines, hidden = summarize_result(content, name=name)
+    style = "red" if failed else "dim"
+    result = []
+    for i, line in enumerate(lines):
+        lead = "  ⎿  " if i == 0 else "     "
+        result.append(Text.assemble(zone, (lead + line, style)))
+    if hidden:
+        result.append(Text.assemble(zone, (f"     {_more(hidden, 'line')}", "dim")))
+    return result
+
+
 class MarkdownStream:
     """Streaming markdown: settled lines go to the scrollback, the tail stays in Live.
 
@@ -154,13 +199,7 @@ class MarkdownStream:
     def _render(self, *, final: bool) -> None:
         if not self._text.strip():
             return
-        options = self._out.options.update(width=max(20, self._out.width - 2))
-        lines: list[Text] = []
-        for segments in self._out.render_lines(Markdown(self._text), options, pad=False):
-            line = _indent(segments)
-            # A table border and a paragraph indent produce blank lines in a row — keep one.
-            if line.plain.strip() or (lines and lines[-1].plain.strip()):
-                lines.append(line)
+        lines = markdown_lines(self._out, self._text)
         stable = len(lines) if final else max(0, len(lines) - LIVE_TAIL)
         for line in lines[self._printed : stable]:
             self._out.print(line)
@@ -290,41 +329,24 @@ class TurnView:
 
     def _updates(self, data: Any, zone: tuple[str, str]) -> None:
         """Tool calls (model) and their results (tools), one line each."""
-        prefix, color = zone
         for source, update in (data or {}).items():
             for m in (update or {}).get("messages", []):
                 if source == "model":
                     for tc in getattr(m, "tool_calls", None) or []:
-                        name, args = tc.get("name") or "?", tc.get("args")
-                        diff = edit_diff(name, args)
-                        # old/new_string are already in the diff — skip them on the call line
-                        skip = ("old_string", "new_string") if diff else ()
+                        name = tc.get("name") or "?"
                         self.activity = f"running {name}"
                         self._begin_block("tools")
-                        self._print(
-                            Text.assemble(
-                                (prefix, color),
-                                ("● ", color),
-                                (name, "bold"),
-                                (f"({summarize_args(args, skip=skip)})", "dim"),
-                            )
-                        )
-                        for diff_line in diff:
-                            self._print(Text.assemble((prefix, color), "    ", diff_line))
+                        for line in tool_call_lines(name, tc.get("args"), zone):
+                            self._print(line)
                 elif source == "tools":
-                    failed = getattr(m, "status", None) == "error"
-                    lines, hidden = summarize_result(
-                        getattr(m, "content", ""), name=getattr(m, "name", None)
-                    )
-                    style = "red" if failed else "dim"
                     self._begin_block("tools")
-                    for i, ln in enumerate(lines):
-                        lead = "  ⎿  " if i == 0 else "     "
-                        self._print(Text.assemble((prefix, color), (lead + ln, style)))
-                    if hidden:
-                        self._print(
-                            Text.assemble((prefix, color), (f"     {_more(hidden, 'line')}", "dim"))
-                        )
+                    for line in tool_result_lines(
+                        getattr(m, "content", ""),
+                        getattr(m, "name", None),
+                        getattr(m, "status", None) == "error",
+                        zone,
+                    ):
+                        self._print(line)
                     self.activity = "thinking"
 
     def _custom(self, data: Any, zone: tuple[str, str] = MAIN) -> None:
