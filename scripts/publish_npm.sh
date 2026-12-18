@@ -36,7 +36,7 @@ for package in "${packages[@]}"; do
     npm publish "./$file" --access public --ignore-scripts
   fi
 
-  deadline=$((SECONDS + 600))
+  deadline=$((SECONDS + 1800))
   until actual=$(registry_view "$package@$version" dist.integrity 2>/dev/null) && [[ -n "$actual" ]]; do
     if (( SECONDS >= deadline )); then
       echo "Timed out waiting for $package@$version. Check npm processing and Staged Packages." >&2
