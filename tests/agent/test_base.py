@@ -25,7 +25,6 @@ from core.agent.base import (
     AgentRuntimeContext,
     BaseAgent,
     StreamEvent,
-    _strip_reasoning,
 )
 from core.agent.messages import MessageStore
 
@@ -338,19 +337,6 @@ def _ai_with_reasoning(text: str = "answer") -> AIMessage:
     )
 
 
-def test_strip_reasoning_removes_only_reasoning_blocks() -> None:
-    """Хелпер вырезает reasoning, сохраняет прочие блоки и поля сообщения."""
-    msg = _ai_with_reasoning("hi")
-    msg.tool_calls.append({"name": "t", "args": {}, "id": "c1"})
-
-    [cleaned] = _strip_reasoning([msg])
-
-    types = [b["type"] for b in cleaned.content]
-    assert types == ["text"]  # reasoning ушёл, text остался
-    assert cleaned.tool_calls == msg.tool_calls  # прочие поля сохранены (model_copy)
-    assert msg.content[0]["type"] == "reasoning"  # исходное сообщение не мутировали
-
-
 def test_resume_replays_responses_without_orphaned_item_ids(tmp_path) -> None:
     from langchain_core.messages import ToolMessage
 
@@ -386,13 +372,6 @@ def test_non_responses_history_keeps_block_ids(tmp_path) -> None:
     block = {"type": "text", "text": "hi", "id": "msg_other"}
     MessageStore(tmp_path).append([AIMessage(content=[block])])
     assert make_agent(tmp_path)._messages[0].content == [block]
-
-
-def test_strip_reasoning_passes_through_plain_messages() -> None:
-    """Строковый content и сообщения без reasoning проходят без изменений."""
-    plain = AIMessage(content="just text")
-    human = HumanMessage(content="hi")
-    assert _strip_reasoning([plain, human]) == [plain, human]
 
 
 async def test_run_stream_does_not_persist_reasoning(tmp_path) -> None:
