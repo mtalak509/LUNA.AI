@@ -351,6 +351,43 @@ def test_strip_reasoning_removes_only_reasoning_blocks() -> None:
     assert msg.content[0]["type"] == "reasoning"  # исходное сообщение не мутировали
 
 
+def test_resume_replays_responses_without_orphaned_item_ids(tmp_path) -> None:
+    from langchain_core.messages import ToolMessage
+
+    store = MessageStore(tmp_path)
+    call = {
+        "type": "function_call",
+        "id": "fc_old",
+        "name": "shell",
+        "arguments": "{}",
+        "call_id": "call_1",
+    }
+    answer = {"type": "text", "id": "msg_old", "text": "Done", "phase": "final_answer"}
+    store.append(
+        [
+            AIMessage(
+                content=[call],
+                response_metadata={"object": "response"},
+                tool_calls=[{"name": "shell", "args": {}, "id": "call_1"}],
+            ),
+            ToolMessage(content="error", tool_call_id="call_1", status="error"),
+            AIMessage(content=[answer], id="resp_old", response_metadata={"object": "response"}),
+        ]
+    )
+    restored = make_agent(tmp_path)._messages
+    assert restored[0].content == [{k: v for k, v in call.items() if k != "id"}]
+    assert restored[0].tool_calls[0]["id"] == restored[1].tool_call_id == "call_1"
+    assert restored[2].id == "resp_old"
+    assert restored[2].content == [{"type": "text", "text": "Done", "phase": "final_answer"}]
+    assert store.load()[2].content == [answer]
+
+
+def test_non_responses_history_keeps_block_ids(tmp_path) -> None:
+    block = {"type": "text", "text": "hi", "id": "msg_other"}
+    MessageStore(tmp_path).append([AIMessage(content=[block])])
+    assert make_agent(tmp_path)._messages[0].content == [block]
+
+
 def test_strip_reasoning_passes_through_plain_messages() -> None:
     """Строковый content и сообщения без reasoning проходят без изменений."""
     plain = AIMessage(content="just text")
