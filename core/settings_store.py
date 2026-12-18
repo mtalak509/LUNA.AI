@@ -44,7 +44,7 @@ def _windows_fd(path: Path, *, write: bool = False, exclusive: bool = False) -> 
         win32con.FILE_SHARE_READ | win32con.FILE_SHARE_WRITE | win32con.FILE_SHARE_DELETE,
         security,
         win32con.CREATE_NEW if exclusive else win32con.OPEN_ALWAYS,
-        win32con.FILE_FLAG_OPEN_REPARSE_POINT,
+        win32file.FILE_FLAG_OPEN_REPARSE_POINT,
         None,
     )
     try:
