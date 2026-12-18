@@ -18,7 +18,6 @@ from core.agent.messages import MessageStore
 from core.agent.ownership import SessionBusy
 from core.agent.session import SessionManager
 from core.agent.shell.models import PreparedRun
-from core.config import InfraConfig
 
 _REPO = Path(__file__).resolve().parents[2]
 
@@ -52,11 +51,7 @@ class OfflineGraph:
 
 @contextmanager
 def offline_graph():
-    with (
-        patch("core.agent.base.build_chat_model", return_value=object()),
-        patch("core.agent.base.create_agent", return_value=OfflineGraph()),
-        patch.object(bootstrap, "get_config", return_value=InfraConfig()),
-    ):
+    with patch("core.agent.base.create_agent", return_value=OfflineGraph()):
         yield
 
 
@@ -109,8 +104,8 @@ async def remote_owner(
             await proc.wait()
 
 
-async def test_crashed_turn_reopens_once_then_continues_with_valid_history(tmp_path):
-    manager = manager_for(tmp_path / "home/sessions")
+async def test_crashed_turn_reopens_once_then_continues_with_valid_history(tmp_path, session_root):
+    manager = manager_for(session_root)
     project = tmp_path / "project"
     moved = tmp_path / "moved"
     project.mkdir()
@@ -144,8 +139,8 @@ async def test_crashed_turn_reopens_once_then_continues_with_valid_history(tmp_p
         await manager.close()
 
 
-async def test_remote_background_job_blocks_rebind_and_delete_after_turn(tmp_path):
-    manager = manager_for(tmp_path / "home/sessions")
+async def test_remote_background_job_blocks_rebind_and_delete_after_turn(tmp_path, session_root):
+    manager = manager_for(session_root)
     project = tmp_path / "project"
     project.mkdir()
     session_id, _ = manager.create_session("standalone", project)

@@ -16,9 +16,11 @@ from pathlib import Path
 from typing import TypedDict, Unpack
 
 from core.agent.tools.fs_paths import FileAccessError, validate_project_root
+from core.config import ModelBinding, load_settings, require_default
 
 _ID = re.compile(r"[0-9a-f]{32}")
-_FORMAT = "luna.session.v1"
+_LEGACY = "luna.session.v1"
+_FORMAT = "luna.session.v2"
 
 
 def now() -> str:
@@ -37,6 +39,7 @@ class SessionRecord:
     revision: int = 0
     turn_status: str = "idle"
     turn_id: str | None = None
+    model_binding: ModelBinding | None = None
 
 
 @dataclass(frozen=True)
@@ -75,16 +78,21 @@ class Catalog:
             raise KeyError(session_id)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            if data.pop("format") != _FORMAT or data["session_id"] != session_id:
+            version = data.pop("format")
+            if data["session_id"] != session_id:
                 raise ValueError
-            record = SessionRecord(**data)
+            if version == _FORMAT:
+                data["model_binding"] = ModelBinding.model_validate(data["model_binding"])
+            elif version != _LEGACY or "model_binding" in data:
+                raise ValueError
+            record = CatalogEntry(**data, root=root)
             if record.project is not None and not Path(record.project).is_absolute():
                 raise ValueError
             if not isinstance(record.revision, int) or not isinstance(record.last_activity, str):
                 raise ValueError
         except (OSError, UnicodeError, TypeError, ValueError, KeyError, AttributeError):
             raise KeyError(session_id) from None
-        return CatalogEntry(**asdict(record), root=root)
+        return record
 
     def list(self, project: Path | None = None) -> list[CatalogEntry]:
         if not self.root.exists():
@@ -104,11 +112,17 @@ class Catalog:
     def _write(root: Path, record: SessionRecord) -> None:
         data = asdict(record)
         data.pop("root", None)
+        version = _FORMAT
+        if record.model_binding is None:
+            version = _LEGACY
+            del data["model_binding"]
+        else:
+            data["model_binding"] = record.model_binding.model_dump(mode="json")
         fd, filename = tempfile.mkstemp(dir=root)
         temp = Path(filename)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as stream:
-                json.dump(dict(format=_FORMAT, **data), stream)
+                json.dump(dict(format=version, **data), stream)
                 stream.flush()
                 os.fsync(stream.fileno())
             temp.replace(root / "session.json")
@@ -122,9 +136,14 @@ class Catalog:
         *,
         permission_mode: str = "act",
         decision_mode: str = "confirm",
+        model_binding: ModelBinding | None = None,
     ) -> CatalogEntry:
         with self.creating(
-            profile, project, permission_mode=permission_mode, decision_mode=decision_mode
+            profile,
+            project,
+            permission_mode=permission_mode,
+            decision_mode=decision_mode,
+            model_binding=model_binding,
         ) as entry:
             session_id = entry.session_id
         return replace(entry, root=self.root / session_id)
@@ -137,9 +156,14 @@ class Catalog:
         *,
         permission_mode: str = "act",
         decision_mode: str = "confirm",
+        model_binding: ModelBinding | None = None,
     ) -> Iterator[CatalogEntry]:
         """Publish the complete session after successful initialization of its staging area."""
         binding = str(self.validate_project(project)) if project is not None else None
+        if model_binding is None:
+            model_binding = require_default(load_settings(self.root.parent))
+        else:
+            model_binding = ModelBinding.model_validate(model_binding)
         session_id = uuid.uuid4().hex
         root = self.root / session_id
         self.root.mkdir(parents=True, exist_ok=True)
@@ -155,6 +179,7 @@ class Catalog:
             timestamp,
             permission_mode,
             decision_mode,
+            model_binding=model_binding,
             root=staging,
         )
         try:

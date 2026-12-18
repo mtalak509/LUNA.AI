@@ -47,6 +47,24 @@ a new set of criteria is first tried on a deliberately bad case to make sure the
 There is no tracing yet, so DeepEval's trajectory metrics (`TaskCompletion`, `StepEfficiency`)
 are not used. This is regression testing: one run per scenario and a clear pass or fail.
 
+## Setup scenarios
+
+The setup tests use an isolated home. Supply `OPENROUTER_API_KEY` and a distinct
+`EVAL_JUDGE_MODEL` in the process environment. Inspect server URL overrides before
+running. These tests send real requests and may incur charges.
+
+Enable only authorized cases with `EVAL_OPENAI_MODEL`, `EVAL_ANTHROPIC_MODEL`,
+`EVAL_OPENROUTER_MODEL`, `EVAL_OLLAMA_MODEL`, `EVAL_COMPATIBLE_CHAT_MODEL` or
+`EVAL_COMPATIBLE_RESPONSES_MODEL`. Set the corresponding provider key. Ollama
+and compatible endpoints may run without a key. Supply `OPENAI_COMPATIBLE_BASE_URL`
+including any API prefix, or override `OLLAMA_BASE_URL` when needed.
+
+For the restart case set two distinct OpenRouter model IDs in `EVAL_OPENROUTER_MODEL`
+and `EVAL_RESUME_MODEL`. Run `deepeval test run tests/evals/luna_setup -m integration`.
+Compare the reports with `.runs/luna_setup/read/` and `.runs/luna_setup/resume/`.
+Each session should read only its own note and report its exact marker. Check that
+the judge rejects the negative control containing the other marker.
+
 ## Layout
 
 ```text

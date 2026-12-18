@@ -16,9 +16,20 @@ from core.agent.shell.models import (
 from core.agent.tools import agent_tool
 
 
+def _normalize_shell_args(raw: dict[str, Any]) -> dict[str, Any]:
+    """Treat provider-filled placeholders as omitted, retaining unknown keys for validation."""
+    args = raw.copy()
+    for key in ("command", "task_id", "cwd", "timeout"):
+        if args.get(key) is None:
+            args.pop(key, None)
+    if args.get("action") in ("status", "output", "stop") and args.get("background") is False:
+        del args["background"]
+    return args
+
+
 def parse_shell_args(raw: dict[str, Any]) -> ShellArgs:
     try:
-        return ShellArgs.model_validate(raw)
+        return ShellArgs.model_validate(_normalize_shell_args(raw))
     except ValidationError as exc:
         raise ShellError(f"Invalid shell arguments: {exc}") from exc
 

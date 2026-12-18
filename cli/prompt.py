@@ -51,11 +51,11 @@ def is_interactive() -> bool:
 def model_label() -> str:
     """`provider · model` for the status line; empty when the config cannot be read."""
     try:
-        from core.config import get_config
-
-        cfg = get_config()
-        provider = cfg.llm_provider
-        return f"{provider} · {getattr(cfg, provider).llm_model}"
+        current = projects()
+        binding = current.current_binding()
+        if binding:
+            return f"{binding.provider} · {binding.model_id}"
+        return "view-only · /reset" if current.selected else "configure with /setup"
     except Exception:  # noqa: BLE001 — the status line must not take down the CLI
         return ""
 
@@ -229,7 +229,7 @@ class Prompter:
 
     async def read(self) -> str:
         if self._session is None:
-            return await asyncio.to_thread(input, f"\n[{state['perm']}/{state['dec']}] > ")
+            return await asyncio.to_thread(input)
         return await self._session.prompt_async([("class:prompt", "> ")])
 
 

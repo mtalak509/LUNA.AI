@@ -9,7 +9,6 @@ from core.agent import base, bootstrap
 from core.agent.shell.models import ShellArgs, ShellError
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import _subagents
-from core.config import get_config
 
 
 def capture_config(_infra, config):
@@ -63,7 +62,7 @@ async def test_runtime_passes_shared_manager_and_current_decision_mode(
 
     graph = Graph()
     monkeypatch.setattr(base, "create_agent", lambda **_kwargs: graph)
-    monkeypatch.setattr(base, "build_chat_model", lambda _config: object())
+
     manager = ShellManager(tmp_path / "session")
     config = base.AgentConfig(
         agent_md="# test",
@@ -74,7 +73,7 @@ async def test_runtime_passes_shared_manager_and_current_decision_mode(
         agent_scope="main",
         shell_manager=manager,
     )
-    agent = base.BaseAgent(get_config(), config)
+    agent = base.BaseAgent(object(), config)
     second_mode = "accept_all" if first_mode == "confirm" else "confirm"
     try:
         for decision in (first_mode, second_mode):
@@ -100,7 +99,7 @@ async def test_subagent_factory_reuses_injected_manager(
     agent_md.parent.mkdir(parents=True)
     agent_md.write_text("# worker", encoding="utf-8")
     monkeypatch.setattr(_subagents, "BaseAgent", capture_config)
-    factory = _subagents.SubagentFactory(get_config(), [], procedures)
+    factory = _subagents.SubagentFactory(object(), [], procedures)
     manager = ShellManager(tmp_path / "session")
     try:
         sub = factory.build(

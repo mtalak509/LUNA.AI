@@ -17,7 +17,8 @@ from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from core.config import LUNA_HOME, get_config
+from core.config import LUNA_HOME, get_config, provider_defaults
+from core.providers.registry import resolve
 
 
 class JudgeSettings(BaseSettings):
@@ -47,18 +48,17 @@ class OpenRouterJudge(OpenRouterModel):
     """
 
     def __init__(self, model_name: str) -> None:
-        cfg = get_config().openrouter
+        cfg = get_config()
+        binding = provider_defaults("openrouter").bind(model_name)
+        if cfg.default_model and cfg.default_model.model_id == model_name:
+            raise ValueError("Choose a judge model different from the agent model")
+        model = resolve(cfg, binding).build_model(model_name)
+        if not isinstance(model, ChatOpenAI):
+            raise TypeError("Expected a ChatOpenAI judge")
         self._name = model_name
-        # `usage.include` asks OpenRouter to attach the billed USD cost to `usage`.
-        self._chat = ChatOpenAI(
-            base_url=cfg.base_url,
-            api_key=cfg.api_key or "EMPTY",
-            model=model_name,
-            temperature=0,
-            timeout=cfg.timeout,
-            max_retries=cfg.retries,
-            extra_body={"usage": {"include": True}},
-        )
+        model.temperature = 0
+        model.extra_body = {"usage": {"include": True}}
+        self._chat = model
 
     def load_model(self) -> ChatOpenAI:
         return self._chat

@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import pytest
 from deepeval.metrics.base_metric import BaseMetric
 from deepeval.metrics.utils.models import is_native_model
 from deepeval.test_case import LLMTestCase
 from langchain_core.messages import AIMessage
+from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
 from tests.evals.metrics import OpenRouterJudge
@@ -19,17 +18,24 @@ class _Verdict(BaseModel):
     reason: str
 
 
-class _Chat:
-    """Stand-in for ChatOpenAI: records how it was built and returns one message."""
+@pytest.fixture(autouse=True)
+def offline_judge(tmp_path, monkeypatch):
+    from core import config
 
-    def __init__(self, **kwargs: Any) -> None:
-        self.kwargs = kwargs
+    monkeypatch.setattr(config, "LUNA_HOME", tmp_path)
+    monkeypatch.delenv("OPENROUTER_BASE_URL", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    draft = config.SetupDraft(config.get_config())
+    draft.edit("openrouter")
+    draft.use_environment()
+    draft.select_default("other")
+    config.save_settings(tmp_path, draft)
 
-    def invoke(self, prompt: str) -> AIMessage:
+    async def ainvoke(self, prompt):
         return _message(prompt)
 
-    async def ainvoke(self, prompt: str) -> AIMessage:
-        return _message(prompt)
+    monkeypatch.setattr(ChatOpenAI, "invoke", lambda self, prompt: _message(prompt))
+    monkeypatch.setattr(ChatOpenAI, "ainvoke", ainvoke)
 
 
 def _message(prompt: str) -> AIMessage:
@@ -55,13 +61,12 @@ class _CostProbe(BaseMetric):
         return 0.0
 
 
-def test_judge_is_native_and_bills_openrouter_usd(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("tests.evals.metrics.ChatOpenAI", _Chat)
+def test_judge_is_native_and_bills_openrouter_usd() -> None:
     judge = OpenRouterJudge("openai/gpt-test")
 
     assert is_native_model(judge)
-    assert judge._chat.kwargs["extra_body"] == {"usage": {"include": True}}
-    assert judge._chat.kwargs["model"] == "openai/gpt-test"
+    assert judge._chat.extra_body == {"usage": {"include": True}}
+    assert judge._chat.model_name == "openai/gpt-test"
 
     text, cost = judge.generate("grade this")
     assert text == "grade this"
@@ -83,8 +88,7 @@ def test_judge_is_native_and_bills_openrouter_usd(monkeypatch: pytest.MonkeyPatc
     assert probe.evaluation_cost == pytest.approx(0.025)
 
 
-def test_schema_fallback_still_returns_the_dollar_cost(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("tests.evals.metrics.ChatOpenAI", _Chat)
+def test_schema_fallback_still_returns_the_dollar_cost() -> None:
     judge = OpenRouterJudge("openai/gpt-test")
 
     text, cost = judge.generate_with_schema('{"score": 1, "reason": "ok"}', schema=_Verdict)
@@ -92,8 +96,7 @@ def test_schema_fallback_still_returns_the_dollar_cost(monkeypatch: pytest.Monke
     assert cost.value == 0.0125
 
 
-async def test_async_generate_reports_the_same_cost(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("tests.evals.metrics.ChatOpenAI", _Chat)
+async def test_async_generate_reports_the_same_cost() -> None:
     judge = OpenRouterJudge("openai/gpt-test")
 
     text, cost = await judge.a_generate("grade this")

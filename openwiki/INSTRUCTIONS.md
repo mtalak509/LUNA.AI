@@ -20,3 +20,9 @@ This wiki is LUNA's only project documentation. It replaced the hand-written `do
 - `planning/` cards may be cited for the reasoning behind a design and for known drift, but the
   wiki describes current behaviour, not plans.
 - Describe the local CLI and agent runtime. Historical server and browser plans are out of scope.
+- In the provider setup guide, place a prominent warning next to the instructions for
+  OpenAI-compatible endpoints. Explain that third-party servers can differ in how they
+  stream responses, report reasoning events and handle tool calls. A successful connection
+  does not guarantee full compatibility with LUNA. Some servers may require a compatibility
+  patch or a custom integration. Keep this warning even when LUNA ships no server-specific
+  patches.

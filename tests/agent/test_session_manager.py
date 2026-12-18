@@ -31,47 +31,47 @@ async def _hang_forever_gen(text):
     yield StreamEvent("main", "messages", {"never": True})
 
 
-def _manager(tmp_path: Path, gen_factory=_one_event_gen) -> SessionManager:
+def _manager(session_root: Path, gen_factory=_one_event_gen) -> SessionManager:
     """Менеджер с фейковыми фабриками — сборка агента (bootstrap/конфиг) не нужна."""
     factory = lambda session_root: FakeAgent(gen_factory)  # noqa: E731
-    return SessionManager(tmp_path, agent_factories={"standalone": factory, "custom": factory})
+    return SessionManager(session_root, agent_factories={"standalone": factory, "custom": factory})
 
 
 # --- create -------------------------------------------------------------------
 
 
-def test_create_mints_id_and_dir_and_registers(tmp_path):
-    manager = _manager(tmp_path)
+def test_create_mints_id_and_dir_and_registers(session_root):
+    manager = _manager(session_root)
     session_id, session = manager.create_session("standalone")
 
-    assert (tmp_path / session_id).is_dir()
+    assert (session_root / session_id).is_dir()
     assert manager.get_session(session_id) is session
     assert session.session_id == session_id
     # дефолтные режимы новой сессии
     assert (session.permission_mode, session.decision_mode) == ("act", "confirm")
 
 
-def test_create_passes_session_root_to_factory(tmp_path):
+def test_create_passes_session_root_to_factory(session_root):
     seen: list[Path] = []
 
     def factory(session_root: Path) -> FakeAgent:
         seen.append(session_root)
         return FakeAgent(_one_event_gen)
 
-    manager = SessionManager(tmp_path, agent_factories={"standalone": factory})
+    manager = SessionManager(session_root, agent_factories={"standalone": factory})
     session_id, _ = manager.create_session("standalone")
-    assert seen == [tmp_path / session_id]
+    assert seen == [session_root / session_id]
 
 
-def test_create_ids_unique(tmp_path):
-    manager = _manager(tmp_path)
+def test_create_ids_unique(session_root):
+    manager = _manager(session_root)
     ids = {manager.create_session("standalone")[0] for _ in range(5)}
     assert len(ids) == 5
 
 
-def test_create_stores_profile_per_session(tmp_path):
+def test_create_stores_profile_per_session(session_root):
     """Профиль сессии = аргумент create, не глобальный дефолт (регрессия AR-2)."""
-    manager = _manager(tmp_path)
+    manager = _manager(session_root)
     _, custom = manager.create_session("custom")
     _, standalone = manager.create_session("standalone")
     assert custom.profile == "custom"
@@ -79,20 +79,20 @@ def test_create_stores_profile_per_session(tmp_path):
     assert {e["profile"] for e in manager.list_sessions()} == {"custom", "standalone"}
 
 
-def test_create_unknown_profile_raises_before_disk(tmp_path):
+def test_create_unknown_profile_raises_before_disk(session_root):
     """Неизвестный профиль → ValueError ДО mkdir: на диске не остаётся сироты."""
-    manager = _manager(tmp_path)
+    manager = _manager(session_root)
     with pytest.raises(ValueError):
         manager.create_session("wtf")
-    assert list(tmp_path.iterdir()) == []
+    assert list(session_root.iterdir()) == []
 
 
-def test_create_refuses_to_reuse_existing_dir(tmp_path, monkeypatch):
+def test_create_refuses_to_reuse_existing_dir(session_root, monkeypatch):
     """Paranoia-check: коллизия id с живой директорией → ошибка, а не молчаливое затирание."""
-    manager = _manager(tmp_path)
+    manager = _manager(session_root)
     fixed = uuid.uuid4()
     monkeypatch.setattr("core.agent.catalog.uuid.uuid4", lambda: fixed)
-    (tmp_path / fixed.hex).mkdir()
+    (session_root / fixed.hex).mkdir()
     with pytest.raises(FileExistsError):
         manager.create_session("standalone")
 
@@ -100,12 +100,12 @@ def test_create_refuses_to_reuse_existing_dir(tmp_path, monkeypatch):
 # --- get / list ---------------------------------------------------------------
 
 
-def test_get_unknown_returns_none(tmp_path):
-    assert _manager(tmp_path).get_session("nope") is None
+def test_get_unknown_returns_none(session_root):
+    assert _manager(session_root).get_session("nope") is None
 
 
-def test_list_sessions_fields(tmp_path):
-    manager = _manager(tmp_path)
+def test_list_sessions_fields(session_root):
+    manager = _manager(session_root)
     session_id, session = manager.create_session("standalone")
 
     (listing,) = manager.list_sessions()
@@ -118,32 +118,32 @@ def test_list_sessions_fields(tmp_path):
     assert listing["last_activity"] == str(listing["last_activity"])
 
 
-def test_list_sessions_empty(tmp_path):
-    assert _manager(tmp_path).list_sessions() == []
+def test_list_sessions_empty(session_root):
+    assert _manager(session_root).list_sessions() == []
 
 
 # --- delete -------------------------------------------------------------------
 
 
-async def test_delete_removes_registry_and_disk(tmp_path):
-    manager = _manager(tmp_path)
+async def test_delete_removes_registry_and_disk(session_root):
+    manager = _manager(session_root)
     session_id, _ = manager.create_session("standalone")
 
     await manager.delete_session(session_id)
 
     assert manager.get_session(session_id) is None
-    assert not (tmp_path / session_id).exists()
+    assert not (session_root / session_id).exists()
     assert manager.list_sessions() == []
 
 
-async def test_delete_unknown_raises_keyerror(tmp_path):
+async def test_delete_unknown_raises_keyerror(session_root):
     """Неизвестный id → KeyError (server.py мапит в 404)."""
     with pytest.raises(KeyError):
-        await _manager(tmp_path).delete_session("nope")
+        await _manager(session_root).delete_session("nope")
 
 
-async def test_delete_conflicts_with_active_turn(tmp_path):
-    manager = _manager(tmp_path, gen_factory=_hang_forever_gen)
+async def test_delete_conflicts_with_active_turn(session_root):
+    manager = _manager(session_root, gen_factory=_hang_forever_gen)
     session_id, session = manager.create_session("standalone")
     session.run_turn("go")
     with pytest.raises(RuntimeError, match="busy"):
@@ -153,19 +153,19 @@ async def test_delete_conflicts_with_active_turn(tmp_path):
     assert manager.get_session(session_id) is None
 
 
-async def test_delete_idle_session_is_clean(tmp_path):
+async def test_delete_idle_session_is_clean(session_root):
     """delete без активного хода — cancel_turn() no-op, wait_turn() не виснет."""
-    manager = _manager(tmp_path)
+    manager = _manager(session_root)
     session_id, _ = manager.create_session("standalone")
     await asyncio.wait_for(manager.delete_session(session_id), timeout=1.0)
     assert manager.list_sessions() == []
 
 
-def test_failed_session_creation_drops_only_session_data(tmp_path):
+def test_failed_session_creation_drops_only_session_data(session_root, tmp_path):
     def failed_factory(root, **kwargs):
         raise ValueError("cannot construct session")
 
-    manager = SessionManager(tmp_path / "home/sessions", {"standalone": failed_factory})
+    manager = SessionManager(session_root, {"standalone": failed_factory})
     project = tmp_path / "project"
     project.mkdir()
     with pytest.raises(ValueError, match="cannot construct"):
@@ -175,7 +175,7 @@ def test_failed_session_creation_drops_only_session_data(tmp_path):
 
 
 @pytest.mark.parametrize("outcome", ["cancelled", "raised", "error_event"])
-async def test_unfinished_turn_closes_pending_calls_before_releasing_session(tmp_path, outcome):
+async def test_unfinished_turn_closes_pending_calls_before_releasing_session(session_root, outcome):
     from langchain_core.messages import AIMessage, ToolMessage
 
     from core.agent.messages import MessageStore
@@ -193,9 +193,9 @@ async def test_unfinished_turn_closes_pending_calls_before_releasing_session(tmp
         else:
             yield StreamEvent("main", "error", {"code": "model_unavailable"})
 
-    manager = _manager(tmp_path, pending)
+    manager = _manager(session_root, pending)
     session_id, runner = manager.create_session("standalone")
-    store = MessageStore(tmp_path / session_id)
+    store = MessageStore(session_root / session_id)
     runner.run_turn("update the report")
     await asyncio.wait_for(awaiting_confirmation.wait(), timeout=3)
     if outcome == "cancelled":
@@ -210,8 +210,8 @@ async def test_unfinished_turn_closes_pending_calls_before_releasing_session(tmp
     assert messages[-1].tool_call_id == "call-1"
 
 
-async def test_catalog_write_failure_still_ends_stream_and_releases_turn(tmp_path, monkeypatch):
-    manager = _manager(tmp_path)
+async def test_catalog_write_failure_still_ends_stream_and_releases_turn(session_root, monkeypatch):
+    manager = _manager(session_root)
     session_id, session = manager.create_session("standalone")
     update = manager.catalog.update
 
@@ -235,3 +235,26 @@ async def test_catalog_write_failure_still_ends_stream_and_releases_turn(tmp_pat
     assert any(event.mode == "error" and event.data.get("turn_id") == turn_id for event in events)
     monkeypatch.setattr(manager.catalog, "update", update)
     assert manager.ownership.observe(session_id).turn_status == "completed"
+
+
+def test_explicit_binding_and_legacy_admission(session_root):
+    import json
+
+    from core.config import provider_defaults
+
+    manager = _manager(session_root / "empty/sessions")
+    binding = provider_defaults("openai").bind("other")
+    session_id, session = manager.create_session("standalone", model_binding=binding)
+    entry = manager.catalog.read(session_id)
+    assert entry.model_binding == binding
+    path = entry.root / "session.json"
+    data = json.loads(path.read_text())
+    del data["model_binding"]
+    data["format"] = "luna.session.v1"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="view-only"):
+        session.run_turn("no inference")
+    with pytest.raises(ValueError, match="view-only"):
+        with manager.attachment_mutation(session_id):
+            pytest.fail("legacy attachment allowed")
+    assert manager.ownership.observe(session_id).turn_status == "idle"

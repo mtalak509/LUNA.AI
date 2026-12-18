@@ -17,6 +17,7 @@ from core.agent.bootstrap import build_session_agent, init_process
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession
 from core.agent.workspace import WorkspaceManager
+from core.config import LUNA_HOME, get_config, require_default
 
 
 @dataclass
@@ -82,13 +83,20 @@ class ScenarioRunner:
                 session_root,
                 procedures_root,
                 workspace_path=workspace if external_project else None,
+                model_binding=require_default(get_config()),
+                config_home=LUNA_HOME,
             ),
             session_id=self._session_id,
             profile="standalone",
             permission_mode=self.permission_mode,
             decision_mode=self.decision_mode,
         )
-        # Both model clients reuse asynchronous HTTP connections across scenarios.
+        return self.run_session(golden, session, session_root, workspace, root)
+
+    def run_session(
+        self, golden: Golden, session: AgentSession, session_root: Path, workspace: Path, root: Path
+    ) -> ScenarioRun:
+        """Play one turn on a fresh or reopened session and retain its transcript."""
         loop = get_or_create_event_loop()
         errors = loop.run_until_complete(self._play_turn(session, golden.input))
 
@@ -102,7 +110,7 @@ class ScenarioRunner:
             artifacts=root,
             session_root=session_root,
         )
-        self._save_transcript(run, metadata)
+        self._save_transcript(run, golden.additional_metadata or {})
         return run
 
     @staticmethod

@@ -115,6 +115,36 @@ def test_one_shell_tool_is_available_only_in_act(scope: str) -> None:
     assert "shell" not in {tool.name for tool in plan}
 
 
+async def test_provider_filled_shell_calls(env) -> None:
+    defaults = {
+        "command": None,
+        "task_id": None,
+        "cwd": None,
+        "background": False,
+        "timeout": None,
+        "offset": 0,
+    }
+    payload = {**defaults, "action": "run", "command": "echo hello"}
+    original = payload.copy()
+    result = await env.invoke(payload)
+    assert payload == original
+    assert result["output"].strip() == "hello"
+    for action in ("status", "output", "stop"):
+        args = {**defaults, "action": action, "task_id": result["task_id"]}
+        before = args.copy()
+        parsed = shell_tools.parse_shell_args(args)
+        assert args == before
+        assert parsed.task_id == result["task_id"]
+        if action != "stop":
+            assert (await env.invoke(args))["task_id"] == result["task_id"]
+
+
+@pytest.mark.parametrize("invalid", [{"task_id": None}, {"background": True}, {"background": 0}])
+def test_management_rejects_invalid_provider_values(invalid) -> None:
+    with pytest.raises(shell_tools.ShellError, match="Invalid shell arguments"):
+        shell_tools.parse_shell_args({"action": "status", "task_id": "x", **invalid})
+
+
 async def test_real_ainvoke_preserves_omitted_fields_and_nonzero_exit(env) -> None:
     result = await env.invoke({"action": "run", "command": "echo hello; exit 7"})
     assert result["status"] == "completed"
@@ -215,9 +245,12 @@ async def test_accept_all_actions_do_not_prompt(env, scope) -> None:
     "payload",
     [
         {"action": "run"},
-        {"action": "run", "command": "echo x", "timeout": None},
+        {"action": "run", "command": None},
+        {"action": "run", "command": "echo x", "timeout": -1},
         {"action": "run", "command": "echo x", "cwd": "missing"},
-        {"action": "status", "task_id": "x", "command": None},
+        {"action": "run", "command": "echo x", "task_id": "x"},
+        {"action": "run", "command": "echo x", "unknown": None},
+        {"action": "status", "task_id": "x", "command": "echo x"},
     ],
 )
 async def test_invalid_request_has_no_side_effects(env, payload) -> None:

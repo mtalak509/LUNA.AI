@@ -3,6 +3,9 @@ type: operations
 title: Development setup, tooling and deployment
 description: Install the CLI, check the wheel, run development tools and upgrade session storage.
 tags: [operations, development, packaging, tooling, release]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -10,14 +13,20 @@ sources:
     resource: repo://.openwikiignore
   - id: openwiki-source-ca6cb4b1a14fd7969dfae3ec
     resource: repo://CHANGELOG.md
+  - id: openwiki-source-a87578127072d9fd00cf3737
+    resource: repo://cli/app.py
   - id: openwiki-source-89d8131964331b4892ee1631
     resource: repo://cli/banner.py
   - id: openwiki-source-c1e1fa61ad4e716d4bd46cea
     resource: repo://core/agent/cutover.py
+  - id: openwiki-source-07e76361ddee296c51381ff5
+    resource: repo://core/agent/session.py
   - id: openwiki-source-b3b30b817c9c2ba06d7f090a
     resource: repo://core/agent/shell/posix_process.py
   - id: openwiki-source-b7a3fbd681395fd1518b26c1
     resource: repo://core/agent/shell/windows_process.py
+  - id: openwiki-source-7bd555ba911ea04961aa830e
+    resource: repo://core/settings_store.py
   - id: openwiki-source-f3c9ec7ea2affe600a288c94
     resource: repo://npm/luna.cjs
   - id: openwiki-source-05ccef8d4cf1698187f20464
@@ -34,10 +43,7 @@ sources:
     resource: repo://tests/test_core_wheel.py
   - id: openwiki-source-c4c7dbaa8eeb568286094a2c
     resource: repo://tests/test_pack_npm.py
-generated: { by: "codex", at: "2026-12-13T19:19:43.517Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T19:19:43.517Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # Development setup, tooling and deployment
@@ -73,6 +79,8 @@ Install both local tarballs together with `npm install --global --prefix "$prefi
 The `luna` command needs Node.js. Its launcher selects the matching x64 package on Linux or Windows, checks its version and starts the native executable with the caller’s arguments, terminal streams and working directory. If the native package is missing, check that optional dependencies are enabled and reinstall both packages. Native Windows validation is pending.
 
 ## Upgrading
+
+If you used the old provider settings, run `luna setup` after upgrading. The first explicit save backs up the previous TOML. Sessions without a model binding remain view-only. See the [setup guide](../integrations/llm-providers-and-config.md).
 
 When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all old processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.
 

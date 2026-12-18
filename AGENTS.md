@@ -36,10 +36,11 @@ before proposing anything.
   `asyncio.Task`s spawned from the `delegate_to_subagent` tool (cold logical context, own message
   list). Subagents advise via `{summary, artifacts}`. Their file tools cannot write into the main
   workspace, but shell has host-user access; delegated instructions must define allowed changes.
-- **LLM inference:** provider selected by `LLM_PROVIDER` (`build_chat_model`) — `gpustack`
-  (vLLM via GPUStack on the **Responses API**), `openrouter` (default, public OpenAI-compatible
-  gateway, Chat Completions), or `ollama` (local, Chat Completions). All three are built with
-  `ChatOpenAI`. User settings from `~/.luna/config.toml`, credentials from the process environment or owner-only `~/.luna/.env` (`core/config.py` → `InfraConfig`).
+- **LLM inference:** `luna setup` and `/setup` configure OpenAI, Anthropic, OpenRouter,
+  Ollama and OpenAI Compatible. Each session binds its provider, API root, protocol and
+  model ID. `core/agent/bootstrap.py` resolves the binding via `core/providers/` and injects
+  a LangChain model into the agent. Settings live in `~/.luna/config.toml`. Secrets come
+  from the authorized environment or owner-only `~/.luna/.env`.
 - **Middleware stack:** Permission Mode (plan/act — hides+gates write tools), Decision Mode
   (confirm/accept-all — gates any `is_write=True` tool), context injection (working-context
   envelope in the message tail), history compaction (custom step, no checkpointer).
@@ -71,9 +72,9 @@ before proposing anything.
 ## CLI delivery handoff
 
 Read [016](planning/ideas/016-npm-delivery.md) for current progress and pending release work.
-As of 2026-12-13, 024 and 026 are closed for local Linux delivery. Native Windows
-verification belongs to 025. The next task is [022](planning/ideas/022-luna-setup.md),
-including LangChain provider connections and a fixed model per session.
+Local Linux packaging and [022](planning/ideas/022-luna-setup.md) are implemented.
+Live provider verification, upgrade and rollback checks remain. Native Windows
+verification belongs to 025.
 
 - `scripts/build_standalone.py` builds a native PyInstaller OneDir archive from Git HEAD.
   Commit the intended runtime changes before building. Use a fresh output directory.
@@ -91,7 +92,7 @@ including LangChain provider connections and a fixed model per session.
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
-$env:OPENROUTER_API_KEY = "<your key>"
+python -m cli setup                  # configure a provider and default model
 
 python -m cli                          # console REPL against a live LLM (or the `luna` command)
 
@@ -103,6 +104,11 @@ ruff check . ; black . ; mypy core     # lint / format / type-check (line length
 ```
 
 ## Conventions
+
+- **Always prototype CLI interface changes before implementation.** Create or update the
+  shared interactive mockup in `references/cli/index.html` and show it to the user
+  during design. Keep flows connected and keyboard-navigable. Use sample data only and
+  keep the mockup usable offline. Update it as the design evolves.
 
 - **Python 3.11**, line length **100**, ruff + black + mypy (`disallow_untyped_defs = true`).
 - **No database layer.** Keep session state on the filesystem.

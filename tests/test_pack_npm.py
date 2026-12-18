@@ -125,7 +125,7 @@ def test_local_global_upgrade_rollback(tmp_path, monkeypatch):
             timeout=45,
         )
         proc = subprocess.run(
-            [prefix / "bin/luna", "two words", "&&"],
+            [prefix / "bin/luna", "setup", "two words", "&&"],
             cwd=project,
             text=True,
             input="hello",
@@ -133,7 +133,12 @@ def test_local_global_upgrade_rollback(tmp_path, monkeypatch):
             timeout=15,
         )
         assert proc.returncode == 17, proc.stderr
-        assert json.loads(proc.stdout) == [str(project), ["two words", "&&"], "hello", version]
+        assert json.loads(proc.stdout) == [
+            str(project),
+            ["setup", "two words", "&&"],
+            "hello",
+            version,
+        ]
         assert proc.stderr.strip() == "native stderr"
         assert all(
             (profile / n).read_text() == "preserved"

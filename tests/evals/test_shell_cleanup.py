@@ -52,7 +52,17 @@ def test_live_scenarios_share_the_judges_event_loop(tmp_path, monkeypatch):
     from deepeval.dataset import Golden
     from deepeval.utils import get_or_create_event_loop
 
+    from core import config
     from tests.evals import harness
+
+    monkeypatch.setattr(config, "LUNA_HOME", tmp_path)
+    monkeypatch.setattr(harness, "LUNA_HOME", tmp_path)
+    monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    draft = config.SetupDraft(config.get_config())
+    draft.edit("ollama")
+    draft.use_anonymous()
+    draft.select_default("offline")
+    config.save_settings(tmp_path, draft)
 
     (tmp_path / "workspaces/start").mkdir(parents=True)
     runner = ScenarioRunner(tmp_path / "runs", tmp_path / "workspaces")
@@ -65,7 +75,12 @@ def test_live_scenarios_share_the_judges_event_loop(tmp_path, monkeypatch):
         seen.append(asyncio.get_running_loop())
         return []
 
-    monkeypatch.setattr(harness, "build_session_agent", lambda *args, **kwargs: object())
+    def build(*args, **kwargs):
+        assert kwargs["model_binding"].model_id == "offline"
+        assert kwargs["config_home"] == tmp_path
+        return object()
+
+    monkeypatch.setattr(harness, "build_session_agent", build)
     monkeypatch.setattr(harness, "init_process", lambda root: root)
     monkeypatch.setattr(ScenarioRunner, "_play_turn", staticmethod(play))
     for scenario in ("first", "second"):

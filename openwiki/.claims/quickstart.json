@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6c9adb5f77b4f371b699fb7f7e7c3c050d83cdad6143ff5028eec455d0e5c00d",
+  "pageVersion": "sha256:dea108737bbc9e7632dfd2732c21ecf7c52b732f0174fbe9a9b9a7a68d249c49",
   "claims": [
     {
       "id": "claim_c81e2bf0d2fd40e4a77df0d51e70109e",
       "statement": "LUNA installs the luna command for the CLI REPL.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L97-L100",
-          "version": "repo-lines-v1:sha256:57ba887d8055f51d9ff3a4417a703a510b9ad50eb62394ffa505e8a9f33b0da4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVjODQ3NzU4ZDMyMWMxOGNkNGExZDIyMjQyOTA2MjBiZjk5N2IwNDU3NTQ5NjFiN2RiNGJhOTg0NmM4NDZhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZkMTdiMDBmZDE3MGJjMjc2M2M4OTA3YTM1NWRlMWQ0ZWI5MTc4YTM5YTZjMWRkMGJlOGU2MjVhNGEzN2MxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQyYzkzN2Y3NmM2ZWU4ZTlmZTE1NmM1NjgyMGMxZWVmYjA5MTZkZTRlMTQ3MWI3MzBmYTI2NmY0MjZkM2Y3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM5NWVjNzg1ODk5NTUyZmRjMDFjOWU4NjRiODVlMDIyMTAxYzFiNzE3OTNkYmRkZTg5NDJlM2UyYWM5YWYyMCJ9"
+          "resource": "repo://cli/app.py#L130-L136",
+          "version": "repo-lines-v1:sha256:4a343615e384f34c85bcba9be19eee3dc1795081d8275f9c636088919c0a669e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVjODQ3NzU4ZDMyMWMxOGNkNGExZDIyMjQyOTA2MjBiZjk5N2IwNDU3NTQ5NjFiN2RiNGJhOTg0NmM4NDZhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFiYjJjZjdiMzVkODgzOTg5YzdlNjI1YzFjZTY0Y2JkYTExZmE5ZTNjMzVjMmEwZTdiZGM3MGM3MzFiNmNlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQyYzkzN2Y3NmM2ZWU4ZTlmZTE1NmM1NjgyMGMxZWVmYjA5MTZkZTRlMTQ3MWI3MzBmYTI2NmY0MjZkM2Y3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM5NWVjNzg1ODk5NTUyZmRjMDFjOWU4NjRiODVlMDIyMTAxYzFiNzE3OTNkYmRkZTg5NDJlM2UyYWM5YWYyMCJ9"
         },
         {
-          "resource": "repo://pyproject.toml#L31-L32",
-          "version": "repo-lines-v1:sha256:c9f91c1cb7f1da3ae2127eca71e74728f74fe653241f760e87d654e2ad1c5ff0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhYjRlYzYzZGU1MTdkYTRjZDhlNWM4MzA3ZmIyYzc3MzdkMzkxOTBhYjY5ZjMyYTVlOWVmODFlYTQ0MTZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzNzgzN2E5MzNkMjQwY2M4NmE1NzY0MDBlMTE0NDRkNTQ3NjgwY2RlYjFjNjVkNWM1NzE2Mzg1ODg0ODk0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2ZWI4MWI0OWM5ZmFmMmRjZjMzNjYzMWEyZDY1MWViMzNiYjZhNWRhYWQ2MTFkMDljZWVmYTI2MmRiYzFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FiZjE4ZTk0OTUzMzJiNzM5ZmY0MWJiNDFjOGM4YTFiOGJmYTJlYzgwZjRiZGNhZTlmZTZhYjkwYjk2YmQ4MCJ9"
+          "resource": "repo://pyproject.toml#L35-L36",
+          "version": "repo-lines-v1:sha256:c9f91c1cb7f1da3ae2127eca71e74728f74fe653241f760e87d654e2ad1c5ff0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhYjRlYzYzZGU1MTdkYTRjZDhlNWM4MzA3ZmIyYzc3MzdkMzkxOTBhYjY5ZjMyYTVlOWVmODFlYTQ0MTZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzNzgzN2E5MzNkMjQwY2M4NmE1NzY0MDBlMTE0NDRkNTQ3NjgwY2RlYjFjNjVkNWM1NzE2Mzg1ODg0ODk0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwZTVhMjE5OTc4MzAzMjQ0ZWRkZTE3NDU2YzQ0NjYzNTc0ZGYyYTIzMmQ4MjM2YzdlODcxZGYxNGY1ZTBlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FiZjE4ZTk0OTUzMzJiNzM5ZmY0MWJiNDFjOGM4YTFiOGJmYTJlYzgwZjRiZGNhZTlmZTZhYjkwYjk2YmQ4MCJ9"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:258838638fd2de65f49033a0672cb5474fbbcdcde91dc5277902599e8d6bdd67"
+          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
         }
       ]
     },
@@ -31,16 +31,16 @@
       "statement": "The CLI discovers saved conversations from the filesystem catalog. History survives restart and an external project may be rebound after it moves.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L55-L116",
-          "version": "repo-lines-v1:sha256:4e50fde1762ff6fe787004097cb1e91453430abef48aad83c981eedef5db0f14:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjBiYjc0NzExMmUxMzQzNGEwOGQzYzlmYjQ5NmI1YWUzZTkzYmU0ZGZjZDAwNGVhOWE4MjIyYjgwMjA3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNzVkZjAzYzcyMGI0OWZiNzUxNjY4ZTRjYTIzZWI1MjY0N2E1NWZkOTQ2NjgyY2QxZmMwNzlmYjhhN2U3YjEifQ"
+          "resource": "repo://cli/commands.py#L56-L128",
+          "version": "repo-lines-v1:sha256:5be752d3ae0fc3a0aeafdd43ffe5e6e9e0c9825bd10d6c5122366fd3db5cde51:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjBiYjc0NzExMmUxMzQzNGEwOGQzYzlmYjQ5NmI1YWUzZTkzYmU0ZGZjZDAwNGVhOWE4MjIyYjgwMjA3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMGU0NTg3NTlkZDU1NTYxZmM2YWViMjVhMDRjODcwZjg4OTdlNjk1MWMzOGY5NzcyZjcyOGZjYzVjZTI2NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5Njk4ZGEyNTIwZjM5MzNhZjAwOTJmMDA1NjVlOTM1YWNjNzI2Y2Y5NjZjMDE3NTEyMGVjZDhmMzgzYzk5MTgifQ"
         },
         {
-          "resource": "repo://cli/session.py#L102-L120",
-          "version": "repo-lines-v1:sha256:b4448ba8e161c5e8d59f8674842070a813fa5b9cbe23e3d86a409ee9747a63e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYjVjMjIwMGFhOWU3YzQyYmQyNWQwNzdhMDY0OWZmYjI3MDkzZmU1Njg5MzA2MDBhMjZhOGJhYmZjNzVkMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMGVjYjE1MGY1ODRlMTNhNmU3YTVjZWYyN2JlM2Q1YTY4ZTk5ZWNkNGIxNWQxYjI5NjM5MGQxOWNmNDBlYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODkyODMwNzY2NjM1NjQ2MjU5ZjMxN2U1NmQzOTEyMjY2ZTQwY2EyZGY0ZWIzN2MzYTZhMDVjZjViY2ZkNDgifQ"
+          "resource": "repo://cli/session.py",
+          "version": "repo-file-v1:sha256:bdc43ef36532ca0b086f692510bb9ef5b4a5541ef12ab45b4385b15fa787199c"
         },
         {
-          "resource": "repo://core/agent/catalog.py#L69-L102",
-          "version": "repo-lines-v1:sha256:a1342ea4a98a886aad234d7ce974b99b6203a07b334a384ac7dd8cd3fe7deaf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MWY0MGZiNjdiY2E3NDg0MTNmMjQ4ZWMwYjVhNzZkOTIwNmMyZWQ4ZmVjNGQ5NTFlOTA1YTNmMjY5MjdjMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNTgzNmNjMzUwOWM5ZmYxZGEzYjJmMWQ5ODY0ZTU4NGI4ODJmOWNmNDhhYWVjYTRjYmQyNzMxNDVhNWFiMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMDY0ODRiMDA4MzAzYzVjNDdkYWE2OGYxYzFlMmVjZTc3NjlhMDc4MTEzYjYyNDM3M2UxNGQ2YjExNTFhOTUifQ"
+          "resource": "repo://core/agent/catalog.py",
+          "version": "repo-file-v1:sha256:135b801617621e591a986510bd67c7373bf570befb732dc0adffbfec471e2923"
         }
       ]
     },
@@ -49,7 +49,7 @@
       "statement": "The main agent's runtime prompt is main_agent.ru.md.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L26-L28",
+          "resource": "repo://core/agent/bootstrap.py#L28-L30",
           "version": "repo-lines-v1:sha256:1d1a638188fe3ec50189819980dcf24963c813c9a3e5d7f532f83cfad95f8a4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYwNDA5ODlkNDQzOGIyNmQ1Y2U4ZDJhNmU0MDJhNTRhOTgxOTcwYzAwNGVlMzIwNTRlYTQ4OWJkMTViNGI4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FlMTk4NjkzZDdjMjg3ODNmMTAyNWE5NTcxODgwZTRiNDU4YmYzZTM4MzllYWZkNzFiNGM3YWRlODY4YjkzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFkMGZjOWUxZTFhMzcyYTc0NzUwYWI0NTRjNzBmNWJiNmNhZGJjMGEyMTJiYTFhMWI0NmM5ZmYzODg2NTdhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQxZWYzMzUwOWZhOTBiMTM0YjIzNWJkMzg4MmViODA4MzhjMjVjMjg2ZTQwMTFiZmNlY2UwNGU0Njg4NmRjYyJ9"
         }
       ]
@@ -60,7 +60,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:dd552085ff9ecb5a3934018da978d427cc1347342866d40ae1a4c72c394c8f39"
+          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
         },
         {
           "resource": "repo://core/agent/shell/models.py",
@@ -77,7 +77,7 @@
       "statement": "Main and subagents share a session shell manager; shell bypasses PathScope, is Act-only and creates no checkpoints, while direct user list/stop controls remain available independently of mode.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L128-L154",
+          "resource": "repo://cli/commands.py#L131-L157",
           "version": "repo-lines-v1:sha256:45eb23a4121c3f48ba10aa966cde61c692aa0904e66417ccefc1149e0f896eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMGFmNWU3MjM1ZmU3MGNlMTkyMzc1YWMxNDBkYTVhOGNjMzc0MDZlOTM0ZWNhMGZlYTIzYzI5Y2M4ZmQxMmQifQ"
         },
         {
@@ -93,10 +93,32 @@
           "version": "repo-lines-v1:sha256:24b06de32e61b4cfe0c2f61c321a0f8efa01c66e2f5c6af2ebe932a292834741:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ODZhZTc2ZjMzYjI3MTQ3MzY4OTU3NGE0OTc2YjQ1ZGUxMzU5NzNlY2QyMGQ5YTc5MjExMDBkNGVlOTYyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NGE4NjI5Zjc0ZGRiNWFlZjRlZWExZjA3OGUyMWJhOGQ3MWFjNTdiYmFhOTI4ODY5ZmY2ZWYzOTRkNTE3ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYzI1NGUzOGNkNTY0NWU0YzlmMDgzNDM5MjJiZjZiMTg5NWRjNTUzOWE1OGE0ZDY0ZGJiM2M4MDE3OTVkYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9fccc8d109ac4117a1e50d9ea2095cec",
+      "statement": "On the first interactive launch, choose a provider and a model in the setup wizard. Run `luna setup` from a terminal or `/setup` inside LUNA to change the default for new conversations. Saved conversations keep their model.",
+      "evidence": [
+        {
+          "resource": "repo://cli/app.py#L49-L64",
+          "version": "repo-lines-v1:sha256:2debe2ced1589ada6cea79b5254c13f2a20d21b72d2dc0e1ebece34353af2258:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZGU5MzEwYmQ2OTE5MzBjNzcxNGNmNjJmYzQyM2RhNDgyZTFjZmFkNzQ2ZTM2NGUxODUxNWE1NTFkY2JkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYzk5MWY2ZGZmNDJiMmYxODdiM2EwOWRlM2Y1OTQyNjA1ZDI4NjY2OWZjYTRlNDM0ZDg1OGU4YzE4MTkyMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZWQxMTgyN2JjOGRmY2M4Nzk1YTQ1NDAzMDQ2MWMyYzQ3N2FmMTFhYjRmZmM0MDM3NDVhNzNmMmIyNjkyMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzUwMTI1M2U2YTU1YzQyMGNkNWJiZjM1ODMxMDFjMWQ3NDMxMTQ0ZDZjYzNhYzliYTE1N2RmNjAzYmZiYjkifQ"
+        },
+        {
+          "resource": "repo://cli/commands.py#L166-L169",
+          "version": "repo-lines-v1:sha256:059ab4f6047a5ac64b9daaebd92f6d64ffb3cba31cc7c138c73f325c7eed904b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJjZmFjYzM3Zjg0ZDlmMzVhYWY3ZGU4NTBmYmY0YzMxMjA1YWMxYjYyNGJmZjU0ZjNiZGEwZDg2ODA4MTYyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhMWYzMGU0YjI4ZjFkZjNmNzk0NWRmMmFkNmY3NmJjNmNkN2FiMDBlNTI4MDllODM1M2RjMjAwOWZiOTUzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjMjRjYTBhZWYwZmY2YTBmNjkwYzgwMWFiNWRjOTk1NTc3Zjg2NTM1Nzc1YTk5MTUyZjE4ZTYyZmQzMjhiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhODhmMTFkZDNhZDczY2I1NjQ1Y2JkMjczNTIxZTBlYjE2OTc5NDc4NzJkMjgyNGFlOTJkMDcyMTkxNTFlZSJ9"
+        },
+        {
+          "resource": "repo://cli/session.py#L30-L38",
+          "version": "repo-lines-v1:sha256:63b882fa621bae98cb8e3c3eae37928c92becb6f1709b803248de6a95b05d284:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIyNjUxN2FjM2QxYjc3NjIxZTgwZDJhNmFjNDdiNDc2NThjMDJiYTY5OGRiNDJjNjQyNGE5NjU2NWU3NzFiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhODY4OWRlNzE0ZjcyMmQ2ZGFmNmY1MWE2YThmODcxMzY0Y2YxMjIzMzA1MjFlZWYzMDNjYWY3NzUxNGJlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhlNjAwMmNhMTRhZTE5NGRhMGJmNWVhNWM0ODYzZjBhY2MyMzVmNjJmM2E0MTJjZGYyZTNkZmFjNDRiNTI3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGVhYWRlNmYzNmM2ZmVmZmZkZTZkOTAwNzMxY2YzYWZhMWYyMTI0MmZkY2U4YWMzZjE1ZmRlNzAyODBjZDBhNiJ9"
+        },
+        {
+          "resource": "repo://core/agent/bootstrap.py#L76-L88",
+          "version": "repo-lines-v1:sha256:c89b0ffb631789325641615c24c78918016673dc8dabb402839da7c4d1e7f3bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NmRkMzJlYzVlZGU1MmIwZGYxN2FhZDE0ZDU1OTQ1NjYwZmY1YzNkMmQ1NmUxYTNiNjg3MTMzMWQ4NWQ3OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTliMjZkMjk2Y2IzNWIxMjk3MTQ3ZjUyYzNiODgxYWE4ZGQwYWIyZDczYzY1ZDYzMDdlZDk1NmM3YjI3NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMDBmZjQ3ZmI2ZDExNzU0MjNhOWI4ODJiMGMwNTQ1NzJkNWEyZjlmZjQ4ZjQxNDJiNDIzYTExNzYxMTkwMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMjIyNDA5ZjQ3YzU1ZjExMTVjN2I3ZmFhOGVkNTI2NDQwMDg3MDRjNmZjMTJhOWFhNTU5YTUzYjFlMzNiZWYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }

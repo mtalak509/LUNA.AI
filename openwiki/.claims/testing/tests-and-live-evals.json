@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6cf5a983b05d6c179d4df64805fda8298d9246baa4ff0fe5690bf908622904c8",
+  "pageVersion": "sha256:db9fb9031023f5399e326395bae96459c3c7c8c1cebfe78499d25e26a6491a44",
   "claims": [
     {
       "id": "claim_bbde3005d0fd40e1bfad3ba748cfe76b",
@@ -17,8 +17,8 @@
       "statement": "ScenarioRunner copies a fixture to either a managed workspace or an external project, optionally seeds attachments, and runs a real turn on a shared event loop. It closes the session in finally, reads saved messages and writes transcript.json with tool calls and errors.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/harness.py#L60-L140",
-          "version": "repo-lines-v1:sha256:4e154d63c1ce48c003506839ae23d838b21291381d6ca462336a348726f4a88e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhOWQyNDI5NGFhZWY4ZTg4MzgyZDlhNTc5YWM2N2Y1ZmFlNjY3N2FhYjQyNDI0MTM2ZDBjMTM4M2U3MzExNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NzBhYTRkMjk3NDNmY2FiYWI3NmJkY2NkMmNiMjg4NzFmYTlkZjhhNDc4NDM2ZTgyOTFjNGJlNzc5NTVhNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2YWYxOGQyMzRjYzc3ZDdiZTkwODBhNzBkMTZkYTRlYjNiMDIzMDUwZWNiMDEzNjUyMjY2NWVmMTAyMjAyODgifQ"
+          "resource": "repo://tests/evals/harness.py#L63-L146",
+          "version": "repo-lines-v1:sha256:4db3a6f81596322ad0690521e095d633535d443416b4f8136ceab0de3b91393e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOGNkOTc5NjliOTRmN2NhYmQ5YWI4NTJjZGVjZGM5Y2U5OWU1MmQ3MmVjMWNkMThiOGFlY2EyOWE5ZTJiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YzgyY2Q2YTQ3YmZhZWQ3YTUxNDUxNzA1ZjNkOWYzODRiMDllZTY5MjNlZWZhZWI4ZWMyZWEyNjQ3ZTRmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTg5ODQ5OWQ2YjMwZDI1OWM5NTdlYjU0NmYzMDI4M2I5NWNjZDIwYTJlODU5YWQ4NDQ0OTk4MTQ5ZDNmNTIifQ"
         }
       ]
     },
@@ -37,7 +37,7 @@
       "statement": "Set `EVAL_JUDGE_MODEL` in the process environment or `~/.luna/.env` to an OpenRouter model different from the agent. An empty model raises a configuration error.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/metrics.py#L23-L34",
+          "resource": "repo://tests/evals/metrics.py#L24-L35",
           "version": "repo-lines-v1:sha256:5de27874ef8394214e6e1351aad9d18275e9f98d7ec5ada42ab6ff503805e57c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDA0MDRmNWVjYTBhYTFlMGFlMzMxMjRkMzE0YzU5OWExMmNkNDg4NzljOGU2ZTUxY2RjZDJmN2UyMDg3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMGYwNDA2NTA3YWE2MGIwZjk1NTZhNjU1YmRiOGRjYTQ2OGYyYjlhOTY2YzZlMGQ4OGIzYmE0NjFkNzBiYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyODJkNjNhZWRlNjYxYWE5MTExMDljNmI3MzU1ZTE4MGQwYTU4NmE1ZGE3Mzg0YzRlYTQzMTE1ZTMzOWYzN2IifQ"
         },
         {
@@ -51,8 +51,8 @@
       "statement": "OpenRouterJudge requests OpenRouter usage cost on each call, raises when the response lacks a billed cost, and refuses log-probability raw responses.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/metrics.py#L36-L97",
-          "version": "repo-lines-v1:sha256:c9752e90acdd1affdc500c67dc7deac5c21fe55d0d7630747e553a8ba4b0162a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZWExZWJkNGJlMmRmMDNiYWU0NDc5NjFmNTg3YzFiY2NjNTRlOGY3ZWZiMTRlYzgzYmRjMzFiM2I0NjU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxODMwMTFiNzVkZDNlNjcwMGU5NzdmM2M4OGE5OWIyNTM2OGM3NzlmMzcwMzQ2MjEyNjNjMjM5MTRjYmQ3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MzQ4MjE3OGQzMTA3N2MxOGI5MDc1MTFjMDVkMTExMzljNjViYzIzMDRkNTVmZTdiNmMxNjAwMjc2Y2ViYWMifQ"
+          "resource": "repo://tests/evals/metrics.py#L37-L97",
+          "version": "repo-lines-v1:sha256:a1f8a3a19ca254870b4063d5b9644778ab734e0bcb7bec5ee94ce20b6ac0a304:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZWExZWJkNGJlMmRmMDNiYWU0NDc5NjFmNTg3YzFiY2NjNTRlOGY3ZWZiMTRlYzgzYmRjMzFiM2I0NjU3ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxODMwMTFiNzVkZDNlNjcwMGU5NzdmM2M4OGE5OWIyNTM2OGM3NzlmMzcwMzQ2MjEyNjNjMjM5MTRjYmQ3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MzQ4MjE3OGQzMTA3N2MxOGI5MDc1MTFjMDVkMTExMzljNjViYzIzMDRkNTVmZTdiNmMxNjAwMjc2Y2ViYWMifQ"
         }
       ]
     },
@@ -109,10 +109,28 @@
           "version": "repo-file-v1:sha256:54f481569ac834de89195359d8efd20334fb2906fe4f3fabc7adeac695b63525"
         }
       ]
+    },
+    {
+      "id": "claim_c318d8d030de47d9b54b26a5ad5a1280",
+      "statement": "The eight `luna_setup` cases cover six provider and protocol combinations, a restart with a different default, and a deliberately wrong marker for the judge. Each session must read only `note.txt`, return its own marker and leave files unchanged. These tests use an isolated home and billable requests. See `tests/evals/README.md` for opt-in environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/README.md#L50-L66",
+          "version": "repo-lines-v1:sha256:9320a38b9e188efc42ba12355c69145f23ea3fbe1eda14584d3fde8623122462:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTcwYWZiMTc3MjZiYmJlODhkMTZiZjlkY2Y1MTM5MTVlZjg0NmI2M2JiMWZmNzhjNDg4ZTMxMTQxN2EwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYWViYzE1NTZhNTc4ZjQzZTkwNmQ0MjUyZmE1N2NjYmMwMTIzNTkyMjU5NzMwOWY2OGJlNmMyYmQ1YzI0MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwZTc4MTczNDRlZTIxZmQ4ZmE3MDhmNDhhY2NmMTZlZDk3ZjQ3ZDRhMjM5YzhiZjM2ZjNjMThiYTU1YjlhYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlYzkwNjg1NjgxYjQxYzI2ZjQ3Yzg1M2RmYzljM2EzMjFhMGI0NDg2MWRmNTE3ZjZkMzQwNDdkZjcyNjVlNTQifQ"
+        },
+        {
+          "resource": "repo://tests/evals/luna_setup/.dataset.json",
+          "version": "repo-file-v1:sha256:9a5645f449d2fdf2ac399f12527f429482ac379c240f33b2656c46002e6c7a88"
+        },
+        {
+          "resource": "repo://tests/evals/luna_setup/test_luna_setup.py",
+          "version": "repo-file-v1:sha256:ee66262ef6a46ca1248de95d74dab897f0a5f9f77ebc27f4739c117115207dc2"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }

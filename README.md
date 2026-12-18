@@ -82,8 +82,6 @@ You need **Python 3.11** and a reachable LLM provider. From the repo root:
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
-# Supply a credential for this shell or edit ~/.luna/.env after first launch
-$env:OPENROUTER_API_KEY = "<your key>"
 ```
 
 Start the CLI in your project directory.
@@ -93,8 +91,8 @@ Start the CLI in your project directory.
 python -m cli            # or just: luna
 ```
 
-Start `luna` in the directory you want to work on. The first message or attachment
-saves the conversation under `~/.luna/sessions/<uuid>/`. Use `/sessions` to reopen
+Start `luna` in the directory you want to work on. Follow the first-run wizard to
+connect a model. LUNA saves each conversation under `~/.luna/sessions/<uuid>/`. Use `/sessions` to reopen
 conversations for this directory and `/sessions --all` to find a moved project.
 
 When upgrading from 0.2.1 or earlier, stop every old CLI and server before
@@ -111,30 +109,14 @@ the same command to remove abandoned staging directories.
 
 ## Choosing an LLM provider
 
-The CLI reads `~/.luna/config.toml` at the start of each turn. For example:
+Run `luna setup` or type `/setup` in the CLI. Choose OpenAI, Anthropic, OpenRouter,
+Ollama or OpenAI Compatible (including GPUStack and vLLM). A new default applies
+to new sessions. Use `/reset` to start one.
 
-```toml
-llm_provider = "openrouter"
-
-[openrouter]
-llm_model = "qwen/qwen3-235b-a22b"
-```
-
-An optional top-level `enabled_tools` array selects tool names. By default the agent uses
-the full pool allowed by its scope. Core ignores legacy RAG, Qdrant and embedding settings
-and skips `knowledge_base_search` and `knowledge_base_get_reference` in old tool lists.
-An empty list keeps all tools disabled. Your configuration files are left unchanged.
-
-Provider keys such as
-`OPENROUTER_API_KEY` belong in `~/.luna/.env`. On POSIX the credentials file must be
-owner-only (mode 0600). On Windows, grant access only to the current user. Process environment variables take precedence, including
-`LLM_PROVIDER`, `OPENROUTER_LLM_MODEL`, and provider keys.
-
-Available providers:
-
-- `openrouter` — a public gateway to many models under one key
-- `gpustack` — vLLM served through GPUStack (Responses API)
-- `ollama` — a local Ollama instance
+If you used the previous settings format, run setup again. Older conversations
+without a model binding remain available for reading. See the
+[provider setup guide](openwiki/integrations/llm-providers-and-config.md) for
+connection options, credential storage and compatibility limits.
 
 ## Documentation
 

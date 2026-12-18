@@ -6,6 +6,8 @@ import tomllib
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+from rich.text import Text
+
 
 def _checkout_version(package_dir: Path) -> str | None:
     """`[project].version` when `package_dir` is the checkout next to pyproject.toml.
@@ -49,8 +51,8 @@ def get_version() -> str:
         return "0.0.0+dev"
 
 
-def print_banner() -> str:
-    """Print the banner."""
+def build_banner(*, welcome: bool = False) -> Text:
+    """Style the logo and version together, leaving the greeting unstyled."""
     banner = """
     ██╗     ██╗   ██╗███╗   ██╗ █████╗          
     ██║     ██║   ██║████╗  ██║██╔══██╗         
@@ -66,4 +68,8 @@ def print_banner() -> str:
     ██║  ██║╚██████╔╝███████╗██║ ╚████║   ██║   
     ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝
     """
-    return f"{banner}\n    v{get_version()}\n"
+    text = Text()
+    text.append(f"{banner}\n    v{get_version()}\n", style="yellow")
+    if welcome:
+        text.append("\nWelcome to LUNA\nLet’s set up your LUNA.")
+    return text

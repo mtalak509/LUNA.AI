@@ -3,7 +3,12 @@ type: concept
 title: Sessions, process bootstrap and on-disk layout
 description: Where LUNA keeps state on disk, how a process and a session are set up, how SessionManager and the AgentSession runner manage turns, and what survives a restart.
 tags: [sessions, storage, bootstrap, filesystem, lifecycle]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
+  - id: openwiki-source-a87578127072d9fd00cf3737
+    resource: repo://cli/app.py
   - id: openwiki-source-7d64ce77652175af9c727d3b
     resource: repo://cli/session.py
   - id: openwiki-source-9cae2963ffbc49ec962d3395
@@ -18,10 +23,7 @@ sources:
     resource: repo://core/agent/session.py
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
-generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T18:45:55.489Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # Sessions, process bootstrap and on-disk layout
@@ -34,9 +36,13 @@ LUNA uses Path.home() / '.luna' for user state and stores sessions under ~/.luna
 
 A session without an external project uses its own workspace directory. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage. Retiring supported legacy layouts is a separate explicit cutover operation after old writers stop.
 
+## Model binding
+
+Each new `session.json` records the original provider, API root, protocol and model ID without the key. A v1 record without that binding opens for viewing only. Use `/reset` to start a conversation with the current default.
+
 ## Turn ownership
 
-The CLI binds a new conversation to the canonical launch directory. A fresh CLI launch stays transient until its first turn or attachment. /reset starts another conversation and preserves the old history and project files.
+The CLI binds a new conversation to the canonical launch directory. After initial setup, Save and start creates a session immediately. An ordinary launch or `/reset` waits for a message or attachment before saving a new conversation. Reset preserves prior history and project files.
 
 Process startup installs the HITL registry and copies the shipped procedures to the user home. Each turn builds a fresh agent graph and subagent factory. AgentSession.events is an endless generator over the session queue that does not stop at turn_done, so one consumer can follow many turns.
 

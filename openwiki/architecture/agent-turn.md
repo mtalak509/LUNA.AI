@@ -5,7 +5,7 @@ description: How BaseAgent.run_stream runs one turn of the think-act loop — hi
 tags: [runtime, agent, streaming, history, langgraph]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T18:45:55.489Z
+    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
@@ -15,7 +15,9 @@ sources:
     resource: repo://core/agent/session.py
   - id: openwiki-source-4c191222105a52799537e04a
     resource: repo://core/agent/shell/shell_manager.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+  - id: openwiki-source-77582883137c489d92067600
+    resource: repo://core/agent/tools/_subagents.py
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # A turn inside BaseAgent
@@ -26,7 +28,7 @@ A turn begins when the CLI admits a request for one conversation. The UUID ident
 
 AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner records the terminal status before releasing the lease. If replacing the session record fails, it attempts to leave a turn-specific outcome marker for recovery.
 
-SessionAgent reads the current user configuration and builds a fresh main graph for each admitted turn. BaseAgent loads the main conversation from the session journal. Subagents start with an empty message list. The turn context supplies modes, session identity and directory, workspace, agent role, subagent zone and the shell manager.
+SessionAgent checks the saved provider, endpoint and protocol before building a model for the session’s original ID. The main graph, delegated agents and summarizer share that turn’s model. BaseAgent loads the main conversation from the journal. Subagents start with an empty history. The turn context supplies modes, session identity and directory, workspace, agent role, subagent zone and the shell manager.
 
 ## History and streaming
 
@@ -36,4 +38,4 @@ Only messages from updates chunks of the model and tools nodes are persisted, af
 
 ## Errors and cancellation
 
-A GraphRecursionError becomes an error StreamEvent, a connection error or 404 model-not-found / no-running-instances becomes an error event with code model_unavailable, and any other exception is logged and re-raised. Foreground shell calls stop their task when the awaiting turn is cancelled, while background tasks remain session-owned until explicitly stopped or the session closes.
+Graph recursion limits produce an error event. An OpenAI connection failure or HTTP 404 yields `model_unavailable`. Other unexpected graph failures surface as a generic runtime error to avoid exposing provider details. Foreground shell calls stop their task when the awaiting turn is cancelled, while background tasks remain session-owned until explicitly stopped or the session closes.

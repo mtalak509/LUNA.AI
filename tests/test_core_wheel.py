@@ -41,6 +41,9 @@ def test_wheel_ignores_previous_build(tmp_path: Path) -> None:
         assert b"luna-web" not in archive.read(scripts)
         (metadata,) = (name for name in files if name.endswith(".dist-info/METADATA"))
         deps = archive.read(metadata).decode().lower().splitlines()
+        assert "core/providers/anthropic.py" in files and "cli/setup/__init__.py" in files
+        for package in ("langchain-anthropic", "anthropic", "httpx2"):
+            assert any(line.startswith(f"requires-dist: {package}") for line in deps)
         assert not any(
             line.startswith(("requires-dist: qdrant-client", "requires-dist: fastembed"))
             for line in deps

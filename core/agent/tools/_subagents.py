@@ -8,12 +8,12 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 
+from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool, ToolException
 
 from core.agent.base import AgentConfig, BaseAgent, load_agent_prompt
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
-from core.config import InfraConfig
 
 
 def _agent_md_rel(subagent_type: str) -> str:
@@ -30,7 +30,7 @@ class SubagentFactory:
     сборку `AgentConfig`. Тестируется подменой холдера на стаб.
     """
 
-    config: InfraConfig
+    model: BaseChatModel
     full_pool: list[BaseTool]  # общий пул; под субагента вычитается assemble_pool(subagent)
     procedures_root: Path  # .../procedures/  → agents/<type>/agent.md
 
@@ -72,7 +72,7 @@ class SubagentFactory:
             subagent_path=zone,
             shell_manager=shell_manager,
         )
-        return BaseAgent(self.config, agent_config)
+        return BaseAgent(self.model, agent_config)
 
 
 _factory: ContextVar[SubagentFactory | None] = ContextVar("subagent_factory", default=None)
@@ -102,9 +102,9 @@ def get_subagent_factory() -> SubagentFactory:
     return value
 
 
-def from_config(
-    config: InfraConfig,
-    full_pool: list[BaseTool],
+def from_model(
+    model: BaseChatModel,
+    tools: list[BaseTool],
     procedures_root: Path,
 ) -> SubagentFactory:
     """Собрать `SubagentFactory` из готовых частей.
@@ -115,7 +115,7 @@ def from_config(
     (`init_process`).
     """
     return SubagentFactory(
-        config=config,
-        full_pool=full_pool,
+        model=model,
+        full_pool=tools,
         procedures_root=procedures_root,
     )

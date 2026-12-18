@@ -37,7 +37,7 @@ sources:
 generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T18:42:53.735Z
+    at: 2026-12-17T20:29:58.811Z
 ---
 
 # Host shell and session tasks
@@ -56,9 +56,10 @@ and their logs, rather than delegating ownership to the coroutine that happens t
 
 Use the scoped file tools to inspect existing file contents. The shell tool’s description directs text inspection to `read` or `grep`, including log tails.
 
-All actions use the same tool and return a JSON string. The argument model forbids unknown
-fields and rejects fields that do not belong to the selected action, even when supplied with
-a default value.
+All actions use the same tool and return a JSON string. Providers may fill in every field.
+Before validation the tool treats `null` for `command`, `task_id`, `cwd` and `timeout` as
+omission, and ignores `background=false` for management actions. Required values must still
+be present. Unknown fields are rejected even if null. `offset=0` is accepted on all actions.
 
 | Action | Required | Optional | Result |
 |---|---|---|---|
@@ -68,8 +69,8 @@ a default value.
 | `stop` | nonblank `task_id` | none | metadata after owned-process cleanup |
 
 `timeout` must be a finite positive number, `background` a boolean and `offset` a nonnegative
-integer; booleans are not offsets. `run` refuses `task_id` and `offset`. Management actions
-refuse execution options such as `cwd`, `command` and `background`; only `output` accepts
+integer; booleans are not offsets. `run` refuses a non-null `task_id`. Management actions
+refuse execution options other than the placeholders above. Only `output` accepts a nonzero
 `offset`. A missing manager or unknown task raises a `ShellError` surfaced through the normal
 tool-error middleware.
 

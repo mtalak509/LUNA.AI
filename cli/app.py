@@ -5,11 +5,11 @@ A turn runs as an asyncio.Task plus an event queue, and the stream is printed wi
 `@files` with completion, and a status line. The runner separates the turn from the
 consumer, so the CLI can answer HITL and interrupt a turn: on `hitl_*` it reads the
 answer and calls `session.resolve_hitl(...)`, on esc/ctrl+c it calls
-`session.cancel_turn()`. No HTTP server; a running LLM provider (.env) is required.
+`session.cancel_turn()`. Use /setup to configure a model.
 
 Run:     python -m cli   (or the `luna` console script)
 Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]
-          /reset  /help  /quit
+          /reset  /setup  /help  /quit
 Keys:    esc/ctrl+c — interrupt the turn; shift+tab — plan/act; alt+enter — new line;
          ctrl+c twice on an empty line, or ctrl+d — quit.
 """
@@ -18,34 +18,63 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import sys
 import time
 
 from rich.text import Text
 
-from cli.banner import print_banner
+from cli import prompt
+from cli.banner import build_banner
 from cli.commands import ensure_workspace, handle_command
 from cli.config import CLI_ROOT, state
 from cli.prompt import Prompter
 from cli.render import console
 from cli.session import bootstrap_process, projects
+from cli.setup.flow import run_setup
 from cli.turn import drive_turn
+from core.config import get_config, require_default
 
 EXIT_WINDOW = 2.0  # seconds between two ctrl+c on an empty line to quit
 
 
-async def main() -> None:
-    # Logs go to a file, not the console: the CLI shows only the render, and traces of
-    # real bugs land in repl.log (ordinary tool failures stay quiet debug; see
-    # ToolErrorMiddleware). mkdir before basicConfig: the file handler opens the log
-    # immediately.
+async def main(*, setup: bool = False) -> None:
     CLI_ROOT.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(level=logging.INFO, filename=CLI_ROOT / "repl.log", encoding="utf-8")
+    # Provider SDK diagnostics can contain sensitive request data.
+    log = logging.FileHandler(CLI_ROOT / "repl.log", encoding="utf-8", delay=True)
+    log.addFilter(lambda record: record.name.startswith(("cli.", "core.")))
+    logging.basicConfig(level=logging.INFO, handlers=[log])
 
-    console.print(Text(print_banner(), style="yellow"))
+    onboarding = False
+    if setup and not prompt.is_interactive():
+        raise SystemExit("Run luna setup in an interactive terminal")
+    try:
+        if setup:
+            await run_setup(onboarding=False)
+            return
+        if prompt.is_interactive():
+            cfg = get_config()
+            onboarding = cfg.default_model is None
+            if onboarding:
+                if not await run_setup(onboarding=True):
+                    return
+            else:
+                try:
+                    require_default(cfg)
+                except ValueError:
+                    await run_setup(onboarding=False)
+    except (ValueError, OSError):
+        raise SystemExit(
+            "Check config.toml, .env permissions and environment settings, then run luna setup."
+        ) from None
+
+    if not onboarding:
+        console.print(build_banner())
 
     current = bootstrap_process()
     state["projects"] = current
     try:
+        if onboarding:
+            current.runner()
         console.print(
             Text.assemble(
                 f"Project: {current.workspace}. ",
@@ -90,6 +119,10 @@ async def _run_repl() -> None:
             console.print()
         except (EOFError, KeyboardInterrupt):
             continue
+        except ValueError as exc:
+            if not prompt.is_interactive():
+                raise SystemExit(str(exc)) from None
+            console.print(Text(str(exc), style="bold red"))
         except Exception as e:
             console.print(Text(f"\n[error] {type(e).__name__}: {e}", style="bold red"))
 
@@ -97,7 +130,10 @@ async def _run_repl() -> None:
 def run() -> None:
     """Synchronous wrapper for the entry point (`python -m cli` / the `luna` script)."""
     try:
-        asyncio.run(main())
+        args = sys.argv[1:]
+        if args and args != ["setup"]:
+            raise SystemExit("Usage: luna [setup]")
+        asyncio.run(main(setup=bool(args)))
     except KeyboardInterrupt:
         print()
 

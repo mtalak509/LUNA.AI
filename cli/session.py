@@ -5,13 +5,14 @@ from __future__ import annotations
 from pathlib import Path
 
 from cli.config import state
+from cli.history import render_history
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession, SessionManager
 from core.agent.tools.fs_paths import PathScope
 from core.agent.workspace import SavedFile, WorkspaceError, WorkspaceManager
-from core.config import LUNA_HOME
+from core.config import LUNA_HOME, ModelBinding, load_settings
 
 
 class ProjectSessions:
@@ -26,6 +27,16 @@ class ProjectSessions:
     @property
     def entry(self) -> CatalogEntry | None:
         return self.manager.catalog.read(self.selected) if self.selected is not None else None
+
+    def current_binding(self) -> ModelBinding | None:
+        entry = self.entry
+        if entry is not None:
+            return entry.model_binding
+        return load_settings(self.manager.catalog.root.parent).default_model
+
+    @property
+    def view_only(self) -> bool:
+        return self.selected is not None and self.current_binding() is None
 
     @property
     def workspace(self) -> Path:
@@ -112,17 +123,15 @@ class ProjectSessions:
             return
         entry = self.manager.ownership.observe(self.selected)
         print(f"Session {entry.session_id} ({entry.turn_status})\nWorkspace: {entry.workspace}")
-        history = MessageStore(entry.root).load_ui_messages()
-        if history["summary"]:
-            print(f"summary: {history['summary']['data']['content']}")
-        for item in history["messages"]:
-            content = item["data"].get("content", "")
-            print(f"{item['type']}: {content}")
+        render_history(MessageStore(entry.root).load_ui_messages())
 
 
 def set_modes(*, permission_mode: str | None = None, decision_mode: str | None = None) -> None:
     current: ProjectSessions | None = state["projects"]
     if current is not None and current.selected is not None:
+        if current.view_only:
+            print("Legacy conversation is view-only. Use /reset to start a new session.")
+            return
         session = current.manager.get_session(current.selected)
         if session is None:
             raise KeyError("Session no longer exists")

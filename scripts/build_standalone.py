@@ -157,7 +157,7 @@ def check_modules(listing: str) -> None:
             check_member("luna/" + package)
 
 
-def freeze(work: Path, python: Path, wheel: Path) -> str:
+def freeze_args() -> list[str]:
     args = [
         "--console",
         "--onedir",
@@ -173,15 +173,35 @@ def freeze(work: Path, python: Path, wheel: Path) -> str:
         "--collect-submodules",
         "tiktoken_ext",
     ]
-    for package_name in ("langchain_core", "langchain_openai", "langgraph"):
+    for package_name in (
+        "langchain_core",
+        "langchain_openai",
+        "langchain_anthropic",
+        "anthropic",
+        "httpx2",
+        "langgraph",
+    ):
         args.extend(["--collect-submodules", package_name, "--collect-data", package_name])
-    for dist in ("luna-agent", "langchain", "langchain-core", "langgraph", "langchain-openai"):
+    for dist in (
+        "luna-agent",
+        "langchain",
+        "langchain-core",
+        "langgraph",
+        "langchain-openai",
+        "langchain-anthropic",
+        "anthropic",
+        "httpx2",
+    ):
         args.extend(["--copy-metadata", dist])
     for excluded in ("pytest", "test", "setuptools", "wheel"):
         args.extend(["--exclude-module", excluded])
+    return args
+
+
+def freeze(work: Path, python: Path, wheel: Path) -> str:
     shutil.copy(work / "src/scripts/frozen_entry.py", work)
     subprocess.run(
-        [python, "-I", "-m", "PyInstaller", *args, "frozen_entry.py"], cwd=work, check=True
+        [python, "-I", "-m", "PyInstaller", *freeze_args(), "frozen_entry.py"], cwd=work, check=True
     )
 
     payload = work / "dist/luna"
@@ -232,7 +252,11 @@ def smoke_test(directory: Path, work: Path, version: str) -> None:
         if (
             result.returncode
             or f"v{version}\n".encode() not in result.stdout.replace(b"\r", b"")
-            or (commands.startswith(b"/help") and b"/sessions" not in result.stdout)
+            or b"project-sentinel" in result.stdout + result.stderr
+            or (
+                commands.startswith(b"/help")
+                and any(cmd not in result.stdout for cmd in (b"/sessions", b"/setup"))
+            )
         ):
             raise RuntimeError(f"Standalone startup failed: {result.stdout!r} {result.stderr!r}")
 

@@ -1,72 +1,194 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5df1da60e82a10d8708091c8ea570b9a5594d8f591821c9836f9eb49e6047df5",
+  "pageVersion": "sha256:7d519136329e99030fb1d35af4259eba643f18273e370695622fe42f2e0d8b5c",
   "claims": [
     {
       "id": "claim_b3f4039f4f1f44298fe2cea6e6e45893",
-      "statement": "LUNA reads non-secret turn preferences from `~/.luna/config.toml` and provider keys from `~/.luna/.env`. Process environment variables take precedence over corresponding stored values. The current directory is never consulted for turn settings.",
+      "statement": "LUNA reads preferences from the user home and resolves owner-only file keys or authorized environment credentials for the selected endpoint.",
       "evidence": [
         {
-          "resource": "repo://core/config.py#L123-L174",
-          "version": "repo-lines-v1:sha256:c582291dd0469dd80d0269f0529fac9280acfb0becbe19b7418893cdf937765f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZDI2NzkyMDQ5MzRmOWY0Mjg5YWYwZGU4MThkODgwZjk0MzMxNzY1Y2I5YzVkNGFkNjM0ZTRlOGM4NGE2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGZiNTQ4OTBkZWM5NWNkMGM1YjI5ZThmMjMyY2QwMjlkZTQ0M2MwNWQ3NDhiMTZlYTdlNGU4ZWFlNTAwYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/config.py#L195-L271",
+          "version": "repo-lines-v1:sha256:c30ffbf7761250c680594e38571d58c0025f9fb4741b47c046750445073934e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMjZhNjUwMjVjZGU1MGQ0ZWI0NmY5M2JjM2I1MjIzNjEyMDI3M2Y3NzQ2NTM3Nzc2OTNiYjQ4MzllMDZiNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYWFjMzM0Mjg5ODU4ZmQ2ZmRlMmZlMGY4M2UxZjUyMDQ2ZDk2OGFhMDY2MTJlZTczODAxOTMzY2EzNTg4ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwOGEzNTIzMWUwYjY3NjEzOWJiNzc3ZWJjNjJlNGNiZTFhMzNmYTQwZjYwNzAzYWMzZDRiODdiOTQ1OTcwZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjOTQyMTA3ZTNlMDQ0OTg0YjE5NjM4MjQyOTUzMGIyMDc2OWY2Yjk0NTBhZGU1ODk3ODBhMmIyYjQxZGI5ZDUifQ"
         },
         {
-          "resource": "repo://core/credentials.py",
-          "version": "repo-file-v1:sha256:dc85a358bd138858fc263ea6cba4a07aaaabf9b259af055981b2567e89eb2afc"
+          "resource": "repo://core/credentials.py#L41-L62",
+          "version": "repo-lines-v1:sha256:f8cf3bf615e3288a98be20418a0b25a29f44afb51eef9eebd4aeda56549a193c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZGMzODc1ZjZmYzU5NzY2Y2YwNTJlNGJmZjgwN2QwMmJlZDRhZDg1ZmY4MmFhNmIwMDc5NjEyNmYxYTg5OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5Mjk4NjNlZjFkNzNkNzM0ODc0YTdmOWM4MzFjMDM0NzVkMTQ2ZjU2MjU0MWRjODEwYTYwZjc0YmE0NDk0MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMTNhZmMwY2JkNTYxMjI5Y2VhOGZhN2JlMDkzODk4MDc5NTg0ZGFiMDNjYjZjYWM5MjU2NzYxZDc2MTE1NjIifQ"
+        },
+        {
+          "resource": "repo://core/settings_store.py",
+          "version": "repo-file-v1:sha256:0452f89680ec935576a85154bece562366dc927056b61f330f3e503dc48e5db1"
         }
       ]
     },
     {
       "id": "claim_cc2d4d7774b448e795283e7c8e683941",
-      "statement": "`LLM_PROVIDER` accepts `gpustack`, `openrouter` (the default) or `ollama`. Core ignores retired RAG, Qdrant and embedding settings. It skips `knowledge_base_search` and `knowledge_base_get_reference` in `enabled_tools` without changing the file. If those were the only entries, the agent has no tools.",
+      "statement": "The tool allowlist preserves empty selections, filters retired knowledge tools and ignores legacy RAG settings.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:b59d58c6af91cf16fe5e8e4106de3c8b20b5d654ce27b6ca08a3f15facc9e286"
+          "resource": "repo://core/agent/bootstrap.py#L92-L108",
+          "version": "repo-lines-v1:sha256:c0568e9625c7bd3d544ef4318353ff0e33107a2af9c07226f8c28f1670d2102b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NTc5YTFjOTNhZDc2OTFmMGM1NDQwNGQ2OWUyN2ZlNzEwNDA0OGQwOTQzNzVjZjg1YzkyNGM3MGU4YWQxNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzlkNzBkNzAxZDJhN2VlY2Y2NWY0YjU5MGRlNTQ1YjQ2N2VmM2Y5MTFjNTg2ZTNmNmQ4ZjMzOWE2ZWI3NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMjIyNDA5ZjQ3YzU1ZjExMTVjN2I3ZmFhOGVkNTI2NDQwMDg3MDRjNmZjMTJhOWFhNTU5YTUzYjFlMzNiZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlZmQ5ZDU4YjM0OWQ3NWJiMDQwOTE3ZmMxNmFkMTZjYmRhMGU0N2I0ZWU5ZmRiNjM4NmEzM2ZmY2RiM2ZjZDMifQ"
         },
         {
-          "resource": "repo://core/config.py",
-          "version": "repo-file-v1:sha256:d4d8752aa8603ed5c8be3845d69332ee3c51e2b5f2e0bfcbf7a81368daf01eb9"
+          "resource": "repo://core/config.py#L124-L152",
+          "version": "repo-lines-v1:sha256:78ded7e75e8ddc16321e838a795e9aded51c61089bc2b269a94ade0577921ecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMjhlMTA2Y2I3M2E4NDJmZjhlMDg4MzA4MzdkNTIwZjk1NWI0YzA5NGE5NzBkMGU2M2Y0MDUyNWMxOGZjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZTBiNTlkMGUwMDgzOTAxYTIxYzY4ZTczNDNjN2M5ODc0MzRmNDFiNmQyMjYwMDNlMTU4MWE0YWE5YmQxY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MGFmYzQxMDZkMGE0MjJmMDVkOTMzMDg3MDhmZTcyYzYwZDc5ODEzZDE2MjcyODEzMzYwN2VjYzI3ZDJkNDgifQ"
         },
         {
-          "resource": "repo://tests/agent/test_user_settings.py",
-          "version": "repo-file-v1:sha256:b9abfa0218e4fd3affa24ab302f5873efff4c6701730f7695e82e99a26e9838d"
+          "resource": "repo://core/config.py#L204-L225",
+          "version": "repo-lines-v1:sha256:55277b86d97656854eb6c505273546c0a08f24f7b9dbea06068a1a1eb722e815:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OTE5NzcwYmRiM2RiMTZmOWIyNzVmODYyYzEwYjY0MTk1MWNkNjYyZWE0NzZiZTc5ZGZmZmQ3OWZmZDBlMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5Zjk3NWYyYWEyZTRmZjU5NjM0NzExMWE1MmIxODM4ODM2NDZmOGU1ZTNjOGMwY2E5MWEwNGVhNDEwMDE1ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkODNhMGE3ZDFlNmU4ZWZkMGI4M2MzNTIzMmNiMTYxMjUyYWVhOTg2NWIyNGVjNzI0ZWJkMTRiYjA1YmQzYzUifQ"
         }
       ]
     },
     {
       "id": "claim_ee74c939bf764b96a11d22550803ba45",
-      "statement": "build_chat_model returns a ChatOpenAI for every provider with temperature 0: OpenRouter and Ollama use Chat Completions (Ollama with /v1 appended), while GPUStack uses the Responses API with output_version responses/v1.",
+      "statement": "The registry supplies Anthropic Messages via ChatAnthropic and the other four connections via ChatOpenAI with explicit API selection.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L77-L127",
-          "version": "repo-lines-v1:sha256:dd8ad7c9fa51ed8510a8dd22b8010291d45b0615ec39c09899b0d0f39bba539b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZTMxYTBjOWI2Y2M0NTczODdjZTRmZTk2NjljZTM2NzUzNGUwODBlNWJjMDhmNTY4YTRiOWE4YWZlY2MwNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNDU4ZWFkNDYzODZlMzU3ZTIzM2YyNmZjYjNjMzY2ODkxN2FlNTI5NmE1MzE1MTBiMzg3N2RiMTNmYmMxZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZjAzZWY0OWY0NDlhMjM5MTA0OWYzNmE5MDEwYWJlNDMwZDQzZDVmODJkMTFiZDg1YWZkMmZhNzIyMmNiZDcifQ"
+          "resource": "repo://core/config.py#L54-L96",
+          "version": "repo-lines-v1:sha256:9f94c33e5842db332557d03c32a70d8001cae936e243b652ebe23f98e9f428ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZmI5OWNiZGJjOTA4ZmQ4MTc5YjU4ZGI0NjViN2I2ZDViZjRhNzg0ODMyNGRkNTVmYThmYWJjNTg2ZTdhOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTljYjQzM2EwNWY2ODYzZWY2NzlkNjJhNjg4MGYwYmFlODY2NWNhYjY5NzUxZGE4Mjc1NmFjNDNlMGI2YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZjM4NjhjOTM5MzRhYjFhZjYyZTMwYmQ1MDNlMjhhMzgyNjI0N2YyMThlYWEwNWVlM2RkNmI4MTU0MmI2OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YzNlZGZjODVlMzcxNjM0Y2UzZWE0MTE3ZmExNzhjOTYyMjI3ODQyNDExMWIzZTU4ZTBjN2QxZDU1NGE3ZTIifQ"
+        },
+        {
+          "resource": "repo://core/providers/anthropic.py",
+          "version": "repo-file-v1:sha256:82d1d0b9f2289a3e155914d9753ac4100db95645c3fa97c4e82f3a7a83450b14"
+        },
+        {
+          "resource": "repo://core/providers/base.py#L83-L105",
+          "version": "repo-lines-v1:sha256:25c91125bc35d10c3f0d1298750972c23c3b3e0b61a030a1e893dc5d4790ec36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YzAwZmEwNTc3OTlkNDIwZmRiMzgyYjhjZDZjMzY4Yjc0ODAzMmNkNDA1NzI4NDBkMzRmOWRhMGRhOGM2OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGMwZDU5YzFkOTg2ODc1YmI5NDM2NWVhYTE0OGViNTI3YzZmMzA1NTM0Y2UyOGIwNTc0NmIyYzA3M2VlMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkM2FhYTE3MWNlZTUwNmU0ZDQxMGYzNDI3MWQ5ZWM2MzYyYWI5MjZjNjJjZGYxMDEyMTY3NTZhOGVmN2UyZTUifQ"
+        },
+        {
+          "resource": "repo://core/providers/registry.py",
+          "version": "repo-file-v1:sha256:43bf5ea8e2e8611823fbeb215463b75875d7ca7266afbda9a11760300c220182"
         }
       ]
     },
     {
-      "id": "claim_bbfd09c66ba74adfa39d5db635482cbe",
-      "statement": "The reasoning stream patch wraps langchain-openai's module-level Responses chunk converter so vLLM response.reasoning_text delta/done events become reasoning content blocks, delegates all other events to the original, and is idempotent.",
+      "id": "claim_c17c3e527bff4c7cb1cc0560f847bf2d",
+      "statement": "The wizard and both setup entry points support one connection per provider and default changes for future conversations.",
       "evidence": [
         {
-          "resource": "repo://core/agent/patches/langchain_openai_reasoning.py#L18-L98",
-          "version": "repo-lines-v1:sha256:d80d56034d3e00fc7d1951bae34ca6d85acf6d123692423976e38ebcc8349655:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2N2Y5OGU2MGZkNDY3NWZjY2Q3MzZhMDA2NTcyNjk5Y2NlNDhlOWUyN2NhODViNzA3MjA4ZTI5NDE1MWM4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3Y2I1ZmY1YzEzMzZiMjk2Y2RmOThiMWQ1OGNjZTUwYWU0ZTc5YzM1OGY4MWZmZDgyZDZlYmFkNTI4YjY5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzOGI5OGVjNmUyNWIzOGVjOGQ0M2ZmMDZhZDNlMmE0NGFkMTZlY2ZkMDhjYzhkNTA0ZTVmMTIwZjk1MjczMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://cli/app.py#L40-L86",
+          "version": "repo-lines-v1:sha256:3e561eef662f397d71d3e03bf100969370140362e8707fcce6d1dffc593714f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZDUzNWY4NWMwZjU5M2YzOWI1OGQ0MzhlMjdiM2E1ZmEwMTEzYzFkMGMwODI0OTM2NjJmZThkZWRjZWRhZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjljYjA5MjgwZWUwNzgxOTQ1ZTQ4ZDQwNDFiZDJkZmFhZTY5MWFkMmVhYmY1ZDNjYmEwODQ2YzcyMTZjYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjOWMwZTc0OWU5NzMxZmQ2ZTE3ZDllOTZjYWVkYTgxYzc1OGQ2OThlM2MyOWY0ODVlOTRjMTY0NmRhOGYwOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2U4NzkyYjdiZmJjYjNmYmE2OGE4MmEzMmNkNTE5Y2Y4YTE1ZWIzNGJiMmMwNTFlYjRhMjczMThlYTAyM2QifQ"
+        },
+        {
+          "resource": "repo://cli/commands.py#L158-L186",
+          "version": "repo-lines-v1:sha256:d9dc3f149121bf6b9de2f0454c930b10d6318012a627e03cd0b4f96875046aec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGNjMzM3NWVjZjlmYTRmMDk5MTQ2MzMyY2JiMzAxM2NiZDIwN2YzNWYzMjdkZTE3OGNhNWYwNDJmMzEyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1N2UxNTM0YTRhYmRiZmIxZjc2OTE5MmVhZDM3MmM4NGNlNjlkOWY2NjU2N2YwNWFlN2M1NmI3MmMyZTY4Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NzdiYjcwZWQ2NTJhMDhiMjM1OWZkZjI3NTgzNzEyZWUwOWIxMmY0N2MwODUyMDRkMjBiMmZlZWFjYzA3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZGI0YmZjOTJmNTM1ZTdkNTgzM2VmMzE5YWUyNzlkOTdjZjQ4MjBjY2Q2MWRjYzJjOGM1ODYyMjY1YzJjNmUifQ"
+        },
+        {
+          "resource": "repo://cli/setup/flow.py",
+          "version": "repo-file-v1:sha256:ad5d1ac1caa51aa98513209902a634ba7388754cc0eac80fdc2bd6bdd0d63e33"
+        },
+        {
+          "resource": "repo://cli/setup/navigation.py",
+          "version": "repo-file-v1:sha256:b103d6746cdedfb427bd0de6ff4f5e47cc474d307288ecd30b2f0b8c3e249d73"
         }
       ]
     },
     {
-      "id": "claim_eb0870fe8ef743799ea57a8067ec8402",
-      "statement": "The reasoning patch is installed at import time of core.agent.base before any chat model is built.",
+      "id": "claim_045677a0d7554019b2735fddbb861065",
+      "statement": "OpenAI Compatible accepts a versioned API root, optional credential and either Chat Completions or Responses. Third-party implementations may need patches for tools or streaming. The previous GPUStack/vLLM reasoning patch is no longer installed.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L72-L74",
-          "version": "repo-lines-v1:sha256:cf4b3292dc7d000e36f445c798d0242496f9173485bfe391b12b886ac13f49b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk4MWZmN2FkZGI1ZDJkYjAwMjY4ZjFjMTQyZGQ2M2ZlODI5YTkyYmU3YmNjODE2ZmM0NDY2YTg3MzdkZTRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2NDYzYjEwYTFmYzEyNDQzM2FjMjRlNTY5NTBiYzA1MTI3NWI1N2U5MjI0MWE2YzhlNzk1MTYzNzQ0YTA5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRkYjhiYThiNWJhYTIzZGNkY2RiNTMyOThkZDEyODJiMmIzN2Q0MzMzOTdiYWEwOTBjYjFlZTA2OGEyZGQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJhNDQ3NDVhMDRiMGUxY2RiYWUzZmVjMjVlMTI2ZDIzNmNjMjI2ZDJlM2RlNDYxM2EwYjg4YTIwZmQwOWVkOCJ9"
+          "resource": "repo://CHANGELOG.md#L10-L17",
+          "version": "repo-lines-v1:sha256:91f72cf90acdce8c8d6653b75554ba5b8ba7ffd4416befbdad2fc64813deac89:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4NmM4MWNkYmRjYTdlZTkwZmQ5MGNjOTVlZWExOGNlNmI0ZGNiMTAzMjFjOTk2Y2I5ZmY0MDU0MTNhZDFkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM2OWRkYjgyMTcwMWZkOTVjNzM2OTdhYTQzYzA3NTc3MzAwOWMzNzExZmM0NmE4ODQ1YzI4ZmIzYmY1N2JhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA5NDYxOWIyZWZjMjI3Njk1YzZjZGM3YTBjNGIwYTIyZGU1YWVjMmQ3YmQzYmJmNjRiYjYzNDQ3ZTNmYWNiZCJ9"
+        },
+        {
+          "resource": "repo://cli/setup/connection.py#L84-L154",
+          "version": "repo-lines-v1:sha256:32750bebd3952a29e58099d68d07a8df167c123dd21a1bc8c89cef2caa0a9201:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ODFjMTY0Njc0MWQwYjcyZWJjZTA2NjdkMjRlMWNiYWUxM2E4NDdhNGM3MDdlMWZkYjgxYTMzMDBmYjA4MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NzgwNWMzZmU3YWM2MzA3NGY2OWNkYjI1YjlhY2Q3YTg2NzkyZGZlNTQwODE4YWM0Zjg3NjRiNDllN2QxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ZDhjYjA1MWY3ZGY5ZGIzNGE1MjZlNzI1MzUyM2E2MjEzNWQ2Njc0ZDNlMzA4NGExOGMzZDM1MjU0MWY1OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNmQ4NjAyMDc2MDIxYjExZjAwNDRjYWZmZWRmOGU5NTlhNTJjZGQ3ZTc2ZjZjMTc5ODA5ZTU5MDJiYTBmYjgifQ"
+        },
+        {
+          "resource": "repo://core/providers/base.py#L83-L105",
+          "version": "repo-lines-v1:sha256:25c91125bc35d10c3f0d1298750972c23c3b3e0b61a030a1e893dc5d4790ec36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YzAwZmEwNTc3OTlkNDIwZmRiMzgyYjhjZDZjMzY4Yjc0ODAzMmNkNDA1NzI4NDBkMzRmOWRhMGRhOGM2OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGMwZDU5YzFkOTg2ODc1YmI5NDM2NWVhYTE0OGViNTI3YzZmMzA1NTM0Y2UyOGIwNTc0NmIyYzA3M2VlMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkM2FhYTE3MWNlZTUwNmU0ZDQxMGYzNDI3MWQ5ZWM2MzYyYWI5MjZjNjJjZGYxMDEyMTY3NTZhOGVmN2UyZTUifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_base.py#L130-L139",
+          "version": "repo-lines-v1:sha256:90e0efbae1aca671b349cf8bfdd284121ecfc1a4460f1d6901c74c9bf5410017:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNWFkOWFiODg2YmRmNDllNDIwMmJmMDExMGI3MmNjOGFmMDIzYWJiNTMxOThiNjA1NTdjNzI1ZGIzMWJlYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ODViNDJjNDZiZmJiN2JjZmQ0Mjk0MzMwNjE3MzRhOWNiOTg3OGRmZTJhNmQwZjRmMzQzZjZjMjY3N2M5MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMzA3ZDY2ODQxY2FjNjI4Y2RmYzA0MTIzNzlmM2M0MjliMjc2ZjkwMGU3ODFjOThhNzQ3YTQzODIyODlkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ZTdkODZiMWRkZWQ2MDk1NzQ4NzEwNGQ1YTMwMjY4ZTQ5NDBlMzcxZTZmNTFlN2Y2NGU0MTk2NmU0ZjgxZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d65f25dc2ce49528e1e9a258a1f0734",
+      "statement": "The picker filters by capabilities, with manual IDs available only for OpenRouter, Ollama and compatible endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://cli/setup/models.py",
+          "version": "repo-file-v1:sha256:0a9c421cdd9b846e035388c4e408be3896d3290606e2e99855ca75d920eae770"
+        },
+        {
+          "resource": "repo://core/providers/ollama.py",
+          "version": "repo-file-v1:sha256:8ea9246802a1664f2cc3ae3e8dc8c74fef95182a96450e7c43bff5753333b836"
+        },
+        {
+          "resource": "repo://core/providers/openai_compatible.py",
+          "version": "repo-file-v1:sha256:0102cc569e6fec8f1fbf4e77c4c6c56358dd86b32955feaedb896cbe87a23706"
+        },
+        {
+          "resource": "repo://core/providers/openrouter.py",
+          "version": "repo-file-v1:sha256:e0a46aab1acc8a6b6b44205d49d90c41fc654c6bab75ec0ae16ca841d7bd4b60"
+        }
+      ]
+    },
+    {
+      "id": "claim_19de723b7ef141838f8231ef7ecce421",
+      "statement": "OpenAI and Anthropic intersect account IDs with the cached models.dev data, revalidating after 24 hours or on request with stale recovery.",
+      "evidence": [
+        {
+          "resource": "repo://core/providers/base.py#L122-L155",
+          "version": "repo-lines-v1:sha256:fe1cb9677a9a81e35959674eb59785ad1193d711dbb8d25dc70097bd8d1f6f74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMjJjMzJiNTVlNDczNjIxMmQxOTViNTEyNDFjNzdiNTQ4YjI3YTczYzE3MzcyMTNlYjZlZjE3NWQzOWYwNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZTk2YmJlNWE4MmRlOGNlNDEyNmEzNzExMzI5NmMyOGJkZDVjNTIxODM0MWZjMDRmODY3ZWY0MWI4YjZmYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlOWE2ODliYWQzN2RjYTAzYTNmYTUwMTViNWM3YTkzYTliMmExOTczODk2Y2VjMjBjMTRkNzBkYjI0ZDg3MjEifQ"
+        },
+        {
+          "resource": "repo://core/providers/catalog.py",
+          "version": "repo-file-v1:sha256:38d60cfbe8e5ef714ff8cf571e690e528c87f0c13266095e16cc5cfd525b83cc"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbd6d0daf4db4f668b55eec6d1da7550",
+      "statement": "A confirmed probe uses a synthetic streamed echo exchange, and users may skip it.",
+      "evidence": [
+        {
+          "resource": "repo://cli/setup/probe.py",
+          "version": "repo-file-v1:sha256:3a3eb0502f6b0a72c9f167af8c5028313ed5243541483a9796a598f851c366a2"
+        },
+        {
+          "resource": "repo://core/providers/probe.py",
+          "version": "repo-file-v1:sha256:736d588168c4b1982c1be0ad798a848952e0b5f04d1b7020802e8a1b77cbe2d3"
+        }
+      ]
+    },
+    {
+      "id": "claim_b563cafcb137482b9389cdf567ec1774",
+      "statement": "Setup backs up legacy settings and requires authorization for changed endpoints and reselection for edits to the default destination or protocol.",
+      "evidence": [
+        {
+          "resource": "repo://core/config.py#L291-L443",
+          "version": "repo-lines-v1:sha256:9d3efee10c3828c2f256db09d87e2f83b812ca9c3e1ba97787f83f3b1977dc71:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwOWU1ODM5MGQ4MWJkZGE5ZGE5YTM3YTA5NWYwYzk0MDRiYWFmOTA2OGE3ZGJiMDAzM2YzYzgyY2UwNmFkMTkwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlN2EzMTQ2ZGI4NTU3NjY0MmMzNmZlN2Y1Yzg4Njc2MDM4MWI3ZmRiYjIwNzIwYTIzMDQ1OGIxZjFmODIzOGQ0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1ZTVmOTVlYWE2M2U0N2ViMDZhZTgxZTQ0ZTEzN2EzN2JmN2RiMzYyMjdhOGI4MDk3OTYwZWVhZjRlZDMwZDFhIn0"
+        },
+        {
+          "resource": "repo://core/settings_store.py#L175-L203",
+          "version": "repo-lines-v1:sha256:91527ddf7a81bb7d394f0cbfbfeeb3349085cd59b7f8e08b00d94225e88b79b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDQ2MGRiOTA0NDY3Y2U1NWRhMDZlYTU3YTY4YjFhN2QzMDllNzMwMzBiMDE5MGVhZDQ3NTcwZjk3NmYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NDNlN2VkYWJmM2E0ZjUxMDYxYTQyZGVkYTM5ZWFhODNlMGY5NTlhNzUyNjkzNjRlMWNmNDFmNzk4NmU2YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMDM0NDRmODIwZWI4Mjk3ZDA0MzhlY2Q3Y2NkOTM4ODYyYjg0MjgyNDdkYTk0MmZiOWU5Y2I2ZmVjOTQ3MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_076ac981da4c4171b69af79a4046f672",
+      "statement": "Saved sessions accept rotated keys, block changed destinations and keep legacy unbound records view-only.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/catalog.py#L72-L94",
+          "version": "repo-lines-v1:sha256:620bd4a27bd560f89b33965c2d1ae0aa7c632d9976f918578b2653384f3fe162:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MWY0MGZiNjdiY2E3NDg0MTNmMjQ4ZWMwYjVhNzZkOTIwNmMyZWQ4ZmVjNGQ5NTFlOTA1YTNmMjY5MjdjMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNTYyMTExYTQzNDA1MDc2ZTc1YzkxNGEyOTQ3MzkzMDU0NTg1NWU3MWUzNzAxNTZjMDJiMWRiMGMyMjg2YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNTgzNmNjMzUwOWM5ZmYxZGEzYjJmMWQ5ODY0ZTU4NGI4ODJmOWNmNDhhYWVjYTRjYmQyNzMxNDVhNWFiMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNDdkNGY5ZWU0MDBkMmVkYTFjM2Y0MWI4ZmYxMDIwMDg5NzIyOGIyZmJlNTgwYjQ3MzE2ODQ4YTc5ZDcyNGYifQ"
+        },
+        {
+          "resource": "repo://core/agent/session.py#L350-L393",
+          "version": "repo-lines-v1:sha256:43c0d813ceca9b6543d74eb8b8a92d42987289691154e83e08e6a548c4991f9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZmQyYmQ5OTFhMjFlNWQ4NjAxOTljYTc1NDQyM2YyODE1ZDk3NmQ5MWI0ZDE1MDMwYzMwOTgwMGI4NmIzMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Y2U3NDJkOGJmOWQ4ODIyYzEyYjkzNGI1ZjBmOTRmNjM1NjE0OGIyZGU2OWNmOTY3NTc3NTIyZDkwYTI2NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzM5Y2VhMTAyNzU0ODA5M2ZkOWU5Yjc4NjYzYTcyNzAxMTI1MTNhMTMyYzYyZDhkNGMxNTcxMjg5MTY4ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2OTU5ZmI2YjM3OTI4NTU5NjkxYmVhYWQ4YjYzMzYzYzU1NDY0NmVhYjBlZjdlODQ4MDlmZTM2MDRjM2FjYjAifQ"
+        },
+        {
+          "resource": "repo://core/providers/registry.py",
+          "version": "repo-file-v1:sha256:43bf5ea8e2e8611823fbeb215463b75875d7ca7266afbda9a11760300c220182"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T18:45:55.489Z"
+    "at": "2026-12-17T20:29:58.811Z"
   }
 }

@@ -17,6 +17,7 @@ from core.agent.messages import MessageStore
 from core.agent.ownership import Lease, Ownership, SessionBusy
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools._hitl import get_hitl_registry
+from core.config import ModelBinding
 
 _logger = logging.getLogger(__name__)
 
@@ -306,13 +307,18 @@ class SessionManager:
         *,
         permission_mode: str = "act",
         decision_mode: str = "confirm",
+        model_binding: ModelBinding | None = None,
     ) -> tuple[str, AgentSession]:
         if self._closing:
             raise RuntimeError("Session manager is closing")
         if profile not in self._agent_factories:
             raise ValueError(f"Invalid profile: {profile}")
         record = self.catalog.create(
-            profile, project, permission_mode=permission_mode, decision_mode=decision_mode
+            profile,
+            project,
+            permission_mode=permission_mode,
+            decision_mode=decision_mode,
+            model_binding=model_binding,
         )
         with self.mutation(record.session_id):
             try:
@@ -357,19 +363,29 @@ class SessionManager:
     def attachment_mutation(self, session_id: str) -> Iterator[None]:
         with self.mutation(session_id):
             record = self.ownership.recover(session_id)
+            self._require_binding(record)
             yield
             self.catalog.update(record)
+
+    @staticmethod
+    def _require_binding(record: CatalogEntry) -> ModelBinding:
+        if record.model_binding is None:
+            raise ValueError("Legacy sessions are view-only. Start a new session with /reset.")
+        return record.model_binding
 
     def admit(self, session: AgentSession) -> str:
         lease = self.mutation(session.session_id)
         try:
             record = self.ownership.recover(session.session_id)
+            binding = self._require_binding(record)
             if record.project:
                 self.catalog.validate_project(record.workspace)
             if session._agent is None or record.project != session._binding:
                 session._agent = self._build_agent(record)
                 session._binding = record.project
                 self._wire_jobs(session)
+            if isinstance(session._agent, SessionAgent):
+                session._agent.model_binding = binding
             turn_id = f"turn-{record.revision + 1}"
             session._read_modes(record)
             self.catalog.update(record, turn_status="running", turn_id=turn_id)

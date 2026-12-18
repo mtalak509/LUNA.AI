@@ -3,7 +3,12 @@ type: workflow
 title: Delegation to subagents
 description: "Delegate a task into a helper directory, inherit turn modes, stream events and receive a summary and artifact addresses."
 tags: [delegation, subagents, workflow, streaming, isolation]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
+  - id: openwiki-source-9cae2963ffbc49ec962d3395
+    resource: repo://core/agent/bootstrap.py
   - id: openwiki-source-77582883137c489d92067600
     resource: repo://core/agent/tools/_subagents.py
   - id: openwiki-source-277976f7cb0a0aa61d455571
@@ -14,10 +19,7 @@ sources:
     resource: repo://core/procedures/agents/default-subagent/agent.md
   - id: openwiki-source-ab74b4a68368843c06ab3eba
     resource: repo://tests/agent/test_shell_integration.py
-generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # Delegation to subagents
@@ -25,6 +27,8 @@ verified:
 Delegation starts a helper with its own logical context and writable directory. Give it a concrete task and identify any allowed host-shell changes. The main agent consumes its deliverables through the returned addresses.
 
 ## Launching a helper
+
+The main agent and its helpers share the LangChain chat model built from the session binding for that turn.
 
 delegate_to_subagent is declared main_only and not a write tool, so subagents cannot delegate and delegation is not gated by Plan or Confirm modes. delegate_to_subagent raises a self-correctable DelegationError before creating anything when agents/<type>/agent.md is missing.
 

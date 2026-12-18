@@ -189,7 +189,7 @@ async def test_busy_selection_can_show_history_and_does_not_modify_attachments(c
         assert MessageStore(client.entry.root).load()[0].content == "previous turn"
 
 
-async def test_history_recovers_selected_session_after_owner_exits(client, capsys):
+async def test_sessions_recovers_selected_session_after_owner_exits(client, capsys):
     from langchain_core.messages import AIMessage, ToolMessage
 
     session_id = client.runner().session_id
@@ -198,8 +198,67 @@ async def test_history_recovers_selected_session_after_owner_exits(client, capsy
     store.append([AIMessage(content="", tool_calls=[call])])
     with client.manager.mutation(session_id):
         client.manager.catalog.update(client.entry, turn_status="running")
-        await commands.handle_command("/history")
+        await commands.handle_command(f"/sessions {session_id}")
         assert "(running)" in capsys.readouterr().out
-    await commands.handle_command("/history")
+    await commands.handle_command(f"/sessions {session_id}")
     assert "(interrupted)" in capsys.readouterr().out
     assert isinstance(store.load()[-1], ToolMessage)
+
+
+async def test_attachment_fixes_model_before_first_message(client, tmp_path, monkeypatch):
+    from core.agent.base import StreamEvent
+    from core.agent.bootstrap import SessionAgent
+    from core.config import SetupDraft, load_settings, save_settings
+
+    home = client.manager.catalog.root.parent
+    source = tmp_path / "first.txt"
+    source.write_text("example")
+    a = client.current_binding()
+    assert a.model_id == "first"
+    client.attach(source, overwrite=False)
+    draft = SetupDraft(load_settings(home))
+    draft.edit("ollama")
+    draft.select_default("second")
+    save_settings(home, draft)
+    assert client.current_binding() == a
+    received = []
+
+    async def stream(self, *args, **kwargs):
+        received.append(self.model_binding)
+        yield StreamEvent("main", "messages", {"chunk": "ok"})
+
+    monkeypatch.setattr(SessionAgent, "run_stream", stream)
+    runner = client.runner()
+    runner.run_turn("read first.txt")
+    await runner.wait_turn()
+    assert received == [a]
+    await commands.handle_command("/reset")
+    assert client.selected is None
+    assert client.current_binding().model_id == "second"
+    client.runner()
+    assert client.entry.model_binding.model_id == "second"
+    client.select(runner.session_id)
+    assert client.current_binding() == a
+
+
+async def test_legacy_is_view_only(client, capsys):
+    import json
+
+    client.runner()
+    path = client.entry.root / "session.json"
+    data = json.loads(path.read_text())
+    data.pop("model_binding")
+    data["format"] = "luna.session.v1"
+    path.write_text(json.dumps(data))
+    before = path.read_bytes()
+    await commands.handle_command(f"/sessions {client.selected}")
+    assert client.selected in capsys.readouterr().out
+    assert "view-only" in prompt.model_label()
+    (client.workspace / "report").touch()
+    await commands.handle_command("/attach report")
+    await commands.handle_command("/plan")
+    prompt.toggle_permission_mode()
+    assert not (client.entry.root / "attachments").exists()
+    assert path.read_bytes() == before
+    await commands.handle_command("/reset")
+    assert prompt.model_label() == "ollama · first"

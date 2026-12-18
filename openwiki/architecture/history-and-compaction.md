@@ -3,6 +3,9 @@ type: subsystem
 title: Conversation history and compaction
 description: How the main agent's conversation is kept as an append-only messages.jsonl log with summary markers, and how HistoryCompactor shrinks long histories once without orphaning tool results.
 tags: [history, compaction, persistence, messages, runtime]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
@@ -12,10 +15,7 @@ sources:
     resource: repo://core/agent/messages.py
   - id: openwiki-source-3bf9953fbfb047034d201b98
     resource: repo://core/agent/ownership.py
-generated: { by: "codex", at: "2026-12-13T16:57:37.236Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
 ---
 
 # Conversation history and compaction
@@ -32,7 +32,7 @@ load_ui_messages returns raw dicts for the UI and tolerates only a broken last l
 
 HistoryCompactor compacts only when the approximate token count reaches 70,000 by default, keeps the last 30 messages, summarizes the head once, writes a summary marker with head computed from message_count, and returns [summary, *tail]. The compaction split moves backwards while the first tail message is a ToolMessage so tool calls and their results are never separated.
 
-Only the main agent gets a HistoryCompactor; it runs in run_stream before the graph, and the production summarizer is one extra chat-model call with a fixed summary prompt.
+Only the main agent compacts history before running the graph. The summarizer sends one extra request with a fixed prompt to the model already resolved for the turn.
 
 ## Opening an interrupted conversation
 
