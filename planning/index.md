@@ -24,3 +24,4 @@
 | 026 | Package the CLI for local npm installation | done | own |
 | 027 | Separate LUNA Core and Enterprise | done | own |
 | 028 | Move built-in RAG to Enterprise | done | own |
+| 029 | Organize session logs and add developer mode | shaped | own |
