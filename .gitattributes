@@ -1,0 +1,3 @@
+# npm tarballs must contain the same launcher and license on both hosts.
+npm/luna.cjs text eol=lf
+LICENSE text eol=lf

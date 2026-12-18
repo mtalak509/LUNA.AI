@@ -1,0 +1,61 @@
+name: Publish to npm
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mtalak509/LUNA.AI'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Find the successful tag build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
+          run=$(gh run list --workflow release.yml --event push --commit "$sha" \
+            --status success --json databaseId,headBranch \
+            --jq '[.[] | select(.headBranch == env.TAG)][0].databaseId // empty')
+          test -n "$run"
+          gh run download "$run" --name "verified-$sha" --dir verified
+          cd verified/release/npm
+          test "$(cat commit)" = "$sha"
+          sha256sum --check SHA256SUMS
+      - name: Publish native packages first and verify registry integrity
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: bash scripts/publish_npm.sh verified/release/npm "${TAG#v}"
+      - name: Verify public Linux installation
+        run: |
+          set -euo pipefail
+          prefix=$(mktemp -d)
+          npm install --ignore-scripts --global --prefix "$prefix" "luna-core@${TAG#v}"
+          printf '/help\n/quit\n' | "$prefix/bin/luna" > "$prefix/output"
+          grep -F "$TAG" "$prefix/output"
+          grep -F /sessions "$prefix/output"

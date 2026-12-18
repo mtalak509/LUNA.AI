@@ -137,3 +137,13 @@ def test_smoke_rejects_missing_setup_or_leaked_key(
     monkeypatch.setattr(build_standalone.subprocess, "run", launch)
     with pytest.raises(RuntimeError):
         build_standalone.smoke_test(tmp_path, tmp_path, "1.0.0")
+
+
+def test_windows_timezone_dependency(monkeypatch: pytest.MonkeyPatch) -> None:
+    from scripts.build_standalone import freeze_args
+
+    monkeypatch.setattr(sys, "platform", "win32")
+    args = freeze_args()
+    assert "win32timezone" in [
+        args[i + 1] for i, arg in enumerate(args) if arg == "--hidden-import"
+    ]

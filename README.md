@@ -49,7 +49,8 @@ Use the archive for distribution. Keep the report, wheel and module inventory fo
 Extract the whole archive and run `/path/to/luna/luna` or `C:\path\to\luna\luna.exe`
 from your project. Keep the support files beside the executable. No separate Python
 installation is needed at runtime. A model turn requires a configured provider.
-Shell commands use Bash or PowerShell on the host. Windows validation is pending.
+Shell commands use Bash or PowerShell on the host. The [release workflow](.github/workflows/release.yml)
+checks both x64 builds on native runners. Interactive Windows verification is pending.
 
 ## Local npm preview
 

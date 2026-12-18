@@ -173,6 +173,9 @@ def freeze_args() -> list[str]:
         "--collect-submodules",
         "tiktoken_ext",
     ]
+    if sys.platform == "win32":
+        # pywin32 imports this dynamically when converting file timestamps.
+        args.extend(["--hidden-import", "win32timezone"])
     for package_name in (
         "langchain_core",
         "langchain_openai",
@@ -288,6 +291,7 @@ def main() -> None:
                 "README.md",
                 "scripts/frozen_entry.py",
                 "scripts/requirements-build.txt",
+                "scripts/constraints-release.txt",
             ],
             cwd=ROOT,
             check=True,
@@ -305,7 +309,9 @@ def main() -> None:
         )
         (wheel,) = (source / "dist").glob("*.whl")
         version = wheel_version(wheel)
-        subprocess.run([*install, wheel], cwd=work, check=True)
+        subprocess.run(
+            [*install, "-c", "src/scripts/constraints-release.txt", wheel], cwd=work, check=True
+        )
         modules = freeze(work, python, wheel)
         archive = package(work / "dist/luna", output, host, version)
         smoke_test(output / "luna", work, version)
