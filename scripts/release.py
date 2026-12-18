@@ -68,13 +68,14 @@ def stage(source: Path, output: Path, commit: str, expected: str, publishable: b
         ):
             raise ValueError(f"Wrong build or digest for {host}")
         shutil.copyfile(path, native / archive)
-        for name in (NAME, f"{NAME}-{host}"):
+        # Windows npm pack drops the executable bit. Both smoke jobs use the Linux launcher.
+        names = [f"{NAME}-{host}"]
+        if host == "linux-x64":
+            names.append(NAME)
+        for name in names:
             package = build / "npm" / f"{name}-{expected}.tgz"
             validate_package(package, name, expected, publishable)
-            dest = npm / package.name
-            if dest.exists() and digest(dest) != digest(package):
-                raise ValueError("Launcher tarballs differ between builds")
-            shutil.copyfile(package, dest)
+            shutil.copyfile(package, npm / package.name)
     for directory in (native, npm):
         hashes = checksums(directory, [p.name for p in directory.iterdir()])
         (directory / "SHA256SUMS").write_text(hashes, encoding="ascii", newline="\n")

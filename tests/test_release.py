@@ -35,6 +35,7 @@ def test_release_handoff(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
         report = source / "report.json"
         report.write_text(json.dumps({**json.loads(report.read_text()), "commit": "abc"}))
         pack(source, build / "npm", "1.2.3", publishable=True)
+    (tmp_path / "build-win32-x64/npm/luna-core-1.2.3.tgz").unlink()
     with pytest.raises(ValueError, match="Wrong build"):
         stage(tmp_path, tmp_path / "bad", "def", "1.2.3", True)
     output = tmp_path / "verified"

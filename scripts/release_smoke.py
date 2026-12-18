@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from scripts.build_standalone import digest, target
+from scripts.pack_npm import NAME, TARGETS
 from scripts.release import version
 
 WINDOWS = os.name == "nt"
@@ -144,15 +145,20 @@ base_url = "{url}/v1"
     run([npx, "--yes", "--package", package, "luna"], "/help\n/quit\n", banner, "/sessions")
 
 
-def main(source: Path) -> None:
+def main(builds: Path) -> None:
     host = target(sys.platform, platform.machine())
+    source = builds / f"build-{host}"
     report = json.loads((source / "native/report.json").read_text())
     archive = source / "native" / report["archive"]
     if digest(archive) != report["sha256"]:
         raise ValueError("Wrong standalone checksum")
     SmokeServer.packages = {
-        name: source / "npm" / f"{name}-{version()}.tgz"
-        for name in ("luna-core", f"luna-core-{host}")
+        NAME: builds / "build-linux-x64/npm" / f"{NAME}-{version()}.tgz",
+        **{
+            f"{NAME}-{platform_id}": builds
+            / f"build-{platform_id}/npm/{NAME}-{platform_id}-{version()}.tgz"
+            for platform_id in TARGETS
+        },
     }
     with TemporaryDirectory() as temp, ThreadingHTTPServer(("127.0.0.1", 0), SmokeServer) as server:
         work = Path(temp)
