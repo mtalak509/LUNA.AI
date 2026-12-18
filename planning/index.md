@@ -26,3 +26,5 @@
 | 028 | Move built-in RAG to Enterprise | done | own |
 | 029 | Organize session logs and add developer mode | shaped | own |
 | 030 | Let providers prepare session history for storage and replay | accepted | own |
+| 031 | Notify users of updates at CLI startup | accepted | own |
+| 032 | Make CLI setup and long menus easier to navigate | shaped | own |

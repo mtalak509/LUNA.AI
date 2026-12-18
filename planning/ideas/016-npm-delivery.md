@@ -16,9 +16,17 @@ and start a conversation without installing Python or cloning the repository.
   The preview uses the 0.3.1 version string. The v0.3.1 tag predates this packaging work.
 - [022](022-luna-setup.md) adds provider setup and session bindings. Offline tests
   cover two defaults across a restart and both compatible protocols.
-- Next, verify the first real packaged model turn and exercise upgrades and rollbacks
-  with actual profiles. [025](025-release-builds.md) passed a Linux and Windows
-  release rehearsal. Interactive Windows checks and the first tagged run remain open.
+- The Linux x64 preview passed a real OpenRouter conversation, file operations,
+  shell tasks, delegation and session reopening on Ubuntu 26.04 with Node 22.22.1
+  and npm 9.2.0.
+- Global offline installation of both local tarballs passed 0.3.1 → 0.3.2 → 0.3.1.
+  The private 0.3.2 build changed only the version in a disposable checkout.
+  Both versions opened the existing conversation. The original profile matched
+  its backup byte for byte after rollback. A separate loopback test continued a
+  conversation created on 0.3.2 after reverting to 0.3.1. Repeat with real releases
+  when the profile format changes.
+- [025](025-release-builds.md) passed a Linux and Windows release rehearsal.
+  Interactive Windows checks and the first tagged run remain open.
 - Before public release, confirm npm ownership and availability for all three names.
   Keep the preview private until release checks pass and the maintainer approves.
   Publish and verify both platform packages before the launcher, then check a registry install.
@@ -43,6 +51,9 @@ for the native packages. Keep the terminal command `luna`. Verify registry avail
 and ownership before the first publication.
 
 ## Follow-up for maintainers
+
+User-facing startup notifications are tracked separately in
+[031](031-update-notifications.md) and do not block the first npm release.
 
 - [ ] Create a Codex skill for updating the LUNA npm packages. Use the release checks
   from [025](025-release-builds.md) and the publication sequence from
