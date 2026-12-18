@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,6 +31,22 @@ from core.agent.shell.shell_manager import ShellManager
 _logger = logging.getLogger(__name__)
 
 DEFAULT_RECURSION_LIMIT = 50
+
+_SAFE_ERROR_CODES = frozenset(
+    {
+        "context_length_exceeded",
+        "insufficient_quota",
+        "invalid_api_key",
+        "invalid_request_error",
+        "invalid_type",
+        "invalid_value",
+        "missing_required_parameter",
+        "model_not_found",
+        "rate_limit_exceeded",
+        "server_error",
+        "unsupported_value",
+    }
+)
 
 
 class _NamespaceLogAdapter(logging.LoggerAdapter):
@@ -341,5 +358,16 @@ class BaseAgent:
                 )
                 return
 
-            self._log.error("turn failed with unexpected error")
+            # SDK messages and response bodies can include credentials or conversation text.
+            status = getattr(e, "status_code", None)
+            code = getattr(e, "code", None)
+            param = getattr(e, "param", None)
+            item = re.match(r"input\[\d{1,6}\]", param) if isinstance(param, str) else None
+            self._log.error(
+                "turn failed: exception=%s status=%s code=%s item=%s",
+                type(e).__name__,
+                status if type(status) is int and 100 <= status <= 599 else "-",
+                code if isinstance(code, str) and code in _SAFE_ERROR_CODES else "-",
+                item.group() if item else "-",
+            )
             raise RuntimeError("Turn failed. Check the session model and connection.") from None

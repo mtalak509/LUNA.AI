@@ -292,13 +292,37 @@ async def test_run_stream_maps_model_unavailable_404_to_error_event(tmp_path) ->
     }
 
 
-async def test_run_stream_reraises_unexpected_errors(tmp_path) -> None:
+async def test_failed_turn_logs_only_safe_diagnostics(tmp_path, caplog) -> None:
+    import httpx
+    from openai import BadRequestError
 
-    agent = make_agent(tmp_path, raises=RuntimeError("boom"))
+    response = httpx.Response(400, request=httpx.Request("POST", "https://example.org/private"))
+    exc = BadRequestError(
+        "secret prompt", response=response, body={"code": "invalid_value", "param": "input[42]"}
+    )
+    with pytest.raises(RuntimeError, match="session model"):
+        await _drain(make_agent(tmp_path, raises=exc))
+    assert "BadRequestError" in caplog.text
+    assert "status=400" in caplog.text
+    assert "invalid_value" in caplog.text
+    assert "item=input[42]" in caplog.text
+    assert "secret prompt" not in caplog.text
+    assert "example.org" not in caplog.text
+
+
+async def test_run_stream_reraises_unexpected_errors(tmp_path, caplog) -> None:
+    class UnexpectedError(RuntimeError):
+        code = "private_value"
+        status_code = "private_value"
+        param = "input[3].private_value"
+
+    agent = make_agent(tmp_path, raises=UnexpectedError("boom"))
 
     with pytest.raises(RuntimeError, match="session model") as error:
         await _drain(agent)
     assert "boom" not in str(error.value)
+    assert "private_value" not in caplog.text
+    assert "boom" not in caplog.text
 
 
 # --- reasoning не персистится в канон ----------------------------------------
