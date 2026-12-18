@@ -39,6 +39,7 @@ def contains(values: object, item: str) -> bool:
 
 
 class BaseProvider(ABC):
+    chat_model_cls: type[ChatOpenAI] = ChatOpenAI
     timeout = 120
     warning: str | None = None
 
@@ -90,7 +91,7 @@ class BaseProvider(ABC):
         }
 
     def build_model(self, model_id: str) -> BaseChatModel:
-        return ChatOpenAI(
+        return self.chat_model_cls(
             model=model_id,
             api_key=self.settings.api_key or SecretStr("EMPTY"),
             base_url=self.api_root,

@@ -10,14 +10,16 @@ from langchain_anthropic import ChatAnthropic
 from langchain_openai import ChatOpenAI
 from pydantic import SecretStr
 
+from core.agent.tools.shell_tools import shell
 from core.config import InfraConfig, ProviderSettings, provider_defaults
+from core.providers.openai import ResponsesChatOpenAI
 from core.providers.registry import connect, resolve
 
 
 @pytest.mark.parametrize(
     "name,root,protocol,path,expected",
     [
-        ("openai", "https://api.openai.com/v1", "responses", "/responses", ChatOpenAI),
+        ("openai", "https://api.openai.com/v1", "responses", "/responses", ResponsesChatOpenAI),
         ("anthropic", "https://api.anthropic.com", "messages", "/v1/messages", ChatAnthropic),
         (
             "openrouter",
@@ -109,6 +111,41 @@ async def test_provider_contract(name, root, protocol, path, expected, monkeypat
         assert payload["stream"] is True and payload["tools"][0]["name"] == "echo"
     else:
         assert request.headers["authorization"] == "Bearer scoped"
+
+
+@pytest.mark.parametrize(
+    "provider,options,expected",
+    [
+        ("openai", {}, False),
+        ("openai", {"strict": True}, True),
+        ("openai_compatible", {}, None),
+    ],
+)
+async def test_responses_tool_schema(provider, options, expected, monkeypatch):
+    root = "https://api.openai.com/v1" if provider == "openai" else "https://local/v1"
+    settings = ProviderSettings(
+        provider=provider,
+        base_url=root,
+        credential_url=root,
+        api_type="responses",
+        api_key=SecretStr("scoped"),
+    )
+    model = connect(settings).build_model("vendor/model")
+    requests = []
+
+    async def capture(self, request):
+        requests.append(json.loads(request.content))
+        return httpx.Response(400, json={"error": {"message": "test request"}})
+
+    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", capture)
+    with pytest.raises(openai.BadRequestError):
+        await model.bind_tools([shell], **options).ainvoke("hello")
+    (payload,) = requests
+    (tool,) = payload["tools"]
+    assert tool["name"] == "shell"
+    assert tool.get("strict") is expected
+    if expected is not True:
+        assert tool["parameters"]["required"] == ["action"]
 
 
 @pytest.mark.parametrize(
