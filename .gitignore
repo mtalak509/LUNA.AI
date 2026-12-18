@@ -39,7 +39,7 @@ notes/
 # test
 spike_tests/
 
-# техдолг LUNA: один файл — один пункт (локальные заметки, не для репо)
+# Local technical debt, including planning/tech-debt/ cards and measurements
 tech-debt/
 
 # реестр техдолга родительского проекта (унаследован)
