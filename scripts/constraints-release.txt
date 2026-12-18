@@ -1,0 +1,2 @@
+# 1.8.11 injects strict=false into compatible Responses tools (test_responses_tool_schema).
+langchain-openai==1.7.3
