@@ -6,7 +6,15 @@ from cli import commands
 from core.agent.messages import MessageStore
 
 
-async def test_open_and_history_render_the_same_conversation(client, capsys):
+async def test_history_command_is_removed(capsys):
+    assert "/history" not in commands.COMMANDS
+    await commands.handle_command("/help")
+    assert "/history" not in capsys.readouterr().out
+    await commands.handle_command("/history")
+    assert "unknown command" in capsys.readouterr().out
+
+
+async def test_sessions_renders_saved_conversation(client, capsys):
     session_id = client.runner().session_id
     store = MessageStore(client.entry.root)
     store.append(
@@ -34,8 +42,6 @@ async def test_open_and_history_render_the_same_conversation(client, capsys):
     capsys.readouterr()
     await commands.handle_command(f"/sessions {session_id}")
     opened = capsys.readouterr().out
-    await commands.handle_command("/history")
-    assert capsys.readouterr().out == opened
     assert client.selected == session_id
     assert path.read_bytes() == before
     assert "> Check [red]this[/red]\nplease" in opened
@@ -47,7 +53,7 @@ async def test_open_and_history_render_the_same_conversation(client, capsys):
 
 
 async def test_compacted_history_shows_summary_and_visible_tail(client, capsys):
-    client.runner()
+    session_id = client.runner().session_id
     store = MessageStore(client.entry.root)
     store.append([HumanMessage(content="old message")])
     store.append_summary(HumanMessage(content="**Earlier** work"), head=1)
@@ -59,7 +65,8 @@ async def test_compacted_history_shows_summary_and_visible_tail(client, capsys):
             AIMessage(content="Legacy **answer**"),
         ]
     )
-    await commands.handle_command("/history")
+    client.new_session()
+    await commands.handle_command(f"/sessions {session_id}")
     text = capsys.readouterr().out
     assert "Summary" in text and "Earlier work" in text
     assert "old message" not in text and "hidden" not in text

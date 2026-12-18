@@ -23,7 +23,6 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/fs": ("[path]", "workspace file tree"),
     "/shell": ("tasks | stop <task_id>", "list or stop shell tasks, including in Plan"),
     "/sessions": ("[--all] [uuid]", "open a saved conversation"),
-    "/history": ("", "show the saved conversation"),
     "/rebind": ("[directory]", "confirm a new project directory"),
     "/reset": ("", "start a fresh conversation and keep saved history"),
     "/setup": ("", "configure providers and the default model"),
@@ -187,8 +186,6 @@ async def handle_command(line: str) -> bool:
         await _sessions(arg)
     elif cmd == "/rebind":
         await _rebind(arg)
-    elif cmd == "/history":
-        projects().print_history()
     elif cmd == "/reset":
         projects().new_session()
         print("New conversation")

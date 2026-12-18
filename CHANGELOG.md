@@ -25,6 +25,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 - Keep Esc and Ctrl+C available during a turn when the live renderer wraps terminal output.
 
+### Removed
+
+- Removed `/history`. Opening a conversation through `/sessions` displays the saved
+  messages with Markdown formatting and tool previews.
+
 ## [0.3.1] — 2026-12-13
 
 ### Removed

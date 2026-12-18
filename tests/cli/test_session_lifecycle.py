@@ -189,7 +189,7 @@ async def test_busy_selection_can_show_history_and_does_not_modify_attachments(c
         assert MessageStore(client.entry.root).load()[0].content == "previous turn"
 
 
-async def test_history_recovers_selected_session_after_owner_exits(client, capsys):
+async def test_sessions_recovers_selected_session_after_owner_exits(client, capsys):
     from langchain_core.messages import AIMessage, ToolMessage
 
     session_id = client.runner().session_id
@@ -198,9 +198,9 @@ async def test_history_recovers_selected_session_after_owner_exits(client, capsy
     store.append([AIMessage(content="", tool_calls=[call])])
     with client.manager.mutation(session_id):
         client.manager.catalog.update(client.entry, turn_status="running")
-        await commands.handle_command("/history")
+        await commands.handle_command(f"/sessions {session_id}")
         assert "(running)" in capsys.readouterr().out
-    await commands.handle_command("/history")
+    await commands.handle_command(f"/sessions {session_id}")
     assert "(interrupted)" in capsys.readouterr().out
     assert isinstance(store.load()[-1], ToolMessage)
 
@@ -252,7 +252,6 @@ async def test_legacy_is_view_only(client, capsys):
     path.write_text(json.dumps(data))
     before = path.read_bytes()
     await commands.handle_command(f"/sessions {client.selected}")
-    await commands.handle_command("/history")
     assert client.selected in capsys.readouterr().out
     assert "view-only" in prompt.model_label()
     (client.workspace / "report").touch()
