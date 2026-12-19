@@ -65,6 +65,8 @@ elif [[ $3 == versions ]]; then
         echo '["1.2.3"]'
     elif [[ -e "$2.pending" ]]; then
         echo '["0.0.0-stage"]'
+    elif [[ $2 == luna-core-linux-x64 ]]; then
+        echo '["0.0.0-stage", "0.4.0"]'
     else
         echo '{"error":{"code":"E404"}}'
         exit 1
@@ -81,7 +83,7 @@ else
 fi
 """)
     sleep = tmp_path / "sleep"
-    sleep.write_text('#!/bin/bash\necho "$1" >> waits\n')
+    sleep.write_text('#!/bin/bash\ntest -e waits || exit 1\necho "$1" >> waits\n')
     sleep.chmod(0o755)
     stub.chmod(0o755)
     monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")

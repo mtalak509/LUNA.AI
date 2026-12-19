@@ -26,11 +26,11 @@ for package in "${packages[@]}"; do
     fi
     versions='[]'
   fi
-  # A new name may have only a placeholder while npm processes the upload.
+  # npm can retain the initial placeholder alongside published versions.
   state=$(jq -er --arg v "$version" '
     if type == "string" then [.] elif type == "array" then . else error("Invalid versions") end
     | if index($v) then "published"
-      elif index("0.0.0-stage") then "pending"
+      elif . == ["0.0.0-stage"] then "pending"
       else "missing" end' <<<"$versions")
   if [[ "$state" == missing ]]; then
     npm publish "./$file" --access public --ignore-scripts
