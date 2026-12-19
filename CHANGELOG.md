@@ -7,6 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-19
+
+### Fixed
+
+- Rename the Windows x64 package to `luna-core-windows-x64` after npm rejected
+  the previous name. The install command remains `npm install -g luna-core`.
+- Allow up to 30 minutes per package for npm to process uploads. When resuming
+  a partial release, wait for pending uploads and verify published packages
+  against the local archives before continuing.
+
 ## [0.4.0] — 2026-12-18
 
 ### Upgrading
@@ -234,7 +244,8 @@ files.
   read from installed metadata (`cli/banner.py`), with `pyproject.toml` as the single source of
   truth.
 
-[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.1
 [0.4.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.0
 [0.3.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.1
 [0.3.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.0
