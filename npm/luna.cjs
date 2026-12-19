@@ -7,7 +7,8 @@ const manifest = require('../package.json');
 
 function main() {
   const target = process.platform + '-' + process.arch;
-  const name = manifest.name + '-' + target;
+  const suffix = target === 'win32-x64' ? 'windows-x64' : target;
+  const name = manifest.name + '-' + suffix;
   const expected = manifest.optionalDependencies[name];
   if (!expected) {
     throw new Error('Unsupported platform ' + target + '. Expected Linux x64 or Windows x64.');

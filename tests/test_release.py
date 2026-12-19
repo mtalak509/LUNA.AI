@@ -102,7 +102,7 @@ fi
     (npm / "mismatch").unlink()
     assert (npm / "log").read_text().splitlines() == [
         "./luna-core-linux-x64-1.2.3.tgz",
-        "./luna-core-win32-x64-1.2.3.tgz",
+        "./luna-core-windows-x64-1.2.3.tgz",
         "./luna-core-1.2.3.tgz",
     ]
     (npm / "luna-core-1.2.3.tgz").write_bytes(b"modified")

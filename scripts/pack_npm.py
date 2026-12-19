@@ -17,6 +17,12 @@ NAME = "luna-core"
 TARGETS = {"linux-x64": ".tar.gz", "win32-x64": ".zip"}
 
 
+def native_package_name(target: str) -> str:
+    # npm flags the win32-x64 suffix as spam. Keep win32 for Node platform checks.
+    suffix = "windows-x64" if target == "win32-x64" else target
+    return f"{NAME}-{suffix}"
+
+
 def unpack(source: Path, dest: Path, version: str) -> str:
     report = json.loads((source / "report.json").read_text(encoding="utf-8"))
     names = {f"luna-{version}-{target}{ext}": target for target, ext in TARGETS.items()}
@@ -107,7 +113,7 @@ def pack(source: Path, output: Path, version: str, *, publishable: bool = False)
             dist,
             {
                 **common,
-                "name": f"{NAME}-{target}",
+                "name": native_package_name(target),
                 "os": [system],
                 "cpu": [cpu],
                 "files": ["luna"],
@@ -121,7 +127,7 @@ def pack(source: Path, output: Path, version: str, *, publishable: bool = False)
                 "name": NAME,
                 "bin": {"luna": "bin/luna.cjs"},
                 "files": ["bin"],
-                "optionalDependencies": {f"{NAME}-{key}": version for key in TARGETS},
+                "optionalDependencies": {native_package_name(key): version for key in TARGETS},
             },
         )
         dist.rename(output)

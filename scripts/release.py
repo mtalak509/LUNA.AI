@@ -10,7 +10,7 @@ import tomllib
 from pathlib import Path
 
 from scripts.build_standalone import ROOT, digest
-from scripts.pack_npm import NAME, TARGETS
+from scripts.pack_npm import NAME, TARGETS, native_package_name
 
 
 def version() -> str:
@@ -40,11 +40,15 @@ def validate_package(path: Path, name: str, expected: str, publishable: bool) ->
     ):
         raise ValueError(f"Unexpected package identity or publication mode: {path}")
     if name == NAME:
-        deps = {f"{NAME}-{host}": expected for host in TARGETS}
+        deps = {native_package_name(host): expected for host in TARGETS}
         if manifest["optionalDependencies"] != deps:
             raise ValueError("Launcher dependencies do not match native versions")
-    elif name != f"{NAME}-{manifest['os'][0]}-{manifest['cpu'][0]}":
-        raise ValueError(f"Wrong platform: {path}")
+    else:
+        (system,) = manifest["os"]
+        (cpu,) = manifest["cpu"]
+        target = f"{system}-{cpu}"
+        if target not in TARGETS or name != native_package_name(target):
+            raise ValueError(f"Wrong platform: {path}")
 
 
 def checksums(directory: Path, files: list[str]) -> str:
@@ -69,7 +73,7 @@ def stage(source: Path, output: Path, commit: str, expected: str, publishable: b
             raise ValueError(f"Wrong build or digest for {host}")
         shutil.copyfile(path, native / archive)
         # Windows npm pack drops the executable bit. Both smoke jobs use the Linux launcher.
-        names = [f"{NAME}-{host}"]
+        names = [native_package_name(host)]
         if host == "linux-x64":
             names.append(NAME)
         for name in names:

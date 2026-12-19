@@ -69,7 +69,7 @@ checks both x64 builds on native runners. Interactive Windows verification is pe
 
 The command is `luna`. The public npm package named `luna` belongs to another project.
 The private preview uses `luna-core` for the launcher and `luna-core-linux-x64` or
-`luna-core-win32-x64` for the platform package. Node.js runs the launcher.
+`luna-core-windows-x64` for the platform package. Node.js runs the launcher.
 Python is only needed to prepare the packages.
 
 After the standalone build, try the following from the repository root on Linux x64.

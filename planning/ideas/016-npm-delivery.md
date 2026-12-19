@@ -46,7 +46,7 @@ Use this sequence for the first npm release.
 
 ## Package names
 
-Use `luna-core` for the launcher, `luna-core-linux-x64` and `luna-core-win32-x64`
+Use `luna-core` for the launcher, `luna-core-linux-x64` and `luna-core-windows-x64`
 for the native packages. Keep the terminal command `luna`. Verify registry availability
 and ownership before the first publication.
 

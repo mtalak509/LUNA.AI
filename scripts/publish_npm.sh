@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$1"
 version=$2
-packages=(luna-core-linux-x64 luna-core-win32-x64 luna-core)
+packages=(luna-core-linux-x64 luna-core-windows-x64 luna-core)
 
 for package in "${packages[@]}"; do
   file="$package-$version.tgz"

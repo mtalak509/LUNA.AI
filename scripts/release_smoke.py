@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from scripts.build_standalone import digest, target
-from scripts.pack_npm import NAME, TARGETS
+from scripts.pack_npm import NAME, TARGETS, native_package_name
 from scripts.release import version
 
 WINDOWS = os.name == "nt"
@@ -159,8 +159,8 @@ def main(builds: Path) -> None:
     SmokeServer.packages = {
         NAME: builds / "build-linux-x64/npm" / f"{NAME}-{version()}.tgz",
         **{
-            f"{NAME}-{platform_id}": builds
-            / f"build-{platform_id}/npm/{NAME}-{platform_id}-{version()}.tgz"
+            native_package_name(platform_id): builds
+            / f"build-{platform_id}/npm/{native_package_name(platform_id)}-{version()}.tgz"
             for platform_id in TARGETS
         },
     }

@@ -7,7 +7,7 @@
 
 ## Package names
 
-Use `luna-core` for the launcher and `luna-core-linux-x64` and `luna-core-win32-x64`
+Use `luna-core` for the launcher and `luna-core-linux-x64` and `luna-core-windows-x64`
 for the matching native packages. The command stays `luna`.
 
 ## Completion boundary

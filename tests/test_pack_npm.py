@@ -101,7 +101,7 @@ def test_local_global_upgrade_rollback(tmp_path, monkeypatch):
                     assert meta["name"] == "luna-core"
                     assert meta["optionalDependencies"] == {
                         "luna-core-linux-x64": version,
-                        "luna-core-win32-x64": version,
+                        "luna-core-windows-x64": version,
                     }
                 else:
                     assert meta["name"] == "luna-core-linux-x64"
@@ -164,12 +164,13 @@ def test_launcher_diagnostics(tmp_path, target, version, message):
         "name": "@example/luna",
         "optionalDependencies": {
             "@example/luna-linux-x64": "1.0.0",
-            "@example/luna-win32-x64": "1.0.0",
+            "@example/luna-windows-x64": "1.0.0",
         },
     }
     (root / "package.json").write_text(json.dumps(manifest))
     if version:
-        name = f"@example/luna-{target}-x64"
+        system = "windows" if target == "win32" else target
+        name = f"@example/luna-{system}-x64"
         directory = root / "node_modules" / name
         directory.mkdir(parents=True)
         (directory / "package.json").write_text(json.dumps({"name": name, "version": version}))

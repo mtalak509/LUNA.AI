@@ -81,7 +81,7 @@ smoke tests passed under 025. Interactive Windows checks remain open.
 - `scripts/pack_npm.py` checks the archive against its report. Tarballs are private
   unless the release build passes `--publishable`.
   `npm/luna.cjs` launches the matching native executable as `luna`.
-  Package names are `luna-core`, `luna-core-linux-x64` and `luna-core-win32-x64`.
+  Package names are `luna-core`, `luna-core-linux-x64` and `luna-core-windows-x64`.
 - Public npm publication and the maintainer update skill are pending under 016.
   The installed preview can differ from the checkout. Use `python -m cli` for source
   changes and the installed `luna` command for distribution checks.
