@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3be6239afb1f897a7212bca8f0c5940ae89554d09e93325cc20cd82e3d9e9224",
+  "pageVersion": "sha256:ef56bb635616d82fe8550e8172ae7f3fba4035ccd770d57db5c8dba6f9f478ca",
   "claims": [
     {
       "id": "claim_0643a204100b4a62a3521cb52119e59d",
@@ -21,7 +21,7 @@
           "version": "repo-lines-v1:sha256:14976696a4e6cb705da9cfb78eb49ff5cba03b6fc1591aeebf1b4c42a392f33f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGM3ZGI2YzBkN2M3OWY1MjcwODg4MmNhZDcyMjAyZWY5YTBkZmI3NGE1MzVjNGI4OWRlOGRhNGUwZGQ1ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZmQwNDVjODJjN2RlNTNiN2NkNjA0ZjBiNDZmNTg4NmU0NGI2NGQ2YmVhODA0MWE2NTkwYWU2OGQ0OWYzNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5Y2YxYTRhMDRhZTBiMzkyZDA0OGVlMGY3MzMwNjNhMTg1MDZmYzE1ODAwNDU0YzVkMGQ4MzkwMjY3ZjU5NWYifQ"
         },
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L37-L55",
+          "resource": "repo://core/agent/tools/shell_tools.py#L48-L66",
           "version": "repo-lines-v1:sha256:90d4ea18ad0e5cee4f021182e1be4fa4d408ccb54f0f3257853c63dd50af2bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTVhYmY2OTY2Mzg0YjI1MjY5YWU0Y2MzZjhhYTc4MjcyNDc3MzA2M2RlYTc5ZTVkYTNiOGY1MGQ2YWUyMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODlkYzAwZTU5MjQ4MzAwZTQ2NWJhYTJmOWQxY2M2Yjg3YzU4MTllODc5MDI4ZDc1MmY1NDNjNTJmNTIzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YTc5NDIzZDI5NTU1Mzc2MjY4Zjc2ZDAyNDQ4NTMwMTlhNTlkZDg2NWU0OTJiNmQ3ZjI1NDQzMjJlODRkMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2I4YWU5NjNkZTk5NjIxZjVhM2QxZmI5MWU4MmZlMjY0Y2Y3MmUyYzdlNjFhOGFhZGUyZTQ3NTdkODViMjYifQ"
         }
       ]
@@ -32,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/shell_tools.py",
-          "version": "repo-file-v1:sha256:1d7e03e7e3c49658daa2c92f5f3e53effccab3eb634aa3012d841dc7c71dee99"
+          "version": "repo-file-v1:sha256:848178044f47aec0ccd9b6ff2aea4b2756f1e0fd62a7c365824510eee6c021fc"
         }
       ]
     },
@@ -153,7 +153,7 @@
       "statement": "The CLI calls ShellManager directly to list or stop tasks, including in Plan.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L131-L156",
+          "resource": "repo://cli/commands.py#L130-L155",
           "version": "repo-lines-v1:sha256:36bd53e6b440cf1428ca092c0f93dbace010a24134187dad9a7d6f19a0209111:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZGQ2MTkyOTc4ODIzN2UxZDU3Mzg1NWRlMDk1MTVmZWM1NTRkNzYxNDkzOWQ1YzcxNTMxZWNjNDBmODYxOTEifQ"
         }
       ]
@@ -167,7 +167,7 @@
           "version": "repo-lines-v1:sha256:0179f54107cb989eceed8b3449fbe90344ba257e407b15ee4b95b73a9ba956cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNDY1ZTBhMjQ0YTJjYTE1ZDVkOTYwYmZlZDBjOTUwMjBhNDMyZGNmNWRlZTdlNzJjN2Y2NzE3ZTZmMzgzZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGYxYTBmMDRjZmFkYzc0NTJkMDUwMTMxMzVkNjI2ZDg3MzRmZWVlMjkzYWM0MmU0MWQ1ZDJjZGY3YjQwNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMDk3NGMxMGQ4Njk4YjEwNDgyNmIzOGU5NmZkMTFhNTBjOTFkNjVhMzczNDhjMWZjNDQ1ZTdjNzc4MDllYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NGNmMTgxNGJkMDYzYmYyZDc1MGQ1NzM0ZTQ3MjZjOTA2YTBlMzdlOThjYjZlNzUxOTI0YWI4NTlmYTdkODgifQ"
         },
         {
-          "resource": "repo://cli/session.py#L45-L65",
+          "resource": "repo://cli/session.py#L46-L66",
           "version": "repo-lines-v1:sha256:c24e4fe78990956dac53a84c7e355b8edb677535dfdbe77cd151ae5a7a8444d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZmI3NTkwNTYzODZkMjMzMGUxOWQ4MzU4Y2ZhYzQ0YzE4MzgzZmM2MjdlMmM5ODRiMGRiNzRjNTI2NWQwNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZWM3ZWQ0ZTgwNzA0ZWZhM2UzZDRkOGE5MWJlYjM1N2MzNTQ4MDZhMmQ4MmJlYjY0ZDI1NzEwMjU1ZmYxNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMzlhOGJlZTY5ZmI2MzViODg1ZDg1ZGI3NTAyMDFhMDcyZjgyZTNmNmI5YjYwM2UzNzhiMTkyNmM5NGI0MjIifQ"
         },
         {
@@ -185,7 +185,7 @@
       "statement": "The shell tool description directs workspace text inspection to scoped read or grep, including log tails.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/shell_tools.py#L75-L83",
+          "resource": "repo://core/agent/tools/shell_tools.py#L86-L94",
           "version": "repo-lines-v1:sha256:006b2ad4c16520be050364afbe7599b4c13a9b853b91466f852ff8f4974f3533:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQzYzc2OGQzOGM4MjVmMDlhMWNjOWZkOGRiMGY4MmU1NGYyYzcyZmM5ZWNkNmMxYjNmZmM5YTVjNzM2YzcwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU1MTFlOGEzNzE3NWU1NmY3ODI3MzhiOTNjNDBhYTc3N2M0ZDk5YTc5NTk0MzBiNjdiMDg5OWQ5ZjYwOWQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGRjOWY3YWZhYTJhOWEwNDA5MTQ1NjZmODk0YzlmMGMyMDY0ZjlhYjA1NWI3ZGFhODI5NDIyZmE4ODg3M2U5NiJ9"
         }
       ]
@@ -193,6 +193,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-20T19:20:53.024Z"
   }
 }

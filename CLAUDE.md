@@ -71,10 +71,9 @@ before proposing anything.
 
 ## CLI delivery handoff
 
-Read [016](planning/ideas/016-npm-delivery.md) for current progress and pending release work.
-Local Linux packaging and [022](planning/ideas/022-luna-setup.md) are implemented.
-Linux preview checks covered OpenRouter, upgrade and rollback. Native Windows
-smoke tests passed under 025. Interactive Windows checks remain open.
+LUNA ships through GitHub Releases and npm for Linux x64 and Windows x64.
+Install the public CLI with `npm install -g luna-core`. See [016](planning/ideas/016-npm-delivery.md)
+for delivery history and follow-up work.
 
 - `scripts/build_standalone.py` builds a native PyInstaller OneDir archive from Git HEAD.
   Commit the intended runtime changes before building. Use a fresh output directory.
@@ -82,9 +81,10 @@ smoke tests passed under 025. Interactive Windows checks remain open.
   unless the release build passes `--publishable`.
   `npm/luna.cjs` launches the matching native executable as `luna`.
   Package names are `luna-core`, `luna-core-linux-x64` and `luna-core-windows-x64`.
-- Public npm publication and the maintainer update skill are pending under 016.
-  The installed preview can differ from the checkout. Use `python -m cli` for source
-  changes and the installed `luna` command for distribution checks.
+- A release tag builds publishable packages and a draft GitHub Release. Run
+  `Publish to npm` manually from `main` with that tag to publish the verified tarballs.
+  A manual `Release builds` run only tests private packages.
+- Use `python -m cli` for source changes and the installed `luna` for distribution checks.
 
 ## Commands
 

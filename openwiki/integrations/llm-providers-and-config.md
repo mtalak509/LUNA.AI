@@ -3,9 +3,6 @@ type: integration
 title: LLM providers and configuration
 description: "Connect a provider, choose a model, test tool calling and troubleshoot OpenAI-compatible servers and saved sessions."
 tags: [configuration, llm, providers, openai, anthropic, ollama, vllm]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-ca6cb4b1a14fd7969dfae3ec
     resource: repo://CHANGELOG.md
@@ -43,6 +40,8 @@ sources:
     resource: repo://core/providers/ollama.py
   - id: openwiki-source-de1133cfcf7b135191fe398d
     resource: repo://core/providers/openai_compatible.py
+  - id: openwiki-source-2af17cd6c71fc68de58599ee
+    resource: repo://core/providers/openai.py
   - id: openwiki-source-667e0818042a11691ee173ad
     resource: repo://core/providers/openrouter.py
   - id: openwiki-source-ae8bc5ca643e7d8837a54196
@@ -51,9 +50,10 @@ sources:
     resource: repo://core/providers/registry.py
   - id: openwiki-source-7bd555ba911ea04961aa830e
     resource: repo://core/settings_store.py
-  - id: openwiki-source-bd348e5192aaf4239afefcfc
-    resource: repo://tests/agent/test_base.py
-generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # LLM providers and configuration
@@ -82,6 +82,8 @@ If the server returns text but the agent cannot use tools, check the selected AP
 | OpenAI Compatible | Selected protocol | Explicit text and tool capabilities reported by the server |
 
 OpenAI, Anthropic and OpenRouter require a key. Ollama accepts a server URL and an optional key. LUNA builds Anthropic models with `ChatAnthropic` and the other connections with `ChatOpenAI`.
+
+For the OpenAI account connection, LUNA uses a `ChatOpenAI` subclass that defaults to `strict=False` when binding ordinary tools for Responses. This keeps optional arguments optional. An explicit strict setting takes precedence.
 
 Use **Search models** to filter by ID. For OpenRouter, Ollama and OpenAI Compatible, use **Enter model ID manually** if discovery fails or a model is missing. Supply the full ID, including any provider prefix. Manual entry bypasses capability checks.
 

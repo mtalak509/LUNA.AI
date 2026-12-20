@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3a39a3c37ae1de95b55d6a8087046e168c2115bc937af08f292aeea147d60953",
+  "pageVersion": "sha256:4703d61ab4a7abe569ca7f6ba2fd7e9b4456d81d20002a4a0299c7967891275c",
   "claims": [
     {
       "id": "claim_593cface45da43718cd8a5882915ff47",
       "statement": "Every BaseAgent uses the same middleware list in the order ToolErrorMiddleware, PermissionMiddleware, DecisionMiddleware, ContextInjectMiddleware, with ToolErrorMiddleware first so it is outermost in the tool-call chain.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L178-L185",
+          "resource": "repo://core/agent/base.py#L169-L176",
           "version": "repo-lines-v1:sha256:73dbad593c915f5f7301aa86a82d3a6441774b88595d755ca3cffc52cf978e65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
         },
         {
@@ -86,7 +86,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
+          "version": "repo-file-v1:sha256:4d07cf4b5dd33278829e20122cbeec9e47b996e7828ddbc74ec8b5fb25991c9c"
         },
         {
           "resource": "repo://core/agent/middleware/decision.py",
@@ -98,13 +98,13 @@
         },
         {
           "resource": "repo://core/agent/tools/shell_tools.py",
-          "version": "repo-file-v1:sha256:1d7e03e7e3c49658daa2c92f5f3e53effccab3eb634aa3012d841dc7c71dee99"
+          "version": "repo-file-v1:sha256:848178044f47aec0ccd9b6ff2aea4b2756f1e0fd62a7c365824510eee6c021fc"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-20T19:20:53.024Z"
   }
 }

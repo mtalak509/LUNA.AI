@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b22488a0e001cc47f3db0d8fc990bb4c3f39316de3f1789251804aff6f3825b4",
+  "pageVersion": "sha256:ca322c0404d41afb29b8e727a99adbd2a4977f053e32d99ac4ef80894f0f4d38",
   "claims": [
     {
       "id": "claim_abf1df40a7a943afa5832875c25bade7",
@@ -71,15 +71,15 @@
       "statement": "Only the main agent compacts history before running the graph. The summarizer sends one extra request with a fixed prompt to the model already resolved for the turn.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L149-L158",
-          "version": "repo-lines-v1:sha256:ceb728c5d0f9f32f0505a216323bcfa8a5882a9929f5f430a94dba5dad2f6cc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyN2FhN2VlZDhkYWI2NmY0MzA0YWQ2Yjc1YjE4Y2ZjMzNmY2MyNmQ4OTI4N2IxODY0NWFiNzE2OTdiNDIwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NzExY2MwMDkyODdiYWNkZWU1YjU2YjNlMzkxMTJkNjQwZTk4ZTkxNWM0NDA2YmMyYWVjZjljOThiMmNhN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZTcyYjM0NWZkZjA5NTkxMmVkMTJhN2VmOTE2OWQzOGE0MWIxODM1NWQ4ZDYzY2ZkNjE1ZGVjZWExNGJjMDQifQ"
+          "resource": "repo://core/agent/base.py#L140-L149",
+          "version": "repo-lines-v1:sha256:ac7373684931c6318c7fe4e10faad2640233b0d0b590c3ce10e0490f8070f26f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyN2FhN2VlZDhkYWI2NmY0MzA0YWQ2Yjc1YjE4Y2ZjMzNmY2MyNmQ4OTI4N2IxODY0NWFiNzE2OTdiNDIwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NzExY2MwMDkyODdiYWNkZWU1YjU2YjNlMzkxMTJkNjQwZTk4ZTkxNWM0NDA2YmMyYWVjZjljOThiMmNhN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZTcyYjM0NWZkZjA5NTkxMmVkMTJhN2VmOTE2OWQzOGE0MWIxODM1NWQ4ZDYzY2ZkNjE1ZGVjZWExNGJjMDQifQ"
         },
         {
-          "resource": "repo://core/agent/base.py#L187-L211",
+          "resource": "repo://core/agent/base.py#L178-L202",
           "version": "repo-lines-v1:sha256:e9b58100cf83013a2e171bf1d0f1a31b3760164bbfc2c2ab3276dc4398aca034:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmI1NGQ2MDMxMTk3YTQxMDBlMjE2YjRhNDc1ZDZiOGU5ZWJjNjFkZGFiNzc4NDc4Y2Y4MmM0ZjVmNTc2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMDEzNjA5MzcxZTNjOTY0ODhhZWEyMmFhODM2ZmJmMzg5YTY3OWQwOTZhOWFiMDQyNTk3MGUwZWUyNjkzMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNzFmYTI4YzE1N2I1ZmY0ZDE5OGUyMzI3MWVkOTRiZmM4OTBkZDUxNzQ5OGMyOTBlYTAxZTRlOGVjODkxZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNTZiZWQ2ZjQyMzEwYWU3MTNiZTNjZjI2ODc4ZGZjZGQxMGY3NmMyYzE2NjU3NDA0OTJmYzFkNmFkNDRiYmIifQ"
         },
         {
-          "resource": "repo://core/agent/base.py#L249-L256",
+          "resource": "repo://core/agent/base.py#L240-L247",
           "version": "repo-lines-v1:sha256:326efd8f1e0946f195f42e6c6468483ce50dbbf93b59a8ac51a199acdcd1ace8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE5NmQ2MjFkNTI1YjBjZWQxZGYyYTI5OWU4ODQ4OWU0OWM3YmE4NzNhZmE4Y2E0ZDUyZDkxZDRiMzUzY2NiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMwNTQ0YTcyMDE2ZDI4MDU2N2NiYmQyNDFmYWMyNDg4NzE2ZTg2ZTQ1ODQwMzhjMWVhYzhkZmFmYzhmNmRlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBlNGNjYzcxNzk2YWUxMDcwN2M1ZWNmZmE3ZTQ4NGMwNWNhZmViZmZiODc2ZWNjMmRjOTk2ZjViZDYwYjBlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQ3Yzk4YjdlYzk1NDljNjg5MTE1MjVjODQ1OWU1MTY1MTFmMmY0MDk2OGJhMzZlMTZhODJlYjMwOGVlZTU0YiJ9"
         }
       ]
@@ -101,6 +101,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-20T19:20:53.024Z"
   }
 }

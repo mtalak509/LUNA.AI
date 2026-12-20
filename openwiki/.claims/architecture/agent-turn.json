@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0c25a2b2adda7b2db2b4c026407d61cb8038b5009e84e38ec0c47381c47426c4",
+  "pageVersion": "sha256:eea94d3a688fe784bbd26543306cc12146aa442b7eb8fff24b0c274a1a8c5abf",
   "claims": [
     {
       "id": "claim_e26660a374514b8fac3d65e2aba4d016",
       "statement": "SessionAgent checks the saved provider, endpoint and protocol before building a model for the session’s original ID. The main graph, delegated agents and summarizer share that turn’s model. BaseAgent loads the main conversation from the journal. Subagents start with an empty history.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L130-L205",
-          "version": "repo-lines-v1:sha256:4c2a129777a847ff3524a281aff9ea5b8fdf2a84334aafb75d2ba18177cdda7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZWNmMDE4NmRjNTJhYzgyMTYzNDdhOTJhY2JjMDU2NTA1MGFlNjQ1MzhiN2M0MTBkNTcxZTNmMDI4N2U2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwOTNmMGE1ZTk3OTliMzEzMDAwMjBkMGUzYWUyODMyNTZlNGJiNGY0NmM0NDhkNDY5OTk1MjllNDkzNTE0YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTA2YjA2MzRjNmVmMzkxODViYTRjZDU1N2NmZjdmNWJlMzM1ZGYzZDhhZWQ2YWQ2N2JkNjA1ZGIyYTkwMmUifQ"
+          "resource": "repo://core/agent/base.py#L121-L196",
+          "version": "repo-lines-v1:sha256:c066cff3fc557b597443ff1a59dd8be290d8a1012655f7ce41a672c369b1a123:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZWNmMDE4NmRjNTJhYzgyMTYzNDdhOTJhY2JjMDU2NTA1MGFlNjQ1MzhiN2M0MTBkNTcxZTNmMDI4N2U2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwOTNmMGE1ZTk3OTliMzEzMDAwMjBkMGUzYWUyODMyNTZlNGJiNGY0NmM0NDhkNDY5OTk1MjllNDkzNTE0YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTA2YjA2MzRjNmVmMzkxODViYTRjZDU1N2NmZjdmNWJlMzM1ZGYzZDhhZWQ2YWQ2N2JkNjA1ZGIyYTkwMmUifQ"
         },
         {
           "resource": "repo://core/agent/bootstrap.py#L73-L111",
@@ -25,7 +25,7 @@
       "statement": "The turn context supplies modes, session identity and directory, workspace, agent role, subagent zone and the shell manager.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L218-L247",
+          "resource": "repo://core/agent/base.py#L209-L238",
           "version": "repo-lines-v1:sha256:cd7262a59b2c2e46bf1eef0cac1148dfb5d8e67af767e5984eae640b3c1cb415:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzc5ZmM5MGUxOWRmMjIzNzhjNWI1ZGYwMjc1MjI4MmU2NTI5MzA0NzJlY2QzZDdiODk2MWY4ODcxMGQwMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZDJkOWVmNDlhYmI5OWNmYTEzNTY4NmFiYWU3MTY5M2E2NWY2MzU1OTZmOGZjNTk5OTg5NTg3NGQ3OWQ5YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMjg4ZTdiMjcxMWUzODM4OGM1Yzg1OTRmOWYyMjk2N2Y1MzhmOGU3ZGE0YTliOWNhNDFkMTBlOThjNzJiMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMjI3ZTk4MmUzMGM2MjE4ZTgyNmU0NWM1Y2MxMzMyODgwMjI3ZDI3NjBlY2YzYzI3ZjNhNDlhNTU0ZjY5NmQifQ"
         }
       ]
@@ -36,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
+          "version": "repo-file-v1:sha256:4c23f82cbf804c7d7ed6531f4a022ce241fc8fe3db0bf06cd530e10f5bc879c4"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
+          "version": "repo-file-v1:sha256:4c23f82cbf804c7d7ed6531f4a022ce241fc8fe3db0bf06cd530e10f5bc879c4"
         }
       ]
     },
@@ -55,12 +55,12 @@
       "statement": "Graph recursion limits produce an error event. An OpenAI connection failure or HTTP 404 yields `model_unavailable`. Other unexpected graph failures surface as a generic runtime error to avoid exposing provider details.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L123-L126",
+          "resource": "repo://core/agent/base.py#L114-L117",
           "version": "repo-lines-v1:sha256:c38f0b2ff10d8d0d3b3982284468fc74a7400f27478600d975077f53af7b124e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E3YmM2NGFhYTI0MTFkNGMxZjFjMTAzNTEzYjJjM2ZjYWFhM2NlYTQ2NDllODRjODY1YzQ0MjRkNjA0YWM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBjODNhZWJiNjA1MGEyZjQyODM0ZDg4OGE1ZGI5YmUxNWNiYzA4MmY1ZGVlMTY2MDBhNTMzMGI4MDljZWZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA5M2YwYTVlOTc5OWIzMTMwMDAyMGQwZTNhZTI4MzI1NmU0YmI0ZjQ2YzQ0OGQ0Njk5OTUyOWU0OTM1MTRhYiJ9"
         },
         {
-          "resource": "repo://core/agent/base.py#L319-L345",
-          "version": "repo-lines-v1:sha256:0da7ec9b41695d291471d13d2bc1e3729dba508a8fbd00f915c9eb3cf63a8616:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYmJmMzY2MzQ4MmU0YjJiYjhkMzI3YzM3ZDZjMTdkM2E3ZmQzOWU3NTFmODQzMjJhYmU5ZDBiMmZkYzhiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MmY3NThkNDc0YTRkMzUzMTUxMDM0YTNhZjI4MjNjYmU3ZGFiMDQ0ODk1YjZiYWZkNGQ4ZmRmMWE4ZTRlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NzZjZDljODllMzg4MDgyYmUxMTk5MTRlOWZmNzVjOTNiOWEwMzQwMmM4MjM0ZjNiZTk4OTcxNThjOTc3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/base.py#L309-L346",
+          "version": "repo-lines-v1:sha256:944ed12a297479d5a8587ad3e1acddf9e8a308789b12462a6e498ae79fb1b3c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYmJmMzY2MzQ4MmU0YjJiYjhkMzI3YzM3ZDZjMTdkM2E3ZmQzOWU3NTFmODQzMjJhYmU5ZDBiMmZkYzhiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MmY3NThkNDc0YTRkMzUzMTUxMDM0YTNhZjI4MjNjYmU3ZGFiMDQ0ODk1YjZiYWZkNGQ4ZmRmMWE4ZTRlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NzZjZDljODllMzg4MDgyYmUxMTk5MTRlOWZmNzVjOTNiOWEwMzQwMmM4MjM0ZjNiZTk4OTcxNThjOTc3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:e38bd98e12de3828618d8711e0aa6e8f0390db4909f9ffd0b2f55157fc88ade1"
+          "version": "repo-file-v1:sha256:4c23f82cbf804c7d7ed6531f4a022ce241fc8fe3db0bf06cd530e10f5bc879c4"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
@@ -105,10 +105,28 @@
           "version": "repo-lines-v1:sha256:34a261625edea522d3a2de4fc885b041020036a8ea60e49f60b967bd4cfc7a63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMzdhMWFmYTAyZjJiYzkzOTQ3NTRiYWE2YjE1Yzk0NTkxNzM5MTc0NjhlNzEzMGM0NWE2Y2E2Y2JiZTNlNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NmU3MWY3YWZlODEyZDlmOTg0MTgwM2Q2NmQ2MjZhMTRjMDNmNmFkYmU4MTBlYzNhM2VhY2ZhODBkZDU2ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjOWU1OTA0ODFmYWY2ZTM0ZGE1MGYwYjA2MGRhOTQ2MGE4NDlhODE1MTQzM2Q0ZWQ4NTU3YjFkMjhmMzk2NmEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_255ab74a56224a5a881583e6d14a9361",
+      "statement": "For replay, LUNA removes response-specific IDs from text blocks and linked function calls in the working copy. It preserves the message ID and tool call ID so results still match their calls. The journal keeps the original item IDs.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/base.py#L140-L146",
+          "version": "repo-lines-v1:sha256:6e22cb84110e4f813e4e24a2e104ad47c08e93e5bb24a08e9f596d3fabe438b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTU3MTFjYzAwOTI4N2JhY2RlZTViNTZiM2UzOTExMmQ2NDBlOThlOTE1YzQ0MDZiYzJhZWNmOWM5OGIyY2E3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ1ZTMyYmI4YWIzZDVlOGIxN2YxOWQzNzI3ZjFlMWFhMzkyZmQ1NjlhMzQxYTQ3MDk1MmQzODM1NGE3YjA0NiJ9"
+        },
+        {
+          "resource": "repo://core/agent/base.py#L297-L301",
+          "version": "repo-lines-v1:sha256:d1fad79b8fbdaa348aefb9ac81d8dce118f8220f893ffb7a0004a6b06cc5ad95:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY0YTc1NDg4MDY1NWI4ZDBkZDA2ZDgzMWIyNmMxNTM5YmFlMTk0NzJkMzRkYzNhN2MxZTljZDFiM2EwZDdjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM3OWIxMjM5NTdlYzlmM2FiNmJkYmI4OTg3NDk2NmI3NjEyZWY3NmI5MDQ1YWYzYjM0ODNlNWU1OTc5MGRiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EzMTE4YzhkYjI4Njk0NTZkZTUyMjU1YWQ1ODQ1MzFkMTE2MGUxOTZkYjI2YTIyMWFiMzcxZjM5ZWY3OGVlZCJ9"
+        },
+        {
+          "resource": "repo://core/agent/message_history.py#L23-L53",
+          "version": "repo-lines-v1:sha256:e6426959b7abf20484b99d011e836bb3cd0438358ff259d79092e4673279e158:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYjk4OTQ0MmUzOTQzOWYyOTZhNDBkZjdhNmZhNmYzMDlkYjI2NTA3NzFkZGE4NTQzODIyZDQ0YjE3N2NhNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4ZjQ4MzA3YTA0Y2QxNDU5NjlmMWY5MGU2ZmNlZTE5MWNlNjBjMzlhYzExOGZmOWM0MWMxN2RiM2YxMWU0MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzgzYWViYjYwNTBhMmY0MjgzNGQ4ODhhNWRiOWJlMTVjYmMwODJmNWRlZTE2NjAwYTUzMzBiODA5Y2VmZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-20T19:20:53.024Z"
   }
 }

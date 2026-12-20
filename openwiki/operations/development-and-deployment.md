@@ -3,10 +3,11 @@ type: operations
 title: Development setup, tooling and deployment
 description: Install the CLI, check the wheel, run development tools and upgrade session storage.
 tags: [operations, development, packaging, tooling, release]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
+  - id: openwiki-source-2f129f28d96febccca13e572
+    resource: repo://.github/workflows/publish-npm.yml
+  - id: openwiki-source-4d1d392666be6dfdd7a91a2e
+    resource: repo://.github/workflows/release.yml
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
   - id: openwiki-source-e119253b3c3737247dc63f2a
@@ -37,16 +38,27 @@ sources:
     resource: repo://scripts/build_standalone.py
   - id: openwiki-source-c25ca2d26e2574407930474f
     resource: repo://scripts/pack_npm.py
+  - id: openwiki-source-f0177723ee6e071503b117fc
+    resource: repo://scripts/publish_npm.sh
   - id: openwiki-source-9fe3a610596da7b7f2c71115
     resource: repo://setup.py
   - id: openwiki-source-e9e4480e00115fa039bd5f81
     resource: repo://tests/test_core_wheel.py
   - id: openwiki-source-c4c7dbaa8eeb568286094a2c
     resource: repo://tests/test_pack_npm.py
-generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+  - id: openwiki-source-806962ee2fed3a647cdba7ba
+    resource: repo://tests/test_release.py
+generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # Development setup, tooling and deployment
+
+On Linux x64 or Windows x64, run `npm install -g luna-core` and start `luna` in your project directory. npm installs one native dependency. On Windows, Node reports `win32` and the launcher loads `luna-core-windows-x64`. The GitHub artifact `build-win32-x64` uses the platform identifier. For a standalone installation, extract the matching archive from [GitHub Releases](https://github.com/mtalak509/LUNA.AI/releases/latest).
+
+## Source installation
 
 In a Python 3.11 virtual environment, run `python -m pip install -e '.[dev]'` from the checkout. Start `luna` in the project directory.
 
@@ -62,7 +74,7 @@ Shell starts Bash without profiles on POSIX and non-interactive profile-free Pow
 
 Setuptools stages each build in a temporary directory. The wheel regression test seeds an old build with removed modules and verifies that the new package excludes them.
 
-### Standalone preview
+### Standalone builds
 
 Run `uv run --no-project --python 3.11 scripts/build_standalone.py` on the target x64 Linux or Windows host. The builder takes package sources from Git HEAD, installs a wheel in an isolated environment and freezes it with PyInstaller in console OneDir mode. Use `--output` with a new directory for repeat builds.
 
@@ -76,15 +88,25 @@ Run `python3.11 -m scripts.pack_npm dist/linux-x64` on a trusted Linux build. Th
 
 Install both local tarballs together with `npm install --global --prefix "$prefix" --offline --ignore-scripts --no-audit dist/npm/*.tgz` using a fresh temporary prefix. Add `$prefix/bin` to PATH on Linux. The public package named `luna` is unrelated to this preview.
 
-The `luna` command needs Node.js. Its launcher selects the matching x64 package on Linux or Windows, checks its version and starts the native executable with the caller’s arguments, terminal streams and working directory. If the native package is missing, check that optional dependencies are enabled and reinstall both packages. Native Windows validation is pending.
+The npm launcher needs Node.js. It selects the matching x64 package on Linux or Windows, checks its version and starts the native executable with the caller’s arguments, terminal streams and working directory. If the native package is missing, reinstall with `npm install -g --include=optional luna-core`. For a local build, reinstall both tarballs together.
 
 ## Upgrading
+
+Run `npm install -g luna-core@latest` to upgrade. If you installed both local preview packages globally, [remove both from the original prefix](../../README.md#update-or-uninstall) before switching to npm.
 
 If you used the old provider settings, run `luna setup` after upgrading. The first explicit save backs up the previous TOML. Sessions without a model binding remain view-only. See the [setup guide](../integrations/llm-providers-and-config.md).
 
 When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all old processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.
 
-## Documentation and releases
+## Release and publication
+
+A manual **Release builds** run tests private packages. Pushing a version tag builds publishable packages, checks installation on both native runners and creates a GitHub Release draft containing standalone downloads and checksums.
+
+Run **Publish to npm** from `main` and supply the existing tag. The workflow downloads the verified tag build, checks its commit and checksums, and runs the publication script from `main`. A fix confined to that script can reuse the original artifacts. The final check installs the public package on Linux.
+
+The script publishes Linux, Windows and then the launcher. It checks each version’s integrity before advancing and waits up to 30 minutes per package. A lone `0.0.0-stage` means wait. When older releases also appear, that marker can persist, so the script uploads a missing version. A retry verifies already published versions and stops on a digest mismatch.
+
+## Documentation
 
 OpenWiki generates repository documentation under openwiki/ and excludes private files from its source material. The transient OpenWiki run state openwiki/.run.json is git-ignored.
 

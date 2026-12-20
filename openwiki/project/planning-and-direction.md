@@ -17,7 +17,7 @@ sources:
 generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # Planning, digests and design rules

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ecc49bc3be02392f5dec8ace2dd2b28934bd02b5ba07b1f612a6a77e91bca354",
+  "pageVersion": "sha256:1dbe3202bfd7dee1b39e9e14bff59e288e42fc58ade5fde99d4a180931a58274",
   "claims": [
     {
       "id": "claim_4a6c6a278f8948048cc61113cf17a04f",
@@ -37,8 +37,8 @@
       "statement": "The main agent keeps its own in-memory message history with a filesystem-backed MessageStore.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L227-L237",
-          "version": "repo-lines-v1:sha256:facabd8ecd344ec868a087917654cf80ae7d6bfd88ce960077989e8ff0fa2922:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNmI2NmYwM2Y0OGVmMjk4YjM1YzM0YjkxZmZjYjE3NjQ0ZDJmOGRjOTJhN2MxODAyNTVkYjYxYmY5YWUyY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NTMxYTZjYzQ0YWExYzBmMTExODhkNGQ3MGE0MThkMzUwNmI4ZGUwMjA3MzNjZTI2Mjc0MzI5YmFmZGYzNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NWUzMmJiOGFiM2Q1ZThiMTdmMTlkMzcyN2YxZTFhYTM5MmZkNTY5YTM0MWE0NzA5NTJkMzgzNTRhN2IwNDYifQ"
+          "resource": "repo://core/agent/base.py#L136-L146",
+          "version": "repo-lines-v1:sha256:3536aa725b9e3a65aa418a4ae8e52bf9f50ae5593e09701c151abb6171248532:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNmI2NmYwM2Y0OGVmMjk4YjM1YzM0YjkxZmZjYjE3NjQ0ZDJmOGRjOTJhN2MxODAyNTVkYjYxYmY5YWUyY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NTMxYTZjYzQ0YWExYzBmMTExODhkNGQ3MGE0MThkMzUwNmI4ZGUwMjA3MzNjZTI2Mjc0MzI5YmFmZGYzNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NWUzMmJiOGFiM2Q1ZThiMTdmMTlkMzcyN2YxZTFhYTM5MmZkNTY5YTM0MWE0NzA5NTJkMzgzNTRhN2IwNDYifQ"
         },
         {
           "resource": "repo://core/agent/messages.py#L1-L14",
@@ -59,6 +59,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-13T17:57:01.149Z"
+    "at": "2026-12-20T19:20:53.024Z"
   }
 }

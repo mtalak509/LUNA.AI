@@ -16,34 +16,136 @@
 
 # LUNA
 
-**A personal work assistant for reading and editing documents and files.**
+**LUNA is a command-line assistant for working with files in a project directory.**
+Ask it to compare reports, find inconsistencies or edit a document. LUNA uses the
+model you choose and saves conversation history on your machine.
 
-You talk to LUNA in plain language — "find where the price is set in this report and change it to
-42" — and it does the work by calling tools: finding files, searching inside them, reading the
-part that matters, applying edits. Under the hood it is a **thin harness around one LLM agent**. There is no workflow
-engine and no database: the agent decides each next step by itself, and documents and history
-live as plain files on disk. Live shell tasks are owned in memory by their session. You use it
-through the local **command-line REPL**, which calls the agent directly.
+## Install and run
 
-The agent can also run **host shell commands** with Bash on Linux or PowerShell on Windows.
-Main and subagents share foreground/background tasks within a session. Shell uses the host
-user's filesystem and network access and creates no checkpoints. Plan blocks every shell
-action; Confirm asks before each call. Users can list or stop existing tasks with `/shell tasks`
-and `/shell stop <task_id>`, including in Plan. Closing the session stops its tasks. See the
-[shell reference](openwiki/tools/host-shell.md) for output pagination and limits.
+On **Linux x64 or Windows x64**, use Node.js and npm to install
+[`luna-core`](https://www.npmjs.com/package/luna-core). The command is `luna`.
+The npm package named `luna` belongs to a different project.
 
-## Install LUNA
+```sh
+npm install -g luna-core
+```
 
-Download the Linux x64 or Windows x64 archive from [GitHub Releases](https://github.com/mtalak509/LUNA.AI/releases).
-Extract the entire archive and keep the executable beside its support files.
-Run the executable from your project directory. The archive includes Python. You can run it without Node.js.
+Open a terminal in the directory you want LUNA to work in and run:
 
-For versions published to npm, install the launcher with `npm install -g luna-core`
-and run `luna` from your project directory. npm selects the matching x64 package.
+```sh
+luna
+```
 
-Follow the setup wizard on first launch. If you used the configuration format
-from before 0.4.0, run `luna setup` again. Use `/sessions` to open saved history.
-Conversations without a model binding are available for viewing only.
+npm installs the launcher and one matching native package, either
+`luna-core-linux-x64` or `luna-core-windows-x64`. Keep optional dependencies
+enabled. Both builds include Python.
+
+### Standalone download
+
+If you prefer to run LUNA without Node.js, download the archive for your platform
+from [GitHub Releases](https://github.com/mtalak509/LUNA.AI/releases/latest).
+Check the download against `SHA256SUMS` and extract the entire archive.
+Keep the executable and its support files together. From your project directory,
+run the executable using the path where you extracted it.
+
+| Platform | Archive suffix | Example command |
+| --- | --- | --- |
+| Linux x64 | `-linux-x64.tar.gz` | `~/apps/luna/luna` |
+| Windows x64 | `-win32-x64.zip` | `C:\apps\luna\luna.exe` |
+
+## First session
+
+Follow the first-run wizard to connect OpenAI, Anthropic, OpenRouter, Ollama or
+an OpenAI-compatible endpoint. You can reopen the wizard with `luna setup`
+from your terminal or `/setup` inside LUNA. Use `/reset` to start a new
+conversation with the new default model. Existing sessions keep their model.
+See the [provider guide](openwiki/integrations/llm-providers-and-config.md)
+for credentials and compatibility limits.
+
+Try a read-only task first. Enter these lines one at a time inside LUNA.
+
+```text
+/plan
+Find the two most recent reports in this directory and summarize what changed.
+```
+
+When you are ready to edit, enter `/confirm` and then `/act`. For example,
+ask LUNA to save the comparison to `changes.md`. Review the proposed write
+before approving it.
+
+| Command | What it does |
+| --- | --- |
+| `/fs` | Show the project file tree. |
+| `/sessions` | Reopen a conversation for the current directory. |
+| `/sessions --all` | Find conversations across projects, including moved directories. |
+| `/help` | List commands. |
+| `/quit` | Close the session and exit. |
+
+LUNA saves conversations under `~/.luna/sessions/<uuid>/`. The CLI calls the
+agent directly. Files and history stay on disk, and the configured provider
+handles model requests.
+
+**Shell access.** LUNA and its subagents can run Bash on Linux or PowerShell
+on Windows with your account's filesystem and network access. Shell commands
+can affect files outside the project and have no rollback checkpoints.
+`/confirm` prompts before each write tool or shell call. Switching to `/plan`
+blocks new shell calls but leaves existing tasks running. Use `/shell tasks`
+and `/shell stop <task_id>` to manage them, even in Plan mode. Closing the
+session stops its tasks. See the [shell reference](openwiki/tools/host-shell.md).
+
+## Update or uninstall
+
+For an npm installation, run `npm install -g luna-core@latest` to update or
+`npm uninstall -g luna-core` to remove the CLI. Your settings and sessions
+remain in `~/.luna/`.
+
+If you installed **both** local preview tarballs globally on Linux, remove
+both packages from the original npm prefix before switching to the public release.
+
+```sh
+npm uninstall -g luna-core luna-core-linux-x64
+npm install -g luna-core@latest
+luna setup
+```
+
+If you used a custom `--prefix`, supply it again when uninstalling.
+For standalone installations, extract the new release into a fresh directory
+and launch the new executable.
+
+When upgrading from before 0.4.0, run setup again. Older conversations without
+a saved model binding open in read-only mode. Use `/reset` to start a new one.
+For 0.2.1 or earlier, read the [legacy migration instructions](#legacy-migration)
+before starting LUNA.
+
+### Legacy migration
+
+When upgrading from 0.2.1 or earlier, stop every old CLI and server before
+starting the new writers. If you need an old workspace, copy it first. The
+one-time cutover command deletes recognised legacy conversations, including
+their workspaces and attachments:
+
+```console
+python -m core.agent.cutover --retire-legacy
+```
+
+If a process exits during session creation, stop all CLI and server processes and rerun
+the same command to remove abandoned staging directories.
+
+## Run from source
+
+You need **Python 3.11** and a reachable LLM provider. From the repo root:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+With the environment active, switch to your project directory and run the CLI.
+
+```powershell
+python -m cli
+```
 
 ## Build a standalone archive
 
@@ -59,18 +161,13 @@ The default is `dist/linux-x64` or `dist/win32-x64`. The build verifies the extr
 archive and writes a SHA-256 digest and dependency versions to `report.json`.
 Use the archive for distribution. Keep the report, wheel and module inventory for review.
 
-Extract the whole archive and run `/path/to/luna/luna` or `C:\path\to\luna\luna.exe`
-from your project. Keep the support files beside the executable. No separate Python
-installation is needed at runtime. A model turn requires a configured provider.
-Shell commands use Bash or PowerShell on the host. The [release workflow](.github/workflows/release.yml)
-checks both x64 builds on native runners. Interactive Windows verification is pending.
+The [release workflow](.github/workflows/release.yml) tests both builds on
+native runners. Manual runs produce private npm tarballs. Pushing a release
+tag also prepares publishable tarballs and a GitHub Release draft with the
+standalone archives and checksums. The separate [npm workflow](.github/workflows/publish-npm.yml)
+publishes the verified packages for that tag.
 
-## Local npm preview
-
-The command is `luna`. The public npm package named `luna` belongs to another project.
-The private preview uses `luna-core` for the launcher and `luna-core-linux-x64` or
-`luna-core-windows-x64` for the platform package. Node.js runs the launcher.
-Python is only needed to prepare the packages.
+### Test local npm packages
 
 After the standalone build, try the following from the repository root on Linux x64.
 Use a new output directory on each run (`--output` overrides `dist/npm`).
@@ -87,50 +184,6 @@ The packer checks the archive digest against the trusted build report and matche
 bundled version to `pyproject.toml`. Install both local tarballs together. The launcher
 requires the matching native package and passes the current directory and terminal
 through to LUNA. No registry publication or install scripts are involved.
-
-## Run from source
-
-You need **Python 3.11** and a reachable LLM provider. From the repo root:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e .[dev]
-```
-
-Start the CLI in your project directory.
-
-```powershell
-# Command-line assistant (talks to the agent directly, no server)
-python -m cli            # or just: luna
-```
-
-Start `luna` in the directory you want to work on. Follow the first-run wizard to
-connect a model. LUNA saves each conversation under `~/.luna/sessions/<uuid>/`. Use `/sessions` to reopen
-conversations for this directory and `/sessions --all` to find a moved project.
-
-When upgrading from 0.2.1 or earlier, stop every old CLI and server before
-starting the new writers. If you need an old workspace, copy it first. The
-one-time cutover command deletes recognised legacy conversations, including
-their workspaces and attachments:
-
-```console
-python -m core.agent.cutover --retire-legacy
-```
-
-If a process exits during session creation, stop all CLI and server processes and rerun
-the same command to remove abandoned staging directories.
-
-## Choosing an LLM provider
-
-Run `luna setup` or type `/setup` in the CLI. Choose OpenAI, Anthropic, OpenRouter,
-Ollama or OpenAI Compatible (including GPUStack and vLLM). A new default applies
-to new sessions. Use `/reset` to start one.
-
-If you used the previous settings format, run setup again. Older conversations
-without a model binding remain available for reading. See the
-[provider setup guide](openwiki/integrations/llm-providers-and-config.md) for
-connection options, credential storage and compatibility limits.
 
 ## Documentation
 

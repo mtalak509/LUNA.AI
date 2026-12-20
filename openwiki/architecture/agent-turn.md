@@ -5,19 +5,21 @@ description: How BaseAgent.run_stream runs one turn of the think-act loop — hi
 tags: [runtime, agent, streaming, history, langgraph]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
+    at: 2026-12-20T19:20:53.024Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
   - id: openwiki-source-9cae2963ffbc49ec962d3395
     resource: repo://core/agent/bootstrap.py
+  - id: openwiki-source-4dd872cc5d20259bf470f437
+    resource: repo://core/agent/message_history.py
   - id: openwiki-source-07e76361ddee296c51381ff5
     resource: repo://core/agent/session.py
   - id: openwiki-source-4c191222105a52799537e04a
     resource: repo://core/agent/shell/shell_manager.py
   - id: openwiki-source-77582883137c489d92067600
     resource: repo://core/agent/tools/_subagents.py
-generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
 ---
 
 # A turn inside BaseAgent
@@ -35,6 +37,8 @@ SessionAgent checks the saved provider, endpoint and protocol before building a 
 run_stream appends the incoming HumanMessage to the working copy and store, runs history compaction before the graph, then streams the whole message list through astream with messages, updates and custom modes and a recursion limit defaulting to 50.
 
 Only messages from updates chunks of the model and tools nodes are persisted, after reasoning blocks are stripped; token chunks from messages mode are streamed but never stored. The final text is taken from the last AIMessage in the working copy. Opening the next turn reconstructs the conversation from its journal.
+
+For replay, LUNA removes response-specific IDs from text blocks and linked function calls in the working copy. It preserves the message ID and tool call ID so results still match their calls. The journal keeps the original item IDs.
 
 ## Errors and cancellation
 

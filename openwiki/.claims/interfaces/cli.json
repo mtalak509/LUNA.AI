@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b13956abe8fcb7dbf22068e6eb6cc8ff46c8412c4dbae87386514b53573b2536",
+  "pageVersion": "sha256:5fabae861102635639bd077175b43d7cb55df4f2f934d2aa683bafdb6c1a1b1d",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:377592bf16b80f0cddde74b10427d62e2083dc8bec325cbc4f5b99ce688f924c"
+          "version": "repo-file-v1:sha256:6ad7c12338d29d9b5567ae5b33acfe75764a29dee5236730b1dacf67b98728e9"
         },
         {
           "resource": "repo://cli/config.py",
@@ -22,10 +22,10 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py#L47-L85",
-          "version": "repo-lines-v1:sha256:1b82eaff1b1b03d9abbc8d44825a5edbafec994f4ecc4130f5d20f65141a3f6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjc2OWI5NmJmMjY2ZDNjNDViMjAwNTVlZDk4NzUyMWViNmI3ZjlhMDEyODIyNmMyZWVjOTJkNTg2NzA3MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MGRhMDMyZmJmZGJkMWI0MjRlODE0YzIxMmFlNTg0ODRlNzZmNTdkYzU2ZGJmZDEzYmY4MDM3MzZkMzI0YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMjhhMDU5NjMzYzVlNmIwZDA0NmUzNzAxNmRmMTQwMWM1ZWRkZGQwMDBmYzA5MGUwNTJlZDcwMmNjMjQ4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MGUxZDQzMTBjMjJjZjRlZGM5ZWIzMjZiNDk4YTVkMTQ1NzYwNTRjOGZjYmQyZDQ2YmNjYjIzNWM2ZTY5ZjkifQ"
+          "version": "repo-lines-v1:sha256:a72eeb5e7787c89ae2e2abdff30c79c1d89e41b1d028ba0d9301b3610954d80f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjc2OWI5NmJmMjY2ZDNjNDViMjAwNTVlZDk4NzUyMWViNmI3ZjlhMDEyODIyNmMyZWVjOTJkNTg2NzA3MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MGRhMDMyZmJmZGJkMWI0MjRlODE0YzIxMmFlNTg0ODRlNzZmNTdkYzU2ZGJmZDEzYmY4MDM3MzZkMzI0YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMjhhMDU5NjMzYzVlNmIwZDA0NmUzNzAxNmRmMTQwMWM1ZWRkZGQwMDBmYzA5MGUwNTJlZDcwMmNjMjQ4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MGUxZDQzMTBjMjJjZjRlZGM5ZWIzMjZiNDk4YTVkMTQ1NzYwNTRjOGZjYmQyZDQ2YmNjYjIzNWM2ZTY5ZjkifQ"
         },
         {
-          "resource": "repo://cli/session.py#L51-L106",
+          "resource": "repo://cli/session.py#L52-L107",
           "version": "repo-lines-v1:sha256:bd8b1fd53a8554d59f664df33549f0c6c5ee5cdfecc800947695e09ca7966337:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYWU2YjFkYzFhNDVmMjgwNmU4NDQyMjNjM2EwNDk0OTRiMWZjNTI0YjM2MDc1YjY3MTFkZGMwNTU4NzYxMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYmRjY2QzM2YwYjQ4YjVhYTJkN2IyOTczZjgzZGUzNTQ5ZDdkNDYzZWZlZmQwOWMzZWY3ODU2MDg2NDE0MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYzMyNjMzN2Q3N2Y2MTFmY2VmM2I3MmVlNzY3M2VmZjdlZGQ4YWE2NzE3OTBlYjk5OWEyZjVjMDViODBjYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNWFiNGE5Y2RhYzQ0NzhmMjM2MzBiNjFjMjFkZTg3NDMzNTY5Yzc2N2FkNzIxZjBhNmNlMGY4YjEwMzEzODkifQ"
         }
       ]
@@ -83,12 +83,12 @@
       "statement": "`/fs [path]` lists accessible files, `/attach <path> [--overwrite]` copies a file to `luna://attachments/`, and `/reset` leaves the saved conversation intact and starts a fresh one. `/plan`, `/act`, `/confirm`, and `/accept` select the execution modes.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L14-L55",
-          "version": "repo-lines-v1:sha256:9ce4dabc000616eef8da74a610b56979e5fb600dc7c615c32e2e43394797cbdd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZTVlM2M3YWRjOTljMDYxMmQ3ZGUyZGRhOTVlZDkyMjQ0NWE1NGE3YmY4MDYwYWQxOTg2NjEwNzkzYWQ4MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NjY5NmFkMWUwYzU1ZDQ1NTQ4Y2U0MjJlYjc0NjNlMmUwYmQ0NzYwNTNkMmExMjAxZjJjODExYjI0NTMwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZmQ0NWVmM2ViZWEzZjUzOTY2ZjQ2ZTYzMTFhMzM1ZjY1MDJlZmNhMDFmNjIwMDExNzE3NWM4ODFkM2EwNjkifQ"
+          "resource": "repo://cli/commands.py#L14-L54",
+          "version": "repo-lines-v1:sha256:9e19b65b520280899f974e3ca48d2d0c08328fbc6029701d598a545d1a4fe44b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZTVlM2M3YWRjOTljMDYxMmQ3ZGUyZGRhOTVlZDkyMjQ0NWE1NGE3YmY4MDYwYWQxOTg2NjEwNzkzYWQ4MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NjY5NmFkMWUwYzU1ZDQ1NTQ4Y2U0MjJlYjc0NjNlMmUwYmQ0NzYwNTNkMmExMjAxZjJjODExYjI0NTMwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZmQ0NWVmM2ViZWEzZjUzOTY2ZjQ2ZTYzMTFhMzM1ZjY1MDJlZmNhMDFmNjIwMDExNzE3NWM4ODFkM2EwNjkifQ"
         },
         {
-          "resource": "repo://cli/commands.py#L158-L204",
-          "version": "repo-lines-v1:sha256:cbcd3d0643c36e2518de8169dfe2d43163c2ac2cd6bc0ad95154883e5522f7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGNjMzM3NWVjZjlmYTRmMDk5MTQ2MzMyY2JiMzAxM2NiZDIwN2YzNWYzMjdkZTE3OGNhNWYwNDJmMzEyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZGRiZmUzNTYyZjZjZmY3MGI5MzFmMGQ3ZDQ5ZjcxNzdmMzQ0MWMzZDE0NTE0N2Q0Mjc1ZmMxY2M0NGNiZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NzdiYjcwZWQ2NTJhMDhiMjM1OWZkZjI3NTgzNzEyZWUwOWIxMmY0N2MwODUyMDRkMjBiMmZlZWFjYzA3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTI3OWIzZTYyOTQ3Mjk5MGFhMDYwMTM4MDI3Zjc4MmQ3ZmZiYTVhNTUwNTA1MGY4ZjA4OGI2ZjdjZDEzMzgifQ"
+          "resource": "repo://cli/commands.py#L157-L201",
+          "version": "repo-lines-v1:sha256:f7bff5ba4cf50da10d5d2da324bb17b944593b30c066fb62990e560ce7fcd32f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGNjMzM3NWVjZjlmYTRmMDk5MTQ2MzMyY2JiMzAxM2NiZDIwN2YzNWYzMjdkZTE3OGNhNWYwNDJmMzEyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZGRiZmUzNTYyZjZjZmY3MGI5MzFmMGQ3ZDQ5ZjcxNzdmMzQ0MWMzZDE0NTE0N2Q0Mjc1ZmMxY2M0NGNiZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NzdiYjcwZWQ2NTJhMDhiMjM1OWZkZjI3NTgzNzEyZWUwOWIxMmY0N2MwODUyMDRkMjBiMmZlZWFjYzA3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTI3OWIzZTYyOTQ3Mjk5MGFhMDYwMTM4MDI3Zjc4MmQ3ZmZiYTVhNTUwNTA1MGY4ZjA4OGI2ZjdjZDEzMzgifQ"
         }
       ]
     },
@@ -121,11 +121,11 @@
       "statement": "The CLI renderer separates answer output from tool output with a single blank line printed only when the turn switches between the two block kinds, and cuts long tool results with a pluralized '… N more lines' note.",
       "evidence": [
         {
-          "resource": "repo://cli/render.py#L188-L192",
+          "resource": "repo://cli/render.py#L227-L231",
           "version": "repo-lines-v1:sha256:ec65aabf4992a66ce904ef6309bea0ae1eeb0fbb6f82fc3c56cf95a9a6ccdb3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIwNjZkMTY0NDgyZDIyMWZkZmIzYzZhYTM5NzNkZjhkM2E4MGQ0NjMxMjk0M2EzOGNmMTU4NmRkYWEwMzczNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJjYjBkMmMwMTNmZjI1YTg2MmMzMjI2NmMyYjhhZjk0ZmM3YmIwMjI1ZDkyZDE1MmQ2MTVkYjU2YTY4NDAxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc1MjBhZjVmNDYyZmE2N2Q4MDMxNjRlOGM3ZTcyNDRiNjZiODMwMDMxYzFlOGY2MGNkMGQ1YzYyZTNhMThmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI3ODE4NGQzYjBiZmZlZmQ3YzYzMmJmYzE3MTJmMjJmYzJhMjZmMTNmOTc2MjJkYzJlMWQ3M2I2NzBmN2M1MiJ9"
         },
         {
-          "resource": "repo://cli/render.py#L242-L252",
+          "resource": "repo://cli/render.py#L281-L291",
           "version": "repo-lines-v1:sha256:e0edd20662beac6d9c1ecb5ab6e579b8493fdefe3c5f197e28dea5e027562e20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZjA1MjVlN2Q5MTVkYWZjNzk5ZDlkY2I2MmUyNDRjMTZmZTgxOTVkNGJjNWFkZDcxZjhhNzQ1NzQ2MDNjNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiOTk4NjUyMjA3YzNiYmI1OTdlYWQyOGNhOTU1ZWUzNjFjMmRjZTczMDE1MDk3ZGQ0MjAwZWUyYmNjN2M2ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OTlkNGM4YWNmZWYyMTZlZmIyYzM4ZTE4YTZlYjQzZTI0NzE0YjJiNjMwN2Y0MDI2NzAwZDc4OTVhMDVjMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxMmUwODUxNmUyZmRkYTI5ZThjNTZhMzFhZDhmZjEzZmRiODg5M2VkOTc3MDIwYmI0NjUzNzIyYjE1Y2VhOWEifQ"
         },
         {
@@ -139,26 +139,30 @@
       "statement": "`/shell tasks` lists shell tasks and `/shell stop <id>` stops one in the selected session, including in Plan mode. Shell result rendering puts metadata before the output preview.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L131-L157",
+          "resource": "repo://cli/commands.py#L130-L156",
           "version": "repo-lines-v1:sha256:45eb23a4121c3f48ba10aa966cde61c692aa0904e66417ccefc1149e0f896eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMGFmNWU3MjM1ZmU3MGNlMTkyMzc1YWMxNDBkYTVhOGNjMzc0MDZlOTM0ZWNhMGZlYTIzYzI5Y2M4ZmQxMmQifQ"
         },
         {
           "resource": "repo://cli/render.py",
-          "version": "repo-file-v1:sha256:2de54a086836bf91644574d28c5b3a567999ff82f9ff79a578550ae384a3dd56"
+          "version": "repo-file-v1:sha256:c8ebe3e4e2d6d8d20d2bc974b5e1ee039cb2b5dfa9f01d2ce00214ce1a14e6db"
         }
       ]
     },
     {
       "id": "claim_0b37aea9028f46e78afefa6f7917ee06",
-      "statement": "`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` observes the selected session, repairs its journal after an owner exits and prints its current turn status.",
+      "statement": "`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. LUNA displays the current turn status, the latest summary when present, and the remaining messages with tool calls and results.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
+          "resource": "repo://cli/commands.py#L55-L98",
+          "version": "repo-lines-v1:sha256:85c0a83d6a2a3b74ea94d263bc159ff74af6a38e0f3df2a590c10c50c45a6409:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjBiYjc0NzExMmUxMzQzNGEwOGQzYzlmYjQ5NmI1YWUzZTkzYmU0ZGZjZDAwNGVhOWE4MjIyYjgwMjA3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMWViMTI1MmRjNjBmNjNiZTVlNGFmOWZhY2U3NmU5MzZlYzEwMmU4MmU2NTIzZWY5NzhmYjg3ZDkwNjIzN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNjQyNTBiOTkxZjhhODgzYmI5ZmIxZGIyNWNkZGY2YzM5MGU5ZWE5NDQzNDYwMjcxYTU5MGYzMDkxZTBhZjgifQ"
         },
         {
-          "resource": "repo://cli/session.py",
-          "version": "repo-file-v1:sha256:bdc43ef36532ca0b086f692510bb9ef5b4a5541ef12ab45b4385b15fa787199c"
+          "resource": "repo://cli/history.py#L26-L63",
+          "version": "repo-lines-v1:sha256:059319e5cdb19f298507d459b23aa1d70a0412feef02f8ab2e020afadeca61b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzY2ZmN2ZkOWRmOTcxNTdmYmM2ZmI4ZjY2OWFlM2NkZmNmY2M0YjcxMzhkZmExZGM5OGU2YzhjYzE5MTk1ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZTMxOTgyYmM1NDNmY2Y5ODUyMDFjZGIzNGUyNTk1OGZkNDcyNmVhYzE4YzUxNzhmNjVhNmMzMDNmYzUzOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNzI5NjA3ZGVkM2E4M2Q0ZTg1YzExMTJkNjg5MTI3ZGI0NDZjNTkxNmFmMzgxYWQyM2UwOTA2MmE0OTgxN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://cli/session.py#L109-L127",
+          "version": "repo-lines-v1:sha256:e7177786739a12fefc8fe5798b8523b3fe66134e3ba0674eb629e70d26243ff6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2N2U1MjhkMzhmYjdhOThmZjgyZDRiZDVjNDQ5YzkxM2ZhNWJmN2M3NGY0ZTVlYjM1ZTg3NDAwOWJlYTZiOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjZmFjNmY3NTdmOTkzZDcwZDEyYmI4MWJjOGM0NDM5MDRhODkyZGM5MzdlOWUwMWY3ZjI1ZTgwYmUxYjY4NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODkyODMwNzY2NjM1NjQ2MjU5ZjMxN2U1NmQzOTEyMjY2ZTQwY2EyZGY0ZWIzN2MzYTZhMDVjZjViY2ZkNDgifQ"
         }
       ]
     },
@@ -167,7 +171,7 @@
       "statement": "An unavailable project can still have readable history. `/rebind [directory]` displays the old and new paths and asks for confirmation before updating the binding.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L92-L130",
+          "resource": "repo://cli/commands.py#L91-L129",
           "version": "repo-lines-v1:sha256:e94b95b259047984efbdd16dadaa78c8a5f718dba042becf6cfde415238c623f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzY2Q1MjAwYTg1ZjhkYTNkZDMzYTIwM2EyN2YyZWFkN2RiODcxYWVjMjdkZDM0MTViY2I0YTY5ZGY4MWQ2MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNzE1YzE2ZmJiYmNkMTQ4OTEzZWI5NmQxN2Q0YTRkYzNiMzY5OGI2YjFjMjQwYjEyYTgwZjAyYTJjZTFjMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxOTZhMDcwNjdmMmUzMjU0ODlkMDM1OTVkZmY4MDVkNDkzNzhkNWY3NzdjYzhhNmIyYmJkNTgxZDczYmM4NTMifQ"
         }
       ]
@@ -178,15 +182,15 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:377592bf16b80f0cddde74b10427d62e2083dc8bec325cbc4f5b99ce688f924c"
+          "version": "repo-file-v1:sha256:6ad7c12338d29d9b5567ae5b33acfe75764a29dee5236730b1dacf67b98728e9"
         },
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:2315251fc7166e4fbc2b86e05ed45e75a8cc5c0b681036d45bfa1d9594c5f364"
+          "version": "repo-file-v1:sha256:4d07cf4b5dd33278829e20122cbeec9e47b996e7828ddbc74ec8b5fb25991c9c"
         },
         {
           "resource": "repo://cli/setup/flow.py",
-          "version": "repo-file-v1:sha256:ad5d1ac1caa51aa98513209902a634ba7388754cc0eac80fdc2bd6bdd0d63e33"
+          "version": "repo-file-v1:sha256:f3d7b1b2e40db869deb9150e7880f2bd971cf44fae974e627496d91a6e7e035d"
         },
         {
           "resource": "repo://tests/cli/test_setup_flow.py",
@@ -197,6 +201,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-20T19:20:53.024Z"
   }
 }

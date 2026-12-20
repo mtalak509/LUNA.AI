@@ -3,9 +3,6 @@ type: architecture
 title: Architecture overview
 description: The big picture of LUNA — a thin harness around one self-driving LangChain agent, a flat shared tool pool, filesystem-first state with no database or checkpointer, in-process subagents, and the local CLI.
 tags: [architecture, overview, agent, filesystem, langchain]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -32,6 +29,9 @@ sources:
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
 generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # Architecture overview

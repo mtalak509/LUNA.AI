@@ -3,9 +3,6 @@ type: interface
 title: CLI REPL
 description: "Run the CLI in a project directory, save or reopen conversations, manage modes, attach files and read history."
 tags: [cli, repl, interface, prompt-toolkit, rich]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -13,6 +10,8 @@ sources:
     resource: repo://cli/commands.py
   - id: openwiki-source-c46570de609dc2e9a293d8a2
     resource: repo://cli/config.py
+  - id: openwiki-source-aad86d36958043a967b24d2e
+    resource: repo://cli/history.py
   - id: openwiki-source-c51e1c6f2d4bcb4d55b3ef1a
     resource: repo://cli/hitl.py
   - id: openwiki-source-924f44a9e3cc25a8e6d13bcb
@@ -29,7 +28,10 @@ sources:
     resource: repo://tests/cli/test_setup_flow.py
   - id: openwiki-source-3c2908565fce6eea1dea5dfa
     resource: repo://tests/cli/test_turn.py
-generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # CLI REPL
@@ -42,7 +44,7 @@ On first interactive launch, choose **Get started** and follow the [provider set
 
 The CLI logs to `~/.luna/cli/repl.log`, routes slash commands separately from turns, and closes its session manager on exit. Save and start creates the first conversation immediately. On later launches the CLI waits for a prompt or successful attachment before persisting a new conversation in the launch directory.
 
-`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. `/history` observes the selected session, repairs its journal after an owner exits and prints its current turn status.
+`/sessions` lists conversations for the current project. `/sessions --all` spans projects, and either form accepts a UUID. Selecting a row restores saved modes and prints the conversation history. LUNA displays the current turn status, the latest summary when present, and the remaining messages with tool calls and results.
 
 An unavailable project can still have readable history. `/rebind [directory]` displays the old and new paths and asks for confirmation before updating the binding.
 

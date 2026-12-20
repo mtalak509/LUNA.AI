@@ -3,9 +3,6 @@ type: subsystem
 title: Conversation history and compaction
 description: How the main agent's conversation is kept as an append-only messages.jsonl log with summary markers, and how HistoryCompactor shrinks long histories once without orphaning tool results.
 tags: [history, compaction, persistence, messages, runtime]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
@@ -16,6 +13,9 @@ sources:
   - id: openwiki-source-3bf9953fbfb047034d201b98
     resource: repo://core/agent/ownership.py
 generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # Conversation history and compaction

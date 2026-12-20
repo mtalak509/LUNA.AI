@@ -3,9 +3,6 @@ type: concept
 title: Sessions, process bootstrap and on-disk layout
 description: Where LUNA keeps state on disk, how a process and a session are set up, how SessionManager and the AgentSession runner manage turns, and what survives a restart.
 tags: [sessions, storage, bootstrap, filesystem, lifecycle]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -24,6 +21,9 @@ sources:
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
 generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-20T19:20:53.024Z
 ---
 
 # Sessions, process bootstrap and on-disk layout
