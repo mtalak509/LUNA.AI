@@ -6,6 +6,8 @@ tags: [cli, repl, interface, prompt-toolkit, rich]
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
+  - id: openwiki-source-89d8131964331b4892ee1631
+    resource: repo://cli/banner.py
   - id: openwiki-source-0999e357957975c8879ee999
     resource: repo://cli/commands.py
   - id: openwiki-source-c46570de609dc2e9a293d8a2
@@ -24,14 +26,18 @@ sources:
     resource: repo://cli/setup/flow.py
   - id: openwiki-source-f2e780a6899504a6a25fdf90
     resource: repo://cli/turn.py
+  - id: openwiki-source-aa18c3e4f9463694e94bb3b2
+    resource: repo://cli/updates.py
+  - id: openwiki-source-6c600fa20c0ea362c2739db3
+    resource: repo://tests/cli/test_display.py
   - id: openwiki-source-5ecac3b6e4007e4dfce2ac20
     resource: repo://tests/cli/test_setup_flow.py
   - id: openwiki-source-3c2908565fce6eea1dea5dfa
     resource: repo://tests/cli/test_turn.py
-generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
+generated: { by: "codex", at: "2026-12-21T17:48:37.665Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-20T19:20:53.024Z
+    at: 2026-12-21T17:48:37.665Z
 ---
 
 # CLI REPL
@@ -39,6 +45,8 @@ verified:
 Run `luna` or `python -m cli` in the project directory. The CLI drives the agent in-process. A saved conversation has a UUID and can later be reopened with `/sessions`.
 
 ## Starting and resuming
+
+On startup LUNA waits up to one second for GitHub's latest stable release. When a newer version exists, the banner shows the npm command and the release download link. A failed check leaves the prompt unchanged.
 
 On first interactive launch, choose **Get started** and follow the [provider setup guide](../integrations/llm-providers-and-config.md). Run `luna setup` from the terminal or use `/setup` inside the REPL to change the default for future conversations. With redirected input the CLI skips the wizard. `/help` and `/quit` work without credentials.
 
@@ -50,7 +58,7 @@ An unavailable project can still have readable history. `/rebind [directory]` di
 
 ## Commands
 
-`/fs [path]` lists accessible files, `/attach <path> [--overwrite]` copies a file to `luna://attachments/`, and `/reset` leaves the saved conversation intact and starts a fresh one. `/plan`, `/act`, `/confirm`, and `/accept` select the execution modes. `/shell tasks` lists shell tasks and `/shell stop <id>` stops one in the selected session, including in Plan mode. Shell result rendering puts metadata before the output preview.
+`/fs [path]` lists accessible files, `/attach <path> [--overwrite]` copies a file to `luna://attachments/`, and `/reset` leaves the saved conversation intact and starts a fresh one. `/plan`, `/act`, `/confirm`, and `/accept` select the execution modes. `/shell tasks` lists shell tasks and `/shell stop <id>` stops one in the selected session, including in Plan mode. In full mode shell result rendering puts metadata before the output preview.
 
 ## Driving a turn
 
@@ -60,6 +68,8 @@ CLI confirm prompts offer yes, yes-and-stop-asking and no; the middle option swi
 
 ## Reading output
 
-The CLI renders an edit call as a coloured unified diff of old_string to new_string, capped at 40 lines. The CLI renderer separates answer output from tool output with a single blank line printed only when the turn switches between the two block kinds, and cuts long tool results with a pluralized '… N more lines' note.
+Use `/display` to choose the detail level for subsequent turns. `/display compact` shows tool names, subagent boundaries and failures. `/display full` adds bounded argument and result previews. Both keep approval prompts visible. The choice persists across projects in `~/.luna/cli/setting.toml`. A missing or invalid setting defaults to compact.
+
+In full mode an edit shows a coloured unified diff capped at 40 lines. The CLI renderer separates answer output from tool output with a single blank line printed only when the turn switches between the two block kinds, and cuts long tool results with a pluralized '… N more lines' note.
 
 The CLI's confirm, select and prompt texts are in English, offering Yes, Yes and don't ask again, No for confirmations and Your own answer for free text.

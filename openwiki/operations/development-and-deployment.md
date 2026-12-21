@@ -53,7 +53,7 @@ sources:
 generated: { by: "codex", at: "2026-12-21T15:20:17.051Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:11:09.400Z
+    at: 2026-12-21T17:48:37.665Z
 ---
 
 # Development setup, tooling and deployment

@@ -19,7 +19,7 @@ sources:
 generated: { by: "codex", at: "2026-12-13T16:57:37.236Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-20T19:20:53.024Z
+    at: 2026-12-21T17:48:37.665Z
 ---
 
 # Permission and decision modes, human-in-the-loop

@@ -3,9 +3,6 @@ type: testing
 title: Tests and live evals
 description: LUNA's offline pytest suite and its live end-to-end DeepEval scenarios — layout, how a scenario runs a real session, the four metrics, the OpenRouter judge and its cost, and how to add a scenario.
 tags: [testing, pytest, evals, deepeval, regression]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
 sources:
   - id: openwiki-source-ab74b4a68368843c06ab3eba
     resource: repo://tests/agent/test_shell_integration.py
@@ -31,7 +28,10 @@ sources:
     resource: repo://tests/evals/text_editing/test_text_editing.py
   - id: openwiki-source-5736a743bf6cd0ae9913ca5c
     resource: repo://tests/evals/truncation/.dataset.json
-generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+generated: { by: "codex", at: "2026-12-21T17:48:37.665Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-21T17:48:37.665Z
 ---
 
 # Tests and live evals
@@ -51,6 +51,8 @@ Tool trajectory requires all expected tools in order (threshold 1.0), argument c
 Set `EVAL_JUDGE_MODEL` in the process environment or `~/.luna/.env` to an OpenRouter model different from the agent. An empty model raises a configuration error. OpenRouterJudge requests OpenRouter usage cost on each call, raises when the response lacks a billed cost, and refuses log-probability raw responses.
 
 ## Feature scenarios
+
+The setup scenarios render each live turn in both CLI display modes and save `compact.txt` and `full.txt` beside the transcript.
 
 The eight `luna_setup` cases cover six provider and protocol combinations, a restart with a different default, and a deliberately wrong marker for the judge. Each session must read only `note.txt`, return its own marker and leave files unchanged. These tests use an isolated home and billable requests. See `tests/evals/README.md` for opt-in environment variables.
 
