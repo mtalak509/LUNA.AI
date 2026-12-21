@@ -7,23 +7,37 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
-
-- Keep Chat Completions stream metadata intact when a provider repeats the finish chunk.
+## [0.4.2] — 2026-12-21
 
 ### Added
 
 - Show a manual update hint when GitHub has a newer stable release.
-- Choose tool output with `/display`. Compact shows key arguments and errors.
-  Use `/display full` to restore the previous previews.
+- Choose tool output with `/display`. The default compact view shows key arguments
+  and errors. Use `/display full` for argument, result and diff previews. LUNA
+  remembers your choice across sessions.
+- Verify npm installation, upgrades and rollbacks in GitHub Actions.
 
 ### Changed
 
-- Enter an OpenRouter model ID without loading the catalog. Browse with live
-  search and navigate long menus in a scrolling list.
+- Enter an OpenRouter model ID directly or load the catalog on demand. Search
+  as you type and scroll through long menus.
 - Prepare session history using the bound provider’s API rules. Responses replay
   preserves tool links without reusing stale item IDs. Existing journals remain unchanged.
+- Configure the live DeepEval agent and judge in `tests/evals/evals.env` independently
+  of the CLI. Both use the same OpenAI or OpenRouter key with distinct models.
+  Remove any old `EVAL_JUDGE_MODEL` entry from the repository’s root `.env`.
 
+### Security
+
+- Mask API keys entered during setup when `TERM` is `dumb` or `unknown`.
+  Earlier versions could echo typed keys in these terminals.
+
+### Fixed
+
+- Keep Chat Completions stream metadata intact when a provider repeats the finish chunk.
+- Preserve the OpenAI SDK response flag for non-streaming requests.
+- Block approval when the terminal is too small to show the full choice label.
+- Ignore stale npm staging markers when publishing an upgrade.
 
 ## [0.4.1] — 2026-12-19
 
@@ -262,7 +276,8 @@ files.
   read from installed metadata (`cli/banner.py`), with `pyproject.toml` as the single source of
   truth.
 
-[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.2
 [0.4.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.1
 [0.4.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.0
 [0.3.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.1
