@@ -11,7 +11,10 @@ planning/
   README.md
   index.md
   ideas/
-    001-short-name.md
+    005-acp-zed.md
+    archive/
+      index.md
+      001-file-tools-replace-json.md
 ```
 
 One idea is one file. The number is permanent. Do not rename a file after it is created.
@@ -55,5 +58,6 @@ understand, extend, or run locally. A digest path in `source` records where the 
 from. The card itself states the LUNA decision and does not depend on that note to be
 understood.
 
-`planning/index.md` is only the table: number, title, status, source. Update it in the same
-change as the card.
+List ideas in [the main index](index.md) until they ship. When a card reaches `done`,
+move it to `ideas/archive/` with its filename unchanged and move its row to the
+[archive index](ideas/archive/index.md). Update links and indexes in the same change.

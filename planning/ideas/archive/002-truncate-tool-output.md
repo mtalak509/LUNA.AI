@@ -1,7 +1,7 @@
 # 002. Truncate tool output with a decorator
 
 - id: 002
-- status: building
+- status: done
 - source: digests/1.2.0, digests/1.2.4
 - value: high
 

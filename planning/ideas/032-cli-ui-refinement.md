@@ -8,7 +8,7 @@
 ## Why
 
 During the Linux npm installation test in [016](016-npm-delivery.md), the
-[setup wizard](022-luna-setup.md) loaded the OpenRouter catalog immediately.
+[setup wizard](archive/022-luna-setup.md) loaded the OpenRouter catalog immediately.
 The banner and model list filled the terminal. Search, manual entry and Back
 were below the visible area, even for users who already knew the model ID.
 

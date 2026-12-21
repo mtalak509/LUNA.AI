@@ -106,20 +106,20 @@ no copies of provider keys. Store non-secret user settings in `~/.luna/config.to
 shared by the CLI and local web across all projects. Project-level configuration
 and overrides are outside the scope of 007.
 
-Browser implementation and browser-level acceptance belong to [015](015-luna-web-frontend.md).
+Browser implementation and browser-level acceptance belong to [015](../015-luna-web-frontend.md).
 For 007, verify web behaviour through the local HTTP and SSE endpoints alongside the CLI.
 
 ## Phase specifications
 
 The following drafts are ordered for delivery. Refine each contract against the preceding implementation before starting that phase.
 
-- [007.1 · Retire filesystem checkpoints and automatic decision notes](../../specs/007-cli-any-directory/01-retire-checkpoints.md)
-- [007.2 · User home and settings at turn boundaries](../../specs/007-cli-any-directory/02-user-settings.md)
-- [007.3 · Working directories and session resource addresses](../../specs/007-cli-any-directory/03-workspace-resources.md)
-- [007.4 · Durable session catalog and clean transition](../../specs/007-cli-any-directory/04-durable-sessions.md)
-- [007.5 · Exclusive turns, interruption and process cleanup](../../specs/007-cli-any-directory/05-turn-ownership.md)
-- [007.6 · Project sessions in the CLI](../../specs/007-cli-any-directory/06-cli-project-sessions.md)
-- [007.7 · Web sessions and CLI-to-web handoff](../../specs/007-cli-any-directory/07-web-handoff.md)
+- [007.1 · Retire filesystem checkpoints and automatic decision notes](../../../specs/007-cli-any-directory/01-retire-checkpoints.md)
+- [007.2 · User home and settings at turn boundaries](../../../specs/007-cli-any-directory/02-user-settings.md)
+- [007.3 · Working directories and session resource addresses](../../../specs/007-cli-any-directory/03-workspace-resources.md)
+- [007.4 · Durable session catalog and clean transition](../../../specs/007-cli-any-directory/04-durable-sessions.md)
+- [007.5 · Exclusive turns, interruption and process cleanup](../../../specs/007-cli-any-directory/05-turn-ownership.md)
+- [007.6 · Project sessions in the CLI](../../../specs/007-cli-any-directory/06-cli-project-sessions.md)
+- [007.7 · Web sessions and CLI-to-web handoff](../../../specs/007-cli-any-directory/07-web-handoff.md)
 
 ## Acceptance across phases
 

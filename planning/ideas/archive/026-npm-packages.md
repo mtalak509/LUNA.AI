@@ -13,7 +13,7 @@ for the matching native packages. The command stays `luna`.
 ## Completion boundary
 
 Closed on 2026-12-13 after verifying local Linux delivery. The public release remains
-open under [016](016-npm-delivery.md). No packages have been published to npm.
+open under [016](../016-npm-delivery.md). No packages have been published to npm.
 
 ## Local preview
 

@@ -15,7 +15,7 @@ the stub is in fact the one subagent the main agent has. The model is told not t
 The prompts around it have drifted too. The runtime reads `main_agent.ru.md`;
 `main_agent.en.md` is a stale copy without the `<delegation>` section. Both still carry wording
 from the time of the JSON document layer and the parent project. After the file tools landed
-([001](001-file-tools-replace-json.md)) the prompts describe a tool set and a role that only
+([001](archive/001-file-tools-replace-json.md)) the prompts describe a tool set and a role that only
 partly match the code.
 
 ## What changes

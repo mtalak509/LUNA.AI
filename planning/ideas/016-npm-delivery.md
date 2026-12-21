@@ -1,7 +1,7 @@
 # 016. Deliver the local CLI through npm
 
 - id: 016
-- status: accepted
+- status: building
 - source: own
 - value: high
 
@@ -10,11 +10,17 @@
 Users should be able to install LUNA on a clean machine with Node.js and npm, open a project
 and start a conversation without installing Python or cloning the repository.
 
-## Handoff · 2026-12-18
+## Progress
+
+The public CLI ships through npm for Linux x64 and Windows x64. The maintainer
+skill below remains open, along with interactive Windows checks and upgrade
+and rollback checks with real releases.
+
+## Pre-release handoff · 2026-12-18
 
 - Done — 024 standalone build and 026 local npm installation on Linux x64.
   The preview uses the 0.3.1 version string. The v0.3.1 tag predates this packaging work.
-- [022](022-luna-setup.md) adds provider setup and session bindings. Offline tests
+- [022](archive/022-luna-setup.md) adds provider setup and session bindings. Offline tests
   cover two defaults across a restart and both compatible protocols.
 - The Linux x64 preview passed a real OpenRouter conversation, file operations,
   shell tasks, delegation and session reopening on Ubuntu 26.04 with Node 22.22.1
@@ -25,7 +31,7 @@ and start a conversation without installing Python or cloning the repository.
   its backup byte for byte after rollback. A separate loopback test continued a
   conversation created on 0.3.2 after reverting to 0.3.1. Repeat with real releases
   when the profile format changes.
-- [025](025-release-builds.md) passed a Linux and Windows release rehearsal.
+- [025](archive/025-release-builds.md) passed a Linux and Windows release rehearsal.
   Interactive Windows checks and the first tagged run remain open.
 - Before public release, confirm npm ownership and availability for all three names.
   Keep the preview private until release checks pass and the maintainer approves.
@@ -36,13 +42,13 @@ and start a conversation without installing Python or cloning the repository.
 
 Use this sequence for the first npm release.
 
-1. Prove standalone packaging ([024](024-standalone-cli.md)) and a local npm install ([026](026-npm-packages.md)) first on Linux x64. Repeat native Windows checks through 025.
-2. Verify [luna setup](022-luna-setup.md) with provider connections, model selection
+1. Prove standalone packaging ([024](archive/024-standalone-cli.md)) and a local npm install ([026](archive/026-npm-packages.md)) first on Linux x64. Repeat native Windows checks through 025.
+2. Verify [luna setup](archive/022-luna-setup.md) with provider connections, model selection
    and a fixed model per session. Start with OpenRouter and Ollama for the install test.
 3. Verify the first successful turn, then check that upgrades and rollbacks preserve
    settings, credentials and session bindings.
-4. Automate [release checks](025-release-builds.md) and publish the verified
-   [npm packages](026-npm-packages.md) with maintainer approval.
+4. Automate [release checks](archive/025-release-builds.md) and publish the verified
+   [npm packages](archive/026-npm-packages.md) with maintainer approval.
 
 ## Package names
 
@@ -56,8 +62,8 @@ User-facing startup notifications are tracked separately in
 [031](031-update-notifications.md) and do not block the first npm release.
 
 - [ ] Create a Codex skill for updating the LUNA npm packages. Use the release checks
-  from [025](025-release-builds.md) and the publication sequence from
-  [026](026-npm-packages.md). Check that all three packages match the maintainer's
+  from [025](archive/025-release-builds.md) and the publication sequence from
+  [026](archive/026-npm-packages.md). Check that all three packages match the maintainer's
   release version, obtain approval before publishing, verify the native packages
   before publishing the launcher, then test installation, update and rollback.
 

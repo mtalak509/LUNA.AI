@@ -1,7 +1,7 @@
 # 025. Verify release builds with GitHub Actions
 
 - id: 025
-- status: building
+- status: done
 - source: own
 - value: high
 
@@ -45,7 +45,7 @@ draft and real registry publication have not been exercised.
   versions only when their integrity matches.
 
 Record interactive setup and Windows keyboard checks separately on a native terminal.
-Live model calls and upgrades with real profiles remain under [016](016-npm-delivery.md).
+Live model calls and upgrades with real profiles remain under [016](../016-npm-delivery.md).
 
 ## Why this is LUNA
 

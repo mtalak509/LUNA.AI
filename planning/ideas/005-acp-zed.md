@@ -53,7 +53,7 @@ the boundary is right.
 
 ## Out of scope
 
-- Replacing the CLI from [004](004-cli-prompt-toolkit-rich.md) or the web UI.
+- Replacing the CLI from [004](archive/004-cli-prompt-toolkit-rich.md) or the web UI.
 - Using the client's terminal (`terminal/*`) instead of the host shell tool.
 - Publishing LUNA to the ACP registry.
 - HTTP or WebSocket ACP transports.

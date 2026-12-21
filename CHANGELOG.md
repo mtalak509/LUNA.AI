@@ -167,7 +167,7 @@ into the new session catalog. See the [upgrade instructions](README.md#how-to-ru
   `offset` and `limit` to return a window of lines. Zone scoping, checkpoints on writes and the
   hidden `.runtime/` work as before. Prompts and docs teach the new names — breaking for any
   prompt or client that calls tools by the old names.
-- **CLI rebuilt on prompt_toolkit and rich** ([planning/ideas/004](planning/ideas/004-cli-prompt-toolkit-rich.md)).
+- **CLI rebuilt on prompt_toolkit and rich** ([planning/ideas/archive/004](planning/ideas/archive/004-cli-prompt-toolkit-rich.md)).
   The REPL keeps every command and mode and now has: streamed markdown answers; one line per tool
   call with a short result, long results cut; a colored diff for `edit`; a framed, indented
   subagent block; a spinner with elapsed time; Esc / Ctrl+C to stop the running turn without

@@ -1,7 +1,7 @@
 # 003. Host shell tool
 
 - id: 003
-- status: building
+- status: done
 - source: own, digests/1.2.0
 - value: high
 

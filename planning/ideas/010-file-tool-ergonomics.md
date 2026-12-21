@@ -25,7 +25,7 @@ Candidates, each small and independent:
 - `ls`: an opt-in `details` flag with size and modification time.
 
 Each one is weighed against the extra tokens it adds to the output. Output truncation
-(card [002](002-truncate-tool-output.md)) already caps the worst case.
+(card [002](archive/002-truncate-tool-output.md)) already caps the worst case.
 
 ## Why this is LUNA
 

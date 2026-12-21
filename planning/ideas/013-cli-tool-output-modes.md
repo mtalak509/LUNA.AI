@@ -23,7 +23,7 @@ Add a CLI startup option `--tools=compact|full|off`, with `compact` as the defau
   Any shortened content is clearly marked. Preview sizes stay in the renderer.
 - `full` expands the available tool arguments, results and tool diff previews without
   the compact renderer's cuts. It does not bypass masking or restore content already
-  truncated by the core or the tool-output decorator in [002](002-truncate-tool-output.md).
+  truncated by the core or the tool-output decorator in [002](archive/002-truncate-tool-output.md).
 - `off` hides routine tool call/result blocks and their diff previews. Model answers,
   turn errors, permission requests and HITL confirmation/select remain visible;
   information needed to approve an action must still be shown.
@@ -36,7 +36,7 @@ The option controls presentation only. The CLI continues consuming every `Stream
 it does not disable tools, alter model context, change permissions, approve actions or
 cancel execution. Changing the display policy belongs in `cli/render.py`, with the
 startup option passed through the existing CLI/turn setup. This extends
-[004](004-cli-prompt-toolkit-rich.md), without changing the core event contract.
+[004](archive/004-cli-prompt-toolkit-rich.md), without changing the core event contract.
 
 Check the three modes against the same deterministic event sequence: a tool call with
 long arguments/result, an edit, subagent activity, a tool failure and a confirmation.

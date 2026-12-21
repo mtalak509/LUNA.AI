@@ -17,7 +17,7 @@ Preserve the existing server implementation and its tests before removing them f
   trees and run the server tests independently of the updated Core checkout.
 - Remove the HTTP service, `luna-web`, server dependencies and container build from Core.
   Keep `luna`, local sessions, tool execution and outbound provider clients working.
-- Update installation guidance and retire the [browser proposal](015-luna-web-frontend.md)
+- Update installation guidance and retire the [browser proposal](../015-luna-web-frontend.md)
   from the Core roadmap. Only the proposal was available for preservation.
 - Verify the Core test suite and inspect a clean wheel for server modules, entry points
   and dependencies. Check CLI startup without the removed dependencies.
@@ -38,7 +38,7 @@ resolved. Both repositories now include the split on their main branches.
 ## Why this is LUNA
 
 The terminal calls the agent directly. Keeping server deployment separate simplifies
-the local installation targeted by [npm delivery](016-npm-delivery.md).
+the local installation targeted by [npm delivery](../016-npm-delivery.md).
 
 ## Out of scope
 

@@ -17,7 +17,7 @@ local FastAPI server and the conversations they start in the CLI.
 ## What changes
 
 Build and version the client served by `luna-web`. Use the session API defined in
-[007](007-cli-any-directory.md) for chat, streamed turns, confirmations, attachments
+[007](archive/007-cli-any-directory.md) for chat, streamed turns, confirmations, attachments
 and workspace browsing. Show saved history and distinguish busy, interrupted and
 missing-project states. Let users confirm a new project binding before applying it.
 

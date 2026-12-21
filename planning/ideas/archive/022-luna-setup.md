@@ -35,9 +35,9 @@ the affected OpenAI session resumed after the history replay fix.
 ## Release follow-up
 
 Live DeepEval scenarios remain unverified. Track packaged model calls, upgrades
-and rollbacks under [016](016-npm-delivery.md) and native Windows verification
+and rollbacks under [016](../016-npm-delivery.md) and native Windows verification
 under [025](025-release-builds.md). Moving history preparation into providers
-is a separate follow-up in [030](030-provider-history.md).
+is a separate follow-up in [030](../030-provider-history.md).
 
 ## Why this is LUNA
 
