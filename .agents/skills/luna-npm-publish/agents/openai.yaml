@@ -1,0 +1,4 @@
+interface:
+  display_name: "LUNA npm publication"
+  short_description: "Publish and verify an existing LUNA release tag"
+  default_prompt: "Use $luna-npm-publish to check the npm delivery status of the requested LUNA release."
