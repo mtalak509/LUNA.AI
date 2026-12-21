@@ -109,3 +109,51 @@ fi
     ]
     (npm / "luna-core-1.2.3.tgz").write_bytes(b"modified")
     assert subprocess.run(command).returncode != 0
+
+
+@pytest.mark.skipif(sys.platform != "linux" or not shutil.which("jq"), reason="Linux and jq")
+def test_public_npm_verification(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    npm = tmp_path / "npm"
+    npm.write_text(r"""#!/bin/bash
+set -eu
+case "$1 $3" in
+  "view dist-tags.latest")
+    if [[ $2 == luna-core-windows-x64 && -e "$STATE/stale" ]]; then
+      echo 1.9.9
+    else
+      echo 1.10.0
+    fi ;;
+  "view versions")
+    echo '["0.0.0-stage","1.9.9","1.10.0-rc","1.10.0","1.8.0"]' ;;
+  "install --prefix")
+    echo "$5 $4 $HOME $npm_config_cache" >> "$STATE/log"
+    mkdir -p "$4/bin"
+    version=1.10.0
+    if [[ $5 == luna-core@1.9.9 ]]; then version=1.9.9; fi
+    if [[ -e "$STATE/broken" && $5 == luna-core@latest ]]; then version=1.10.01; fi
+    printf '#!/bin/bash\ncat >/dev/null\necho v%s\necho /sessions\n' "$version" > "$4/bin/luna"
+    chmod +x "$4/bin/luna" ;;
+  *) exit 1 ;;
+esac
+""")
+    npm.chmod(0o755)
+    monkeypatch.setenv("STATE", str(tmp_path))
+    monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")
+    command = ["bash", "scripts/verify_npm.sh", "v1.10.0"]
+    (tmp_path / "stale").touch()
+    assert subprocess.run(command, timeout=10).returncode != 0
+    log = tmp_path / "log"
+    assert not log.exists()
+    (tmp_path / "stale").unlink()
+    subprocess.run(command, check=True, timeout=10)
+    rows = [line.split() for line in log.read_text().splitlines()]
+    assert [row[0] for row in rows] == [
+        "luna-core",
+        "luna-core@1.9.9",
+        "luna-core@latest",
+        "luna-core@1.9.9",
+    ]
+    assert rows[1][1:] == rows[2][1:] == rows[3][1:]
+    assert set(rows[0][1:]).isdisjoint(rows[1][1:])
+    (tmp_path / "broken").touch()
+    assert subprocess.run(command, timeout=10).returncode != 0

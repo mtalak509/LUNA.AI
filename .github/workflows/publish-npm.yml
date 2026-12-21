@@ -1,4 +1,5 @@
 name: Publish to npm
+run-name: Publish to npm ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
@@ -51,11 +52,26 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: bash scripts/publish_npm.sh verified/release/npm "${TAG#v}"
-      - name: Verify public Linux installation
-        run: |
-          set -euo pipefail
-          prefix=$(mktemp -d)
-          npm install --ignore-scripts --global --prefix "$prefix" "luna-core@${TAG#v}"
-          printf '/help\n/quit\n' | "$prefix/bin/luna" > "$prefix/output"
-          grep -F "$TAG" "$prefix/output"
-          grep -F /sessions "$prefix/output"
+
+  verify:
+    needs: publish
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Check public latest, clean install, upgrade and rollback
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: bash scripts/verify_npm.sh "$TAG"

@@ -12,9 +12,13 @@ and start a conversation without installing Python or cloning the repository.
 
 ## Progress
 
-The public CLI ships through npm for Linux x64 and Windows x64. The maintainer
-skill below remains open, along with interactive Windows checks and upgrade
-and rollback checks with real releases.
+The public CLI ships through npm for Linux x64 and Windows x64. The Windows
+diagnostic on 2026-12-18 confirmed a live conversation, file operations,
+PowerShell and delegation. It did not record interactive setup or keyboard checks.
+
+The [maintainer skill](../../.agents/skills/luna-npm-publish/SKILL.md) starts
+after a release tag is pushed. The next release after 0.4.1 will be the first
+opportunity to verify an upgrade and rollback between public launcher versions.
 
 ## Pre-release handoff · 2026-12-18
 
@@ -61,11 +65,11 @@ and ownership before the first publication.
 User-facing startup notifications are tracked separately in
 [031](031-update-notifications.md) and do not block the first npm release.
 
-- [ ] Create a Codex skill for updating the LUNA npm packages. Use the release checks
-  from [025](archive/025-release-builds.md) and the publication sequence from
-  [026](archive/026-npm-packages.md). Check that all three packages match the maintainer's
-  release version, obtain approval before publishing, verify the native packages
-  before publishing the launcher, then test installation, update and rollback.
+- [x] Add the npm publication skill and post-publication Linux and Windows checks.
+- [ ] Review both verification jobs on the next public release. Confirm clean
+  installation from latest, upgrade from the previous stable launcher and
+  rollback, including the CLI version and help after each install.
+  Test profile migration separately when the storage format changes.
 
 ## Why this is LUNA
 
