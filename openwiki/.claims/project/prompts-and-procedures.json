@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d82f32a0753c45191ae972d6d866f4bc961389cfd478291defd241a98746c0fa",
+  "pageVersion": "sha256:7b58d7e8cbc37f11267b95ec088923a523dcdd7ba43bf3a906060488f4d79749",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
+          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
         },
         {
           "resource": "repo://tests/agent/test_bootstrap.py",
-          "version": "repo-file-v1:sha256:fc2e52c48c97c4ceada44c19d81f8e6a79cc1b8ace070d657665b63442e0a2cc"
+          "version": "repo-file-v1:sha256:93803392f0e61708178e9fed85853af88e27764e60db86ea4bb4d2b2fe03a8f0"
         }
       ]
     },
@@ -21,7 +21,7 @@
       "statement": "load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L69-L82",
+          "resource": "repo://core/agent/base.py#L87-L100",
           "version": "repo-lines-v1:sha256:49acdadf33f91c8dc71ed71d993971331693af24b8a36c4b3914e9d1f298a563:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDllZDExOGQwMDA3NTVjYTRkNGJhZmY5ZDRhNWJlMDhmNzE0MThhNGE1OTU5Mjg2ZWFlN2M1ZGI0ZWViNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzZmNGEwMDExYjIwMGIxODY1NjFjNzEzNmM0ZjE4MTE4OTI3NGVjYzRlMGZhYzBkNTU3MmRmM2RkMGNhN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNjY1ZmYxOTc0MTNiYjc4YzNjN2IxNzFmNjU5ZDJmYzcxZjViZWE2MTNiMmY2ZmI2NTYzMzI1MWJlODk1YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMWYwMmZkN2VjMWQ0NjJjMGNiODE4Yjk0OGZmZTRmNzE1YjJjMmM0MzI2MzBjMjMyZGZlMzRkNDI3NDNmYTkifQ"
         }
       ]
@@ -32,11 +32,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
+          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:57c2759c77694cb527b4fbcac95d2997b1db7da5dcc6672fc2efe3b69e7d19f7"
+          "version": "repo-file-v1:sha256:916cfd653fc6906ddd436410c83066027323a14b5f83764d8ccb45f84abba5a2"
         }
       ]
     },
@@ -60,17 +60,17 @@
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:db8b0a4b950ac0e0552190218abccaa0324488a33fd30c8240280b1a46ea8ccd"
+          "version": "repo-file-v1:sha256:ec6f0af754f15a75173fde8c489c79817f923229585c02f29b8256ef9d1bb3c4"
         }
       ]
     },
     {
       "id": "claim_7741500a10434c808ff4853486a3668f",
-      "statement": "The main prompt designates default-subagent as a technical placeholder. It asks the main agent to read the returned artifact, review it, and author the final edit. Delegated instructions must specify what changes are permitted through shell.",
+      "statement": "The main prompt designates default-subagent as a technical placeholder. The main agent reviews the summary, authors document edits and limits delegated shell changes. To deliver a finished file in Act, it checks the physical path against the returned artifact address, copies the file with shell and verifies the result.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L86-L101",
-          "version": "repo-lines-v1:sha256:daaa4fb02a7e8b593d6f883625ed005267046af04ade62adf59a3e9dc34f14e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYWM5OGJmYjQ5YjQ1ZmY1MDkxNWVjOTQzNGI4YjZhMTAwZDEyNDkzOTU3MWIzMDdhOWRlN2ZkODQ0M2M1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NmZkZjJmM2RhMTM4MTBmZTMzZDk3MmFmY2IwNjU3MzFhOWY5YWM5ZGFiNDU1ZGE5Y2I0NDVmYzhiNWI2ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMzhiZGUwYmE4MDI5Y2I0NGMzNTIyMTExMzUxZDRiOTI2MGVlNzllMDVkYWU2NDRhMjVlYTU4MzFjMDQ0OTYifQ"
+          "resource": "repo://core/procedures/main_agent.ru.md#L86-L106",
+          "version": "repo-lines-v1:sha256:eb0d849a55a00a6f30d99f6785a993c0c006c999a5d9f00c043041981b30dd59:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYWM5OGJmYjQ5YjQ1ZmY1MDkxNWVjOTQzNGI4YjZhMTAwZDEyNDkzOTU3MWIzMDdhOWRlN2ZkODQ0M2M1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZDdiMzdjZTBjNTMwZTU2ZjUyZTk4NjNjMDdlMTQyOWEyOTYyODZiOTE3YjRjODRhNzk1MGVlMDZkNDIyZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NmZkZjJmM2RhMTM4MTBmZTMzZDk3MmFmY2IwNjU3MzFhOWY5YWM5ZGFiNDU1ZGE5Y2I0NDVmYzhiNWI2ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZmQxZjE4MzM0ZTFlNDQ5MGMzZTA4MTg4YTg2YTA5YTc4MTkwNmQyMTBmZDBjOWVhMTdkNTk3Yzg2MTMxZTEifQ"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "evidence": [
         {
           "resource": "repo://core/procedures/agents/default-subagent/agent.md",
-          "version": "repo-file-v1:sha256:eae80ae27f0590f30f9c1ad3a97daf2296d73b70cea3f49121a6d677c20df295"
+          "version": "repo-file-v1:sha256:d16ba35827d785f8edaee940bd1fc2738cf3e567c5eab718bbaa033ee6442072"
         }
       ]
     },
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://core/procedures/agents/default-subagent/agent.md",
-          "version": "repo-file-v1:sha256:eae80ae27f0590f30f9c1ad3a97daf2296d73b70cea3f49121a6d677c20df295"
+          "version": "repo-file-v1:sha256:d16ba35827d785f8edaee940bd1fc2738cf3e567c5eab718bbaa033ee6442072"
         },
         {
           "resource": "repo://core/procedures/main_agent.en.md#L63-L82",
@@ -119,6 +119,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-21T17:11:09.400Z"
   }
 }

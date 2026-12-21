@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c2e1990033f1d24a2820642c4069ae78adf10544d122e0acd5902658ef305ffe",
+  "pageVersion": "sha256:ae6934674c2dfd953936e61155a67d2eb1089439df9e513c9118186313bc6dd5",
   "claims": [
     {
       "id": "claim_bbba448faef34b248807851be42b0067",
       "statement": "Main and delegated agents use LangChain `create_agent` without a checkpointer. Each turn reloads the journal and settings, checks the saved destination and supplies the same resolved model to the graph, delegated agents and summarizer.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L119-L198",
-          "version": "repo-lines-v1:sha256:1781f6f67060dda4dd83e52fc49a4b0552b21e4cf3ceff774ffd2e5c8386fad8:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZDhiNWZjMmM4ZjIwNTk3OGYxM2VkNmQwNWY5NjVhODkzYTkxYjliMTExYTc4MDVmZjg4NzYxN2NkOTAxOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMThiMjY3MTM4MjFlZWU0OThmYThkOGY2ZDkyMWExYTg0MGI2N2JlYzZmMzMwOWI5YWEyOGQ3YTNhZjNjZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOTdjM2E0MjVmM2NkNjlhOWNmNGMxNjBkMjEyNTY5Y2Y5N2M5ZWFlOTU1ZjUyMzAyODc3MDg5YmVlNDYyMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZmU4YjM4YjM4ZDQyZmFkZTNkMGQxNTk0N2E5N2VlNzExOWFmZmZmNDUzNDYwZWFmNDhiMzhhNzI5MTg1YTgifQ"
+          "resource": "repo://core/agent/base.py#L119-L206",
+          "version": "repo-lines-v1:sha256:1ab5b8c5afe2120b04e42bfb9a23e934204921d5dd20bc693875736e4df10927:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZDhiNWZjMmM4ZjIwNTk3OGYxM2VkNmQwNWY5NjVhODkzYTkxYjliMTExYTc4MDVmZjg4NzYxN2NkOTAxOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMThiMjY3MTM4MjFlZWU0OThmYThkOGY2ZDkyMWExYTg0MGI2N2JlYzZmMzMwOWI5YWEyOGQ3YTNhZjNjZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOTdjM2E0MjVmM2NkNjlhOWNmNGMxNjBkMjEyNTY5Y2Y5N2M5ZWFlOTU1ZjUyMzAyODc3MDg5YmVlNDYyMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZmU4YjM4YjM4ZDQyZmFkZTNkMGQxNTk0N2E5N2VlNzExOWFmZmZmNDUzNDYwZWFmNDhiMzhhNzI5MTg1YTgifQ"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py#L72-L111",
-          "version": "repo-lines-v1:sha256:4d4b71ce9da4c2a68b0b58e2b463374e43af6f70bc83da0938df8d5f7f490580:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZGQ5YTAzOGNiZTI2OTgxNzg5NDU2ZTAwYzA3ZjM3NGU0ZTFjMTA4ZjBkZWFiNDNhY2JlZDQ2ZDJkODlmNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMjY0NTJkNzhhY2M4NzUyYWIxZDQyMzA3Y2EyZGRmZjg2YTFhN2NjZDllZjliOWE3MWRkNTA0YTM0NzgxNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YjZiZjlmYTNjNmNkNWUwZmExNGZjYWUyMmIxNjUyNzliOWVlMGNjMDZjYjgxY2ViNjRlNDcxYTg4YTMzZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmIyMzg3NWQ3MjYwODBmZTIzNTIzM2JjZjZkYTZhYjAxYzJmZjU3MzgxM2IzOGFkMDRkNDFhMTM3YmMwNDAifQ"
+          "resource": "repo://core/agent/bootstrap.py#L73-L116",
+          "version": "repo-lines-v1:sha256:c4c8639adc389bb6eefd03b9558b4567987f27d8d7ec29318ccf25230760ee6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZGQ5YTAzOGNiZTI2OTgxNzg5NDU2ZTAwYzA3ZjM3NGU0ZTFjMTA4ZjBkZWFiNDNhY2JlZDQ2ZDJkODlmNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMjY0NTJkNzhhY2M4NzUyYWIxZDQyMzA3Y2EyZGRmZjg2YTFhN2NjZDllZjliOWE3MWRkNTA0YTM0NzgxNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YjZiZjlmYTNjNmNkNWUwZmExNGZjYWUyMmIxNjUyNzliOWVlMGNjMDZjYjgxY2ViNjRlNDcxYTg4YTMzZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmIyMzg3NWQ3MjYwODBmZTIzNTIzM2JjZjZkYTZhYjAxYzJmZjU3MzgxM2IzOGFkMDRkNDFhMTM3YmMwNDAifQ"
         },
         {
-          "resource": "repo://core/agent/tools/_subagents.py#L46-L76",
-          "version": "repo-lines-v1:sha256:3e926e64166fe810c8fa59c7e65eb41c6d3c6413ad5cd16211636d8f75fef059:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NDFlODZmNzI2YWJiMDFhYjE4ZDliMzIwOWI3ZWQ0ZDViZDMxYjk2OGQyMDUzZGZlYjc3OWM2NWQyYjAwOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZTY2NzVhZjEyMTgzYTU3MDJkZTMzMWQ4NWFmYzhiNzRmNmJjZWJkMDQ0Y2Q4MGQ0Y2IyOTJmYzJlZTc0NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMzFkNjJhNDliMGE0MDUxZGQ4ZWE5Mzk0MGQyMjY0MzlkOTcwOTJjMjdlMjRlMDM4NDJhMmZmMmMzZjEwZTMifQ"
+          "resource": "repo://core/agent/tools/_subagents.py#L48-L78",
+          "version": "repo-lines-v1:sha256:9afff3a2719803eb84e6ffe023f7e2e69956fb5b62f5ac64638a524b24d2e456:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NDFlODZmNzI2YWJiMDFhYjE4ZDliMzIwOWI3ZWQ0ZDViZDMxYjk2OGQyMDUzZGZlYjc3OWM2NWQyYjAwOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZTY2NzVhZjEyMTgzYTU3MDJkZTMzMWQ4NWFmYzhiNzRmNmJjZWJkMDQ0Y2Q4MGQ0Y2IyOTJmYzJlZTc0NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMzFkNjJhNDliMGE0MDUxZGQ4ZWE5Mzk0MGQyMjY0MzlkOTcwOTJjMjdlMjRlMDM4NDJhMmZmMmMzZjEwZTMifQ"
         }
       ]
     },
@@ -26,7 +26,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
+          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
         },
         {
           "resource": "repo://core/agent/pool.py",
@@ -40,7 +40,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
+          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
         }
       ]
     },
@@ -117,6 +117,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T17:11:09.400Z"
   }
 }

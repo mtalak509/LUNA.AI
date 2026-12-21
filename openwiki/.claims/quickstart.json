@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ab21f07ca38fcc3a7830f89171d97a3dce863711dc8e517f9865cd9e3b85dada",
+  "pageVersion": "sha256:4c7773d0f9fa7779b38073a9431ced6dd9604e82dcf33dd1531ae56a2f8b665c",
   "claims": [
     {
       "id": "claim_c81e2bf0d2fd40e4a77df0d51e70109e",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:4c23f82cbf804c7d7ed6531f4a022ce241fc8fe3db0bf06cd530e10f5bc879c4"
+          "version": "repo-file-v1:sha256:b0d087cd127c50ddd8b61bfddc23dc91f4b029321165c4e5c8bac98b426e75ef"
         }
       ]
     },
@@ -49,7 +49,7 @@
       "statement": "The main agent's runtime prompt is main_agent.ru.md.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L28-L30",
+          "resource": "repo://core/agent/bootstrap.py#L29-L31",
           "version": "repo-lines-v1:sha256:1d1a638188fe3ec50189819980dcf24963c813c9a3e5d7f532f83cfad95f8a4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYwNDA5ODlkNDQzOGIyNmQ1Y2U4ZDJhNmU0MDJhNTRhOTgxOTcwYzAwNGVlMzIwNTRlYTQ4OWJkMTViNGI4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FlMTk4NjkzZDdjMjg3ODNmMTAyNWE5NTcxODgwZTRiNDU4YmYzZTM4MzllYWZkNzFiNGM3YWRlODY4YjkzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFkMGZjOWUxZTFhMzcyYTc0NzUwYWI0NTRjNzBmNWJiNmNhZGJjMGEyMTJiYTFhMWI0NmM5ZmYzODg2NTdhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQxZWYzMzUwOWZhOTBiMTM0YjIzNWJkMzg4MmViODA4MzhjMjVjMjg2ZTQwMTFiZmNlY2UwNGU0Njg4NmRjYyJ9"
         }
       ]
@@ -111,8 +111,8 @@
           "version": "repo-lines-v1:sha256:63b882fa621bae98cb8e3c3eae37928c92becb6f1709b803248de6a95b05d284:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIyNjUxN2FjM2QxYjc3NjIxZTgwZDJhNmFjNDdiNDc2NThjMDJiYTY5OGRiNDJjNjQyNGE5NjU2NWU3NzFiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhODY4OWRlNzE0ZjcyMmQ2ZGFmNmY1MWE2YThmODcxMzY0Y2YxMjIzMzA1MjFlZWYzMDNjYWY3NzUxNGJlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhlNjAwMmNhMTRhZTE5NGRhMGJmNWVhNWM0ODYzZjBhY2MyMzVmNjJmM2E0MTJjZGYyZTNkZmFjNDRiNTI3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGVhYWRlNmYzNmM2ZmVmZmZkZTZkOTAwNzMxY2YzYWZhMWYyMTI0MmZkY2U4YWMzZjE1ZmRlNzAyODBjZDBhNiJ9"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py#L76-L88",
-          "version": "repo-lines-v1:sha256:c89b0ffb631789325641615c24c78918016673dc8dabb402839da7c4d1e7f3bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NmRkMzJlYzVlZGU1MmIwZGYxN2FhZDE0ZDU1OTQ1NjYwZmY1YzNkMmQ1NmUxYTNiNjg3MTMzMWQ4NWQ3OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTliMjZkMjk2Y2IzNWIxMjk3MTQ3ZjUyYzNiODgxYWE4ZGQwYWIyZDczYzY1ZDYzMDdlZDk1NmM3YjI3NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMDBmZjQ3ZmI2ZDExNzU0MjNhOWI4ODJiMGMwNTQ1NzJkNWEyZjlmZjQ4ZjQxNDJiNDIzYTExNzYxMTkwMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMjIyNDA5ZjQ3YzU1ZjExMTVjN2I3ZmFhOGVkNTI2NDQwMDg3MDRjNmZjMTJhOWFhNTU5YTUzYjFlMzNiZWYifQ"
+          "resource": "repo://core/agent/bootstrap.py#L77-L92",
+          "version": "repo-lines-v1:sha256:47452bbfb485dd3df0e93f5b100907673e392e2cc12fe64f3b4884b67cec3302:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NmRkMzJlYzVlZGU1MmIwZGYxN2FhZDE0ZDU1OTQ1NjYwZmY1YzNkMmQ1NmUxYTNiNjg3MTMzMWQ4NWQ3OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMDBmZjQ3ZmI2ZDExNzU0MjNhOWI4ODJiMGMwNTQ1NzJkNWEyZjlmZjQ4ZjQxNDJiNDIzYTExNzYxMTkwMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMjIyNDA5ZjQ3YzU1ZjExMTVjN2I3ZmFhOGVkNTI2NDQwMDg3MDRjNmZjMTJhOWFhNTU5YTUzYjFlMzNiZWYifQ"
         }
       ]
     },
@@ -151,6 +151,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T17:11:09.400Z"
   }
 }
