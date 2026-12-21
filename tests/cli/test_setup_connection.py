@@ -60,7 +60,9 @@ class Terminal(DummyOutput):
         self.text += data
 
 
-async def test_mask_and_skip(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("term", ["dumb", "unknown", "xterm-256color"])
+async def test_mask_and_skip(monkeypatch: pytest.MonkeyPatch, term: str) -> None:
+    monkeypatch.setenv("TERM", term)
     secret = "masked-sample"
     terminal = Terminal()
     with create_pipe_input() as pipe, create_app_session(input=pipe, output=terminal):

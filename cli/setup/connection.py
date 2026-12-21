@@ -4,6 +4,7 @@ import os
 from typing import cast, get_args
 
 from prompt_toolkit import PromptSession
+from prompt_toolkit.application import get_app_session
 from prompt_toolkit.history import DummyHistory
 from prompt_toolkit.key_binding import KeyBindings, KeyPressEvent
 from pydantic import ValidationError
@@ -33,7 +34,12 @@ async def read_field(label: str, *, secret: bool = False, default: str = "") -> 
         event.app.exit(exception=EOFError)
 
     session: PromptSession[str] = PromptSession(
-        is_password=secret, history=DummyHistory(), key_bindings=keys, erase_when_done=True
+        # Explicit output bypasses prompt_toolkit's dumb prompt, which echoes passwords.
+        output=get_app_session().output if secret else None,
+        is_password=secret,
+        history=DummyHistory(),
+        key_bindings=keys,
+        erase_when_done=True,
     )
     return await session.prompt_async(
         f"{label}  (Enter to apply, Esc to cancel)\n❯ ", default=default
