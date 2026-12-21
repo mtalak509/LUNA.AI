@@ -3,6 +3,7 @@
 import os
 import shutil
 from collections.abc import Iterator
+from io import StringIO
 from pathlib import Path
 
 import pytest
@@ -10,8 +11,11 @@ from deepeval.dataset import EvaluationDataset, Golden
 from deepeval.evaluate import assert_test
 from deepeval.test_case import LLMTestCase, ToolCall
 from deepeval.utils import get_or_create_event_loop
+from rich.console import Console
 
+from cli.render import TurnView
 from core import config
+from core.agent.base import StreamEvent
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.agent.session import SessionManager
 from core.config import ApiType, ModelBinding, ProviderId, SetupDraft
@@ -87,8 +91,23 @@ def _check(manager: SessionManager, session_id: str, binding: ModelBinding, gold
     meta = golden.additional_metadata
     assert meta
     runner = ScenarioRunner(RUNS, HERE / "workspaces")
-    run = runner.run_session(golden, session, entry.root, entry.workspace, entry.workspace.parent)
+    compact = TurnView(Console(file=StringIO(), record=True, width=100))
+    full = TurnView(Console(file=StringIO(), record=True, width=100), display="full")
+
+    def observe(event: StreamEvent) -> None:
+        compact.handle(event)
+        full.handle(event)
+
+    run = runner.run_session(
+        golden, session, entry.root, entry.workspace, entry.workspace.parent, observe=observe
+    )
     assert not run.errors, run.errors
+    for view in (compact, full):
+        view.stop()
+        rendered = view.out.export_text()
+        (run.artifacts / f"{view.display}.txt").write_text(rendered, encoding="utf-8")
+        assert "● read" in rendered and run.final_text.strip() in rendered
+        assert ("note.txt" in rendered) == (view is full)
     trajectory = tool_trajectory()
     trajectory.should_exact_match = True
     expected = HERE / "expected" / meta["scenario"]
