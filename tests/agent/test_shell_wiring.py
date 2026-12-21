@@ -9,9 +9,10 @@ from core.agent import base, bootstrap
 from core.agent.shell.models import ShellArgs, ShellError
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import _subagents
+from core.providers.history import DefaultHistoryPolicy
 
 
-def capture_config(_infra, config):
+def capture_config(_infra, config, history_policy):
     return SimpleNamespace(agent_config=config)
 
 
@@ -73,7 +74,7 @@ async def test_runtime_passes_shared_manager_and_current_decision_mode(
         agent_scope="main",
         shell_manager=manager,
     )
-    agent = base.BaseAgent(object(), config)
+    agent = base.BaseAgent(object(), config, DefaultHistoryPolicy())
     second_mode = "accept_all" if first_mode == "confirm" else "confirm"
     try:
         for decision in (first_mode, second_mode):
@@ -99,7 +100,12 @@ async def test_subagent_factory_reuses_injected_manager(
     agent_md.parent.mkdir(parents=True)
     agent_md.write_text("# worker", encoding="utf-8")
     monkeypatch.setattr(_subagents, "BaseAgent", capture_config)
-    factory = _subagents.SubagentFactory(object(), [], procedures)
+    factory = _subagents.SubagentFactory(
+        model=object(),
+        full_pool=[],
+        procedures_root=procedures,
+        history_policy=DefaultHistoryPolicy(),
+    )
     manager = ShellManager(tmp_path / "session")
     try:
         sub = factory.build(

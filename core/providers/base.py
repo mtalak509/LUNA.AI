@@ -13,6 +13,7 @@ from pydantic import SecretStr
 from core import config
 from core.config import ProviderSettings
 from core.providers.catalog import ModelsCatalog
+from core.providers.history import DefaultHistoryPolicy, HistoryPolicy, ResponsesHistoryPolicy
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,12 @@ class BaseProvider(ABC):
 
     def __init__(self, settings: ProviderSettings) -> None:
         self.settings = settings
+
+    @property
+    def history(self) -> HistoryPolicy:
+        if self.settings.api_type == "responses":
+            return ResponsesHistoryPolicy()
+        return DefaultHistoryPolicy()
 
     @property
     def api_root(self) -> str:

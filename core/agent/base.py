@@ -17,7 +17,6 @@ from langchain_core.messages.utils import count_tokens_approximately
 from langgraph.errors import GraphRecursionError
 from openai import APIConnectionError
 
-from core.agent import message_history
 from core.agent.compaction import HistoryCompactor, Summarizer
 from core.agent.messages import MessageStore
 from core.agent.middleware import (
@@ -28,6 +27,7 @@ from core.agent.middleware import (
 )
 from core.agent.runtime import AgentRuntimeContext as AgentRuntimeContext
 from core.agent.shell.shell_manager import ShellManager
+from core.providers.history import HistoryPolicy
 
 _logger = logging.getLogger(__name__)
 
@@ -123,8 +123,10 @@ class BaseAgent:
         self,
         model: BaseChatModel,
         agent_config: AgentConfig,
+        history_policy: HistoryPolicy,
     ) -> None:
         self.model = model
+        self.history_policy = history_policy
         self.agent_config = agent_config
 
         self._graph = create_agent(
@@ -139,7 +141,13 @@ class BaseAgent:
         self._log = _NamespaceLogAdapter(_logger, {"namespace": agent_config.namespace})
 
         self._store = None if agent_config.is_subagent else MessageStore(agent_config.session_root)
-        self._messages = message_history.for_replay(self._store.load()) if self._store else []
+        self._messages: list[BaseMessage] = []
+        if self._store:
+            saved = self._store.load()
+            try:
+                self._messages = self.history_policy.for_replay(saved)
+            except Exception:
+                raise RuntimeError("Cannot prepare session history.") from None
         # Компакция истории — только у MainAgent (субагент эфемерен).
         self._compactor = (
             None if self._store is None else HistoryCompactor(self._store, self._make_summarizer())
@@ -294,8 +302,12 @@ class BaseAgent:
                                     "ok" if ok else "err",
                                 )
 
-                        history = message_history.for_storage(update["messages"])
-                        self._messages.extend(message_history.for_replay(history))
+                        try:
+                            history = self.history_policy.for_storage(update["messages"])
+                            replayed = self.history_policy.for_replay(history)
+                        except Exception:
+                            raise RuntimeError("Cannot prepare session history.") from None
+                        self._messages.extend(replayed)
                         if self._store:
                             self._store.append(history)
 

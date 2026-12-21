@@ -27,6 +27,7 @@ from core.agent.base import (
     StreamEvent,
 )
 from core.agent.messages import MessageStore
+from core.providers.history import ResponsesHistoryPolicy
 
 
 def make_main_config(**overrides) -> AgentConfig:
@@ -166,7 +167,7 @@ class _FakeGraph:
 
 
 def make_agent(
-    tmp_path, *, is_subagent=False, namespace="main", events=None, raises=None
+    tmp_path, *, is_subagent=False, namespace="main", events=None, raises=None, policy=None
 ) -> BaseAgent:
     """BaseAgent с рабочей зоной в tmp_path и подменённым на `_FakeGraph` графом.
 
@@ -182,7 +183,9 @@ def make_agent(
         agent_scope="subagent" if is_subagent else "main",
         is_subagent=is_subagent,
     )
-    agent = BaseAgent(FakeListChatModel(responses=["ok"]), config)
+    agent = BaseAgent(
+        FakeListChatModel(responses=["ok"]), config, policy or ResponsesHistoryPolicy()
+    )
     agent._graph = _FakeGraph(events=events, raises=raises)
     return agent
 
@@ -470,3 +473,37 @@ async def test_completed_write_and_history_survive_cancel(tmp_path, monkeypatch)
             await turn
     assert (tmp_path / "result.txt").read_text(encoding="utf-8") == "saved"
     assert [message.content for message in MessageStore(tmp_path).load()] == ["hi", "written"]
+
+
+class BrokenHistory:
+    def for_storage(self, messages):
+        return messages
+
+    def for_replay(self, messages):
+        if messages:
+            raise ValueError("private history")
+        return messages
+
+
+def test_history_failure_on_open_is_safe(tmp_path):
+    MessageStore(tmp_path).append([HumanMessage("previous")])
+    with pytest.raises(RuntimeError, match="history") as failure:
+        make_agent(tmp_path, policy=BrokenHistory())
+    assert "private history" not in str(failure.value)
+
+
+@pytest.mark.parametrize("helper", [True, False])
+async def test_failed_batch_is_not_saved_or_retried(tmp_path, caplog, helper):
+    agent = make_agent(tmp_path, is_subagent=helper, policy=BrokenHistory())
+
+    class Graph:
+        async def astream(self, *args, **kwargs):
+            yield "updates", {"model": {"messages": [AIMessage("answer")]}}
+            pytest.fail("advanced after history failure")
+
+    agent._graph = Graph()
+    with pytest.raises(RuntimeError) as failure:
+        await _drain(agent)
+    assert "private history" not in str(failure.value) + caplog.text
+    assert agent._messages == [HumanMessage("hi")]
+    assert MessageStore(tmp_path).load() == ([] if helper else agent._messages)

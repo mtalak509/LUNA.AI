@@ -22,6 +22,7 @@ from core.agent.tools._subagents import (
 )
 from core.agent.tools.fs_paths import validate_project_root
 from core.config import InfraConfig, ModelBinding, load_settings
+from core.providers.history import HistoryPolicy
 from core.providers.registry import resolve
 
 # Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
@@ -83,14 +84,18 @@ class SessionAgent:
         provider = resolve(cfg, binding)
         try:
             model = provider.build_model(binding.model_id)
+            history_policy = provider.history
         except Exception:
             raise ValueError("Cannot initialize the session model. Check setup.") from None
-        return self._stream(cfg, model, text, permission_mode, decision_mode, session_id)
+        return self._stream(
+            cfg, model, history_policy, text, permission_mode, decision_mode, session_id
+        )
 
     async def _stream(
         self,
         cfg: InfraConfig,
         model: BaseChatModel,
+        history_policy: HistoryPolicy,
         text: str,
         permission_mode: str,
         decision_mode: str,
@@ -103,8 +108,8 @@ class SessionAgent:
                 raise ValueError("Unknown tool name in config.toml enabled_tools")
             tools = [tool for tool in tools if tool.name in enabled]
         pool = assemble_pool(tools, agent_scope="main")
-        agent = BaseAgent(model, replace(self.agent_config, tool_pool=pool))
-        factory = subagent_factory_from_model(model, tools, self.procedures_root)
+        agent = BaseAgent(model, replace(self.agent_config, tool_pool=pool), history_policy)
+        factory = subagent_factory_from_model(model, tools, self.procedures_root, history_policy)
         with bind_subagent_factory(factory):
             async for event in agent.run_stream(
                 text,

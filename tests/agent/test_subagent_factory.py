@@ -16,6 +16,7 @@ from core.agent.tools._subagents import (
     get_subagent_factory,
     set_subagent_factory,
 )
+from core.providers.history import DefaultHistoryPolicy
 
 
 @pytest.fixture(autouse=True)
@@ -51,6 +52,7 @@ def _factory_with_agent_md(
     )
     return SubagentFactory(
         model=FakeListChatModel(responses=["ok"]),
+        history_policy=DefaultHistoryPolicy(),
         full_pool=[_plain_tool, _main_only_tool],
         procedures_root=proc,
     )
@@ -72,6 +74,7 @@ def test_error_message_points_to_set():
 def test_set_then_get_returns_same():
     fake = SubagentFactory(
         model=object(),  # type: ignore[arg-type]
+        history_policy=DefaultHistoryPolicy(),
         full_pool=[],
         procedures_root=Path("."),
     )
@@ -162,7 +165,7 @@ def test_build_unknown_type_raises_filenotfound(tmp_path):
 def test_from_model_wires_parts(tmp_path):
     model = FakeListChatModel(responses=["ok"])
     procedures_root = tmp_path / "procedures"
-    factory = from_model(model, [_plain_tool], procedures_root)
+    factory = from_model(model, [_plain_tool], procedures_root, DefaultHistoryPolicy())
 
     assert factory.model is model
     assert factory.full_pool == [_plain_tool]
@@ -170,6 +173,8 @@ def test_from_model_wires_parts(tmp_path):
 
 
 def test_from_model_result_usable_via_holder(tmp_path):
-    factory = from_model(FakeListChatModel(responses=["ok"]), [], tmp_path / "procedures")
+    factory = from_model(
+        FakeListChatModel(responses=["ok"]), [], tmp_path / "procedures", DefaultHistoryPolicy()
+    )
     set_subagent_factory(factory)
     assert get_subagent_factory() is factory

@@ -279,3 +279,29 @@ async def test_unknown_type_raises_delegation_error(wired):
 
     with pytest.raises(DelegationError, match="неизвестный тип"):
         await delegate_to_subagent.ainvoke({"subagent_type": "nope", "task_text": "t"})
+
+
+async def test_helper_history_failure_is_safe_for_parent(wired, caplog):
+    from langchain_core.messages import AIMessage
+
+    from core.providers.history import DefaultHistoryPolicy
+    from tests.agent.test_base import make_agent
+
+    class BrokenStorage(DefaultHistoryPolicy):
+        def for_storage(self, messages):
+            raise ValueError("sensitive content")
+
+    helper = make_agent(
+        wired.session_root,
+        is_subagent=True,
+        policy=BrokenStorage(),
+        events=[("updates", {"model": {"messages": [AIMessage("answer")]}})],
+    )
+    wired.install_sub(helper)
+    task = {"subagent_type": "counter-specialist", "task_text": "t"}
+    result = await delegate_to_subagent.ainvoke(task)
+    assert result["error"]
+    assert "sensitive content" not in str(result) + caplog.text + str(wired.events)
+    assert not (wired.session_root / ".runtime/messages.jsonl").exists()
+    wired.install_sub(_make_sub(final_text="continued"))
+    assert (await delegate_to_subagent.ainvoke(task))["summary"] == "continued"

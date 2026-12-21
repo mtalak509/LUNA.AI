@@ -14,6 +14,7 @@ from langchain_core.tools import BaseTool, ToolException
 from core.agent.base import AgentConfig, BaseAgent, load_agent_prompt
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
+from core.providers.history import HistoryPolicy
 
 
 def _agent_md_rel(subagent_type: str) -> str:
@@ -33,6 +34,7 @@ class SubagentFactory:
     model: BaseChatModel
     full_pool: list[BaseTool]  # общий пул; под субагента вычитается assemble_pool(subagent)
     procedures_root: Path  # .../procedures/  → agents/<type>/agent.md
+    history_policy: HistoryPolicy
 
     def resolve_agent_md(self, subagent_type: str) -> Path:
         """Путь к `agent.md` специализации. Существование проверяет вызывающий (6.2)."""
@@ -72,7 +74,7 @@ class SubagentFactory:
             subagent_path=zone,
             shell_manager=shell_manager,
         )
-        return BaseAgent(self.model, agent_config)
+        return BaseAgent(self.model, agent_config, self.history_policy)
 
 
 _factory: ContextVar[SubagentFactory | None] = ContextVar("subagent_factory", default=None)
@@ -106,6 +108,7 @@ def from_model(
     model: BaseChatModel,
     tools: list[BaseTool],
     procedures_root: Path,
+    history_policy: HistoryPolicy,
 ) -> SubagentFactory:
     """Собрать `SubagentFactory` из готовых частей.
 
@@ -116,6 +119,7 @@ def from_model(
     """
     return SubagentFactory(
         model=model,
+        history_policy=history_policy,
         full_pool=tools,
         procedures_root=procedures_root,
     )
