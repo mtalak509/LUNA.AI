@@ -247,7 +247,11 @@ async def ask_text(message: str) -> str:
 async def ask_choice(message: str, options: Sequence[tuple[Any, str]]) -> Any:
     """Pick one option: arrows and enter on a terminal, a number without one."""
     if is_interactive():
-        selected = await choose(message, [(str(i), label) for i, (_, label) in enumerate(options)])
+        selected = await choose(
+            message,
+            [(str(i), label) for i, (_, label) in enumerate(options)],
+            require_full_label=any(value is True for value, _ in options),
+        )
         if selected is None:
             raise EOFError
         return options[int(selected)][0]

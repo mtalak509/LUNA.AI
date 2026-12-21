@@ -139,3 +139,18 @@ async def test_tiny_menu_never_accepts_hidden_choice(rows, searchable, monkeypat
             assert "❯ Yes" in output.text
             if searchable:
                 assert "Search" in output.text
+
+
+async def test_truncated_approval_cannot_enable_always(monkeypatch):
+    from prompt_toolkit.data_structures import Size
+
+    from cli import prompt
+
+    output = Terminal()
+    monkeypatch.setattr(output, "get_size", lambda: Size(rows=2, columns=5))
+    monkeypatch.setattr(prompt, "is_interactive", lambda: True)
+    with create_pipe_input() as pipe, create_app_session(input=pipe, output=output):
+        pipe.send_text("\x1b[B\r\x03")
+        options = [(True, "Yes"), ("always", "Yes, and don't ask again"), (False, "No")]
+        with pytest.raises(EOFError):
+            await asyncio.wait_for(prompt.ask_choice("Run it?", options), timeout=2)

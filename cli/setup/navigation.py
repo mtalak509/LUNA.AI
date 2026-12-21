@@ -6,6 +6,7 @@ from prompt_toolkit.formatted_text import StyleAndTextTuples
 from prompt_toolkit.key_binding import KeyBindings, KeyPressEvent
 from prompt_toolkit.layout import Dimension, HSplit, Layout, Window
 from prompt_toolkit.layout.controls import FormattedTextControl
+from prompt_toolkit.utils import get_cwidth
 from prompt_toolkit.widgets import TextArea
 
 
@@ -28,6 +29,7 @@ async def choose(
     selected_id: str | None = None,
     *,
     searchable: bool = False,
+    require_full_label: bool = False,
 ) -> str | None:
     """Return an item ID or None on cancellation. Callers supply nested Back rows."""
     if not items:
@@ -59,8 +61,12 @@ async def choose(
 
     @bindings.add("enter")
     def activate(event: KeyPressEvent) -> None:
-        if options and rows() >= 2 and event.app.output.get_size().columns >= 4:
-            event.app.exit(result=options[index][0])
+        width = event.app.output.get_size().columns
+        if not options or rows() < 2 or width < 4:
+            return
+        if require_full_label and get_cwidth(options[index][1]) + 2 > width:
+            return
+        event.app.exit(result=options[index][0])
 
     @bindings.add("c-c")
     @bindings.add("c-d")
@@ -75,9 +81,12 @@ async def choose(
         if not options:
             return [("ansiyellow", "No matching models.")]
         lines: StyleAndTextTuples = []
+        width = get_app().output.get_size().columns
         for i, (_, label) in enumerate(options):
             if i:
                 lines.append(("", "\n"))
+            if require_full_label and get_cwidth(label) + 2 > width:
+                label = "… Resize to choose"
             if i == index:
                 lines.extend([("[SetCursorPosition]", ""), ("bold ansicyan", f"❯ {label}")])
             else:
