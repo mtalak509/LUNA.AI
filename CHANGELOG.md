@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep Chat Completions stream metadata intact when a provider repeats the finish chunk.
+
 ### Added
 
 - Show a manual update hint when GitHub has a newer stable release.

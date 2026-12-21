@@ -12,6 +12,7 @@ from pydantic import SecretStr
 
 from core.agent.tools.shell_tools import shell
 from core.config import InfraConfig, ProviderSettings, provider_defaults
+from core.providers.chat_completions import ChatCompletionsChatOpenAI
 from core.providers.openai import ResponsesChatOpenAI
 from core.providers.registry import connect, resolve
 
@@ -26,17 +27,29 @@ from core.providers.registry import connect, resolve
             "https://openrouter.ai/api/v1",
             "chat_completions",
             "/chat/completions",
-            ChatOpenAI,
+            ChatCompletionsChatOpenAI,
         ),
-        ("ollama", "http://local/prefix/v1", "chat_completions", "/chat/completions", ChatOpenAI),
-        ("ollama", "http://local/prefix", "chat_completions", "/v1/chat/completions", ChatOpenAI),
+        (
+            "ollama",
+            "http://local/prefix/v1",
+            "chat_completions",
+            "/chat/completions",
+            ChatCompletionsChatOpenAI,
+        ),
+        (
+            "ollama",
+            "http://local/prefix",
+            "chat_completions",
+            "/v1/chat/completions",
+            ChatCompletionsChatOpenAI,
+        ),
         ("openai_compatible", "https://local/prefix", "responses", "/responses", ChatOpenAI),
         (
             "openai_compatible",
             "https://local/v1",
             "chat_completions",
             "/chat/completions",
-            ChatOpenAI,
+            ChatCompletionsChatOpenAI,
         ),
     ],
 )
