@@ -120,3 +120,22 @@ async def test_resize_keeps_selected_model_and_search(monkeypatch):
         assert "Search" in output.text and "Esc" in output.text
         pipe.send_text("\r")
         assert await asyncio.wait_for(task, 2) == "78"
+
+
+@pytest.mark.parametrize("rows,searchable", [(4, True), (3, True), (2, False), (1, False)])
+async def test_tiny_menu_never_accepts_hidden_choice(rows, searchable, monkeypatch):
+    from prompt_toolkit.data_structures import Size
+
+    output = Terminal()
+    monkeypatch.setattr(output, "get_size", lambda: Size(rows=rows, columns=50))
+    with create_pipe_input() as pipe, create_app_session(input=pipe, output=output):
+        pipe.send_text("\r\x03" if rows == 1 else "\r")
+        action = choose("Run it?", [("yes", "Yes"), ("no", "No")], searchable=searchable)
+        if rows == 1:
+            with pytest.raises(EOFError):
+                await asyncio.wait_for(action, timeout=2)
+        else:
+            assert await asyncio.wait_for(action, timeout=2) == "yes"
+            assert "❯ Yes" in output.text
+            if searchable:
+                assert "Search" in output.text

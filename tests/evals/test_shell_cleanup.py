@@ -69,9 +69,10 @@ def test_live_scenarios_share_the_judges_event_loop(tmp_path, monkeypatch):
     loop = get_or_create_event_loop()
     seen = []
 
-    async def play(_session, _text):
+    async def play(_session, _text, observe):
         import asyncio
 
+        assert observe is None
         seen.append(asyncio.get_running_loop())
         return []
 

@@ -59,17 +59,17 @@ async def main(*, setup: bool = False) -> None:
                 if not await run_setup(onboarding=True):
                     return
             else:
+                console.print(startup_banner())
                 try:
                     require_default(cfg)
                 except ValueError:
                     await run_setup(onboarding=False)
+        else:
+            console.print(startup_banner())
     except (ValueError, OSError):
         raise SystemExit(
             "Check config.toml, .env permissions and environment settings, then run luna setup."
         ) from None
-
-    if not onboarding:
-        console.print(startup_banner())
 
     current = bootstrap_process()
     state["projects"] = current

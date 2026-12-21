@@ -305,7 +305,7 @@ class TurnView:
     def _flush_sub(self, ns: str) -> None:
         text = self._sub_text.pop(ns, "").strip()
         for ln in text.splitlines():
-            self._print(Text.assemble((SUB[0], SUB[1]), (ln, "dim")))
+            self._print(Text.assemble((SUB[0], SUB[1]), (_plain(ln), "dim")))
 
     def _begin_block(self, kind: str) -> None:
         """Separate the answer from tool output with one blank line.
@@ -340,7 +340,7 @@ class TurnView:
             data = ev.data
             msg = data.get("error", data) if isinstance(data, dict) else data
             self._begin_block("tools")
-            self._print(Text(f"✗ error: {msg}", style="bold red"))
+            self._print(Text(_plain(f"✗ error: {msg}"), style="bold red"))
 
     def _main_message(self, data: Any) -> None:
         chunk, meta = data
@@ -387,30 +387,30 @@ class TurnView:
         if not isinstance(data, dict):
             self._flush_md()
             self._begin_block("tools")
-            self._print(Text(f"{prefix}[custom] {data}", style="dim"))
+            self._print(Text(_plain(f"{prefix}[custom] {data}"), style="dim"))
             return
 
         etype = data.get("type")
         if etype == "namespace_open":
             self._flush_md()
-            ns = data.get("namespace")
+            ns = _plain(str(data.get("namespace") or ""))
             self.activity = f"subagent {ns}"
             self._begin_block("tools")
             self._print(Text(f"  ┌─ subagent {ns} started", style="cyan"))
         elif etype == "namespace_close":
-            ns = data.get("namespace") or ""
+            ns = _plain(str(data.get("namespace") or ""))
             self._begin_block("tools")
             self._flush_sub(ns)
             err = data.get("error")
             self._print(
                 Text(
-                    f"  └─ subagent {ns} finished" + (f" — error: {err}" if err else ""),
+                    f"  └─ subagent {ns} finished" + (_plain(f" — error: {err}") if err else ""),
                     style="red" if err else "cyan",
                 )
             )
             self.activity = "thinking"
         elif etype == "subagent_event":
-            ns = data.get("namespace") or ""
+            ns = _plain(str(data.get("namespace") or ""))
             mode, inner = data.get("mode"), data.get("data")
             if mode == "messages":
                 chunk, meta = inner or ((), None)
@@ -431,11 +431,11 @@ class TurnView:
                 Text.assemble(
                     (prefix, color),
                     ("✎ json_patch ", color),
-                    (str(data.get("file", "")), "bold"),
+                    (_plain(str(data.get("file", ""))), "bold"),
                     (f": {ops} ops", "dim"),
                 )
             )
         else:
             self._flush_md()
             self._begin_block("tools")
-            self._print(Text(f"{prefix}[custom] {data}", style="dim"))
+            self._print(Text(_plain(f"{prefix}[custom] {data}"), style="dim"))

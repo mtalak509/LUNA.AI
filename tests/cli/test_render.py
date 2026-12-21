@@ -299,3 +299,16 @@ def test_compact_shell_failure():
         )
     )
     assert "failed test" in out.export_text()
+
+
+def test_subagent_error_is_literal_in_both_modes():
+    for display in ("compact", "full"):
+        _, out = _view()
+        view = TurnView(out, display=display)
+        for event in ["namespace_open", "namespace_close"]:
+            view.handle(
+                _ev("custom", {"type": event, "namespace": "job\x1b[2J", "error": "bad\x1b[2J"})
+            )
+            assert "\x1b" not in view.activity
+        text = out.export_text()
+        assert "bad" in text and "\x1b" not in text

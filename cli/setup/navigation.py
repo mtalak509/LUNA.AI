@@ -54,9 +54,12 @@ async def choose(
         nonlocal index
         index = (index + 1) % max(1, len(options))
 
+    def rows() -> int:
+        return get_app().output.get_size().rows
+
     @bindings.add("enter")
     def activate(event: KeyPressEvent) -> None:
-        if options:
+        if options and rows() >= 2 and event.app.output.get_size().columns >= 4:
             event.app.exit(result=options[index][0])
 
     @bindings.add("c-c")
@@ -96,7 +99,7 @@ async def choose(
             Window(
                 FormattedTextControl([("bold", title)]),
                 wrap_lines=True,
-                height=Dimension(min=1),
+                height=lambda: 0 if rows() <= (3 if searchable else 1) else Dimension(min=1),
                 dont_extend_height=True,
             )
         )
@@ -109,8 +112,12 @@ async def choose(
         Window(control, wrap_lines=True, height=Dimension(min=1, max=7), dont_extend_height=True)
     )
     if searchable:
-        windows.append(Window(FormattedTextControl(count), height=1))
-    windows.append(Window(FormattedTextControl(hints), height=1, style="ansibrightblack"))
+        windows.append(Window(FormattedTextControl(count), height=lambda: int(rows() >= 5)))
+    windows.append(
+        Window(
+            FormattedTextControl(hints), height=lambda: int(rows() >= 3), style="ansibrightblack"
+        )
+    )
     app: Application[str | None] = Application(
         layout=Layout(HSplit(windows)),
         key_bindings=bindings,
