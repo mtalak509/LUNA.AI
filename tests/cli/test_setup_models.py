@@ -58,3 +58,31 @@ async def test_manual_back(monkeypatch: pytest.MonkeyPatch) -> None:
     assert menu.await_args and entry.await_args
     assert menu.await_args.args[2] == "manual"
     assert entry.await_args.kwargs["default"] == "org/typed"
+
+
+async def test_openrouter_manual_first(monkeypatch):
+    provider = configured("openrouter")
+    listing = AsyncMock(return_value=[])
+    monkeypatch.setattr(provider, "list_models", listing)
+    menu = AsyncMock(return_value="manual")
+    monkeypatch.setattr(models, "choose", menu)
+    monkeypatch.setattr(models, "read_field", AsyncMock(return_value=" org/known "))
+    assert await models.pick_model(provider) == "org/known"
+    listing.assert_not_awaited()
+    assert menu.await_args.args[:2] == (
+        "Choose a model",
+        [("manual", "Enter model ID manually"), ("browse", "Browse available models")],
+    )
+
+
+async def test_openrouter_browse_retry_and_return(monkeypatch):
+    provider = configured("openrouter")
+    listing = AsyncMock(side_effect=[RuntimeError("offline"), [ModelInfo("org/id", "org/id")]])
+    monkeypatch.setattr(provider, "list_models", listing)
+    menu = AsyncMock(side_effect=["browse", "retry", None, "manual"])
+    monkeypatch.setattr(models, "choose", menu)
+    monkeypatch.setattr(models, "read_field", AsyncMock(return_value="org/typed"))
+    assert await models.pick_model(provider) == "org/typed"
+    assert listing.await_args_list == [call(refresh=False), call(refresh=True)]
+    assert menu.await_args_list[2].kwargs["searchable"]
+    assert menu.await_args_list[2].args[1] == [("org/id", "org/id")]

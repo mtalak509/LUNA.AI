@@ -24,12 +24,12 @@ from prompt_toolkit.filters import has_completions
 from prompt_toolkit.formatted_text import FormattedText
 from prompt_toolkit.history import FileHistory
 from prompt_toolkit.key_binding import KeyBindings
-from prompt_toolkit.shortcuts.choice_input import ChoiceInput
 from prompt_toolkit.styles import Style
 
 from cli.commands import COMMANDS
 from cli.config import CLI_ROOT, state
 from cli.session import projects, set_modes
+from cli.setup.navigation import choose
 from core.agent.tools.fs_paths import FileAccessError, PathScope
 
 HISTORY_FILE = CLI_ROOT / "history"
@@ -247,9 +247,10 @@ async def ask_text(message: str) -> str:
 async def ask_choice(message: str, options: Sequence[tuple[Any, str]]) -> Any:
     """Pick one option: arrows and enter on a terminal, a number without one."""
     if is_interactive():
-        return await ChoiceInput(
-            message=message, options=list(options), symbol="❯", style=STYLE
-        ).prompt_async()
+        selected = await choose(message, [(str(i), label) for i, (_, label) in enumerate(options)])
+        if selected is None:
+            raise EOFError
+        return options[int(selected)][0]
     for i, (_, label) in enumerate(options, 1):
         print(f"    [{i}] {label}")
     while True:
