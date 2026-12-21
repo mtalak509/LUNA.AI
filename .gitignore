@@ -3,6 +3,7 @@
 
 # env
 .env
+/tests/evals/evals.env
 .mcp.json
 .vscode/
 

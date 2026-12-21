@@ -68,9 +68,11 @@ class SessionAgent:
         procedures_root: Path,
         config_home: Path,
         model_binding: ModelBinding | None,
+        settings: InfraConfig | None = None,
     ) -> None:
         self.agent_config = agent_config
         self.model_binding = model_binding
+        self.settings = settings
         self.config_home = config_home
         self.procedures_root = procedures_root
 
@@ -80,7 +82,7 @@ class SessionAgent:
         binding = self.model_binding
         if binding is None:
             raise ValueError("This session is view-only. Start a new session to continue.")
-        cfg = load_settings(self.config_home, binding=binding)
+        cfg = self.settings or load_settings(self.config_home, binding=binding)
         provider = resolve(cfg, binding)
         try:
             model = provider.build_model(binding.model_id)
@@ -127,6 +129,7 @@ def build_session_agent(
     workspace_path: Path | None = None,
     model_binding: ModelBinding | None = None,
     config_home: Path | None = None,
+    settings: InfraConfig | None = None,
 ) -> SessionAgent:
     """Build the main agent with session storage independent of its working zone."""
     if workspace_path is None:
@@ -146,7 +149,11 @@ def build_session_agent(
         shell_manager=ShellManager(session_root),
     )
     return SessionAgent(
-        agent_config, procedures_root, config_home or session_root.parent.parent, model_binding
+        agent_config,
+        procedures_root,
+        config_home or session_root.parent.parent,
+        model_binding,
+        settings,
     )
 
 

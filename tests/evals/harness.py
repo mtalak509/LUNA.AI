@@ -17,7 +17,8 @@ from core.agent.bootstrap import build_session_agent, init_process
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession
 from core.agent.workspace import WorkspaceManager
-from core.config import LUNA_HOME, get_config, require_default
+from core.config import require_default
+from tests.evals.config import eval_settings
 
 
 @dataclass
@@ -63,6 +64,7 @@ class ScenarioRunner:
     def run(
         self, golden: Golden, *, external_project: bool = False, attachments: Path | None = None
     ) -> ScenarioRun:
+        settings = eval_settings().agent_config()
         metadata = golden.additional_metadata or {}
         scenario = metadata["scenario"]
         root = self.runs_root / scenario
@@ -83,8 +85,8 @@ class ScenarioRunner:
                 session_root,
                 procedures_root,
                 workspace_path=workspace if external_project else None,
-                model_binding=require_default(get_config()),
-                config_home=LUNA_HOME,
+                model_binding=require_default(settings),
+                settings=settings,
             ),
             session_id=self._session_id,
             profile="standalone",

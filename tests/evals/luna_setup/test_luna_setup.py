@@ -1,4 +1,4 @@
-"""Opt-in provider reads and a restart across two OpenRouter defaults."""
+"""Opt-in provider reads and a restart across two model defaults."""
 
 import os
 import shutil
@@ -15,6 +15,7 @@ from core import config
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.agent.session import SessionManager
 from core.config import ApiType, ModelBinding, ProviderId, SetupDraft
+from tests.evals.config import eval_settings
 from tests.evals.harness import ScenarioRunner
 from tests.evals.metrics import (
     WorkspaceStateMetric,
@@ -34,14 +35,12 @@ READ, RESUME = (item for item in dataset.goldens if isinstance(item, Golden))
 @pytest.fixture
 def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     monkeypatch.setattr(config, "LUNA_HOME", tmp_path)
-    if not os.getenv("EVAL_JUDGE_MODEL"):
-        pytest.skip("Set EVAL_JUDGE_MODEL to enable setup evals")
+    settings = eval_settings()
+    prefix = settings.provider.upper()
+    monkeypatch.setenv(f"{prefix}_API_KEY", settings.api_key.get_secret_value())
+    monkeypatch.setenv(f"{prefix}_BASE_URL", settings.connection().base_url)
     judge.cache_clear()
     (tmp_path / "config.toml").write_text('format = "luna.config.v2"\nenabled_tools = ["read"]\n')
-    draft = SetupDraft(config.get_config())
-    draft.edit("openrouter")
-    draft.use_environment()
-    config.save_settings(tmp_path, draft)
     try:
         yield tmp_path
     finally:
@@ -51,10 +50,13 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
 def _select(
     home: Path, provider: ProviderId, variable: str, protocol: ApiType | None = None
 ) -> ModelBinding:
+    settings = eval_settings()
+    if provider in ("openai", "openrouter") and provider != settings.provider:
+        pytest.skip(f"Set EVAL_PROVIDER={provider} to enable this scenario")
     model = os.getenv(variable)
     if not model:
         pytest.skip(f"Set {variable} to enable this scenario")
-    assert model.split("/")[-1] != os.environ["EVAL_JUDGE_MODEL"].split("/")[-1]
+    assert model.split("/")[-1] != settings.judge_model.split("/")[-1]
     draft = SetupDraft(config.load_settings(home))
     url = os.environ["OPENAI_COMPATIBLE_BASE_URL"] if provider == "openai_compatible" else None
     draft.edit(provider, url, protocol)
@@ -130,9 +132,10 @@ def test_read_with_bound_provider(
 def test_resume_after_default_change(home: Path) -> None:
     manager = _manager(home)
     try:
-        first = _select(home, "openrouter", "EVAL_OPENROUTER_MODEL")
+        provider = eval_settings().provider
+        first = _select(home, provider, f"EVAL_{provider.upper()}_MODEL")
         a = _create(manager, READ, RUNS / "resume" / "a")
-        second = _select(home, "openrouter", "EVAL_RESUME_MODEL")
+        second = _select(home, provider, "EVAL_RESUME_MODEL")
         assert first != second
         b = _create(manager, RESUME, RUNS / "resume" / "b")
     finally:
