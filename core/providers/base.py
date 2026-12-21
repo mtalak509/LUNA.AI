@@ -71,7 +71,14 @@ class BaseProvider(ABC):
             raise ValueError("Request outside the configured provider endpoint")
         # SDK environment overrides can replace even standard headers. Inference
         # sends a buffered JSON body for both regular and streamed responses.
+        # The OpenAI SDK checks this flag on response.request before returning to LangChain.
+        raw = (
+            self.settings.provider != "anthropic"
+            and request.headers.get("X-Stainless-Raw-Response") == "true"
+        )
         request.headers.clear()
+        if raw:
+            request.headers["X-Stainless-Raw-Response"] = "true"
         request.headers.update(
             {
                 "host": request.url.netloc.decode(),
