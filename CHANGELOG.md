@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep Chat Completions stream metadata intact when a provider repeats the finish chunk.
+
 ### Changed
 
 - Prepare session history using the bound provider’s API rules. Responses replay
