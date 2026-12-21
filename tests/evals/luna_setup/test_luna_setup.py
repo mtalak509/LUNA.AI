@@ -107,7 +107,8 @@ def _check(manager: SessionManager, session_id: str, binding: ModelBinding, gold
         rendered = view.out.export_text()
         (run.artifacts / f"{view.display}.txt").write_text(rendered, encoding="utf-8")
         assert "● read" in rendered and run.final_text.strip() in rendered
-        assert ("note.txt" in rendered) == (view is full)
+        assert "note.txt" in rendered
+        assert ("⎿" in rendered) == (view is full)
     trajectory = tool_trajectory()
     trajectory.should_exact_match = True
     expected = HERE / "expected" / meta["scenario"]

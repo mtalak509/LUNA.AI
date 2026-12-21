@@ -10,7 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Show a manual update hint when GitHub has a newer stable release.
-- Choose tool output with `/display`. Compact shows names and errors by default.
+- Choose tool output with `/display`. Compact shows key arguments and errors.
   Use `/display full` to restore the previous previews.
 
 ### Changed

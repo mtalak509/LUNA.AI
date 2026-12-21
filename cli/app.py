@@ -92,9 +92,12 @@ async def main(*, setup: bool = False) -> None:
 
 async def _run_repl() -> None:
     prompter = Prompter()
+    interactive = prompt.is_interactive()
     last_interrupt = 0.0
     while True:
         try:
+            if interactive:
+                console.print()
             line = (await prompter.read()).strip()
         except KeyboardInterrupt:
             now = time.monotonic()
@@ -117,7 +120,8 @@ async def _run_repl() -> None:
             if not await ensure_workspace():
                 continue
             await drive_turn(projects().runner(), line)
-            console.print()
+            if not interactive:
+                console.print()
         except (EOFError, KeyboardInterrupt):
             continue
         except ValueError as exc:

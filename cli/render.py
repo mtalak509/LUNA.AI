@@ -149,13 +149,48 @@ def _plain(value: str) -> str:
     return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "", value)
 
 
+_COMPACT_KEYS = {
+    "ls": ("path",),
+    "find": ("pattern", "path"),
+    "grep": ("pattern", "path", "glob"),
+    "read": ("path", "offset", "limit"),
+    "write": ("path",),
+    "edit": ("path",),
+    "rm": ("path",),
+    "shell": ("action", "command", "task_id", "offset", "background"),
+    "ask_user": ("question",),
+    "select_from_options": ("question",),
+    "delegate_to_subagent": ("task_text",),
+}
+
+
+def _compact_args(name: str, args: Any) -> str:
+    if not isinstance(args, dict):
+        return ""
+    parts = []
+    for key in _COMPACT_KEYS.get(name, ()):
+        default = "." if key == "path" and name in ("ls", "find", "grep") else None
+        value = args.get(key, default)
+        if not isinstance(value, (str, int, float)) or value is False:
+            continue
+        parts.append(f"{key}={value!r}")
+    return "(" + ", ".join(parts) + ")" if parts else ""
+
+
 def tool_call_lines(
     name: str, args: Any, zone: tuple[str, str] = MAIN, *, display: str = "full"
 ) -> list[Text]:
     prefix, color = zone
     name = _plain(name)
     if display == "compact":
-        return [Text.assemble((prefix, color), ("● ", color), (name, "bold"))]
+        return [
+            Text.assemble(
+                (prefix, color),
+                ("● ", color),
+                (shorten(name, ARGS_WIDTH), "bold"),
+                (_compact_args(name, args), "dim"),
+            )
+        ]
     diff = edit_diff(name, args)
     skip = ("old_string", "new_string") if diff else ()
     call = Text.assemble(
@@ -368,6 +403,8 @@ class TurnView:
                         for line in tool_call_lines(
                             name, tc.get("args"), zone, display=self.display
                         ):
+                            if self.display == "compact":
+                                line.truncate(self.out.width, overflow="ellipsis")
                             self._print(line)
                 elif source == "tools":
                     self._begin_block("tools")

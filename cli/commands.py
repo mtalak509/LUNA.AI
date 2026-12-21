@@ -61,7 +61,7 @@ async def _display(arg: str) -> None:
     if not arg:
         current = state["display"]
         descriptions = {
-            "compact": "Tool names and errors",
+            "compact": "Key arguments and errors",
             "full": "Arguments, previews and diffs",
         }
         options = [

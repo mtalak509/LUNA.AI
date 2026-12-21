@@ -16,7 +16,7 @@ Use `/display` to choose a mode or enter `/display compact` or `/display full`.
 Apply the choice to subsequent turns across projects. Save `display_mode` in
 `~/.luna/cli/setting.toml`. A missing or invalid preference defaults to compact.
 
-- Compact shows tool names and subagent boundaries. Hide routine arguments,
+- Compact shows one line per call with key arguments and subagent boundaries. Hide file contents,
   successful results and edit previews.
 - Full keeps the previous argument, result and diff previews with their existing
   limits. Respect upstream masking and [output limits](archive/002-truncate-tool-output.md).

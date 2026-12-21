@@ -89,7 +89,7 @@ before approving it.
 | `/help` | List commands. |
 | `/quit` | Close the session and exit. |
 
-Use `/display compact` (the default) for tool names and failures or
+Use `/display compact` (the default) for one-line calls with key arguments and errors or
 `/display full` for argument, result and diff previews. Both modes keep
 approval prompts visible. LUNA saves the choice in `~/.luna/cli/setting.toml`
 and applies it from the next turn.
