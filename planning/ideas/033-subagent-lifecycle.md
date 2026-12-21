@@ -62,4 +62,4 @@ the existing artifacts. The main context only needs the results it selects.
 ## Out of scope
 
 Detailed implementation, a choice of event transport, and changes to how
-the main agent copies files into the project (see [009](009-prompt-tool-contradictions.md)).
+the main agent copies files into the project (see [009](archive/009-prompt-tool-contradictions.md)).
