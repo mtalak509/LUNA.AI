@@ -40,6 +40,9 @@ npm installs the launcher and one matching native package, either
 `luna-core-linux-x64` or `luna-core-windows-x64`. Keep optional dependencies
 enabled. Both builds include Python.
 
+At startup LUNA checks GitHub for a newer stable release. It waits up to one
+second and skips the hint when offline. Updates are manual.
+
 ### Standalone download
 
 If you prefer to run LUNA without Node.js, download the archive for your platform
@@ -62,6 +65,10 @@ conversation with the new default model. Existing sessions keep their model.
 See the [provider guide](openwiki/integrations/llm-providers-and-config.md)
 for credentials and compatibility limits.
 
+For OpenRouter, enter a model ID directly or choose **Browse available models**
+to load the catalog. Type to filter, use the arrows to move, Enter to select
+and Esc to go back.
+
 Try a read-only task first. Enter these lines one at a time inside LUNA.
 
 ```text
@@ -75,11 +82,17 @@ before approving it.
 
 | Command | What it does |
 | --- | --- |
+| `/display` | Choose compact or full tool output. |
 | `/fs` | Show the project file tree. |
 | `/sessions` | Reopen a conversation for the current directory. |
 | `/sessions --all` | Find conversations across projects, including moved directories. |
 | `/help` | List commands. |
 | `/quit` | Close the session and exit. |
+
+Use `/display compact` (the default) for tool names and failures or
+`/display full` for argument, result and diff previews. Both modes keep
+approval prompts visible. LUNA saves the choice in `~/.luna/cli/setting.toml`
+and applies it from the next turn.
 
 LUNA saves conversations under `~/.luna/sessions/<uuid>/`. The CLI calls the
 agent directly. Files and history stay on disk, and the configured provider
