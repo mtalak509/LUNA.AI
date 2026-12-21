@@ -38,7 +38,7 @@ resolved. Both repositories now include the split on their main branches.
 ## Why this is LUNA
 
 The terminal calls the agent directly. Keeping server deployment separate simplifies
-the local installation targeted by [npm delivery](../016-npm-delivery.md).
+the local installation targeted by [npm delivery](016-npm-delivery.md).
 
 ## Out of scope
 

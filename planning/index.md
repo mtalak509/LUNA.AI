@@ -14,8 +14,8 @@
 | 013 | Choose how much tool activity the CLI shows | shaped | own |
 | 014 | Sandboxed shell via bubblewrap | shaped | own |
 | 015 | Build the luna-web browser client | dropped | own |
-| 016 | Deliver the local CLI through npm | building | own |
 | 029 | Organize session logs and add developer mode | shaped | own |
 | 030 | Let providers prepare session history for storage and replay | building | own |
 | 031 | Notify users of updates at CLI startup | accepted | own |
 | 032 | Make CLI setup and long menus easier to navigate | shaped | own |
+| 033 | Launch, list and collect subagent tasks | accepted | own |

@@ -41,11 +41,12 @@ draft and real registry publication have not been exercised.
   Use a scoped `NPM_TOKEN` secret for initial publication or configure trusted
   publishing for `publish-npm.yml` on each existing package. The workflow reuses
   the exact checked tarballs, verifies registry integrity for each native package
-  before the launcher, then checks a global Linux install. A retry skips existing
+  before the launcher, then checks clean installation, upgrade and rollback
+  on Linux and Windows. A retry skips existing
   versions only when their integrity matches.
 
 Record interactive setup and Windows keyboard checks separately on a native terminal.
-Live model calls and upgrades with real profiles remain under [016](../016-npm-delivery.md).
+See [016](016-npm-delivery.md) for delivery results and profile migration checks.
 
 ## Why this is LUNA
 

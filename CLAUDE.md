@@ -72,7 +72,7 @@ before proposing anything.
 ## CLI delivery handoff
 
 LUNA ships through GitHub Releases and npm for Linux x64 and Windows x64.
-Install the public CLI with `npm install -g luna-core`. See [016](planning/ideas/016-npm-delivery.md)
+Install the public CLI with `npm install -g luna-core`. See [016](planning/ideas/archive/016-npm-delivery.md)
 for delivery history and follow-up work.
 
 - `scripts/build_standalone.py` builds a native PyInstaller OneDir archive from Git HEAD.

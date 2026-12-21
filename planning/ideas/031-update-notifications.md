@@ -29,7 +29,7 @@ Continue directly to the prompt without asking for confirmation.
 ## Why this is LUNA
 
 Startup works offline and users decide when to upgrade. The first npm delivery
-in [016](016-npm-delivery.md) can ship independently.
+in [016](archive/016-npm-delivery.md) shipped independently.
 
 ## Out of scope
 
