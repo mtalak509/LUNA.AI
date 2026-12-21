@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import re
 import time
 from typing import Any
 
@@ -93,7 +94,7 @@ def edit_diff(name: str, args: Any) -> list[Text]:
         if ln.startswith(("---", "+++")):
             continue
         style = "green" if ln.startswith("+") else "red" if ln.startswith("-") else "dim"
-        lines.append(Text(ln, style=style))
+        lines.append(Text(_plain(ln), style=style))
     if len(lines) > DIFF_LINES:
         hidden = len(lines) - DIFF_LINES
         lines = lines[:DIFF_LINES] + [Text(_more(hidden, "diff line"), style="dim")]
@@ -144,28 +145,55 @@ def markdown_lines(out: Console, text: str, *, preserve_breaks: bool = False) ->
     return lines
 
 
-def tool_call_lines(name: str, args: Any, zone: tuple[str, str] = MAIN) -> list[Text]:
+def _plain(value: str) -> str:
+    return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "", value)
+
+
+def tool_call_lines(
+    name: str, args: Any, zone: tuple[str, str] = MAIN, *, display: str = "full"
+) -> list[Text]:
     prefix, color = zone
+    name = _plain(name)
+    if display == "compact":
+        return [Text.assemble((prefix, color), ("● ", color), (name, "bold"))]
     diff = edit_diff(name, args)
     skip = ("old_string", "new_string") if diff else ()
     call = Text.assemble(
         (prefix, color),
         ("● ", color),
         (name, "bold"),
-        (f"({summarize_args(args, skip=skip)})", "dim"),
+        (_plain(f"({summarize_args(args, skip=skip)})"), "dim"),
     )
     return [call, *(Text.assemble((prefix, color), "    ", line) for line in diff)]
 
 
 def tool_result_lines(
-    content: Any, name: str | None, failed: bool, zone: tuple[str, str] = MAIN
+    content: Any,
+    name: str | None,
+    failed: bool,
+    zone: tuple[str, str] = MAIN,
+    *,
+    display: str = "full",
 ) -> list[Text]:
+    if name == "shell" and isinstance(content, str):
+        try:
+            task = json.loads(content)
+        except ValueError:
+            task = None
+        if isinstance(task, dict) and (
+            task.get("error")
+            or task.get("exit_code")
+            or task.get("status") in ("failed", "timed_out", "stopped")
+        ):
+            failed = True
+    if display == "compact" and not failed:
+        return []
     lines, hidden = summarize_result(content, name=name)
     style = "red" if failed else "dim"
     result = []
     for i, line in enumerate(lines):
         lead = "  ⎿  " if i == 0 else "     "
-        result.append(Text.assemble(zone, (lead + line, style)))
+        result.append(Text.assemble(zone, (lead + _plain(line), style)))
     if hidden:
         result.append(Text.assemble(zone, (f"     {_more(hidden, 'line')}", "dim")))
     return result
@@ -211,7 +239,8 @@ class MarkdownStream:
 class TurnView:
     """One turn's view: print events into the scrollback and keep a Live spinner at the bottom."""
 
-    def __init__(self, out: Console | None = None) -> None:
+    def __init__(self, out: Console | None = None, *, display: str = "compact") -> None:
+        self.display = display
         self.out = out or console
         self._live: Live | None = None
         self._md: MarkdownStream | None = None
@@ -333,10 +362,12 @@ class TurnView:
             for m in (update or {}).get("messages", []):
                 if source == "model":
                     for tc in getattr(m, "tool_calls", None) or []:
-                        name = tc.get("name") or "?"
+                        name = _plain(tc.get("name") or "?")
                         self.activity = f"running {name}"
                         self._begin_block("tools")
-                        for line in tool_call_lines(name, tc.get("args"), zone):
+                        for line in tool_call_lines(
+                            name, tc.get("args"), zone, display=self.display
+                        ):
                             self._print(line)
                 elif source == "tools":
                     self._begin_block("tools")
@@ -345,6 +376,7 @@ class TurnView:
                         getattr(m, "name", None),
                         getattr(m, "status", None) == "error",
                         zone,
+                        display=self.display,
                     ):
                         self._print(line)
                     self.activity = "thinking"

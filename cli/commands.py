@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from cli.config import DISPLAY_MODES, save_display, state
 from cli.session import projects, set_modes
 from core.agent.shell.models import ShellError
 from core.agent.tools.fs_paths import FileAccessError
@@ -25,6 +26,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/sessions": ("[--all] [uuid]", "open a saved conversation"),
     "/rebind": ("[directory]", "confirm a new project directory"),
     "/reset": ("", "start a fresh conversation and keep saved history"),
+    "/display": ("[compact|full]", "choose tool output detail"),
     "/setup": ("", "configure providers and the default model"),
     "/help": ("", "this help"),
     "/quit": ("", "quit"),
@@ -50,6 +52,43 @@ def _attach(arg: str) -> None:
         print(f"error: {e}")
         return
     print(f"attached: luna://attachments/{saved.path} ({saved.size} bytes)")
+
+
+async def _display(arg: str) -> None:
+    from cli.prompt import ask_choice, is_interactive
+    from cli.setup.navigation import choose
+
+    if not arg:
+        current = state["display"]
+        descriptions = {
+            "compact": "Tool names and errors",
+            "full": "Arguments, previews and diffs",
+        }
+        options = [
+            (
+                mode,
+                f"{mode.title()}  {descriptions[mode]}"
+                + ("  ● Current" if mode == current else ""),
+            )
+            for mode in DISPLAY_MODES
+        ]
+        if is_interactive():
+            selected = await choose("Display mode", options, current)
+        else:
+            selected = await ask_choice("Display mode", [*options, (None, "Cancel")])
+        if selected is None:
+            return
+        arg = selected
+    if arg not in DISPLAY_MODES:
+        print("usage: /display [compact|full]")
+        return
+    state["display"] = arg
+    try:
+        save_display(arg)
+    except OSError:
+        print(f"Display mode set to {arg} for this run. Could not save setting.toml.")
+    else:
+        print(f"✓ Display mode set to {arg}")
 
 
 async def _sessions(arg: str) -> None:
@@ -166,6 +205,8 @@ async def handle_command(line: str) -> bool:
         from cli.setup.flow import run_setup
 
         await run_setup(onboarding=False)
+    elif cmd == "/display":
+        await _display(arg)
     elif cmd in ("/plan", "/act"):
         set_modes(permission_mode=cmd[1:])
     elif cmd == "/confirm":

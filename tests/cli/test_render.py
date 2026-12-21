@@ -18,7 +18,7 @@ from core.agent.base import StreamEvent
 
 def _view() -> tuple[TurnView, Console]:
     out = Console(file=StringIO(), width=100, record=True, color_system=None)
-    return TurnView(out), out
+    return TurnView(out, display="full"), out
 
 
 def _ev(mode: str, data: object) -> StreamEvent:
@@ -69,7 +69,7 @@ def test_markdown_answer_is_rendered():
     assert "|" not in text
 
 
-def test_tool_call_and_result_are_compact():
+def test_full_tool_call_and_result_are_bounded():
     view, out = _view()
     view.handle(_call("read_file", {"path": "report.json"}))
     view.handle(_result("read_file", "\n".join(f"row {i}" for i in range(50))))
@@ -246,3 +246,56 @@ def test_tool_message_tokens_are_not_echoed():
     view.handle(_ev("messages", (AIMessageChunk(content="raw"), {"langgraph_node": "tools"})))
     view.stop()
     assert out.export_text() == ""
+
+
+def test_same_tool_stream_in_both_modes():
+    events = [
+        _call("edit", {"path": "report", "old_string": "old", "new_string": "new"}),
+        _result("edit", "changed"),
+        _ev(
+            "custom",
+            {
+                "type": "subagent_event",
+                "namespace": "a",
+                "mode": "updates",
+                "data": _call("read", {"path": "nested"}).data,
+            },
+        ),
+        _ev(
+            "custom",
+            {
+                "type": "subagent_event",
+                "namespace": "a",
+                "mode": "updates",
+                "data": _result("read", "nested output").data,
+            },
+        ),
+        _call("read", {"path": "bad"}),
+        _result("read", "[red]problem[/red]\x1b[2J", "error"),
+        _ev("messages", (AIMessageChunk(content="Done"), {})),
+    ]
+    for mode in ("compact", "full"):
+        _, out = _view()
+        view = TurnView(out, display=mode)
+        for event in events:
+            view.handle(event)
+        view.stop()
+        text = out.export_text()
+        assert "● edit" in text and "│ ● read" in text and "Done" in text
+        assert "[red]problem[/red]" in text and "\x1b" not in text
+        for detail in ["path=", "-old", "+new", "changed", "nested output"]:
+            assert (detail in text) == (mode == "full")
+
+
+def test_compact_shell_failure():
+    _, out = _view()
+    view = TurnView(out)
+    view.handle(
+        _result(
+            "shell",
+            json.dumps(
+                {"task_id": "s", "status": "completed", "exit_code": 1, "output": "failed test"}
+            ),
+        )
+    )
+    assert "failed test" in out.export_text()

@@ -9,7 +9,7 @@ answer and calls `session.resolve_hitl(...)`, on esc/ctrl+c it calls
 
 Run:     python -m cli   (or the `luna` console script)
 Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]
-          /reset  /setup  /help  /quit
+          /reset  /setup  /display [compact|full]  /help  /quit
 Keys:    esc/ctrl+c — interrupt the turn; shift+tab — plan/act; alt+enter — new line;
          ctrl+c twice on an empty line, or ctrl+d — quit.
 """
@@ -26,7 +26,7 @@ from rich.text import Text
 from cli import prompt
 from cli.banner import startup_banner
 from cli.commands import ensure_workspace, handle_command
-from cli.config import CLI_ROOT, state
+from cli.config import CLI_ROOT, load_display, state
 from cli.prompt import Prompter
 from cli.render import console
 from cli.session import bootstrap_process, projects
@@ -39,6 +39,7 @@ EXIT_WINDOW = 2.0  # seconds between two ctrl+c on an empty line to quit
 
 async def main(*, setup: bool = False) -> None:
     CLI_ROOT.mkdir(parents=True, exist_ok=True)
+    state["display"] = load_display()
     # Provider SDK diagnostics can contain sensitive request data.
     log = logging.FileHandler(CLI_ROOT / "repl.log", encoding="utf-8", delay=True)
     log.addFilter(lambda record: record.name.startswith(("cli.", "core.")))

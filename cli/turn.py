@@ -8,6 +8,7 @@ from typing import Any
 from prompt_toolkit.input import Input, create_input
 from prompt_toolkit.keys import Keys
 
+from cli.config import state
 from cli.hitl import extract_hitl, handle_hitl
 from cli.prompt import is_interactive
 from cli.render import TurnView
@@ -61,7 +62,7 @@ async def drive_turn(session: AgentSession, text: str, view: TurnView | None = N
     as its own task (that is the point of the runner versus a direct `async for` over
     run_stream).
     """
-    view = view or TurnView()
+    view = view or TurnView(display=state["display"])
     keys = CancelKeys(session.cancel_turn)
     session.run_turn(text)
     events = session.events()
