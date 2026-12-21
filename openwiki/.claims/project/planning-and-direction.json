@@ -1,24 +1,28 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1dbe3202bfd7dee1b39e9e14bff59e288e42fc58ade5fde99d4a180931a58274",
+  "pageVersion": "sha256:a35402934e189c3b9376c128ca7f136360891f0315ac09ce1e31d12957e4a606",
   "claims": [
     {
       "id": "claim_4a6c6a278f8948048cc61113cf17a04f",
-      "statement": "planning/ holds one idea card per file with a permanent number, defined sections, and a status lifecycle of seed, shaped, accepted, building, done, parked and dropped, with planning/index.md as the table updated alongside each card.",
+      "statement": "Keep each numbered idea in a single English file. The [planning index](../../planning/index.md) tracks cards until they ship. At `done`, move the file to `planning/ideas/archive/` under its original name and move the row to the [archive index](../../planning/ideas/archive/index.md). Update links in the same change.",
       "evidence": [
         {
-          "resource": "repo://planning/README.md#L1-L59",
-          "version": "repo-lines-v1:sha256:0c86005fab38f35336ce9a381ae57bf5109a1c56193824ef787a56acc2fa52fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODZjMDY0NGQzMjMyZDgyOTJmYjBkZTIyMDMxYWNmMjczOWQ1MmFiY2U5Zjg5Yzc4OGQzM2M3YjUxMjVkZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYzYzOGEzMjNhN2ViNTRkM2MyNGNkYmVjZTg4NWIzMTMxYjNkZTBiZjg4ZGNkNjgwNGQ2MDAzNjhlYTM0MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://planning/README.md#L18-L60",
+          "version": "repo-lines-v1:sha256:ef996c67cdce0c2fd4e8a4eb11f9484a8beae03a0f528a2144fc207799716d53:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllOGU1NzdiYWRhYzE1YjA4MTlmZmRlZWQwOWJhYTBmYmFiYjExNzA4ZmY1NTAxOWM0ZDUwMmQ1ZGU0ZDFmMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkYTcxNzljNDc1YTNiMGMyNDJjMjc3NzQ1YzU5MDE1YmVmNmU3MjQ3MjJiYjhmOWZmYjBhZGE4OTI3YTY0NTMifQ"
         }
       ]
     },
     {
       "id": "claim_7b0139967b3548fe9f46921dcddd3828",
-      "statement": "The planning index marks CLI project sessions (007) as done and the browser proposal (015) as dropped.",
+      "statement": "The archive lists host shell (003) and CLI project sessions (007) as done. The main index retains the dropped browser proposal (015) and lists npm delivery (016) as building.",
       "evidence": [
         {
-          "resource": "repo://planning/index.md#L11-L19",
-          "version": "repo-lines-v1:sha256:945e8c6e5e45f4a8afa98f7382b836739893b8bdf6859b5bbb1b6a42a0f4679b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk3NGVhY2YyMTk0MWQ3MGI2YjdjZWQzMThiNTAxZDA4MDc2MzBjOWU4YjMzMTY4ZjU5ODVjMGYxYzZiNDY1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyMWE5ZTU1OGJiM2IyNGM0YzY3MmNjNDYyNDUyOWM0MWJmZjZkNTZjYWM1NTc5YjZmZWJjMWI0OGUxNzVhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk0Nzg2MTYzNTMzMGU2ODA2YzBlZjNiMTk0ZGE2M2NkMDY3NWVhYTViZTJhYzViZGQ1YTU5YzFkZDdlYTU2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUzZTAwYjMxNmIxMmQ2ZmY5YTQ4YzQ5NzM1ODdiOGIwMWQyZTA2NDdmODFiYzM2NGZjZjM2YTZjZDkxNGI0NiJ9"
+          "resource": "repo://planning/ideas/archive/index.md#L9-L11",
+          "version": "repo-lines-v1:sha256:30cb758866c45156cf2a1de7278969a13a16dacfc466db7816a572f014a733f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ1YjU4ZjQyMTU5NWVhNmM1ZGQ1YWExYzc3ODZkN2U2OWNmMjk2MmU0ZmJmM2Y4NTZkZWI2NDlmNzMyMjE4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk3NGVhY2YyMTk0MWQ3MGI2YjdjZWQzMThiNTAxZDA4MDc2MzBjOWU4YjMzMTY4ZjU5ODVjMGYxYzZiNDY1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzUwZjBkM2I2Yzk1ZTJhODU3ZTYwZTFjYjg4YTk5OTU3Yzk2NTAyY2U4YzliODEyNjE1YThmY2E0NzA5MDk3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQ5MzczZWIyZTJlZGZjMDBkZGNlY2IyZDc1NDI4M2M2MmU5Yjc2MzdkNTQ2YmQyYzllMGExYzFmNmE0NThmMyJ9"
+        },
+        {
+          "resource": "repo://planning/index.md#L16-L17",
+          "version": "repo-lines-v1:sha256:d09154c4acee0e95efd1e2d019a05dba181788138f6ad38f2819695a715d8565:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyMWE5ZTU1OGJiM2IyNGM0YzY3MmNjNDYyNDUyOWM0MWJmZjZkNTZjYWM1NTc5YjZmZWJjMWI0OGUxNzVhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRlMTNlYzk5ODI0MjIyODY0YzQ4ZTJkMjg1MzQ0YjM5NjZlMWM5NzMwMTEwYTRiZDZjYWZhOGZiYzY5NDEwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA4YTgxMjUyYjBlNTg0ZDI4NDFlMzk2NmY2NzIzOGE4ZTUwM2U5ZTJhZjU0MGIyYmQ3NWI3N2U1ZGRjNWY0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc4OTUxZWM0YWZjZTA1MGNlZTBlNjVhY2JhYWRmN2FhZjk4MjcwMGY2NWQ4NTkzZWQzYzhkMzkxODliZThjNCJ9"
         }
       ]
     },
@@ -27,7 +31,7 @@
       "statement": "Idea cards can cite an upstream release digest as their source and record the LUNA decision independently of it.",
       "evidence": [
         {
-          "resource": "repo://planning/README.md#L39-L57",
+          "resource": "repo://planning/README.md#L42-L60",
           "version": "repo-lines-v1:sha256:021ca9a8380ba54e7741420036c484d96b83c05314dddca2253fc2c3e42422b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGIwNTA1MzgyNjBjNzVhOWUzYWFmNjU4MDYyNmY3NjYzMWU3NDE0N2UyOTQ0OGExNGIzNzBiNjM3M2Y2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMzI3NWYyNmVjMjk5YzJiNDgwYmY0NWZhN2JlZjliZTQ4MWMwMGJkYjY0ZGJjODA5YmNkNzNlNDBmMTJkZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZjE2MWE1Njk3ZWJhYjNlNzU2ZWRjY2NiMDIwOWRkNzJkMmEwYzRmMDViMTk5YWEzYTQ4OTI5NWZhYmI2NWQifQ"
         }
       ]
@@ -52,13 +56,13 @@
       "evidence": [
         {
           "resource": "repo://planning/ideas/006-general-purpose-subagent.md#L8-L22",
-          "version": "repo-lines-v1:sha256:7733520b62d35117cba6f87483037744173f8770c7cb0a0a03e11400c7d1b587:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYzBhZWIwMTc4ZGVjMWRmNzQ5NGE3OTk2MGM1NzJmZjQzZDU2YzQyN2ZkZmQyZDkyNWNjZjQzYTgzZjU1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NDQwNzFiYTZlNzY1NmE4ZjQxOTA0YzBhZDQ2YWExMzUxZmY2YWJjOTUwMDg0MzkyY2RkOGM4YmQ5ZWM4ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxYjE3NmI2ZmRlZjA5OGQxZTQxN2M4YTNjOWVhYjJlYzE2ZWQ3N2JmNDU4Mjc4MWE4NjUxNzY3ZWZkOGFlNTAifQ"
+          "version": "repo-lines-v1:sha256:bd0ca6290e9893ed26abe6a2c7fa308e6cce104c94e9737b6371b20da972aee4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYzBhZWIwMTc4ZGVjMWRmNzQ5NGE3OTk2MGM1NzJmZjQzZDU2YzQyN2ZkZmQyZDkyNWNjZjQzYTgzZjU1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NDQwNzFiYTZlNzY1NmE4ZjQxOTA0YzBhZDQ2YWExMzUxZmY2YWJjOTUwMDg0MzkyY2RkOGM4YmQ5ZWM4ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxYjE3NmI2ZmRlZjA5OGQxZTQxN2M4YTNjOWVhYjJlYzE2ZWQ3N2JmNDU4Mjc4MWE4NjUxNzY3ZWZkOGFlNTAifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T15:20:17.051Z"
   }
 }

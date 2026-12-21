@@ -10,14 +10,16 @@ sources:
     resource: repo://core/agent/messages.py
   - id: openwiki-source-9be528868079f7d782a23170
     resource: repo://planning/ideas/006-general-purpose-subagent.md
+  - id: openwiki-source-e432da7dc734f250204cb203
+    resource: repo://planning/ideas/archive/index.md
   - id: openwiki-source-1e08ee0705b8be367ac2f608
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+generated: { by: "codex", at: "2026-12-21T15:20:17.051Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-20T19:20:53.024Z
+    at: 2026-12-21T15:20:17.051Z
 ---
 
 # Planning, digests and design rules
@@ -42,26 +44,11 @@ Some code comments still use the parent's vocabulary (references to "V2", princi
 
 ## Idea cards (`planning/`)
 
-`planning/README.md` defines the format. One idea is one file `planning/ideas/NNN-short-name.md`;
-the number is permanent and the file is never renamed. Cards are in English and have the
-sections *Why*, *What changes*, *Why this is LUNA* and *Out of scope*, plus `id`, `status`,
-`source` (`own` or a digest path) and `value`.
+`planning/README.md` defines the format. Keep each numbered idea in a single English file. The [planning index](../../planning/index.md) tracks cards until they ship. At `done`, move the file to `planning/ideas/archive/` under its original name and move the row to the [archive index](../../planning/ideas/archive/index.md). Update links in the same change.
 
-Statuses: `seed` (a note) → `shaped` (why, boundary and LUNA check written) → `accepted` →
-`building` → `done` (detail moves to the changelog), or `parked` / `dropped` (a dropped card stays
-so the question is not reopened). `planning/index.md` is the table of all cards and is updated in
-the same change as a card.
+The archive lists host shell (003) and CLI project sessions (007) as done. The main index retains the dropped browser proposal (015) and lists npm delivery (016) as building.
 
-The planning index marks CLI project sessions (007) as done and the browser proposal (015) as dropped. See [the planning index](../../planning/index.md) for the current list.
-
-A card earns its place when it makes LUNA easier to understand, extend or run locally. Card 006
-is a good example of the kind of drift cards record: the only shipped subagent is still a
-self-described stub, and the prompts still contain some tool-contract drift (see
-[prompts and procedures](prompts-and-procedures.md)).
-
-Planning status is not a runtime switch. Card 003 remains `building`, but host shell, shared
-session tasks and user list/stop controls are already implemented; see [host shell](../tools/host-shell.md).
-Cards 008–013 describe proposed follow-ups, not capabilities to assume in the current tools.
+Card 006 documents why the default subagent still describes itself as a stub and where the English prompt copy has fallen behind the Russian runtime prompt. See [prompts and procedures](prompts-and-procedures.md).
 
 ## Parent-release digests (`digests/`)
 

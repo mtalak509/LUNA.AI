@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cdf5bedd80790ca7db5287fb39e2d090f17dbf20687010881e53428b784cf99b",
+  "pageVersion": "sha256:46397b55fcb81ce7d72d3915d345221101d41a066588e555c1547b731f8b04e2",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -278,11 +278,11 @@
     },
     {
       "id": "claim_04929b049eaa4ef08a9846f00eea551d",
-      "statement": "Run **Publish to npm** from `main` and supply the existing tag. The workflow downloads the verified tag build, checks its commit and checksums, and runs the publication script from `main`. A fix confined to that script can reuse the original artifacts. The final check installs the public package on Linux.",
+      "statement": "Run **Publish to npm** from `main` and supply the existing tag. The workflow downloads the verified tag build, checks its commit and checksums, and runs the publication script from `main`. A fix confined to that script can reuse the original artifacts.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/publish-npm.yml#L17-L61",
-          "version": "repo-lines-v1:sha256:0dfb3ed87cbee2f4ba4aa83478decd0572e7a434d74f2c5a319614f6ff51fa7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YTAxZjI4YjZiMDRkNDVjYWQwZmU2Yjg2MmQxYTgwMmQ3YzFiYzVlNzdlYjg4NTgwMGI4ZDkxY2Y3ZjQ0ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NzdjYjJlMzAwODc2NTY1ZDgwZDFhOTk3OTY3OTAyNDE5NWMzZDU0MWU0ZmFiZTc2ZmFjNWJhYmNmZTNhYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YjZkNDcwYjg3NDBkMDJhOTQ1NzFkNDNmYWI4YmU5NWI3ODgyN2Q2ODcxYTc1YzM3YjNhMGViMjIxYWQ4MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/publish-npm.yml#L18-L54",
+          "version": "repo-lines-v1:sha256:3b61528aeac512028f2b3774f9d4ecf84783ada2de39c633e99495f584fcfe26:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YTAxZjI4YjZiMDRkNDVjYWQwZmU2Yjg2MmQxYTgwMmQ3YzFiYzVlNzdlYjg4NTgwMGI4ZDkxY2Y3ZjQ0ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOGUxZjk2YmFjZmUxZGYzMjJlNDMwZmM1YjVkYTQxMjc5YWIzNjA3MGVmNDc3ODM2NDA4NGJmZWY4ZWFhOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YjZkNDcwYjg3NDBkMDJhOTQ1NzFkNDNmYWI4YmU5NWI3ODgyN2Q2ODcxYTc1YzM3YjNhMGViMjIxYWQ4MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmMzVhNjdkMmZmYmE2ZTRlZDA5ODZiY2E0NGEwMmIyZDI1YWQ3Mzk1MDY0NDc0N2FjMWFmNGE5OTEyNzkyMzAifQ"
         }
       ]
     },
@@ -309,10 +309,24 @@
           "version": "repo-lines-v1:sha256:b37da9c4fdd1f8dcf1ed5892b1507866e3fbb8e9764f16622074a99ddda7def5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNmQ0ODhjYTkwYTE5NTQ2MjYyZDdiOTJhNGM3MDBhYWQ2NzVkOGQ2ZmUyOGY0OGYyM2Q0YmQ4ZGQ5OWRjMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhY2EzNDJiMTM1M2QzYWNlOWNiZWJjNDIwMzE1YjBmNDMzOTkzYjBmZWNlYWE5YmI3MjQ1ZmI3NjFmY2QzODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NDcyMDg2NmE0ZWIyOWIxOTZjNzdhZWY0ODdiMDhiZmM1YjljODIxM2VmYzg5MjY3NDgwMzliYjlhMzk3OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NjliNDI0YTc4ODQwOWMxZTViYjU3MDA1NDY0ZjcxZWMzZTI3NWY2NzU5ZjhlN2VhZjI3MjcwNDc5ZDg2MWYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_33046065d37a4d8eaddef02f5dd907b5",
+      "statement": "After publication, Linux and Windows runners check `latest` for all three packages and install `luna-core` in a clean prefix. In a separate prefix they install the previous stable launcher, upgrade to `latest` and roll back. Each install must show the expected CLI version and help.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish-npm.yml#L56-L76",
+          "version": "repo-lines-v1:sha256:24251c651e933baea285a135282f2eafd3fdde5bc3f983f0d09a19cf80049ce2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MTIyMjkzYThiMWI2NTYxYjliNzNkMmQ3YjE0MzcyMDdlMzk1NjMwNzNhYmZiYWYzNDg0NjU3YzczZWMxMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZjY4MWIzMTljN2JmZWRkNzVlYjliZWNkYTE3Zjc5ZDlhZjRjZDk4NTdhZGM0OTI3ZTU2NDlkMWI4ZmU4OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3OTJlYWRiNzRiODU3MDVjYTcxY2QxMTIwYWM2NDJjN2UzYzUyYTVjMTc4M2Y4OWYzMGRhYjA1NDg4NjUxNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMjM5YWU5YjZiZWE0N2E4YjVkMTNkZDgyMjZkYWQ2NmQyNzJhZTlmODg5NzNlMGRhZjMyNzMzYWJmOGNlNjUifQ"
+        },
+        {
+          "resource": "repo://scripts/verify_npm.sh#L32-L64",
+          "version": "repo-lines-v1:sha256:7c24a6decf30180a020c77887f4c4478552d9ccc1a25a5423f8d43bb52d0f183:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOGVjZWU3MWYyZjQzYjQ0NWQwMTM1NDRhNzgwYjI2NzI5NjljMzUxZWI0NDYxZjU1OGU3NDU0OTUzMzMzYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZDZkY2IxMTEyZmIxYzc3YmEzM2Q1Y2RiMzhmN2M1Yzk3MDUwZDc4YTQwZDdkY2U5MjA5MzJlMTllOWE4YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T15:20:17.051Z"
   }
 }
