@@ -262,3 +262,37 @@ async def test_legacy_is_view_only(client, capsys):
     assert path.read_bytes() == before
     await commands.handle_command("/reset")
     assert prompt.model_label() == "ollama · first"
+
+
+@pytest.mark.parametrize("interactive", [True, False])
+async def test_repl_prompt_spacing(client, monkeypatch, capsys, interactive):
+    lines = iter(("/setup", "hello", "/quit"))
+
+    class Input:
+        async def read(self):
+            line = next(lines)
+            if interactive:
+                print(f"> {line}")
+            return line
+
+    async def command(line):
+        if line == "/quit":
+            return False
+        print("Settings saved")
+        return True
+
+    async def drive(session, text):
+        print("Answer")
+
+    monkeypatch.setattr(prompt, "is_interactive", lambda: interactive)
+    monkeypatch.setattr(app, "Prompter", Input)
+    monkeypatch.setattr(app, "handle_command", command)
+    monkeypatch.setattr(app, "drive_turn", drive)
+    print("Project")
+    await app._run_repl()
+    expected = (
+        "Project\n\n> /setup\nSettings saved\n\n> hello\nAnswer\n\n> /quit\n"
+        if interactive
+        else "Project\nSettings saved\nAnswer\n\n"
+    )
+    assert capsys.readouterr().out == expected

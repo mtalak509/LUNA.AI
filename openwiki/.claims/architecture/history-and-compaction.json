@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8eafe9314621dd35963636fdc067a6880436cc9d5a5f815c1d466eadbcd3965d",
+  "pageVersion": "sha256:bc628cfc578ebe73b93a43d067593555638055c7e0eafc8206f74493fc8fe934",
   "claims": [
     {
       "id": "claim_abf1df40a7a943afa5832875c25bade7",
@@ -71,16 +71,8 @@
       "statement": "Only the main agent compacts history before running the graph. The summarizer sends one extra request with a fixed prompt to the model already resolved for the turn.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L143-L155",
-          "version": "repo-lines-v1:sha256:4efba4eba45845f20ae5901923f856633565826e0d2e11e2fa1a514023701851:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0M2IzODU5NTRiN2ZjYjI5NzQ4YWVkNGYzY2QzNjZlNGIwZjk1YWNlOTliYTIzZjFiMDcyNGE0YzYzNGQ5MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MzRkYWZmYTk5ODRkYjhiYjkzYzBkNjNiNDMwOGY0MzUyMjIxMWMzNDdmNTgwN2QyMzI5OTg3OTU0MjQ0MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMGZhYjA0MzMwOTQ5OWE1YWM4OWQzZTc4YWFmYmYxN2ViZWQ2ODE1NGViNTI1NWZlMmE3ZDM2NjRiNzVjYzYifQ"
-        },
-        {
-          "resource": "repo://core/agent/base.py#L180-L207",
-          "version": "repo-lines-v1:sha256:458ab684a9c993d536bd2f9302f454422d10d8b7d2d76a6f24f612bc0e7696ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMDdlMWY5MWFjOTg0NGMwMjFmNGIwOThlMTAzNzc3N2RiYjkzYTczZjRkNWRkYmM4YzdjZGY2NWU0YjY3NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZGY2Y2M4YTY2YWZhOTg5NjlkZmEzZWRkMmNlODUwYzUyNTRiMWVlM2NiOWE1Zjg1MDc1NTJiM2EwYTJiM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczYjhlZmQzYjVjZTIzYzk1NGNiMTJhMTBlN2VlOThlMGIxZGJiMTczNTM2MDExNTRlMWY0NTliM2QzOTA5YmUifQ"
-        },
-        {
-          "resource": "repo://core/agent/base.py#L245-L263",
-          "version": "repo-lines-v1:sha256:c041371e9e498f955e11d07865e5fbe7dd16573e67a8259175e5a38c44ea5f8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNWI5N2NkN2VmNDAyYjZhMDY5NDEzODhlYjE2MzE4NjIzNmVjNjI5ZDRmYWYxYjg4OTIwMTRiMDYwYmZmZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNTY5M2IwNmZjZjBkNDY5MmJkMmIxYzIzNjI1MWFkYWQxMDAwMjNiNDc5MDljN2MxZGYzYWZjY2I5M2ZmNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNDVkMDEyYTBhOTJiYTYyOTdiZjA5MjExZjM1MTlmNzk1ZDRlZDFkNGU5ZjI4MzY0NDE0YTc5NWRmMThiYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhM2I1OGY1ZTdiYWQ0YjkzZGY1ZWE0ODBlNjRjNTIzNWVlZWViNDcyNWQxNzQ5MjViMzNhYjkxNWNjYTdkMDgifQ"
+          "resource": "repo://core/agent/base.py",
+          "version": "repo-file-v1:sha256:1cd8e34555ec302da562ce77ade560a11ebd79f9b686869e6a27152a955af72d"
         }
       ]
     },
@@ -101,6 +93,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:11:09.400Z"
+    "at": "2026-12-21T17:48:37.665Z"
   }
 }

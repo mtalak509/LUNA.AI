@@ -131,8 +131,8 @@ ruff check . ; black . ; mypy core     # lint / format / type-check (line length
 - **Live regression tests for every feature.** A new feature ships with unit tests *and* end-to-end
   scenarios run against the live stack (real LLM, real agent loop), marked `integration` and
   excluded from the default run. One run per scenario, no MLflow. Framework: **DeepEval**
-  (`eval` extra) with an **LLM judge** — a model on OpenRouter set by `EVAL_JUDGE_MODEL`, always
-  different from the agent's model. No tracing yet (would need a `callbacks` hook in core), so
+  (`eval` extra) with an **LLM judge** — a separate model on the same provider as the agent.
+  Configure both in `tests/evals/evals.env` (see `evals.env.example`). No tracing yet (would need a `callbacks` hook in core), so
   trajectory metrics (`TaskCompletion`, `StepEfficiency`) are out for now. Every check is a
   DeepEval metric, so it shows in the report:
   - *Workspace State* — deterministic: workspace after the run equals `expected/<scenario>/`.

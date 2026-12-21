@@ -38,9 +38,8 @@ are plain code, two ask an LLM judge.
   steps. This is where meaning lives: the answer is honest, nothing is invented, the edit was
   targeted.
 
-The judge is a separate model on OpenRouter, set by `EVAL_JUDGE_MODEL` in the process environment or `~/.luna/.env`. There is no
-default: without it a scenario fails at once, before the agent runs. It must not be the agent's
-own model, or the agent ends up grading itself. The judge is not trusted blindly:
+The agent and judge share a provider and key. They must use distinct model IDs.
+The suite validates these settings before running the agent.
 Claude reads its reasons next to the run artifacts and flags verdicts that don't match them, and
 a new set of criteria is first tried on a deliberately bad case to make sure the judge can fail.
 
@@ -49,18 +48,19 @@ are not used. This is regression testing: one run per scenario and a clear pass 
 
 ## Setup scenarios
 
-The setup tests use an isolated home. Supply `OPENROUTER_API_KEY` and a distinct
-`EVAL_JUDGE_MODEL` in the process environment. Inspect server URL overrides before
+The setup tests use an isolated home and the same eval judge. For OpenAI and OpenRouter,
+only the selected `EVAL_PROVIDER` runs, using `EVAL_API_KEY` and the standard API root.
+Other provider tests use their own connection settings. Inspect their URL overrides before
 running. These tests send real requests and may incur charges.
 
 Enable only authorized cases with `EVAL_OPENAI_MODEL`, `EVAL_ANTHROPIC_MODEL`,
 `EVAL_OPENROUTER_MODEL`, `EVAL_OLLAMA_MODEL`, `EVAL_COMPATIBLE_CHAT_MODEL` or
-`EVAL_COMPATIBLE_RESPONSES_MODEL`. Set the corresponding provider key. Ollama
+`EVAL_COMPATIBLE_RESPONSES_MODEL`. Set the corresponding provider key for other providers. Ollama
 and compatible endpoints may run without a key. Supply `OPENAI_COMPATIBLE_BASE_URL`
 including any API prefix, or override `OLLAMA_BASE_URL` when needed.
 
-For the restart case set two distinct OpenRouter model IDs in `EVAL_OPENROUTER_MODEL`
-and `EVAL_RESUME_MODEL`. Run `deepeval test run tests/evals/luna_setup -m integration`.
+For the restart case set `EVAL_OPENAI_MODEL` (or `EVAL_OPENROUTER_MODEL` for OpenRouter)
+and `EVAL_RESUME_MODEL` to distinct model IDs. Run `deepeval test run tests/evals/luna_setup -m integration`.
 Compare the reports with `.runs/luna_setup/read/` and `.runs/luna_setup/resume/`.
 Each session should read only its own note and report its exact marker. Check that
 the judge rejects the negative control containing the other marker.
@@ -71,7 +71,7 @@ the judge rejects the negative control containing the other marker.
 tests/evals/
   conftest.py              # shared setup: telemetry off, everything here marked `integration`
   harness.py               # ScenarioRunner: golden → live session → ScenarioRun → LLMTestCase
-  metrics.py               # the judge (OpenRouter) and the shared metrics
+  metrics.py               # the judge (OpenAI or OpenRouter) and the shared metrics
   .runs/                   # artifacts of the last run of each scenario (git-ignored)
   <feature>/
     test_<feature>.py      # the scenarios' pytest suite
@@ -95,7 +95,17 @@ resulting workspace. Claude reads it next to the judge's reasons when overseeing
 
 ## Running
 
-Scenarios need a live LLM endpoint (configured in the process environment or `~/.luna/.env`, same as the CLI) and the `eval` extra:
+Copy [evals.env.example](evals.env.example) to `tests/evals/evals.env` and fill in
+`EVAL_API_KEY`. Set `EVAL_PROVIDER` to `openai` or `openrouter` and choose
+`EVAL_AGENT_MODEL` and `EVAL_JUDGE_MODEL` from that provider. Use direct IDs such as
+`gpt-4.1` for OpenAI. Keep the local file out of version control.
+
+Process variables override individual file entries. DeepEval also loads the root `.env` into
+the process before tests start. Remove legacy `EVAL_*` entries there, especially
+`EVAL_JUDGE_MODEL`, to avoid overriding `evals.env`.
+The regular scenarios ignore CLI settings
+and credentials, including `~/.luna/.env`. Missing settings fail the run. The optional setup
+scenario switches above are process variables only.
 
 ```powershell
 pip install -e .[dev,eval]
@@ -109,6 +119,8 @@ offline `pytest` run never touches them. Runs are slow and cost tokens: run them
 agent behaviour and before a release, not on every commit. A result belongs to the model it ran
 on — note the provider and model when you report one.
 
-The closing line `token cost: … USD` is the judge's OpenRouter bill for scoring that run. Each
-judge call asks OpenRouter to attach the dollars it actually charged, and DeepEval adds those
-amounts up.
+The closing line `token cost: … USD` covers judge calls only. DeepEval estimates OpenAI costs
+using its model prices. For `gpt-6.2-sol`, the suite supplies missing prices from the
+[OpenAI standard short-context rates](https://developers.openai.com/api/docs/pricing).
+This estimate excludes cache discounts and long-context adjustments. OpenRouter reports
+billed dollars for each judge call. Agent calls are billed separately.

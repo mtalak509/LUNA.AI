@@ -18,7 +18,7 @@ from core.agent.base import StreamEvent
 
 def _view() -> tuple[TurnView, Console]:
     out = Console(file=StringIO(), width=100, record=True, color_system=None)
-    return TurnView(out), out
+    return TurnView(out, display="full"), out
 
 
 def _ev(mode: str, data: object) -> StreamEvent:
@@ -69,7 +69,7 @@ def test_markdown_answer_is_rendered():
     assert "|" not in text
 
 
-def test_tool_call_and_result_are_compact():
+def test_full_tool_call_and_result_are_bounded():
     view, out = _view()
     view.handle(_call("read_file", {"path": "report.json"}))
     view.handle(_result("read_file", "\n".join(f"row {i}" for i in range(50))))
@@ -246,3 +246,120 @@ def test_tool_message_tokens_are_not_echoed():
     view.handle(_ev("messages", (AIMessageChunk(content="raw"), {"langgraph_node": "tools"})))
     view.stop()
     assert out.export_text() == ""
+
+
+def test_same_tool_stream_in_both_modes():
+    events = [
+        _call("edit", {"path": "report", "old_string": "old", "new_string": "new"}),
+        _result("edit", "changed"),
+        _ev(
+            "custom",
+            {
+                "type": "subagent_event",
+                "namespace": "a",
+                "mode": "updates",
+                "data": _call("read", {"path": "nested"}).data,
+            },
+        ),
+        _ev(
+            "custom",
+            {
+                "type": "subagent_event",
+                "namespace": "a",
+                "mode": "updates",
+                "data": _result("read", "nested output").data,
+            },
+        ),
+        _call("read", {"path": "bad"}),
+        _result("read", "[red]problem[/red]\x1b[2J", "error"),
+        _ev("messages", (AIMessageChunk(content="Done"), {})),
+    ]
+    for mode in ("compact", "full"):
+        _, out = _view()
+        view = TurnView(out, display=mode)
+        for event in events:
+            view.handle(event)
+        view.stop()
+        text = out.export_text()
+        assert "● edit" in text and "│ ● read" in text and "Done" in text
+        assert "[red]problem[/red]" in text and "\x1b" not in text
+        assert "● edit(path='report')" in text and "│ ● read(path='nested')" in text
+        for detail in ["-old", "+new", "changed", "nested output"]:
+            assert (detail in text) == (mode == "full")
+
+
+def test_compact_shell_failure():
+    _, out = _view()
+    view = TurnView(out)
+    view.handle(
+        _result(
+            "shell",
+            json.dumps(
+                {"task_id": "s", "status": "completed", "exit_code": 1, "output": "failed test"}
+            ),
+        )
+    )
+    assert "failed test" in out.export_text()
+
+
+def test_subagent_error_is_literal_in_both_modes():
+    for display in ("compact", "full"):
+        _, out = _view()
+        view = TurnView(out, display=display)
+        for event in ["namespace_open", "namespace_close"]:
+            view.handle(
+                _ev("custom", {"type": event, "namespace": "job\x1b[2J", "error": "bad\x1b[2J"})
+            )
+            assert "\x1b" not in view.activity
+        text = out.export_text()
+        assert "bad" in text and "\x1b" not in text
+
+
+def test_compact_arguments():
+    _, out = _view()
+    view = TurnView(out)
+    for name, args in [
+        ("ls", {}),
+        ("find", {"path": "docs", "pattern": "*.md"}),
+        ("grep", {"pattern": "total", "path": ".", "glob": "*.md"}),
+        ("read", {"limit": 2, "path": "a", "offset": 3}),
+        ("edit", {"path": "a", "old_string": "x", "new_string": "y"}),
+        ("write", {"path": "b", "content": "private"}),
+        ("rm", {"path": "c"}),
+        ("shell", {"action": "run", "command": "echo ok", "background": True}),
+        ("shell", {"action": "output", "task_id": "job", "offset": 9}),
+        ("shell", {"action": "status", "task_id": "job"}),
+        ("shell", {"action": "stop", "task_id": "job"}),
+        ("ask_user", {"question": "When?", "context_for_main": "private"}),
+        ("select_from_options", {"question": "Which?", "options": ["private"]}),
+        ("delegate_to_subagent", {"subagent_type": "default-subagent", "task_text": "Check"}),
+        ("unknown", {"content": "private"}),
+    ]:
+        view.handle(_call(name, args))
+    assert out.export_text().splitlines() == [
+        "● ls(path='.')",
+        "● find(pattern='*.md', path='docs')",
+        "● grep(pattern='total', path='.', glob='*.md')",
+        "● read(path='a', offset=3, limit=2)",
+        "● edit(path='a')",
+        "● write(path='b')",
+        "● rm(path='c')",
+        "● shell(action='run', command='echo ok', background=True)",
+        "● shell(action='output', task_id='job', offset=9)",
+        "● shell(action='status', task_id='job')",
+        "● shell(action='stop', task_id='job')",
+        "● ask_user(question='When?')",
+        "● select_from_options(question='Which?')",
+        "● delegate_to_subagent(task_text='Check')",
+        "● unknown",
+    ]
+
+
+def test_compact_call_fits_terminal():
+    out = Console(file=StringIO(), width=32, record=True, color_system=None)
+    view = TurnView(out)
+    view.handle(_call("read", {"path": "[red]報告\n\x1b[2J" + "界" * 70}))
+    text = out.export_text()
+    assert len(text.splitlines()) == 1
+    assert "[red]報告" in text and "\x1b" not in text
+    assert text.rstrip().endswith("…")

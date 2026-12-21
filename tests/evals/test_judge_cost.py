@@ -10,6 +10,7 @@ from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
+from tests.evals.config import EvalSettings
 from tests.evals.metrics import OpenRouterJudge
 
 
@@ -19,23 +20,20 @@ class _Verdict(BaseModel):
 
 
 @pytest.fixture(autouse=True)
-def offline_judge(tmp_path, monkeypatch):
-    from core import config
-
-    monkeypatch.setattr(config, "LUNA_HOME", tmp_path)
-    monkeypatch.delenv("OPENROUTER_BASE_URL", raising=False)
-    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
-    draft = config.SetupDraft(config.get_config())
-    draft.edit("openrouter")
-    draft.use_environment()
-    draft.select_default("other")
-    config.save_settings(tmp_path, draft)
-
+def offline_judge(monkeypatch):
     async def ainvoke(self, prompt):
         return _message(prompt)
 
     monkeypatch.setattr(ChatOpenAI, "invoke", lambda self, prompt: _message(prompt))
     monkeypatch.setattr(ChatOpenAI, "ainvoke", ainvoke)
+    return OpenRouterJudge(
+        EvalSettings(
+            provider="openrouter",
+            agent_model="other",
+            judge_model="openai/gpt-test",
+            api_key="test",
+        )
+    )
 
 
 def _message(prompt: str) -> AIMessage:
@@ -61,8 +59,8 @@ class _CostProbe(BaseMetric):
         return 0.0
 
 
-def test_judge_is_native_and_bills_openrouter_usd() -> None:
-    judge = OpenRouterJudge("openai/gpt-test")
+def test_judge_is_native_and_bills_openrouter_usd(offline_judge: OpenRouterJudge) -> None:
+    judge = offline_judge
 
     assert is_native_model(judge)
     assert judge._chat.extra_body == {"usage": {"include": True}}
@@ -88,16 +86,16 @@ def test_judge_is_native_and_bills_openrouter_usd() -> None:
     assert probe.evaluation_cost == pytest.approx(0.025)
 
 
-def test_schema_fallback_still_returns_the_dollar_cost() -> None:
-    judge = OpenRouterJudge("openai/gpt-test")
+def test_schema_fallback_still_returns_the_dollar_cost(offline_judge: OpenRouterJudge) -> None:
+    judge = offline_judge
 
     text, cost = judge.generate_with_schema('{"score": 1, "reason": "ok"}', schema=_Verdict)
     assert text == '{"score": 1, "reason": "ok"}'
     assert cost.value == 0.0125
 
 
-async def test_async_generate_reports_the_same_cost() -> None:
-    judge = OpenRouterJudge("openai/gpt-test")
+async def test_async_generate_reports_the_same_cost(offline_judge: OpenRouterJudge) -> None:
+    judge = offline_judge
 
     text, cost = await judge.a_generate("grade this")
     assert text == "grade this"

@@ -3,7 +3,7 @@
 from typing import cast
 
 from cli import prompt
-from cli.banner import build_banner
+from cli.banner import startup_banner
 from cli.render import console
 from cli.setup.connection import PROVIDER_LABELS, edit_connection
 from cli.setup.models import pick_model
@@ -56,7 +56,7 @@ async def _select_default(draft: SetupDraft, *, first: bool = False) -> bool:
 
 
 async def _onboard(cfg: InfraConfig) -> bool:
-    console.print(build_banner(welcome=True))
+    console.print(startup_banner(welcome=True))
     drafts: dict[str, SetupDraft] = {}
     selected = None
     options = [*PROVIDER_LABELS.items(), BACK]

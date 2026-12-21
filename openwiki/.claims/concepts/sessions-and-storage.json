@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:07a409567a8ec3fab2b5bc276a001d54dc52aaa0b297156f2cd61f38baa08b50",
+  "pageVersion": "sha256:b1b14e8656b5f02443a3eaf7ebab8fcdc12e3b11e09956fe380bcd3f6a6f3721",
   "claims": [
     {
       "id": "claim_a116e8426a7243f89aeb629984e07a77",
@@ -93,8 +93,8 @@
       "statement": "After initial setup, Save and start creates a session immediately. An ordinary launch or `/reset` waits for a message or attachment before saving a new conversation. Reset preserves prior history and project files.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L69-L86",
-          "version": "repo-lines-v1:sha256:77c5ab4783de84ac877c36616097f2526428f43333fd01904f2572410dad18f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjljYjA5MjgwZWUwNzgxOTQ1ZTQ4ZDQwNDFiZDJkZmFhZTY5MWFkMmVhYmY1ZDNjYmEwODQ2YzcyMTZjYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZWExZWY4ZTE2Nzc0ZjhiZGIwNDU5M2FlZGJkM2Y2MjU2NzE4NmYzOTUzMDZmZDQxZjI1ODU1ZjZjMTQzN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2U4NzkyYjdiZmJjYjNmYmE2OGE4MmEzMmNkNTE5Y2Y4YTE1ZWIzNGJiMmMwNTFlYjRhMjczMThlYTAyM2QifQ"
+          "resource": "repo://cli/app.py#L73-L87",
+          "version": "repo-lines-v1:sha256:66c55443f64146bc48bbba34ab52882a903795006dee12c3007b6da8cd690f70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjljYjA5MjgwZWUwNzgxOTQ1ZTQ4ZDQwNDFiZDJkZmFhZTY5MWFkMmVhYmY1ZDNjYmEwODQ2YzcyMTZjYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZWExZWY4ZTE2Nzc0ZjhiZGIwNDU5M2FlZGJkM2Y2MjU2NzE4NmYzOTUzMDZmZDQxZjI1ODU1ZjZjMTQzN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2U4NzkyYjdiZmJjYjNmYmE2OGE4MmEzMmNkNTE5Y2Y4YTE1ZWIzNGJiMmMwNTFlYjRhMjczMThlYTAyM2QifQ"
         },
         {
           "resource": "repo://cli/session.py#L51-L107",
@@ -155,6 +155,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:11:09.400Z"
+    "at": "2026-12-21T17:48:37.665Z"
   }
 }

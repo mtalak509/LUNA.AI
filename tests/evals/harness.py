@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -13,11 +14,13 @@ from deepeval.test_case import LLMTestCase, ToolCall
 from deepeval.utils import get_or_create_event_loop
 from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 
+from core.agent.base import StreamEvent
 from core.agent.bootstrap import build_session_agent, init_process
 from core.agent.messages import MessageStore
 from core.agent.session import AgentSession
 from core.agent.workspace import WorkspaceManager
-from core.config import LUNA_HOME, get_config, require_default
+from core.config import require_default
+from tests.evals.config import eval_settings
 
 
 @dataclass
@@ -63,6 +66,7 @@ class ScenarioRunner:
     def run(
         self, golden: Golden, *, external_project: bool = False, attachments: Path | None = None
     ) -> ScenarioRun:
+        settings = eval_settings().agent_config()
         metadata = golden.additional_metadata or {}
         scenario = metadata["scenario"]
         root = self.runs_root / scenario
@@ -83,8 +87,8 @@ class ScenarioRunner:
                 session_root,
                 procedures_root,
                 workspace_path=workspace if external_project else None,
-                model_binding=require_default(get_config()),
-                config_home=LUNA_HOME,
+                model_binding=require_default(settings),
+                settings=settings,
             ),
             session_id=self._session_id,
             profile="standalone",
@@ -94,11 +98,18 @@ class ScenarioRunner:
         return self.run_session(golden, session, session_root, workspace, root)
 
     def run_session(
-        self, golden: Golden, session: AgentSession, session_root: Path, workspace: Path, root: Path
+        self,
+        golden: Golden,
+        session: AgentSession,
+        session_root: Path,
+        workspace: Path,
+        root: Path,
+        *,
+        observe: Callable[[StreamEvent], None] | None = None,
     ) -> ScenarioRun:
         """Play one turn on a fresh or reopened session and retain its transcript."""
         loop = get_or_create_event_loop()
-        errors = loop.run_until_complete(self._play_turn(session, golden.input))
+        errors = loop.run_until_complete(self._play_turn(session, golden.input, observe))
 
         messages = MessageStore(session_root).load()
         run = ScenarioRun(
@@ -114,7 +125,9 @@ class ScenarioRunner:
         return run
 
     @staticmethod
-    async def _play_turn(session: AgentSession, text: str) -> list[str]:
+    async def _play_turn(
+        session: AgentSession, text: str, observe: Callable[[StreamEvent], None] | None = None
+    ) -> list[str]:
         try:
             session.run_turn(text)
             await session.wait_turn()
@@ -122,6 +135,8 @@ class ScenarioRunner:
             events = session.events()
             while True:
                 event = await events.__anext__()
+                if observe:
+                    observe(event)
                 if event.mode == "error":
                     errors.append(str(event.data.get("error")))
                 if event.mode == "control" and event.data.get("type") == "turn_done":

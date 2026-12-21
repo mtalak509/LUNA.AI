@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b97b6862ca15c299d8fed2c07d13aa61fb0c764aa6f7b86c03c06ff6d698f6a",
+  "pageVersion": "sha256:32a19289fbce1adbce8adb5e196be59830e2d1de5adbcde19b3bb13d75dbc7c0",
   "claims": [
     {
       "id": "claim_d89d297e7a614724a3b1640990499570",
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:4d07cf4b5dd33278829e20122cbeec9e47b996e7828ddbc74ec8b5fb25991c9c"
+          "version": "repo-file-v1:sha256:feaa30091163ab3ce5a509e122ad8d034861fe242d6c9d3e99a7ee8f398942d3"
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
@@ -105,6 +105,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T19:17:54.346Z"
   }
 }

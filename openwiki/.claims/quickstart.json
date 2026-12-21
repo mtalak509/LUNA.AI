@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4c7773d0f9fa7779b38073a9431ced6dd9604e82dcf33dd1531ae56a2f8b665c",
+  "pageVersion": "sha256:01f3aef45269c3cd0049cac91ae4b2ce23e29d5d296767eea89eeb4fe128f8eb",
   "claims": [
     {
       "id": "claim_c81e2bf0d2fd40e4a77df0d51e70109e",
       "statement": "LUNA installs the luna command for the CLI REPL.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L130-L136",
+          "resource": "repo://cli/app.py#L135-L141",
           "version": "repo-lines-v1:sha256:4a343615e384f34c85bcba9be19eee3dc1795081d8275f9c636088919c0a669e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVjODQ3NzU4ZDMyMWMxOGNkNGExZDIyMjQyOTA2MjBiZjk5N2IwNDU3NTQ5NjFiN2RiNGJhOTg0NmM4NDZhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFiYjJjZjdiMzVkODgzOTg5YzdlNjI1YzFjZTY0Y2JkYTExZmE5ZTNjMzVjMmEwZTdiZGM3MGM3MzFiNmNlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQyYzkzN2Y3NmM2ZWU4ZTlmZTE1NmM1NjgyMGMxZWVmYjA5MTZkZTRlMTQ3MWI3MzBmYTI2NmY0MjZkM2Y3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM5NWVjNzg1ODk5NTUyZmRjMDFjOWU4NjRiODVlMDIyMTAxYzFiNzE3OTNkYmRkZTg5NDJlM2UyYWM5YWYyMCJ9"
         },
         {
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:b0d087cd127c50ddd8b61bfddc23dc91f4b029321165c4e5c8bac98b426e75ef"
+          "version": "repo-file-v1:sha256:1cd8e34555ec302da562ce77ade560a11ebd79f9b686869e6a27152a955af72d"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "statement": "The CLI discovers saved conversations from the filesystem catalog. History survives restart and an external project may be rebound after it moves.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L55-L127",
+          "resource": "repo://cli/commands.py#L94-L166",
           "version": "repo-lines-v1:sha256:5be752d3ae0fc3a0aeafdd43ffe5e6e9e0c9825bd10d6c5122366fd3db5cde51:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjBiYjc0NzExMmUxMzQzNGEwOGQzYzlmYjQ5NmI1YWUzZTkzYmU0ZGZjZDAwNGVhOWE4MjIyYjgwMjA3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMGU0NTg3NTlkZDU1NTYxZmM2YWViMjVhMDRjODcwZjg4OTdlNjk1MWMzOGY5NzcyZjcyOGZjYzVjZTI2NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOWFlYjgwMDAxNDgwOTcwODFkMmYzMjRiNTM2MGI1YmY0ZmVlOWI3OTU0NzI5NjM3OGY1NWQxZGY1OGFlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5Njk4ZGEyNTIwZjM5MzNhZjAwOTJmMDA1NjVlOTM1YWNjNzI2Y2Y5NjZjMDE3NTEyMGVjZDhmMzgzYzk5MTgifQ"
         },
         {
@@ -60,7 +60,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:4d07cf4b5dd33278829e20122cbeec9e47b996e7828ddbc74ec8b5fb25991c9c"
+          "version": "repo-file-v1:sha256:feaa30091163ab3ce5a509e122ad8d034861fe242d6c9d3e99a7ee8f398942d3"
         },
         {
           "resource": "repo://core/agent/shell/models.py",
@@ -77,7 +77,7 @@
       "statement": "Main and subagents share a session shell manager; shell bypasses PathScope, is Act-only and creates no checkpoints, while direct user list/stop controls remain available independently of mode.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L130-L156",
+          "resource": "repo://cli/commands.py#L169-L195",
           "version": "repo-lines-v1:sha256:45eb23a4121c3f48ba10aa966cde61c692aa0904e66417ccefc1149e0f896eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMGFmNWU3MjM1ZmU3MGNlMTkyMzc1YWMxNDBkYTVhOGNjMzc0MDZlOTM0ZWNhMGZlYTIzYzI5Y2M4ZmQxMmQifQ"
         },
         {
@@ -99,11 +99,11 @@
       "statement": "On the first interactive launch, choose a provider and a model in the setup wizard. Run `luna setup` from a terminal or `/setup` inside LUNA to change the default for new conversations. Saved conversations keep their model.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L49-L64",
-          "version": "repo-lines-v1:sha256:2debe2ced1589ada6cea79b5254c13f2a20d21b72d2dc0e1ebece34353af2258:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZGU5MzEwYmQ2OTE5MzBjNzcxNGNmNjJmYzQyM2RhNDgyZTFjZmFkNzQ2ZTM2NGUxODUxNWE1NTFkY2JkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYzk5MWY2ZGZmNDJiMmYxODdiM2EwOWRlM2Y1OTQyNjA1ZDI4NjY2OWZjYTRlNDM0ZDg1OGU4YzE4MTkyMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZWQxMTgyN2JjOGRmY2M4Nzk1YTQ1NDAzMDQ2MWMyYzQ3N2FmMTFhYjRmZmM0MDM3NDVhNzNmMmIyNjkyMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzUwMTI1M2U2YTU1YzQyMGNkNWJiZjM1ODMxMDFjMWQ3NDMxMTQ0ZDZjYzNhYzliYTE1N2RmNjAzYmZiYjkifQ"
+          "resource": "repo://cli/app.py#L50-L68",
+          "version": "repo-lines-v1:sha256:1844afe9b984607eca2381357ed7150c0c02afaaa1abeb506cb71f2e2065b80d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZGU5MzEwYmQ2OTE5MzBjNzcxNGNmNjJmYzQyM2RhNDgyZTFjZmFkNzQ2ZTM2NGUxODUxNWE1NTFkY2JkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MWExMTMxNDE2YmU0ZTIyM2MzNjhmNjExYTBmNmRhNzdkYWU3MzRjYzJkNWQwN2JiNjk5MDZjYTBmZDhlMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZWQxMTgyN2JjOGRmY2M4Nzk1YTQ1NDAzMDQ2MWMyYzQ3N2FmMTFhYjRmZmM0MDM3NDVhNzNmMmIyNjkyMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzUwMTI1M2U2YTU1YzQyMGNkNWJiZjM1ODMxMDFjMWQ3NDMxMTQ0ZDZjYzNhYzliYTE1N2RmNjAzYmZiYjkifQ"
         },
         {
-          "resource": "repo://cli/commands.py#L165-L168",
+          "resource": "repo://cli/commands.py#L204-L207",
           "version": "repo-lines-v1:sha256:059ab4f6047a5ac64b9daaebd92f6d64ffb3cba31cc7c138c73f325c7eed904b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJjZmFjYzM3Zjg0ZDlmMzVhYWY3ZGU4NTBmYmY0YzMxMjA1YWMxYjYyNGJmZjU0ZjNiZGEwZDg2ODA4MTYyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhMWYzMGU0YjI4ZjFkZjNmNzk0NWRmMmFkNmY3NmJjNmNkN2FiMDBlNTI4MDllODM1M2RjMjAwOWZiOTUzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjMjRjYTBhZWYwZmY2YTBmNjkwYzgwMWFiNWRjOTk1NTc3Zjg2NTM1Nzc1YTk5MTUyZjE4ZTYyZmQzMjhiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhODhmMTFkZDNhZDczY2I1NjQ1Y2JkMjczNTIxZTBlYjE2OTc5NDc4NzJkMjgyNGFlOTJkMDcyMTkxNTFlZSJ9"
         },
         {
@@ -121,8 +121,8 @@
       "statement": "Linux x64 and Windows x64 users can install luna-core with npm or extract a standalone release. Both include Python.",
       "evidence": [
         {
-          "resource": "repo://README.md#L23-L54",
-          "version": "repo-lines-v1:sha256:6e126f0235cacae02dd3d0700df537f70738014354a00c5916a4efcbbb6c2c46:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNzFiODFiM2I5MDZlNTM1MWViNTZkNDg2YmU4MjQ5NGYxZTdjMzE2NTIxNWU3ZjZhMmU2MmFhYjZhNzQ0OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYTYwMDI3NjZhNmFlNWYyNTM0NTFkMTZhMTMyZWZhOTMwM2M4NWU4MzE4YTI1ZGE4ZDI2MTM5ODUyOWJhN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NjU4MzM1YmZlOTY0NjQ0ODEzNDc1NzYzYjI4MTIyZjI2MjFiODllY2YxNWIyZDkzYzA2YTM2ZmZiMjg2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2Yzk2NjE4ZDFmZmVlMjE5OTc2NWJlMGIyY2U1MzZiZGFkY2E1NGRmODZmZDRmZTkyMDA4Y2NkODFmNWViOGIifQ"
+          "resource": "repo://README.md#L23-L57",
+          "version": "repo-lines-v1:sha256:f02694835eba670b326254a797e2eed3a8c779a3fb6cb1ff7ed8464456192381:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNzFiODFiM2I5MDZlNTM1MWViNTZkNDg2YmU4MjQ5NGYxZTdjMzE2NTIxNWU3ZjZhMmU2MmFhYjZhNzQ0OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYTYwMDI3NjZhNmFlNWYyNTM0NTFkMTZhMTMyZWZhOTMwM2M4NWU4MzE4YTI1ZGE4ZDI2MTM5ODUyOWJhN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NjU4MzM1YmZlOTY0NjQ0ODEzNDc1NzYzYjI4MTIyZjI2MjFiODllY2YxNWIyZDkzYzA2YTM2ZmZiMjg2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2Yzk2NjE4ZDFmZmVlMjE5OTc2NWJlMGIyY2U1MzZiZGFkY2E1NGRmODZmZDRmZTkyMDA4Y2NkODFmNWViOGIifQ"
         },
         {
           "resource": "repo://scripts/pack_npm.py#L90-L131",
@@ -135,11 +135,11 @@
       "statement": "Onboarding saves a session immediately. Subsequent launches defer creation until the first message or attachment.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L52-L86",
-          "version": "repo-lines-v1:sha256:9807705f5d2213920640779768bc321b993b88be7a3b8ae90668bbcd6f3ffbe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWUxOTEwOWFhMDg2ZTgzM2FkNjMwZWIxY2ZhNzJkMDIwMGQ0YzRiZGVkNGEwOWVkNzE0OTYyNjdhN2MxMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjljYjA5MjgwZWUwNzgxOTQ1ZTQ4ZDQwNDFiZDJkZmFhZTY5MWFkMmVhYmY1ZDNjYmEwODQ2YzcyMTZjYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MjE4Mzc4YTU4ZWQ5MGI5NWE5MDFiZDY2YTUwYjI5M2U4YjBkNmQwNjhmNzQ3YjJiOGEwMGFiNDhhMWQxN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2U4NzkyYjdiZmJjYjNmYmE2OGE4MmEzMmNkNTE5Y2Y4YTE1ZWIzNGJiMmMwNTFlYjRhMjczMThlYTAyM2QifQ"
+          "resource": "repo://cli/app.py#L53-L87",
+          "version": "repo-lines-v1:sha256:7378842f896ff7d4f9bda5c6b8dbedac5c1bcbf0a48a98116164fab67a04c138:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWUxOTEwOWFhMDg2ZTgzM2FkNjMwZWIxY2ZhNzJkMDIwMGQ0YzRiZGVkNGEwOWVkNzE0OTYyNjdhN2MxMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjljYjA5MjgwZWUwNzgxOTQ1ZTQ4ZDQwNDFiZDJkZmFhZTY5MWFkMmVhYmY1ZDNjYmEwODQ2YzcyMTZjYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MjE4Mzc4YTU4ZWQ5MGI5NWE5MDFiZDY2YTUwYjI5M2U4YjBkNmQwNjhmNzQ3YjJiOGEwMGFiNDhhMWQxN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2U4NzkyYjdiZmJjYjNmYmE2OGE4MmEzMmNkNTE5Y2Y4YTE1ZWIzNGJiMmMwNTFlYjRhMjczMThlYTAyM2QifQ"
         },
         {
-          "resource": "repo://cli/commands.py#L36-L54",
+          "resource": "repo://cli/commands.py#L38-L56",
           "version": "repo-lines-v1:sha256:22f570816d97831f7474c73a4beeb8dc9390e19ec973874b3ab52c4e7bc0d377:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNzViMjFhYWM3YWNjMjdkMzY3YjE1ZjFlYTNkZTY4MTlhMTc5ZTM5MTYyMDZmZDc4MTkzMTIwYjg4NTYwZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZmQ0NWVmM2ViZWEzZjUzOTY2ZjQ2ZTYzMTFhMzM1ZjY1MDJlZmNhMDFmNjIwMDExNzE3NWM4ODFkM2EwNjkifQ"
         },
         {
@@ -151,6 +151,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:11:09.400Z"
+    "at": "2026-12-21T19:17:54.346Z"
   }
 }

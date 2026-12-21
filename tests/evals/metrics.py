@@ -1,6 +1,6 @@
 """Shared DeepEval metrics and the LLM judge they run on.
 
-The judge is a separate model reached through OpenRouter: an agent must not grade itself.
+The judge is a separate model: an agent must not grade itself.
 Claude oversees the judge — it spot-checks verdicts against the run artifacts.
 """
 
@@ -10,28 +10,14 @@ from functools import cache
 from pathlib import Path
 
 from deepeval.metrics import ArgumentCorrectnessMetric, BaseMetric, GEval, ToolCorrectnessMetric
-from deepeval.models import OpenRouterModel
+from deepeval.models import OpenAIModel, OpenRouterModel
 from deepeval.models.utils import EvaluationCost
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
-from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from core.config import LUNA_HOME, get_config, provider_defaults
-from core.providers.registry import resolve
-
-
-class JudgeSettings(BaseSettings):
-    """Judge model for live evals (`EVAL_JUDGE_MODEL` in `.env`); OpenRouter key is shared.
-
-    No default on purpose: which model grades the agent is a deliberate choice, never implicit.
-    """
-
-    model_config = SettingsConfigDict(
-        env_file=LUNA_HOME / ".env", env_prefix="EVAL_JUDGE_", extra="ignore"
-    )
-
-    model: str = ""
+from core.providers.registry import connect
+from tests.evals.config import EvalSettings, eval_settings
 
 
 class OpenRouterJudge(OpenRouterModel):
@@ -47,12 +33,9 @@ class OpenRouterJudge(OpenRouterModel):
     otherwise score from log probabilities on the inherited gateway client.
     """
 
-    def __init__(self, model_name: str) -> None:
-        cfg = get_config()
-        binding = provider_defaults("openrouter").bind(model_name)
-        if cfg.default_model and cfg.default_model.model_id == model_name:
-            raise ValueError("Choose a judge model different from the agent model")
-        model = resolve(cfg, binding).build_model(model_name)
+    def __init__(self, settings: EvalSettings) -> None:
+        model_name = settings.judge_model
+        model = connect(settings.connection()).build_model(model_name)
         if not isinstance(model, ChatOpenAI):
             raise TypeError("Expected a ChatOpenAI judge")
         self._name = model_name
@@ -97,15 +80,22 @@ def _reply(message: AIMessage) -> tuple[str, EvaluationCost]:
 
 
 @cache
-def judge() -> OpenRouterJudge:
-    """The one judge all metrics share. Built lazily so the offline run can import this module."""
-    model = JudgeSettings().model.strip()
-    if not model:
-        raise RuntimeError(
-            "EVAL_JUDGE_MODEL is not set: set it in the process environment or ~/.luna/.env. "
-            "It must be a different model from the agent's."
+def judge() -> OpenAIModel | OpenRouterJudge:
+    """Build the judge lazily so offline collection needs no credentials."""
+    settings = eval_settings()
+    if settings.provider == "openai":
+        # DeepEval's catalog may lag new models. Standard short-context USD per token:
+        # https://developers.openai.com/api/docs/pricing
+        sol = settings.judge_model == "gpt-6.2-sol"
+        return OpenAIModel(
+            model=settings.judge_model,
+            api_key=settings.api_key.get_secret_value(),
+            base_url=settings.connection().base_url,
+            temperature=1 if settings.judge_model.startswith("gpt-6") else None,
+            cost_per_input_token=2e-6 if sol else None,
+            cost_per_output_token=10e-6 if sol else None,
         )
-    return OpenRouterJudge(model)
+    return OpenRouterJudge(settings)
 
 
 def tool_trajectory() -> ToolCorrectnessMetric:

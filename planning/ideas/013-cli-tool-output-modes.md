@@ -1,58 +1,33 @@
 # 013. Choose how much tool activity the CLI shows
 
 - id: 013
-- status: shaped
+- status: accepted
 - source: own
 - value: high
 
 ## Why
 
-The terminal renderer already shortens tool arguments and results, but the user cannot
-choose the level of detail. A normal conversation needs a compact view; debugging a tool
-needs the complete available arguments and result; reading the answer sometimes needs
-no tool blocks at all.
-
-Use the same `--tools=compact|full|off` choice as Nika's terminal client, adapted to
-LUNA's existing event stream and renderer.
+Follow the agent without filling the scrollback with tool output. Switch to
+bounded previews when inspecting a particular turn.
 
 ## What changes
 
-Add a CLI startup option `--tools=compact|full|off`, with `compact` as the default:
+Use `/display` to choose a mode or enter `/display compact` or `/display full`.
+Apply the choice to subsequent turns across projects. Save `display_mode` in
+`~/.luna/cli/setting.toml`. A missing or invalid preference defaults to compact.
 
-- `compact` keeps the current short call line, result preview and bounded edit diff.
-  Any shortened content is clearly marked. Preview sizes stay in the renderer.
-- `full` expands the available tool arguments, results and tool diff previews without
-  the compact renderer's cuts. It does not bypass masking or restore content already
-  truncated by the core or the tool-output decorator in [002](archive/002-truncate-tool-output.md).
-- `off` hides routine tool call/result blocks and their diff previews. Model answers,
-  turn errors, permission requests and HITL confirmation/select remain visible;
-  information needed to approve an action must still be shown.
-
-Apply the setting consistently to the main agent and subagent tool activity, while
-preserving call/result correlation and normal terminal scrollback. Treat tool data as
-plain text so Rich markup and terminal control sequences cannot execute through it.
-
-The option controls presentation only. The CLI continues consuming every `StreamEvent`;
-it does not disable tools, alter model context, change permissions, approve actions or
-cancel execution. Changing the display policy belongs in `cli/render.py`, with the
-startup option passed through the existing CLI/turn setup. This extends
-[004](archive/004-cli-prompt-toolkit-rich.md), without changing the core event contract.
-
-Check the three modes against the same deterministic event sequence: a tool call with
-long arguments/result, an edit, subagent activity, a tool failure and a confirmation.
-Only the amount of routine tool output should change; the answer and required user
-decisions must remain the same.
+- Compact shows one line per call with key arguments and subagent boundaries. Hide file contents,
+  successful results and edit previews.
+- Full keeps the previous argument, result and diff previews with their existing
+  limits. Respect upstream masking and [output limits](archive/002-truncate-tool-output.md).
+- Both modes show failures, answers, user questions and permission requests.
+  Treat tool data as literal text. Keep existing scrollback.
 
 ## Why this is LUNA
 
-`AgentSession` already emits events independently of its consumers. The terminal can
-choose how to present those events without adding another execution path, server or
-storage layer. This is a small extension of the existing prompt_toolkit/Rich CLI.
+The CLI renders the same stream in either mode. Neither the model context nor
+the tools, permission checks or saved sessions depend on the display policy.
 
 ## Out of scope
 
-- Implementing the option as part of this idea card.
-- Changing `AgentSession`, `StreamEvent`, tool execution or the web UI.
-- Changing model-context truncation or spill files from card 002.
-- A new non-interactive mode, JSONL export, saved diagnostic replay or a diagnostics API.
-- Interactive switching commands, per-tool settings or a broader terminal redesign.
+Startup flags, an off mode, unbounded dumps, per-tool settings and replay.
