@@ -6,8 +6,6 @@ tags: [planning, decisions, roadmap, governance, documentation]
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
-  - id: openwiki-source-30add05b9a24cb76dcc6329a
-    resource: repo://core/agent/messages.py
   - id: openwiki-source-9be528868079f7d782a23170
     resource: repo://planning/ideas/006-general-purpose-subagent.md
   - id: openwiki-source-e432da7dc734f250204cb203
@@ -16,10 +14,10 @@ sources:
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-12-21T15:20:17.051Z" }
+generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T15:20:17.051Z
+    at: 2026-12-21T17:11:09.400Z
 ---
 
 # Planning, digests and design rules
@@ -46,7 +44,7 @@ Some code comments still use the parent's vocabulary (references to "V2", princi
 
 `planning/README.md` defines the format. Keep each numbered idea in a single English file. The [planning index](../../planning/index.md) tracks cards until they ship. At `done`, move the file to `planning/ideas/archive/` under its original name and move the row to the [archive index](../../planning/ideas/archive/index.md). Update links in the same change.
 
-The archive lists host shell (003) and CLI project sessions (007) as done. The main index retains the dropped browser proposal (015) and lists npm delivery (016) as building.
+The archive lists host shell (003), CLI project sessions (007), npm delivery (016) and provider history preparation (030) as done. The main index retains the dropped browser proposal (015).
 
 Card 006 documents why the default subagent still describes itself as a stub and where the English prompt copy has fallen behind the Russian runtime prompt. See [prompts and procedures](prompts-and-procedures.md).
 

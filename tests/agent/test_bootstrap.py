@@ -13,9 +13,9 @@ from core.agent.tools import _hitl, _subagents
 
 
 class FakeBaseAgent:
-    """Подмена BaseAgent: фиксирует, с чем его собрали."""
+    """Stand-in for BaseAgent: records how it was constructed."""
 
-    def __init__(self, model, agent_config):
+    def __init__(self, model, agent_config, history_policy):
         self.model = model
         self.agent_config = agent_config
 
@@ -140,13 +140,16 @@ base_url = "https://test.invalid/a"
 
     class Graph:
         async def astream(self, *args, **kwargs):
-            _subagents.get_subagent_factory().build(
+            factory = _subagents.get_subagent_factory()
+            helper = factory.build(
                 subagent_type="probe",
                 uid="worker",
                 workspace_path=root,
                 session_root=root,
                 zone=root / "worker",
             )
+            assert helper.history_policy is factory.history_policy
+            assert helper._store is None
             yield "custom", {}
 
     def graph(model, **kwargs):
@@ -185,3 +188,51 @@ base_url = "https://test.invalid/a"
         async for _ in agent.run_stream("blocked", **modes):
             pass
     assert not models and history.read_bytes() == before
+
+
+async def test_history_follows_saved_binding_when_default_changes(tmp_path, monkeypatch):
+    from langchain_core.messages import AIMessage
+    from pydantic import SecretStr
+
+    from core.agent import base
+    from core.config import InfraConfig, ProviderSettings
+
+    def settings(name, api):
+        root = f"https://{name}.invalid/v1"
+        return ProviderSettings(
+            provider=name,
+            api_type=api,
+            base_url=root,
+            credential_url=root,
+            api_key=SecretStr("test"),
+        )
+
+    original = settings("openai", "responses")
+    changed = settings("openrouter", "chat_completions")
+    cfg = InfraConfig(
+        providers={"openai": original, "openrouter": changed},
+        default_model=changed.bind("new"),
+    )
+    monkeypatch.setattr(bootstrap, "load_settings", lambda home, binding: cfg)
+    seen = []
+
+    class Graph:
+        async def astream(self, payload, **kwargs):
+            policy = _subagents.get_subagent_factory().history_policy
+            seen.append(payload["messages"][0].content)
+            assert policy.for_replay([answer])[0].content == seen[-1]
+            yield "custom", {}
+
+    monkeypatch.setattr(base, "create_agent", lambda **kwargs: Graph())
+    procedures = bootstrap.init_process(tmp_path)
+    block = {"type": "text", "text": "done", "id": "msg_1"}
+    answer = AIMessage(content=[block], response_metadata={"object": "response"})
+    for binding in (original.bind("old"), cfg.default_model):
+        root = tmp_path / binding.model_id
+        base.MessageStore(root).append([answer])
+        agent = bootstrap.build_session_agent(root, procedures, model_binding=binding)
+        async for _ in agent.run_stream(
+            "next", permission_mode="act", decision_mode="confirm", session_id=binding.model_id
+        ):
+            pass
+    assert seen == [[{"type": "text", "text": "done"}], [block]]

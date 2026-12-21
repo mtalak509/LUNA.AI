@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Prepare session history using the bound provider’s API rules. Responses replay
+  preserves tool links without reusing stale item IDs. Existing journals remain unchanged.
+
 ## [0.4.1] — 2026-12-19
 
 ### Fixed

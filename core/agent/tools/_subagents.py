@@ -14,6 +14,7 @@ from langchain_core.tools import BaseTool, ToolException
 from core.agent.base import AgentConfig, BaseAgent, load_agent_prompt
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
+from core.providers.history import HistoryPolicy
 
 
 def _agent_md_rel(subagent_type: str) -> str:
@@ -23,16 +24,18 @@ def _agent_md_rel(subagent_type: str) -> str:
 
 @dataclass(frozen=True)
 class SubagentFactory:
-    """Собирает экземпляр субагента (`BaseAgent`) из процессной инфры.
+    """Build a subagent instance (`BaseAgent`) from process infrastructure.
 
-    `build()` живёт в фабрике, а не в туле: тонкий `delegate_to_subagent` зовёт
-    `factory.build(...)`, а фабрика инкапсулирует чтение `agent.md` + `assemble_pool` +
-    сборку `AgentConfig`. Тестируется подменой холдера на стаб.
+    `build()` lives on the factory rather than the tool: the thin
+    `delegate_to_subagent` calls `factory.build(...)`, and the factory
+    encapsulates reading `agent.md` + `assemble_pool` + assembling
+    `AgentConfig`. Tests replace the holder with a stub.
     """
 
     model: BaseChatModel
-    full_pool: list[BaseTool]  # общий пул; под субагента вычитается assemble_pool(subagent)
+    full_pool: list[BaseTool]  # shared pool; assemble_pool(subagent) subtracts from it
     procedures_root: Path  # .../procedures/  → agents/<type>/agent.md
+    history_policy: HistoryPolicy
 
     def resolve_agent_md(self, subagent_type: str) -> Path:
         """Путь к `agent.md` специализации. Существование проверяет вызывающий (6.2)."""
@@ -48,14 +51,15 @@ class SubagentFactory:
         zone: Path,
         shell_manager: ShellManager | None = None,
     ) -> BaseAgent:
-        """Собрать субагента под `subagent_type`/`uid`.
+        """Build a subagent for `subagent_type`/`uid`.
 
-        `workspace_path` — workspace сессии MainAgent (субагент видит его RO через
-        `PathScope`); `zone` — RW-зона субагента (`<session_root>/subagents/<uid>/`),
-        передаётся вызывающим — фабрика сессионных путей не хранит (15.2). Пул —
-        вычитание `main_only` из общего (`assemble_pool(scope="subagent")`). Отсутствует
-        `agent.md` → `FileNotFoundError` (обработчик 6.2 конвертирует в `DelegationError`
-        — self-correctable «неизвестный тип»).
+        `workspace_path` is the MainAgent session workspace (the subagent sees
+        it read-only through `PathScope`); `zone` is the subagent RW zone
+        (`<session_root>/subagents/<uid>/`), passed by the caller — the factory
+        does not store session paths (15.2). The pool is the shared pool minus
+        `main_only` (`assemble_pool(scope="subagent")`). Missing `agent.md`
+        raises `FileNotFoundError` (handler 6.2 converts it to `DelegationError`
+        — self-correctable "unknown type").
         """
         agent_md = load_agent_prompt(self.procedures_root, _agent_md_rel(subagent_type))
         agent_config = AgentConfig(
@@ -72,7 +76,7 @@ class SubagentFactory:
             subagent_path=zone,
             shell_manager=shell_manager,
         )
-        return BaseAgent(self.model, agent_config)
+        return BaseAgent(self.model, agent_config, self.history_policy)
 
 
 _factory: ContextVar[SubagentFactory | None] = ContextVar("subagent_factory", default=None)
@@ -106,16 +110,18 @@ def from_model(
     model: BaseChatModel,
     tools: list[BaseTool],
     procedures_root: Path,
+    history_policy: HistoryPolicy,
 ) -> SubagentFactory:
-    """Собрать `SubagentFactory` из готовых частей.
+    """Build a `SubagentFactory` from ready-made parts.
 
-    `procedures_root` — общая материализованная процедурная память ПРОЦЕССА,
-    из которой так же грузится промпт MainAgent (`build_session_agent`) — main и
-    субагенты собираются из ОДНОЙ папки. Материализацию делает вход: копия репо
-    (`init_process`).
+    `procedures_root` is the process-wide materialized procedural memory,
+    from which the MainAgent prompt is also loaded (`build_session_agent`) —
+    main and subagents are assembled from the same folder. Materialization
+    is done by the entry point: a copy of the repo (`init_process`).
     """
     return SubagentFactory(
         model=model,
+        history_policy=history_policy,
         full_pool=tools,
         procedures_root=procedures_root,
     )

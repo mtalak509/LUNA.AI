@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5cc58f7cc2b5f35813ba2bd7023578648f5a0f5565a3abbe34a5be8d7e86645f",
+  "pageVersion": "sha256:f6af72a5d240d00bdccba5a69f1721c1b6c6ce8450691a04c8d5c48bee17193e",
   "claims": [
     {
       "id": "claim_b3f4039f4f1f44298fe2cea6e6e45893",
@@ -25,8 +25,8 @@
       "statement": "The tool allowlist preserves empty selections, filters retired knowledge tools and ignores legacy RAG settings.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L92-L108",
-          "version": "repo-lines-v1:sha256:c0568e9625c7bd3d544ef4318353ff0e33107a2af9c07226f8c28f1670d2102b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NTc5YTFjOTNhZDc2OTFmMGM1NDQwNGQ2OWUyN2ZlNzEwNDA0OGQwOTQzNzVjZjg1YzkyNGM3MGU4YWQxNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzlkNzBkNzAxZDJhN2VlY2Y2NWY0YjU5MGRlNTQ1YjQ2N2VmM2Y5MTFjNTg2ZTNmNmQ4ZjMzOWE2ZWI3NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMjIyNDA5ZjQ3YzU1ZjExMTVjN2I3ZmFhOGVkNTI2NDQwMDg3MDRjNmZjMTJhOWFhNTU5YTUzYjFlMzNiZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlZmQ5ZDU4YjM0OWQ3NWJiMDQwOTE3ZmMxNmFkMTZjYmRhMGU0N2I0ZWU5ZmRiNjM4NmEzM2ZmY2RiM2ZjZDMifQ"
+          "resource": "repo://core/agent/bootstrap.py#L96-L113",
+          "version": "repo-lines-v1:sha256:405d490b2f562d4d321e507616f2680b66e8daa8aaddc33ecd9a9fd84ff99450:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NTc5YTFjOTNhZDc2OTFmMGM1NDQwNGQ2OWUyN2ZlNzEwNDA0OGQwOTQzNzVjZjg1YzkyNGM3MGU4YWQxNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzlkNzBkNzAxZDJhN2VlY2Y2NWY0YjU5MGRlNTQ1YjQ2N2VmM2Y5MTFjNTg2ZTNmNmQ4ZjMzOWE2ZWI3NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMjIyNDA5ZjQ3YzU1ZjExMTVjN2I3ZmFhOGVkNTI2NDQwMDg3MDRjNmZjMTJhOWFhNTU5YTUzYjFlMzNiZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlZmQ5ZDU4YjM0OWQ3NWJiMDQwOTE3ZmMxNmFkMTZjYmRhMGU0N2I0ZWU5ZmRiNjM4NmEzM2ZmY2RiM2ZjZDMifQ"
         },
         {
           "resource": "repo://core/config.py#L124-L152",
@@ -51,7 +51,7 @@
           "version": "repo-file-v1:sha256:82d1d0b9f2289a3e155914d9753ac4100db95645c3fa97c4e82f3a7a83450b14"
         },
         {
-          "resource": "repo://core/providers/base.py#L84-L106",
+          "resource": "repo://core/providers/base.py#L91-L113",
           "version": "repo-lines-v1:sha256:f8e2c9d96c11ef58e9035c9b46244d814ab8a25d8c289d96eb99ecdcf7cfe0c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YzAwZmEwNTc3OTlkNDIwZmRiMzgyYjhjZDZjMzY4Yjc0ODAzMmNkNDA1NzI4NDBkMzRmOWRhMGRhOGM2OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGMwZDU5YzFkOTg2ODc1YmI5NDM2NWVhYTE0OGViNTI3YzZmMzA1NTM0Y2UyOGIwNTc0NmIyYzA3M2VlMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkM2FhYTE3MWNlZTUwNmU0ZDQxMGYzNDI3MWQ5ZWM2MzYyYWI5MjZjNjJjZGYxMDEyMTY3NTZhOGVmN2UyZTUifQ"
         },
         {
@@ -87,7 +87,7 @@
       "statement": "OpenAI Compatible accepts a versioned API root, optional credential and either Chat Completions or Responses. Third-party implementations may need patches for tools or streaming. The previous GPUStack/vLLM reasoning patch is no longer installed.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L43-L46",
+          "resource": "repo://CHANGELOG.md#L48-L51",
           "version": "repo-lines-v1:sha256:f29cba6d43ea0eadcd13a8759a872cdf0e41337df920dc0ad70baa5bbb8bd7a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE3ZTMyOGY1OGZkZDY2YjAyNDZjMDE1YTU0ZmY1MWRiMjFhNDU1NTY1MmQ3MzM1ZjU3NTU4YmY3NzA2YjBjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkNWNmOTliZTk0NzE1YWY3ZDA4MDhlYzRhNWVmMjFmMjRlYzc2Njc3NDEwNjQ4ZTBiODM0MmI2MTliMTRhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTEzMTRlYzc1MzRjYWIxZTQyYzA3NWE3NmZhYmVhNWI4ODIzY2RjNzQ0MWNmNWYxMjQ2ZWIzNGExMTZjMWJkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU4NDhjNzEzYmZjMTZlNzEyODEyMDcxNTZiYzliNDI1NTU2MGZlNDk0ZjBlMTg4NjM1NTAyODIwOTc3NmU5MiJ9"
         },
         {
@@ -95,7 +95,7 @@
           "version": "repo-lines-v1:sha256:32750bebd3952a29e58099d68d07a8df167c123dd21a1bc8c89cef2caa0a9201:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ODFjMTY0Njc0MWQwYjcyZWJjZTA2NjdkMjRlMWNiYWUxM2E4NDdhNGM3MDdlMWZkYjgxYTMzMDBmYjA4MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NzgwNWMzZmU3YWM2MzA3NGY2OWNkYjI1YjlhY2Q3YTg2NzkyZGZlNTQwODE4YWM0Zjg3NjRiNDllN2QxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ZDhjYjA1MWY3ZGY5ZGIzNGE1MjZlNzI1MzUyM2E2MjEzNWQ2Njc0ZDNlMzA4NGExOGMzZDM1MjU0MWY1OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNmQ4NjAyMDc2MDIxYjExZjAwNDRjYWZmZWRmOGU5NTlhNTJjZGQ3ZTc2ZjZjMTc5ODA5ZTU5MDJiYTBmYjgifQ"
         },
         {
-          "resource": "repo://core/providers/base.py#L83-L105",
+          "resource": "repo://core/providers/base.py#L90-L112",
           "version": "repo-lines-v1:sha256:4f43def23d53b337188ff3ee7b3f127f9c7d3099cda6ba564bad3cc5504b95f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNmIwMjA5YmI0NTY0ZWJhZWM1YTA2YjIxYzU1NmFhMWUxMGM1NzFkODQ2ODcwMjc5MWYwYThhYWJiNDJlZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNDlmNDljNGYxYTg1MDcwNGQ4OTkxNDM2ODU5N2NkMzkyNmM5YWFjZmNlMjBjY2Q1ZTk5ZTAxOGUzYzBlM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZGYwNmFmNTFhODc2NGExMGUwZjM0ZDU0OTBkMzc2NjE0MWNjZjE0OTllMmU5NThhZjgzMzk1ZTI3OWE5YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkOTEzNzk0ODQ1ODlmNzBlY2QwNzI0OTJmOGUyMGJmYmU4MzJhZGEwMjFhZjliYmNkM2Q0MjNjNTNkYjRkNjgifQ"
         }
       ]
@@ -127,7 +127,7 @@
       "statement": "OpenAI and Anthropic intersect account IDs with the cached models.dev data, revalidating after 24 hours or on request with stale recovery.",
       "evidence": [
         {
-          "resource": "repo://core/providers/base.py#L123-L156",
+          "resource": "repo://core/providers/base.py#L130-L163",
           "version": "repo-lines-v1:sha256:fe1cb9677a9a81e35959674eb59785ad1193d711dbb8d25dc70097bd8d1f6f74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMjJjMzJiNTVlNDczNjIxMmQxOTViNTEyNDFjNzdiNTQ4YjI3YTczYzE3MzcyMTNlYjZlZjE3NWQzOWYwNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZTk2YmJlNWE4MmRlOGNlNDEyNmEzNzExMzI5NmMyOGJkZDVjNTIxODM0MWZjMDRmODY3ZWY0MWI4YjZmYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlOWE2ODliYWQzN2RjYTAzYTNmYTUwMTViNWM3YTkzYTliMmExOTczODk2Y2VjMjBjMTRkNzBkYjI0ZDg3MjEifQ"
         },
         {
@@ -191,10 +191,28 @@
           "version": "repo-lines-v1:sha256:2d583668a83671240de6267e80990059fff69595d223a95cac169dd6902724b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMDA1MGI0YjJhMDFiMTdhZjdmYjM4ZmYxZjFiZmM1ZDhhZDY1NjY3MTUzNzFjYzFlMDE3ZGU0OGI5N2VkOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZmI2NzBhOWQzZWE2MWM0MzA1ZTVkZmUzZDEzNGM0NGRiMDMzMzY2N2E0NmYyZmU3OGNkMWI4YjkyYTBjMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZDRlMDJmM2M2Yjc1OWZkYzI3NGQxNDViZGUxOWE1OGZiMDMzMzg4OTE0MWI1ZGUwNGZmN2QzNGVhNjJkOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_8e4f7939ad694827be7fb92b0f9680d7",
+      "statement": "The saved API type also determines how LUNA replays history. OpenAI and compatible connections using Responses remove stale item IDs from the working copy. Chat Completions and Anthropic Messages reuse the stored messages unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://core/providers/base.py#L50-L54",
+          "version": "repo-lines-v1:sha256:57d0939147a3ed1a86d391e9225f3bd59e23ab31025ade79c514243a89a96fbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNkMDBjZjI3MDk2NGQ0NGExM2RmYWM4NzUyYjA5ZmNjNDM1YjBmMTliMzE2YWJjZjgxYTdhYTY0YmIxMjJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJjODRmODI2ZmQ3OTRlYWVkYjYxOGMzOGVlYjkzMTQ2MTJhMGM5MzQ2NDU5MzQ2ZWEyNDFjMzFiMjEwNjFlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWYwMzA0ZGMzNjNiYmNlMGIxNzdjNjU2ODc0YzA1NzdkNmUyNzU2NGNlMDczMDMzNmU5ZDQ3MGE5OTk0NThlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhmMzAwOTAyZDdkMDQ4NTkxYzMxMDcwMTNlMzg5NmQ2NWE2OGIzN2VlOGY5MzJkOTMxMWZlYmU2YzA5NzdjMiJ9"
+        },
+        {
+          "resource": "repo://core/providers/history.py#L16-L68",
+          "version": "repo-lines-v1:sha256:9bdf9e51e53b45c824e21c27eac58ebeb2cc4d51a3939496da521157fb0c60ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOTg2OGI2NzE0Mzc3YWQ0YTNlOTg5ZjVhZjM0N2Y4Y2Q2N2Y5NDFlYmE1OGYwZDI2NTc3ZDZhNGFjMzFiYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4ZjQ4MzA3YTA0Y2QxNDU5NjlmMWY5MGU2ZmNlZTE5MWNlNjBjMzlhYzExOGZmOWM0MWMxN2RiM2YxMWU0MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MmFiNmRmMjU1YmRiNzk4NDliMDIyYTQzN2ZhOGNiMjA4MzU2NjAwMmU4NDI4NDAxNWIwNDE4NzQyM2VlMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/providers/registry.py",
+          "version": "repo-file-v1:sha256:43bf5ea8e2e8611823fbeb215463b75875d7ca7266afbda9a11760300c220182"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T17:11:09.400Z"
   }
 }

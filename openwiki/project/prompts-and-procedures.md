@@ -20,10 +20,10 @@ sources:
     resource: repo://core/procedures/main_agent.ru.md
   - id: openwiki-source-26c6b18186bea1910acc990b
     resource: repo://tests/agent/test_bootstrap.py
-generated: { by: "codex", at: "2026-12-13T18:45:55.489Z" }
+generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
+    at: 2026-12-21T17:11:09.400Z
 ---
 
 # Agent prompts (procedures)
@@ -42,7 +42,7 @@ The Russian main prompt is organized in XML sections role, environment, tools, d
 
 For reading text, including the tail of a log, the prompts direct the agent to use `read` and follow the indicated offset when output is truncated. Shell is for running a program or an explicitly requested command.
 
-The main prompt designates default-subagent as a technical placeholder. It asks the main agent to read the returned artifact, review it, and author the final edit. Delegated instructions must specify what changes are permitted through shell. default-subagent's prompt gives it cold context, notes/artifacts folders and read-only main workspace access through file tools, explicitly explains shell's broader access and asks for a short final summary.
+The main prompt designates default-subagent as a technical placeholder. The main agent reviews the summary, authors document edits and limits delegated shell changes. To deliver a finished file in Act, it checks the physical path against the returned artifact address, copies the file with shell and verifies the result. default-subagent's prompt gives it cold context, notes/artifacts folders and read-only main workspace access through file tools, explicitly explains shell's broader access and asks for a short final summary.
 
 ## Shell behavior
 

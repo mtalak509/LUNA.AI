@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9086f7d8685d8b6736bce0b4694494e6f130dec33a66941917173f12dd2c91db",
+  "pageVersion": "sha256:07a409567a8ec3fab2b5bc276a001d54dc52aaa0b297156f2cd61f38baa08b50",
   "claims": [
     {
       "id": "claim_a116e8426a7243f89aeb629984e07a77",
@@ -40,7 +40,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:2c162bc820ccff31838cbbed9740356346beda8f14e15fc4ae2a383fed6943d9"
+          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
         }
       ]
     },
@@ -49,7 +49,7 @@
       "statement": "A session without an external project uses its own workspace directory. An external session records a project path separately from its journal, attachments, saved outputs, shell logs and subagent storage.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L118-L146",
+          "resource": "repo://core/agent/bootstrap.py#L123-L151",
           "version": "repo-lines-v1:sha256:2bb1c6d971c2a736d2ceff21b94d3c3918518cb1511b0a155197545981a07a08:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZDkyYzBmZjdlNmE3NGI2NDlkZjJkMTQyM2Q0NDVmYmZhMDBkOWVkZDkxMzZmMGI5ODIwMzMwMTBlMmMzNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
         },
         {
@@ -155,6 +155,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T17:11:09.400Z"
   }
 }

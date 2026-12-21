@@ -1,7 +1,7 @@
 # 030. Let providers prepare session history for storage and replay
 
 - id: 030
-- status: building
+- status: done
 - source: own
 - value: high
 
@@ -12,7 +12,7 @@ several tool calls using its live state. The next turn starts from messages
 reconstructed from the local journal. A conversation must survive that boundary,
 including when the user closes LUNA and reopens the session.
 
-Before [022](archive/022-luna-setup.md), the agent already removed transient reasoning
+Before [022](022-luna-setup.md), the agent already removed transient reasoning
 blocks before saving messages. OpenRouter used Chat Completions, where our
 requests paired tool calls with results by call ID. Adding direct OpenAI support
 through Responses introduced a second kind of identifier for individual output
@@ -22,8 +22,10 @@ the next request.
 
 ## Progress
 
-The replay fix is in `core/agent/message_history.py`. Moving the transformations
-to the bound provider and verifying replay across protocols remain open.
+The bound provider selects a history policy from `core/providers/history.py`.
+Bootstrap supplies the same policy to the main agent and its helpers. Offline
+tests capture Responses and Chat Completions requests after reopening a
+synthetic journal. The proposed live restart check awaits separate approval.
 
 ## Incident and evidence
 
@@ -42,7 +44,7 @@ then confirmed that the original session worked again.
 
 The evidence points to replaying item IDs without their associated reasoning.
 The server's exact rejection reason was unavailable. The shell validation
-failure is a separate issue. See [029](029-session-logging.md) for diagnostics.
+failure is a separate issue. See [029](../029-session-logging.md) for diagnostics.
 
 ## What changes
 

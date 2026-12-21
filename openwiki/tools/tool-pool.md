@@ -25,7 +25,7 @@ sources:
 generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-17T20:29:58.811Z
+    at: 2026-12-21T17:11:09.400Z
 ---
 
 # The flat tool pool and per-agent slices

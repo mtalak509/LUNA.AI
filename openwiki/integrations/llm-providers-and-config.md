@@ -36,6 +36,8 @@ sources:
     resource: repo://core/providers/base.py
   - id: openwiki-source-0d871ba92949ca5a2ff0c5ec
     resource: repo://core/providers/catalog.py
+  - id: openwiki-source-b89da5e55e19fbb2f897bff7
+    resource: repo://core/providers/history.py
   - id: openwiki-source-96814fddbfba9dec60e72ee5
     resource: repo://core/providers/ollama.py
   - id: openwiki-source-de1133cfcf7b135191fe398d
@@ -50,10 +52,10 @@ sources:
     resource: repo://core/providers/registry.py
   - id: openwiki-source-7bd555ba911ea04961aa830e
     resource: repo://core/settings_store.py
-generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
+generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-20T19:20:53.024Z
+    at: 2026-12-21T17:11:09.400Z
 ---
 
 # LLM providers and configuration
@@ -90,6 +92,8 @@ Use **Search models** to filter by ID. For OpenRouter, Ollama and OpenAI Compati
 **Test connection** may incur charges. LUNA asks the chosen model to call a local echo tool with a synthetic value and checks the matching result and final response. The test uses no conversation history. **Skip test** lets you proceed without making an inference request.
 
 For OpenAI and Anthropic the picker also checks text input, text output and tool calling against [models.dev](https://models.dev/api.json). It excludes deprecated and unknown entries. LUNA caches the catalog under `~/.luna/cache/models.dev/` for 24 hours. **Refresh models** forces revalidation. If a fetch fails, a warning identifies stale data. Without a usable copy, retry discovery later. An existing session does not need the catalog to run.
+
+The saved API type also determines how LUNA replays history. OpenAI and compatible connections using Responses remove stale item IDs from the working copy. Chat Completions and Anthropic Messages reuse the stored messages unchanged.
 
 ## Credentials and upgrades
 
