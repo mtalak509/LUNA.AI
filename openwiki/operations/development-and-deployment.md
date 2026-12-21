@@ -40,6 +40,8 @@ sources:
     resource: repo://scripts/pack_npm.py
   - id: openwiki-source-f0177723ee6e071503b117fc
     resource: repo://scripts/publish_npm.sh
+  - id: openwiki-source-5217e6c8edeb4ed5e80e8b49
+    resource: repo://scripts/verify_npm.sh
   - id: openwiki-source-9fe3a610596da7b7f2c71115
     resource: repo://setup.py
   - id: openwiki-source-e9e4480e00115fa039bd5f81
@@ -48,10 +50,10 @@ sources:
     resource: repo://tests/test_pack_npm.py
   - id: openwiki-source-806962ee2fed3a647cdba7ba
     resource: repo://tests/test_release.py
-generated: { by: "codex", at: "2026-12-20T19:20:53.024Z" }
+generated: { by: "codex", at: "2026-12-21T15:20:17.051Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-20T19:20:53.024Z
+    at: 2026-12-21T15:20:17.051Z
 ---
 
 # Development setup, tooling and deployment
@@ -102,7 +104,9 @@ When upgrading legacy storage, stop old writers and copy any workspaces you want
 
 A manual **Release builds** run tests private packages. Pushing a version tag builds publishable packages, checks installation on both native runners and creates a GitHub Release draft containing standalone downloads and checksums.
 
-Run **Publish to npm** from `main` and supply the existing tag. The workflow downloads the verified tag build, checks its commit and checksums, and runs the publication script from `main`. A fix confined to that script can reuse the original artifacts. The final check installs the public package on Linux.
+Run **Publish to npm** from `main` and supply the existing tag. The workflow downloads the verified tag build, checks its commit and checksums, and runs the publication script from `main`. A fix confined to that script can reuse the original artifacts.
+
+After publication, Linux and Windows runners check `latest` for all three packages and install `luna-core` in a clean prefix. In a separate prefix they install the previous stable launcher, upgrade to `latest` and roll back. Each install must show the expected CLI version and help.
 
 The script publishes Linux, Windows and then the launcher. It checks each version’s integrity before advancing and waits up to 30 minutes per package. A lone `0.0.0-stage` means wait. When older releases also appear, that marker can persist, so the script uploads a missing version. A retry verifies already published versions and stops on a digest mismatch.
 
