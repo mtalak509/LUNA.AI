@@ -1,4 +1,4 @@
-"""Базовый класс агента с ReAct циклом."""
+"""Base agent class with a ReAct loop."""
 
 from __future__ import annotations
 
@@ -148,7 +148,7 @@ class BaseAgent:
                 self._messages = self.history_policy.for_replay(saved)
             except Exception:
                 raise RuntimeError("Cannot prepare session history.") from None
-        # Компакция истории — только у MainAgent (субагент эфемерен).
+        # History compaction belongs only to MainAgent; a subagent is ephemeral.
         self._compactor = (
             None if self._store is None else HistoryCompactor(self._store, self._make_summarizer())
         )
@@ -218,17 +218,18 @@ class BaseAgent:
         session_id: str,
         recursion_limit: int = DEFAULT_RECURSION_LIMIT,
     ) -> AsyncIterator[StreamEvent]:
-        """Один ход агента стримом. Async-генератор событий своего namespace.
+        """Run one agent turn as a stream. Async generator of events for this namespace.
 
-        Граф без checkpointer ничего не помнит между ходами → подаём ВСЮ рабочую копию
-        self._messages каждый ход. Подлинно новые сообщения (из updates-веток model/tools)
-        дописываем в копию и зеркалим в messages.jsonl. Токены (mode='messages') только
-        отдаём наружу — это частичные чанки для UX, в историю их не пишем.
+        The graph has no checkpointer and remembers nothing between turns, so the full
+        working copy of self._messages is supplied every turn. Genuinely new messages
+        (from model/tools update branches) are appended to the copy and mirrored to
+        messages.jsonl. Tokens (mode='messages') are only yielded outward — they are
+        partial chunks for UX and are not written to history.
         """
 
         namespace = self.agent_config.namespace
 
-        # 1. Контекст хода, конфигурируется на каждый ход.
+        # 1. Turn context, configured for each turn.
         context = AgentRuntimeContext(
             permission_mode=permission_mode,
             decision_mode=decision_mode,
@@ -241,13 +242,13 @@ class BaseAgent:
             shell_manager=self.agent_config.shell_manager,
         )
 
-        # 2. Входное сообщение + рабочая копия + запись в журнал
+        # 2. Incoming message + working copy + journal write
         incoming: list[BaseMessage] = [HumanMessage(content=text)]
         self._messages.extend(incoming)
         if self._store:
             self._store.append(incoming)
 
-        # 2a. Компакция, если история разрослась (сжать один раз, до подачи в граф).
+        # 2a. Compact if history grew (compress once, before feeding the graph).
         if self._compactor is not None:
             before_msgs = len(self._messages)
             self._messages = await self._compactor.maybe_compact(self._messages)
@@ -259,7 +260,7 @@ class BaseAgent:
                     count_tokens_approximately(self._messages),
                 )
 
-        # 3. Запуск графа
+        # 3. Start the graph
         self._log.info(
             "turn start: perm=%s decision=%s msgs=%d ~tokens=%d",
             permission_mode,
@@ -267,8 +268,8 @@ class BaseAgent:
             len(self._messages),
             count_tokens_approximately(self._messages),
         )
-        model_steps = 0  # витки ReAct = число завершений узла model
-        tool_calls = 0  # суммарно tool_calls, запрошенных моделью за ход
+        model_steps = 0  # ReAct iterations = number of model-node completions
+        tool_calls = 0  # total tool_calls requested by the model during the turn
         start_len = len(self._messages)
         try:
             async for mode, data in self._graph.astream(
@@ -286,7 +287,7 @@ class BaseAgent:
                         if not (source in ("model", "tools") and update and update.get("messages")):
                             continue
 
-                        # Счётчики + per-step DEBUG (только имена тулов).
+                        # Counters + per-step DEBUG (tool names only).
                         if source == "model":
                             model_steps += 1
                             for m in update["messages"]:

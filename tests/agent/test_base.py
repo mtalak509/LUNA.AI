@@ -1,10 +1,10 @@
 """
-Unit-тесты структур `AgentConfig`/`AgentRuntimeContext` и `run_stream`.
+Unit tests for `AgentConfig`/`AgentRuntimeContext` structures and `run_stream`.
 
-Без сети и без живого LLM: логика `run_stream` проверяется на подменённом графе
-(`_FakeGraph`), который отдаёт заранее заданные стрим-события или бросает
-`GraphRecursionError`. Единственный сетевой тест — `test_default_model_single_call` —
-помечен `integration` и по умолчанию исключён.
+No network and no live LLM: `run_stream` logic is checked against a substituted
+graph (`_FakeGraph`) that yields predetermined stream events or raises
+`GraphRecursionError`. The only network test — `test_default_model_single_call` —
+is marked `integration` and excluded by default.
 """
 
 from __future__ import annotations
@@ -169,10 +169,10 @@ class _FakeGraph:
 def make_agent(
     tmp_path, *, is_subagent=False, namespace="main", events=None, raises=None, policy=None
 ) -> BaseAgent:
-    """BaseAgent с рабочей зоной в tmp_path и подменённым на `_FakeGraph` графом.
+    """BaseAgent with a working zone in tmp_path and the graph replaced by `_FakeGraph`.
 
-    __init__ строит настоящий граф (offline-безопасно), затем мы заменяем его фейком —
-    тестируем логику run_stream, а не create_agent.
+    __init__ builds the real graph (offline-safe), then we replace it with a fake —
+    we test run_stream logic, not create_agent.
     """
     config = AgentConfig(
         agent_md="# test",

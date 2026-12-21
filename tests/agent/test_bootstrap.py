@@ -13,7 +13,7 @@ from core.agent.tools import _hitl, _subagents
 
 
 class FakeBaseAgent:
-    """Подмена BaseAgent: фиксирует, с чем его собрали."""
+    """Stand-in for BaseAgent: records how it was constructed."""
 
     def __init__(self, model, agent_config, history_policy):
         self.model = model
