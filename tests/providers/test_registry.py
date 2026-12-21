@@ -190,3 +190,28 @@ async def test_client_refuses_new_origin():
         with pytest.raises(ValueError):
             await model.http_async_client.get("https://other.invalid/")
         assert not route.called
+
+
+@respx.mock
+async def test_nonstreaming_openrouter_response():
+    defaults = provider_defaults("openrouter")
+    settings = defaults.model_copy(
+        update={"api_key": SecretStr("sample"), "credential_url": defaults.base_url}
+    )
+    model = connect(settings).build_model("vendor/model")
+    respx.post(settings.base_url + "/chat/completions").respond(
+        json={
+            "id": "example",
+            "object": "chat.completion",
+            "model": "vendor/model",
+            "created": 1,
+            "choices": [
+                {
+                    "index": 0,
+                    "finish_reason": "stop",
+                    "message": {"role": "assistant", "content": "ok"},
+                }
+            ],
+        }
+    )
+    assert (await model.ainvoke("read")).text == "ok"

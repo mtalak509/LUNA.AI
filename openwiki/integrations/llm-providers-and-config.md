@@ -52,10 +52,12 @@ sources:
     resource: repo://core/providers/registry.py
   - id: openwiki-source-7bd555ba911ea04961aa830e
     resource: repo://core/settings_store.py
-generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
+  - id: openwiki-source-dd6d43bd245d9750fa6557e4
+    resource: repo://tests/cli/test_setup_models.py
+generated: { by: "codex", at: "2026-12-21T17:48:37.665Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:11:09.400Z
+    at: 2026-12-21T17:48:37.665Z
 ---
 
 # LLM providers and configuration
@@ -87,7 +89,9 @@ OpenAI, Anthropic and OpenRouter require a key. Ollama accepts a server URL and 
 
 For the OpenAI account connection, LUNA uses a `ChatOpenAI` subclass that defaults to `strict=False` when binding ordinary tools for Responses. This keeps optional arguments optional. An explicit strict setting takes precedence.
 
-Use **Search models** to filter by ID. For OpenRouter, Ollama and OpenAI Compatible, use **Enter model ID manually** if discovery fails or a model is missing. Supply the full ID, including any provider prefix. Manual entry bypasses capability checks.
+OpenRouter offers **Enter model ID manually** first. Only **Browse available models** requests the catalog. Type to filter by ID, then use the arrows and Enter. Esc returns to the two choices. If discovery fails, retry or enter an ID manually.
+
+For other providers, use **Search models** to filter by ID. Ollama and OpenAI Compatible also allow manual entry. Supply the full ID, including any provider prefix. Manual entry bypasses capability checks.
 
 **Test connection** may incur charges. LUNA asks the chosen model to call a local echo tool with a synthetic value and checks the matching result and final response. The test uses no conversation history. **Skip test** lets you proceed without making an inference request.
 

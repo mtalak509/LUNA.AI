@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:db9fb9031023f5399e326395bae96459c3c7c8c1cebfe78499d25e26a6491a44",
+  "pageVersion": "sha256:22c024277539e45591eaf2793bf7d345795a6fa051ed11ba5f9d193b6f8a3b3e",
   "claims": [
     {
       "id": "claim_bbde3005d0fd40e1bfad3ba748cfe76b",
@@ -17,8 +17,8 @@
       "statement": "ScenarioRunner copies a fixture to either a managed workspace or an external project, optionally seeds attachments, and runs a real turn on a shared event loop. It closes the session in finally, reads saved messages and writes transcript.json with tool calls and errors.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/harness.py#L63-L146",
-          "version": "repo-lines-v1:sha256:4db3a6f81596322ad0690521e095d633535d443416b4f8136ceab0de3b91393e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOGNkOTc5NjliOTRmN2NhYmQ5YWI4NTJjZGVjZGM5Y2U5OWU1MmQ3MmVjMWNkMThiOGFlY2EyOWE5ZTJiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YzgyY2Q2YTQ3YmZhZWQ3YTUxNDUxNzA1ZjNkOWYzODRiMDllZTY5MjNlZWZhZWI4ZWMyZWEyNjQ3ZTRmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTg5ODQ5OWQ2YjMwZDI1OWM5NTdlYjU0NmYzMDI4M2I5NWNjZDIwYTJlODU5YWQ4NDQ0OTk4MTQ5ZDNmNTIifQ"
+          "resource": "repo://tests/evals/harness.py#L65-L159",
+          "version": "repo-lines-v1:sha256:bc45b28b9957fed535e10c8a9dcfb36ebde0bcdf5cb64292970e31f56e7383a7:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOGNkOTc5NjliOTRmN2NhYmQ5YWI4NTJjZGVjZGM5Y2U5OWU1MmQ3MmVjMWNkMThiOGFlY2EyOWE5ZTJiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YzgyY2Q2YTQ3YmZhZWQ3YTUxNDUxNzA1ZjNkOWYzODRiMDllZTY5MjNlZWZhZWI4ZWMyZWEyNjQ3ZTRmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTg5ODQ5OWQ2YjMwZDI1OWM5NTdlYjU0NmYzMDI4M2I5NWNjZDIwYTJlODU5YWQ4NDQ0OTk4MTQ5ZDNmNTIifQ"
         }
       ]
     },
@@ -124,13 +124,27 @@
         },
         {
           "resource": "repo://tests/evals/luna_setup/test_luna_setup.py",
-          "version": "repo-file-v1:sha256:ee66262ef6a46ca1248de95d74dab897f0a5f9f77ebc27f4739c117115207dc2"
+          "version": "repo-file-v1:sha256:6e9e3f05f3ed77e39c042f4c17da3eeff8eae7abe85f9e6a98f58e78ec9e7783"
+        }
+      ]
+    },
+    {
+      "id": "claim_994cbb29fee34ab1bf00fbcc049de16e",
+      "statement": "The setup scenarios render each live turn in both CLI display modes and save `compact.txt` and `full.txt` beside the transcript.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/harness.py",
+          "version": "repo-file-v1:sha256:904136e28a6173660e900fc66bc62d00ba3a17ed40f00a8ec558870e47fa2d9a"
+        },
+        {
+          "resource": "repo://tests/evals/luna_setup/test_luna_setup.py",
+          "version": "repo-file-v1:sha256:6e9e3f05f3ed77e39c042f4c17da3eeff8eae7abe85f9e6a98f58e78ec9e7783"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-17T20:29:58.811Z"
+    "at": "2026-12-21T19:17:54.346Z"
   }
 }

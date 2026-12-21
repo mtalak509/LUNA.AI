@@ -45,3 +45,8 @@ async def client(tmp_path: Path, monkeypatch):
         yield current
     finally:
         await manager.close()
+
+
+@pytest.fixture(autouse=True)
+def offline_updates(monkeypatch):
+    monkeypatch.setattr("cli.updates._latest", lambda: None)

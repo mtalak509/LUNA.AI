@@ -9,7 +9,7 @@ answer and calls `session.resolve_hitl(...)`, on esc/ctrl+c it calls
 
 Run:     python -m cli   (or the `luna` console script)
 Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]
-          /reset  /setup  /help  /quit
+          /reset  /setup  /display [compact|full]  /help  /quit
 Keys:    esc/ctrl+c — interrupt the turn; shift+tab — plan/act; alt+enter — new line;
          ctrl+c twice on an empty line, or ctrl+d — quit.
 """
@@ -24,9 +24,9 @@ import time
 from rich.text import Text
 
 from cli import prompt
-from cli.banner import build_banner
+from cli.banner import startup_banner
 from cli.commands import ensure_workspace, handle_command
-from cli.config import CLI_ROOT, state
+from cli.config import CLI_ROOT, load_display, state
 from cli.prompt import Prompter
 from cli.render import console
 from cli.session import bootstrap_process, projects
@@ -39,6 +39,7 @@ EXIT_WINDOW = 2.0  # seconds between two ctrl+c on an empty line to quit
 
 async def main(*, setup: bool = False) -> None:
     CLI_ROOT.mkdir(parents=True, exist_ok=True)
+    state["display"] = load_display()
     # Provider SDK diagnostics can contain sensitive request data.
     log = logging.FileHandler(CLI_ROOT / "repl.log", encoding="utf-8", delay=True)
     log.addFilter(lambda record: record.name.startswith(("cli.", "core.")))
@@ -58,17 +59,17 @@ async def main(*, setup: bool = False) -> None:
                 if not await run_setup(onboarding=True):
                     return
             else:
+                console.print(startup_banner())
                 try:
                     require_default(cfg)
                 except ValueError:
                     await run_setup(onboarding=False)
+        else:
+            console.print(startup_banner())
     except (ValueError, OSError):
         raise SystemExit(
             "Check config.toml, .env permissions and environment settings, then run luna setup."
         ) from None
-
-    if not onboarding:
-        console.print(build_banner())
 
     current = bootstrap_process()
     state["projects"] = current
@@ -91,9 +92,12 @@ async def main(*, setup: bool = False) -> None:
 
 async def _run_repl() -> None:
     prompter = Prompter()
+    interactive = prompt.is_interactive()
     last_interrupt = 0.0
     while True:
         try:
+            if interactive:
+                console.print()
             line = (await prompter.read()).strip()
         except KeyboardInterrupt:
             now = time.monotonic()
@@ -116,7 +120,8 @@ async def _run_repl() -> None:
             if not await ensure_workspace():
                 continue
             await drive_turn(projects().runner(), line)
-            console.print()
+            if not interactive:
+                console.print()
         except (EOFError, KeyboardInterrupt):
             continue
         except ValueError as exc:

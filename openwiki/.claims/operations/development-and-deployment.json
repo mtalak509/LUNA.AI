@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:34b58eb659f801ed69f510c39c4a9c7560522d83e974e4067e7a3b1473507bc2",
+  "pageVersion": "sha256:f8bb2e7147f5353f67fc1a79dd3ce7be1b0738a6229d8fbcc7e8d0585e7d44f7",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -45,7 +45,7 @@
       "statement": "The banner reads the checkout version from `pyproject.toml`, then falls back to installed metadata and finally `0.0.0+dev`.",
       "evidence": [
         {
-          "resource": "repo://cli/banner.py#L38-L51",
+          "resource": "repo://cli/banner.py#L40-L53",
           "version": "repo-lines-v1:sha256:04463824a97a81bca3bbfd6f4f2d893a991191b1f11f96886780d65a31f64bbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZWFkMWFmYjBiZjFlNGFhY2Y1NThjODg0YWVmM2U4MGU3MjYzMzBmMjBhMGNkNDE3Y2ZjNmRkYWVjYjExNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZWZmMDQyNGQ1Y2QwNGI4NmE3OGE2MjNkNzlmNjVjODVmMDUwMWM5YjYxZjdhNjEwZjBkNzRiNGU0ZmM0ZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MDE0OWUwNjlhZDY3ZWNjZjQ3MzY0NmZmMWM3NTAwNTBkMzI5ZDExMDAxOGRjNTc2Njg3OGVhZmExZDYwN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZjc3YTM0NzI0NDQ2NDgyZjEyM2ZiMTY1OGQxMDUzNTk4YmJhMDA1YzI4ODQ4ZjFmZWYzNmEwNDg2OGE5YjkifQ"
         }
       ]
@@ -59,7 +59,7 @@
           "version": "repo-file-v1:sha256:e904879d61de0098f666403e9eac86557b36d3c03ab96a5f21fd8e2b28afaadb"
         },
         {
-          "resource": "repo://README.md#L190-L193",
+          "resource": "repo://README.md#L203-L206",
           "version": "repo-lines-v1:sha256:37fe26ceec92554ab7f0bfa3c131ea5409f9cb46dbd77d6e983276050d58a42b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxMGI5YTk2NGYzOGMyNzFhMjBhYWMxMjc1MTFjMmY2ODdiOWQwOWYzZGMyODlhOTQ3MGJmM2IxNjA5ZGJiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2NGQwOWMyNjFhYzcyOWJjN2JiNzUxOTc5NzVjZGIzNjNlMzhiMmUyNTNlYjFjMDY1NTEzZWIxMThhMjEzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk0NmI1MWI4NmE3ZTg4ZDA2ZDlkY2YwODA4OWFjYjZhYTg0NDYwNTA4ZTI4ODliMzU3YmYwNDY1ODdiMTFjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -97,8 +97,8 @@
       "statement": "The changelog records release and unreleased work using Keep a Changelog and Semantic Versioning.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L1-L133",
-          "version": "repo-lines-v1:sha256:090262384855b99b0259d7dc3b84989ea4cf5663dfa112ee68b667f6b1cc42a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZTc5YzRjYWZiNTA0YTIxZjg5MTNlNGUwZTY2ZjJmZjdiMTE5MmExMjdjNmY1NjRhYWIzNzljOGI1ZmE5YmRkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiYzQ3YWY3NWNjYjljOTc2NDVmMTE1YTZlNjliZDVjNjlkZDEyN2E2ODhjYjNiOTQ4NjhkODY0ZDI3MjFlM2Y5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMzJlYWNmZjg2NWUwNjgyOTdiMDdkMDljZDgzNTc0ZjhjZWQ1NjI1MTQ1MzI4OTE5ZmU0ZTk0MjlhMzkyNzFmIn0"
+          "resource": "repo://CHANGELOG.md",
+          "version": "repo-file-v1:sha256:85e25b1f7b374712760d61a38bad298b0de79ef52c5592ac19e1d4f7a85b5576"
         }
       ]
     },
@@ -107,7 +107,7 @@
       "statement": "When upgrading legacy storage, stop old writers and copy any workspaces you want to keep before running `python -m core.agent.cutover --retire-legacy`. The command deletes recognized legacy sessions and their files. With all old processes stopped, rerunning cutover also removes temporary session directories left by interrupted creation.",
       "evidence": [
         {
-          "resource": "repo://README.md#L122-L132",
+          "resource": "repo://README.md#L135-L145",
           "version": "repo-lines-v1:sha256:942d855c480e1a2a9f96f7e9d271cf7234204326e6568e97a35871b3954dd0de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOWNmNTU2ZWNiOWQ0NWUwNzRjM2Q0YjFlMjEzODZkNjI1YjRmNTQzOWVlYjA1MzgzMzY4M2JjZWIxNmI0ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYzc2ODdiN2IwMWE5NzA3ZTA1ZGM1ODJiN2YyNWI4OTM1ZjU1ZmMxNzM3MWIzNTFmNjYyMDczZGQ3MDcxNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYTIwZGVjOWFjYTkzNWVmZWM5ZWEzM2U4NzlkYjgwMTc2NzhmMTczNzEyM2IwZDU1MDVjY2IwYjIyOTRiNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyYzBmZjI0MGMzYzIwYThlNTliNGMwYzNiZjJlZTZhMzQyMDRmNzBjYzM5NzdjNWQ4YWUyNzYzOGMzMTY4ZDEifQ"
         },
         {
@@ -136,7 +136,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:0cf32c47d03410080a74eddf850a764735d041d4f327901d45e4ca28108cbb1e"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://scripts/build_standalone.py",
@@ -160,7 +160,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:0cf32c47d03410080a74eddf850a764735d041d4f327901d45e4ca28108cbb1e"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://scripts/build_standalone.py",
@@ -174,7 +174,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:0cf32c47d03410080a74eddf850a764735d041d4f327901d45e4ca28108cbb1e"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://npm/luna.cjs",
@@ -196,7 +196,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:0cf32c47d03410080a74eddf850a764735d041d4f327901d45e4ca28108cbb1e"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://npm/luna.cjs",
@@ -217,7 +217,7 @@
       "statement": "The npm launcher needs Node.js. It selects the matching x64 package on Linux or Windows, checks its version and starts the native executable with the caller’s arguments, terminal streams and working directory. If the native package is missing, reinstall with `npm install -g --include=optional luna-core`. For a local build, reinstall both tarballs together.",
       "evidence": [
         {
-          "resource": "repo://README.md#L170-L186",
+          "resource": "repo://README.md#L183-L199",
           "version": "repo-lines-v1:sha256:b7b2c0cdd2addf56216ca5df1a3e90eb3de55c37924c6d34e8801b308f93ee60:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNWZhMDViYjQ4ZDcwM2NmMmZkYmRiZjFlMzBkNzNhZWE0OTZmYmEyMzk1NGY3ZGIyNjBmYzc1MDRkYjgzMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMDRmNjg3YjQ5NzE2M2IxMWU4N2EyMGZiMjMxNTNhYWRiZWZmN2MzNzYyOTgzNjkwZTA3ZmY5ZGU4MWJkZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlY2Q3MjkyMzhhNTRmMDI5ODUyZWIwMzFmM2NiOWRjNTlmNTkzOTQ3NjRhZmU3MzVkMGUzYzA0YmY1MzAzZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NDZiNTFiODZhN2U4OGQwNmQ5ZGNmMDgwODlhY2I2YWE4NDQ2MDUwOGUyODg5YjM1N2JmMDQ2NTg3YjExYzIifQ"
         },
         {
@@ -231,16 +231,16 @@
       "statement": "If you used the old provider settings, run `luna setup` after upgrading. The first explicit save backs up the previous TOML. Sessions without a model binding remain view-only. See the [setup guide](../integrations/llm-providers-and-config.md).",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L42-L70",
-          "version": "repo-lines-v1:sha256:337a4e0b5c9382a6ca445a20e4cc5a658e5a12fda4324c9fe55a89c31e1ad46a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YWQzNzM4NTlmODUxNDkxZGU3NzJmNWNkYTEwM2NjN2M1YzExNDNjMTA5ZDdhNjI4MjMyYWY0Y2ViODlhMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4N2I4Y2U4MjJmOTEwNTgzODVjZTgzMDEwNzgyOGRiNmI0NTNiOTVhMDgwYTAxNTBlOWFkZWM3MTVhOTk2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMDJhMGNiZDI1MzY5YmQzY2NiNGY4NDZkOWQ4MDM3MjBmOTRmZDIzOTcxOGQ1ZDg1MjliNmYwYzI2YjNiMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYjgwNDJlMThlYzUxNjE5YjBhZDlhMGZkNGI5MTg2N2UxYzliMWViYjYzZjA0MGIxZTMyOThkNGExNWMwZTMifQ"
+          "resource": "repo://cli/app.py",
+          "version": "repo-file-v1:sha256:6d62e1528de3774fc2a291a2448e5084f2149115f25e9d005abb7a5005a79c15"
         },
         {
-          "resource": "repo://core/agent/session.py#L363-L388",
-          "version": "repo-lines-v1:sha256:a2e1d1a659a44e029c73e192259b9c970473b0f7a91236785f8b4aaac61acd17:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NWJlYzUyMzRiNzY0NWE0ZDA5NDZlZDhiMmE4Y2JkNTk0ZWU3MTQ0YzNmNzhjNjM1MzYwNmZkZTkwYmQ0ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YjU5ZjNkMjViZWM1ZDQ0NjY0YWJiYWU2ZjAwNWE4Yjc1Nzk3NThjY2VjNDRlODQ4YWM5YmMyN2U5MmJjNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MGQ2MmQ4ZGYzNTI2NGFhZmY0NDZjODYzMGZmMDU1MTBmN2NmY2YwNTE2MjhhYjRiMjE0NTI3ZDEyZTZmYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmMmFjMDQ5OGE3N2U4NDkwNWU1ZTJjMWFmZTE4YjllNjcwOWYxNTUyYWMwM2YyYzllMTc5NTVkMjUzYjQzYWUifQ"
+          "resource": "repo://core/agent/session.py",
+          "version": "repo-file-v1:sha256:44921acc5b2af4899e75ccd41dfaddd64211ec22a73f7a99e702e9c5314e6c89"
         },
         {
-          "resource": "repo://core/settings_store.py#L175-L203",
-          "version": "repo-lines-v1:sha256:91527ddf7a81bb7d394f0cbfbfeeb3349085cd59b7f8e08b00d94225e88b79b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDQ2MGRiOTA0NDY3Y2U1NWRhMDZlYTU3YTY4YjFhN2QzMDllNzMwMzBiMDE5MGVhZDQ3NTcwZjk3NmYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NDNlN2VkYWJmM2E0ZjUxMDYxYTQyZGVkYTM5ZWFhODNlMGY5NTlhNzUyNjkzNjRlMWNmNDFmNzk4NmU2YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMDM0NDRmODIwZWI4Mjk3ZDA0MzhlY2Q3Y2NkOTM4ODYyYjg0MjgyNDdkYTk0MmZiOWU5Y2I2ZmVjOTQ3MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/settings_store.py",
+          "version": "repo-file-v1:sha256:7a90551dae60edee336bec7430f41724b29863cfd88f05ea90ee5d37c4064f71"
         }
       ]
     },
@@ -249,16 +249,16 @@
       "statement": "On Linux x64 or Windows x64, run `npm install -g luna-core` and start `luna` in your project directory. npm installs one native dependency. On Windows, Node reports `win32` and the launcher loads `luna-core-windows-x64`. The GitHub artifact `build-win32-x64` uses the platform identifier. For a standalone installation, extract the matching archive from [GitHub Releases](https://github.com/mtalak509/LUNA.AI/releases/latest).",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml#L33-L65",
-          "version": "repo-lines-v1:sha256:312022a8b5cfb10e10c0072d66c6b49bc13b4e099ab2297dd8399f4b98abd18c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTNjNjBkYjI1M2NiY2VhNzI0YWFkZDkxOGViOTQ2NjRmN2M2N2U3ODRmNzk2Zjc4NGNmMTAyMjA3ZDI2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYWM4ZjFiYzdiMTA5NTNiNDIyOTE2ZmI2OTk2MDE4YTMwZmFhMmM2YTE3ODk4MTc5ODhiZjJiYjBmY2Y3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyNDdiZmQ2ZTc1OGJlMTRiNWQwMWUwNjQ5NjI5MjAxMTdkYmFiYzFjODY5OWIwYjY3ZWUwN2QwNGI0Mzg5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZThmNDZlY2I3ZjE1MWYyYTAxNTIwMGZkMWUyMzZkZTFiNjMzYTk1ODFjMTdjMjFjMTljOTk2ZDMzZjVlMWMifQ"
+          "resource": "repo://.github/workflows/release.yml",
+          "version": "repo-file-v1:sha256:20a8660822ef13ec0f78527b432be3ba023ba74d980925eeaf297c00d6187a2a"
         },
         {
-          "resource": "repo://README.md#L23-L54",
-          "version": "repo-lines-v1:sha256:6e126f0235cacae02dd3d0700df537f70738014354a00c5916a4efcbbb6c2c46:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNzFiODFiM2I5MDZlNTM1MWViNTZkNDg2YmU4MjQ5NGYxZTdjMzE2NTIxNWU3ZjZhMmU2MmFhYjZhNzQ0OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYTYwMDI3NjZhNmFlNWYyNTM0NTFkMTZhMTMyZWZhOTMwM2M4NWU4MzE4YTI1ZGE4ZDI2MTM5ODUyOWJhN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NjU4MzM1YmZlOTY0NjQ0ODEzNDc1NzYzYjI4MTIyZjI2MjFiODllY2YxNWIyZDkzYzA2YTM2ZmZiMjg2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2Yzk2NjE4ZDFmZmVlMjE5OTc2NWJlMGIyY2U1MzZiZGFkY2E1NGRmODZmZDRmZTkyMDA4Y2NkODFmNWViOGIifQ"
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
-          "resource": "repo://npm/luna.cjs#L8-L30",
-          "version": "repo-lines-v1:sha256:3b06a2b729b253434310b948cebd8fbdc708a714dcd826af644040332b27b47f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZGE0MzIzZDljZmI1MmI1MjAyYmVlMjkyMTlmYjk1ZDdjNWM5YjBjYWZlNzJhZjA1ZmNkZDRhZDEzYWRhNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYzYyNzZiZTIyMTYyMDEzOTg0ZjU3MGQxMDZmMTcxY2E0OTlhZTc2NTk2N2I0MWRjYzY3MmQwYzdhOTlkODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1NmM1NTA3NzFmZTU1ZDRhNjdjYzZkMzM4N2U3M2MyMTU3YTY0MjlkZmRmYTAwMzc5NTVhODJmZDBmN2NhZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzODExZWQ3NjQ3NGQwNTlkZjA0NGVlODE1MjY5YzE4YTU5ZGUxMGI4NTdmMDE4NTg1NGNkZDI5ODczMDIyNWMifQ"
+          "resource": "repo://npm/luna.cjs",
+          "version": "repo-file-v1:sha256:1ec4f3e14d59ee8e077f70e946b4fa2db3e3cea049ee9ca2b4316260e191ce78"
         }
       ]
     },
@@ -305,7 +305,7 @@
       "statement": "Upgrading a global Linux preview involves uninstalling both local packages before installing luna-core@latest.",
       "evidence": [
         {
-          "resource": "repo://README.md#L96-L117",
+          "resource": "repo://README.md#L109-L130",
           "version": "repo-lines-v1:sha256:b37da9c4fdd1f8dcf1ed5892b1507866e3fbb8e9764f16622074a99ddda7def5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNmQ0ODhjYTkwYTE5NTQ2MjYyZDdiOTJhNGM3MDBhYWQ2NzVkOGQ2ZmUyOGY0OGYyM2Q0YmQ4ZGQ5OWRjMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhY2EzNDJiMTM1M2QzYWNlOWNiZWJjNDIwMzE1YjBmNDMzOTkzYjBmZWNlYWE5YmI3MjQ1ZmI3NjFmY2QzODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NDcyMDg2NmE0ZWIyOWIxOTZjNzdhZWY0ODdiMDhiZmM1YjljODIxM2VmYzg5MjY3NDgwMzliYjlhMzk3OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NjliNDI0YTc4ODQwOWMxZTViYjU3MDA1NDY0ZjcxZWMzZTI3NWY2NzU5ZjhlN2VhZjI3MjcwNDc5ZDg2MWYifQ"
         }
       ]
@@ -327,6 +327,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:11:09.400Z"
+    "at": "2026-12-21T19:17:54.346Z"
   }
 }

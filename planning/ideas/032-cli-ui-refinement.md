@@ -1,7 +1,7 @@
 # 032. Make CLI setup and long menus easier to navigate
 
 - id: 032
-- status: shaped
+- status: accepted
 - source: own
 - value: high
 
@@ -19,10 +19,9 @@ were below the visible area, even for users who already knew the model ID.
 - Keep search visible while browsing. Show a scrolling list sized to the terminal,
   starting with seven visible models in the prototype. Keep the selection in view
   when navigating or resizing. Avoid repeating the model ID in the display name.
-- Review the banner and shared menus on narrow and short terminals. Keep essential
+- Keep the existing banner. Adapt menus to narrow and short terminals. Keep essential
   actions visible and use consistent keyboard controls for selection and return.
-- Collect further usability findings during 016. Check other providers separately
-  before changing their model selection flows.
+- Keep the existing model selection flows for other providers.
 
 Prototype the first-run wizard and `/setup` in `references/cli/index.html` with
 offline sample data before implementation. Test keyboard navigation with a long

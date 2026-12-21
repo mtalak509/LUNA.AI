@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4703d61ab4a7abe569ca7f6ba2fd7e9b4456d81d20002a4a0299c7967891275c",
+  "pageVersion": "sha256:676380ad1c25934c0b580d05203b8ef3ea0a1f3e0b319788bb32713e71e802eb",
   "claims": [
     {
       "id": "claim_593cface45da43718cd8a5882915ff47",
       "statement": "Every BaseAgent uses the same middleware list in the order ToolErrorMiddleware, PermissionMiddleware, DecisionMiddleware, ContextInjectMiddleware, with ToolErrorMiddleware first so it is outermost in the tool-call chain.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L169-L176",
+          "resource": "repo://core/agent/base.py#L177-L184",
           "version": "repo-lines-v1:sha256:73dbad593c915f5f7301aa86a82d3a6441774b88595d755ca3cffc52cf978e65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
         },
         {
@@ -86,7 +86,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:4d07cf4b5dd33278829e20122cbeec9e47b996e7828ddbc74ec8b5fb25991c9c"
+          "version": "repo-file-v1:sha256:feaa30091163ab3ce5a509e122ad8d034861fe242d6c9d3e99a7ee8f398942d3"
         },
         {
           "resource": "repo://core/agent/middleware/decision.py",
@@ -105,6 +105,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-21T19:17:54.346Z"
   }
 }

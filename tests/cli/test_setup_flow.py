@@ -198,7 +198,7 @@ async def test_reselect_changed_default_and_cancel(home, monkeypatch):
     assert not (home / "procedures").exists()
 
 
-async def test_repair_missing_key_and_confirm_removal(home, monkeypatch):
+async def test_repair_missing_key_and_confirm_removal(home, monkeypatch, capsys):
     draft = SetupDraft(load_settings(home))
     draft.edit("ollama")
     draft.use_anonymous()
@@ -208,7 +208,10 @@ async def test_repair_missing_key_and_confirm_removal(home, monkeypatch):
     save_settings(home, draft)
     (home / ".env").unlink()
 
+    monkeypatch.setattr("cli.updates._latest", lambda: {"tag_name": "v99.0.0"})
+
     async def key(*args, **kwargs):
+        assert capsys.readouterr().out.count("Update available: v99.0.0") == 1
         return "replacement"
 
     async def repl():
@@ -235,6 +238,7 @@ async def test_repair_missing_key_and_confirm_removal(home, monkeypatch):
     )
     await app.main()
     cfg = load_settings(home)
+    assert "Update available:" not in capsys.readouterr().out
     assert not pending and list(cfg.providers) == ["openai"]
     assert cfg.providers["openai"].api_key.get_secret_value() == "replacement"
 
