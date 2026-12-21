@@ -30,14 +30,16 @@ sources:
     resource: repo://cli/updates.py
   - id: openwiki-source-6c600fa20c0ea362c2739db3
     resource: repo://tests/cli/test_display.py
+  - id: openwiki-source-079b7b5ed17b85aa1fc87772
+    resource: repo://tests/cli/test_session_lifecycle.py
   - id: openwiki-source-5ecac3b6e4007e4dfce2ac20
     resource: repo://tests/cli/test_setup_flow.py
   - id: openwiki-source-3c2908565fce6eea1dea5dfa
     resource: repo://tests/cli/test_turn.py
-generated: { by: "codex", at: "2026-12-21T17:48:37.665Z" }
+generated: { by: "codex", at: "2026-12-21T19:17:54.346Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:48:37.665Z
+    at: 2026-12-21T19:17:54.346Z
 ---
 
 # CLI REPL
@@ -68,7 +70,9 @@ CLI confirm prompts offer yes, yes-and-stop-asking and no; the middle option swi
 
 ## Reading output
 
-Use `/display` to choose the detail level for subsequent turns. `/display compact` shows tool names, subagent boundaries and failures. `/display full` adds bounded argument and result previews. Both keep approval prompts visible. The choice persists across projects in `~/.luna/cli/setting.toml`. A missing or invalid setting defaults to compact.
+A blank line separates each interactive prompt from the preceding output.
+
+Use `/display` to choose the detail level for subsequent turns. `/display compact` shows each tool name and its key arguments on one line, shortened to fit the terminal. Subagent boundaries and failures stay visible. `/display full` adds bounded argument and result previews. Both keep approval prompts visible. The choice persists across projects in `~/.luna/cli/setting.toml`. A missing or invalid setting defaults to compact.
 
 In full mode an edit shows a coloured unified diff capped at 40 lines. The CLI renderer separates answer output from tool output with a single blank line printed only when the turn switches between the two block kinds, and cuts long tool results with a pluralized '… N more lines' note.
 

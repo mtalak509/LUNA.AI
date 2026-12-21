@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:140bb2667622bb9d20cd3c0f5c81e36d180cde766dbde4eb410cf2dd5a9fa3ab",
+  "pageVersion": "sha256:f8bb2e7147f5353f67fc1a79dd3ce7be1b0738a6229d8fbcc7e8d0585e7d44f7",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md",
-          "version": "repo-file-v1:sha256:349bfcdaea1a7031def28d677598a26464f2d693042c2690c33e370af20ec3f0"
+          "version": "repo-file-v1:sha256:85e25b1f7b374712760d61a38bad298b0de79ef52c5592ac19e1d4f7a85b5576"
         }
       ]
     },
@@ -136,7 +136,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:6c760c315994cac85904f3d08d1defd6767768198f430f95a064e068da1f58b1"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://scripts/build_standalone.py",
@@ -160,7 +160,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:6c760c315994cac85904f3d08d1defd6767768198f430f95a064e068da1f58b1"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://scripts/build_standalone.py",
@@ -174,7 +174,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:6c760c315994cac85904f3d08d1defd6767768198f430f95a064e068da1f58b1"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://npm/luna.cjs",
@@ -196,7 +196,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:6c760c315994cac85904f3d08d1defd6767768198f430f95a064e068da1f58b1"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://npm/luna.cjs",
@@ -232,7 +232,7 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:61406bb4699e05f021c0cd5cdc87709dd6ef3d4781473d59614355f61d2ff542"
+          "version": "repo-file-v1:sha256:6d62e1528de3774fc2a291a2448e5084f2149115f25e9d005abb7a5005a79c15"
         },
         {
           "resource": "repo://core/agent/session.py",
@@ -254,7 +254,7 @@
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:6c760c315994cac85904f3d08d1defd6767768198f430f95a064e068da1f58b1"
+          "version": "repo-file-v1:sha256:265ad56c174e03f3652764fc3f82cad6b4719cacc42fb82f52cac7e0e28d5a3c"
         },
         {
           "resource": "repo://npm/luna.cjs",
@@ -327,6 +327,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:48:37.665Z"
+    "at": "2026-12-21T19:17:54.346Z"
   }
 }
