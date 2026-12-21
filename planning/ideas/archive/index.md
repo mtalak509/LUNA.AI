@@ -16,3 +16,4 @@
 | 026 | Package the CLI for local npm installation | done | own |
 | 027 | Separate LUNA Core and Enterprise | done | own |
 | 028 | Move built-in RAG to Enterprise | done | own |
+| 030 | Let providers prepare session history for storage and replay | done | own |
