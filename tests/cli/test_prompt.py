@@ -17,6 +17,7 @@ def _complete(completer: prompt.LunaCompleter, text: str) -> list[str]:
 def test_slash_completes_every_command(tmp_path):
     completer = prompt.LunaCompleter(tmp_path)
     assert _complete(completer, "/") == list(COMMANDS)
+    assert _complete(completer, "/i") == ["/init"]
     assert _complete(completer, "/c") == ["/confirm"]
 
 

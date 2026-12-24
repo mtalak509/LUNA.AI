@@ -9,6 +9,7 @@ from cli.history import render_history
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
+from core.agent.procedures import load_agent_prompt
 from core.agent.session import AgentSession, SessionManager
 from core.agent.tools.fs_paths import PathScope
 from core.agent.workspace import SavedFile, WorkspaceError, WorkspaceManager
@@ -18,11 +19,20 @@ from core.config import LUNA_HOME, ModelBinding, load_settings
 class ProjectSessions:
     """A prospective conversation needs only its project until the first durable action."""
 
-    def __init__(self, manager: SessionManager, project: Path) -> None:
+    def __init__(
+        self, manager: SessionManager, project: Path, *, procedures_root: Path | None = None
+    ) -> None:
         self.manager = manager
+        self.procedures_root = procedures_root or manager.catalog.root.parent / "procedures"
         self.launch_project = project.resolve()
         self.project = self.launch_project
         self.selected: str | None = None
+
+    def init_memory_prompt(self) -> str:
+        text = load_agent_prompt(self.procedures_root, "init_memory.ru.md")
+        if not text:
+            raise ValueError("The procedure is empty.")
+        return text
 
     @property
     def entry(self) -> CatalogEntry | None:
@@ -153,4 +163,4 @@ def projects() -> ProjectSessions:
 def bootstrap_process() -> ProjectSessions:
     procedures = init_process(LUNA_HOME)
     manager = SessionManager(LUNA_HOME / "sessions", build_agent_factory(procedures))
-    return ProjectSessions(manager, Path.cwd())
+    return ProjectSessions(manager, Path.cwd(), procedures_root=procedures)

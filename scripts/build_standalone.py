@@ -17,6 +17,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = {
+    "core/procedures/init_memory.ru.md",
     "core/procedures/main_agent.en.md",
     "core/procedures/main_agent.ru.md",
     "core/procedures/agents/default-subagent/agent.md",

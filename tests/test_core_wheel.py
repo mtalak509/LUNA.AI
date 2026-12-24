@@ -34,6 +34,7 @@ def test_wheel_ignores_previous_build(tmp_path: Path) -> None:
         files = archive.namelist()
         assert "cli/app.py" in files and "core/agent/session.py" in files
         assert "core/procedures/main_agent.en.md" in files
+        assert "core/procedures/init_memory.ru.md" in files
         assert "core/models.py" not in files
         assert not any(name.startswith("core/app/") for name in files)
         (scripts,) = (name for name in files if name.endswith(".dist-info/entry_points.txt"))
