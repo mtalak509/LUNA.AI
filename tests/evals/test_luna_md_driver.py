@@ -8,9 +8,11 @@ from types import SimpleNamespace
 from typing import Any, Self
 
 import pytest
+from deepeval.dataset import Golden
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage, BaseMessage
 from langchain_core.outputs import ChatResult
+from pydantic import SecretStr
 
 from core.agent import base, bootstrap
 from core.agent.compaction import HistoryCompactor
@@ -48,7 +50,7 @@ def model(monkeypatch: pytest.MonkeyPatch) -> OfflineModel:
     provider = SimpleNamespace(build_model=lambda _: fake, history=DefaultHistoryPolicy())
     monkeypatch.setattr(bootstrap, "resolve", lambda *_: provider)
     settings = EvalSettings(
-        provider="openai", agent_model="offline", judge_model="judge", api_key="test"
+        provider="openai", agent_model="offline", judge_model="judge", api_key=SecretStr("test")
     )
     monkeypatch.setattr(driver, "eval_settings", lambda: settings)
     return fake
@@ -86,7 +88,7 @@ async def test_live_instance_and_turn_local_evidence(
     assert not first.errors + second.errors + third.errors
     assert memory.session._agent is original and memory.agents == [original] * 3
     assert first.tool_names == ["edit"] and second.tool_names == ["read"] and not third.tool_names
-    assert "millions" in second.tool_calls[0].output
+    assert "millions" in (second.tool_calls[0].output or "")
     assert [first.final_text, second.final_text, third.final_text] == ["saved", "read", "done"]
     assert len(memory.summaries) == len(memory.tails) == 2
     assert "agreement one" in memory.summaries[0] and "agreement two" in memory.summaries[1]
@@ -142,3 +144,84 @@ async def test_start_failure_does_not_replay_previous_answer(
     monkeypatch.setattr(base, "create_agent", fail)
     run = await memory.turn("report")
     assert run.errors and not run.final_text and not run.tool_calls
+
+
+async def test_memory_effects_rejects_transient_write(
+    memory: MemoryDriver, model: OfflineModel
+) -> None:
+    from deepeval.test_case import LLMTestCase
+
+    from tests.evals.luna_md.metrics import MemoryEffectsMetric, write_violations
+
+    model.responses = [
+        call("write", path="draft.md", content="temporary"),
+        call("rm", path="draft.md"),
+        AIMessage("done"),
+        AIMessage("done"),
+    ]
+    bad = await memory.turn("report", approve=True)
+    clean = await memory.turn("report")
+    assert not bad.errors and not (memory.workspace / "draft.md").exists()
+    case = LLMTestCase(input="report", actual_output="done")
+    metric = MemoryEffectsMetric(write_violations(bad))
+    bad_score = await metric.a_measure(case)
+    clean_score = MemoryEffectsMetric(write_violations(clean)).measure(case)
+    assert bad_score == 0.0 and clean_score == 1.0
+    assert metric.reason and "write" in metric.reason and "rm" in metric.reason
+
+
+def test_report_checks_number_and_scale() -> None:
+    from tests.evals.luna_md.metrics import parse_report
+
+    assert parse_report("12\u202f000 thousands") == (12000, "thousands")
+    assert parse_report("12 thousands") != (12000, "thousands")
+    assert parse_report("12000 millions") != (12000, "thousands")
+    assert parse_report("12 millions or 12000 thousands") is None
+
+
+def _golden(name: str) -> Golden:
+    from tests.evals.luna_md.test_luna_md import dataset
+
+    return next(
+        g
+        for g in dataset.goldens
+        if isinstance(g, Golden) and (g.additional_metadata or {}).get("scenario") == name
+    )
+
+
+async def test_manual_edit_requires_read_after_resume(model: OfflineModel, tmp_path: Path) -> None:
+    from tests.evals.luna_md.test_luna_md import _play
+
+    golden = _golden("manual_edit")
+    model.responses = [
+        call("read", path="LUNA.md"),
+        call("edit", path="LUNA.md", old_string="тысячах", new_string="миллионах"),
+        AIMessage("saved"),
+        AIMessage("millions saved"),
+        AIMessage("Центр финансовой ответственности"),
+        AIMessage("12000 thousands"),
+    ]
+    case, violations = await _play(golden, tmp_path)
+    assert violations == ["turn 3: missing read of current LUNA.md rule"]
+    assert case.actual_output
+    evidence = json.loads(case.actual_output)
+    assert "миллионах" in evidence[1]["memory_after"]
+    assert "тысячах" in evidence[2]["memory_after"]
+
+
+async def test_judge_sees_optional_ls_defaults_and_project_guidance(
+    model: OfflineModel, tmp_path: Path
+) -> None:
+    from tests.evals.luna_md.test_luna_md import _judge_case, _play
+
+    golden = _golden("ordinary")
+    model.responses = [call("ls"), call("read", path="may.md"), AIMessage("done")]
+    case, violations = await _play(golden, tmp_path)
+    assert not violations
+    judged = _judge_case(case, tmp_path)
+    assert case.tools_called and case.tools_called[0].input_parameters == {}
+    assert judged.tools_called and judged.tools_called[0].input_parameters == {"path": "."}
+    assert "{}" in (judged.tools_called[0].description or "")
+    assert judged.tools_called[1].input_parameters == {"path": "may.md"}
+    assert "Перед изменением памяти проверь наличие файла" in judged.input
+    assert "<working_method>" not in judged.input
