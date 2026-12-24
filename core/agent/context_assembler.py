@@ -1,6 +1,7 @@
 """Assemble immutable main-agent instructions and bounded workspace memory."""
 
 import codecs
+import os
 import stat
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,14 +40,27 @@ class ContextAssembler:
 
     def _read(self, name: str, remaining: int) -> tuple[bytes, bool]:
         path = self._scope.resolve_read(name)
-        info = path.stat()
+        info = path.lstat()
         if not stat.S_ISREG(info.st_mode):
             raise OSError("Expected a regular file")
         if remaining == 0:
             return b"", info.st_size > 0
-        with path.open("rb") as stream:
-            data = stream.read(remaining + 1)
-        return data[:remaining], len(data) > remaining
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+        flags |= getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(path, flags)
+        try:
+            opened = os.fstat(fd)
+            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(info, opened):
+                raise OSError("Project memory source changed before opening")
+            data = bytearray()
+            while len(data) <= remaining:
+                chunk = os.read(fd, remaining + 1 - len(data))
+                if not chunk:
+                    break
+                data.extend(chunk)
+        finally:
+            os.close(fd)
+        return bytes(data[:remaining]), len(data) > remaining
 
     def assemble(self) -> AgentContext:
         self._warnings.clear()
@@ -70,8 +84,10 @@ class ContextAssembler:
             except UnicodeDecodeError:
                 self._warnings.append(f"{name}: invalid UTF-8 in project memory.")
                 continue
-            if not truncated and not text.strip():
-                continue
+            if not text.strip():
+                if not truncated:
+                    continue
+                text = ""
             memory.append(ContextBlock(name, text, truncated))
             if truncated:
                 truncated_names.append(name)

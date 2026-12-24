@@ -1,4 +1,3 @@
-import io
 import os
 from pathlib import Path
 
@@ -77,38 +76,37 @@ def test_shared_limit(project, monkeypatch, first_size):
 
 
 def block_open(monkeypatch, forbidden):
-    original = Path.open
+    original = os.open
 
     def guarded(path, *args, **kwargs):
         assert path != forbidden
         return original(path, *args, **kwargs)
 
-    monkeypatch.setattr(Path, "open", guarded)
+    monkeypatch.setattr(os, "open", guarded)
 
 
 def test_bounded_read(project, monkeypatch):
     assembler, root = project
     source = root / "LUNA.md"
-    source.touch()
+    source.write_bytes(b"a" * 65536)
     sizes = []
     counts = []
+    descriptors = []
+    original = os.read
 
-    class Probe(io.BytesIO):
-        def read(self, size=-1):
-            sizes.append(size)
-            assert 0 < size <= 32769
-            result = super().read(size)
-            counts.append(len(result))
-            return result
+    def read(fd, size):
+        sizes.append(size)
+        descriptors.append(fd)
+        assert 0 < size <= 32769
+        chunk = original(fd, min(size, 8192))
+        counts.append(len(chunk))
+        return chunk
 
-    probe = Probe(b"a" * 65536)
-    original = Path.open
-    monkeypatch.setattr(
-        Path, "open", lambda p, *a, **kw: probe if p == source else original(p, *a, **kw)
-    )
+    monkeypatch.setattr(os, "read", read)
     assert assembler.assemble().memory == (ContextBlock("LUNA.md", "a" * 32768, True),)
     assert max(sizes) <= 32769 and sum(counts) <= 32769
-    assert probe.closed
+    with pytest.raises(OSError):
+        os.fstat(descriptors[0])
 
 
 @pytest.mark.parametrize("data", [None, b"", b" \t\n"])
@@ -139,14 +137,14 @@ def test_unavailable_source(project, monkeypatch, failure):
         source.write_bytes(secret.encode() + suffix)
     elif failure == "permission":
         source.touch()
-        original = Path.open
+        original = os.open
 
         def denied(path, *args, **kwargs):
             if path == source:
                 raise PermissionError(secret)
             return original(path, *args, **kwargs)
 
-        monkeypatch.setattr(Path, "open", denied)
+        monkeypatch.setattr(os, "open", denied)
     else:
         if failure == "fifo":
             if not hasattr(os, "mkfifo"):
@@ -179,3 +177,46 @@ def test_missing_system_prompt_is_fatal(project, tmp_path):
     (tmp_path / "procedures" / "main_agent.ru.md").unlink()
     with pytest.raises(FileNotFoundError):
         assembler.assemble()
+
+
+def test_truncated_whitespace_prefix_is_an_empty_marker(project):
+    assembler, root = project
+    (root / "LUNA.md").write_bytes(b" " * 32769)
+    assert assembler.assemble().memory == (ContextBlock("LUNA.md", "", truncated=True),)
+    assert len(assembler.warnings) == 1
+    assert "32768" in assembler.warnings[0]
+
+
+def test_file_replaced_between_stat_and_open(project, monkeypatch):
+    assembler, root = project
+    source = root / "LUNA.md"
+    source.write_bytes(b"original")
+    replacement = root / "replacement"
+    replacement.write_bytes(b"unexpected replacement")
+    original = os.open
+
+    def swap_before_open(path, flags):
+        replacement.replace(path)
+        return original(path, flags)
+
+    monkeypatch.setattr(os, "open", swap_before_open)
+    assert assembler.assemble().memory == ()
+    assert len(assembler.warnings) == 1
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="no POSIX FIFOs")
+def test_fifo_replacing_regular_file_cannot_block(project, monkeypatch):
+    assembler, root = project
+    source = root / "LUNA.md"
+    source.touch()
+    original = os.open
+
+    def replace_with_fifo(path, flags):
+        assert flags & os.O_NONBLOCK
+        path.unlink()
+        os.mkfifo(path)
+        return original(path, flags)
+
+    monkeypatch.setattr(os, "open", replace_with_fifo)
+    assert assembler.assemble().memory == ()
+    assert len(assembler.warnings) == 1
