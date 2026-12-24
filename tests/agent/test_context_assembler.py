@@ -1,0 +1,181 @@
+import io
+import os
+from pathlib import Path
+
+import pytest
+
+from core.agent.context_assembler import AgentContext, ContextAssembler, ContextBlock
+from core.agent.tools.fs_paths import PathScope
+
+
+@pytest.fixture
+def project(tmp_path: Path, request: pytest.FixtureRequest) -> tuple[ContextAssembler, Path]:
+    session = tmp_path / "session"
+    workspace = (
+        session / "workspace"
+        if getattr(request, "param", "") == "managed"
+        else tmp_path / "external"
+    )
+    workspace.mkdir(parents=True)
+    procedures = tmp_path / "procedures"
+    procedures.mkdir()
+    (procedures / "main_agent.ru.md").write_text("---\nname: bundled\n---\nmain", encoding="utf-8")
+    scope = PathScope(agent_scope="main", workspace_path=workspace, session_root=session)
+    return ContextAssembler(procedures, scope), workspace
+
+
+@pytest.mark.parametrize("project", ["managed", "external"], indirect=True)
+def test_preserves_project_frontmatter(project):
+    assembler, root = project
+    data = b"---\r\na: b\r\n---\r\nBody \r\n"
+    (root / "LUNA.md").write_bytes(data)
+    assert assembler.assemble() == AgentContext("main", (ContextBlock("LUNA.md", data.decode()),))
+    assert assembler.warnings == ()
+    assert (root / "LUNA.md").read_bytes() == data
+
+
+@pytest.mark.parametrize(
+    "size,notice,partial",
+    [
+        (8191, False, False),
+        (8192, False, False),
+        (8193, True, False),
+        (32767, True, False),
+        (32768, True, False),
+        (32769, True, True),
+    ],
+)
+def test_size_boundaries(project, size, notice, partial):
+    assembler, root = project
+    data = b"a" * size
+    (root / "LUNA.md").write_bytes(data)
+    assert assembler.assemble().memory == (
+        ContextBlock("LUNA.md", "a" * min(size, 32768), partial),
+    )
+    assert len(assembler.warnings) == int(notice)
+    if notice:
+        assert "LUNA.md" in assembler.warnings[0]
+        assert str(32768 if partial else 8192) in assembler.warnings[0]
+    assert (root / "LUNA.md").read_bytes() == data
+
+
+@pytest.mark.parametrize("first_size", [32767, 32768])
+def test_shared_limit(project, monkeypatch, first_size):
+    assembler, root = project
+    monkeypatch.setattr(assembler, "_sources", ("LUNA.md", "second.md"))
+    (root / "LUNA.md").write_bytes(b"x" * first_size)
+    second = root / "second.md"
+    second.write_bytes("Д".encode())
+    if first_size == 32768:
+        block_open(monkeypatch, second)
+    assert assembler.assemble().memory == (
+        ContextBlock("LUNA.md", "x" * first_size),
+        ContextBlock("second.md", "", truncated=True),
+    )
+    assert len(assembler.warnings) == 1
+    assert "second.md" in assembler.warnings[0]
+
+
+def block_open(monkeypatch, forbidden):
+    original = Path.open
+
+    def guarded(path, *args, **kwargs):
+        assert path != forbidden
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", guarded)
+
+
+def test_bounded_read(project, monkeypatch):
+    assembler, root = project
+    source = root / "LUNA.md"
+    source.touch()
+    sizes = []
+    counts = []
+
+    class Probe(io.BytesIO):
+        def read(self, size=-1):
+            sizes.append(size)
+            assert 0 < size <= 32769
+            result = super().read(size)
+            counts.append(len(result))
+            return result
+
+    probe = Probe(b"a" * 65536)
+    original = Path.open
+    monkeypatch.setattr(
+        Path, "open", lambda p, *a, **kw: probe if p == source else original(p, *a, **kw)
+    )
+    assert assembler.assemble().memory == (ContextBlock("LUNA.md", "a" * 32768, True),)
+    assert max(sizes) <= 32769 and sum(counts) <= 32769
+    assert probe.closed
+
+
+@pytest.mark.parametrize("data", [None, b"", b" \t\n"])
+def test_missing_or_blank(project, data):
+    assembler, root = project
+    source = root / "LUNA.md"
+    if data is not None:
+        source.write_bytes(data)
+    assert assembler.assemble().memory == ()
+    assert assembler.warnings == ()
+    assert (source.read_bytes() if source.exists() else None) == data
+
+
+@pytest.mark.parametrize(
+    "failure",
+    ["invalid", "invalid_before_split", "incomplete", "directory", "fifo", "escape", "permission"],
+)
+def test_unavailable_source(project, monkeypatch, failure):
+    assembler, root = project
+    source = root / "LUNA.md"
+    secret = "private contents"
+    if failure in ("invalid", "invalid_before_split", "incomplete"):
+        suffix = {
+            "invalid": b"\xff",
+            "invalid_before_split": b"\xff" + b"a" * 32768,
+            "incomplete": b"\xd0",
+        }[failure]
+        source.write_bytes(secret.encode() + suffix)
+    elif failure == "permission":
+        source.touch()
+        original = Path.open
+
+        def denied(path, *args, **kwargs):
+            if path == source:
+                raise PermissionError(secret)
+            return original(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "open", denied)
+    else:
+        if failure == "fifo":
+            if not hasattr(os, "mkfifo"):
+                pytest.skip("no POSIX FIFOs")
+            os.mkfifo(source)
+        elif failure == "directory":
+            source.mkdir()
+        else:
+            outside = root.parent / "secret.md"
+            outside.write_text(secret)
+            try:
+                source.symlink_to(outside)
+            except OSError:
+                pytest.skip("symlinks unavailable")
+        block_open(monkeypatch, source.resolve())
+    assert assembler.assemble().memory == ()
+    assert len(assembler.warnings) == 1
+    assert "LUNA.md" in assembler.warnings[0]
+    assert secret not in repr(assembler.warnings)
+    if source.is_dir():
+        source.rmdir()
+    else:
+        source.unlink()
+    assert assembler.assemble().memory == ()
+    assert assembler.warnings == ()
+
+
+def test_missing_system_prompt_is_fatal(project, tmp_path):
+    assembler, _ = project
+    (tmp_path / "procedures" / "main_agent.ru.md").unlink()
+    with pytest.raises(FileNotFoundError):
+        assembler.assemble()

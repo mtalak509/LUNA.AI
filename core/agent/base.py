@@ -84,22 +84,6 @@ class AgentConfig:
     shell_manager: ShellManager | None = None
 
 
-def _strip_frontmatter(text: str) -> str:
-    """Срезать YAML-frontmatter из agent.md (метаданные модели не нужны в system prompt).
-
-    frontmatter (`---`…`---`) — машинные поля (name/description), в модель не уходят
-    (конвенция формата промптов). Без frontmatter — текст возвращается как есть.
-    """
-    if text.startswith("---"):
-        text = text.split("---", 2)[-1]
-    return text.strip()
-
-
-def load_agent_prompt(procedures_root: Path, rel_path: str) -> str:
-    """Единый загрузчик промпта агента из процедурной памяти (срез frontmatter)."""
-    return _strip_frontmatter((procedures_root / rel_path).read_text(encoding="utf-8"))
-
-
 @dataclass
 class StreamEvent:
     """Одно событие стрима наружу, помеченное namespace своего агента.

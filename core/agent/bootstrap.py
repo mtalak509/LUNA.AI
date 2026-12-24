@@ -9,8 +9,10 @@ from pathlib import Path
 
 from langchain_core.language_models import BaseChatModel
 
-from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prompt
+from core.agent.base import AgentConfig, BaseAgent, StreamEvent
 from core.agent.pool import FULL_POOL
+from core.agent.procedures import MAIN_PROMPT_REL as _MAIN_PROMPT_REL
+from core.agent.procedures import load_agent_prompt
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
 from core.agent.tools._hitl import HitlRegistry, set_hitl_registry
@@ -27,8 +29,6 @@ from core.providers.registry import resolve
 
 # Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
 _REPO_PROCEDURES = Path(__file__).parents[1] / "procedures"
-# Имя промпта MainAgent внутри procedures_root (субагенты — agents/<type>/agent.md).
-_MAIN_PROMPT_REL = "main_agent.ru.md"
 
 
 def _materialize_procedures(root: Path) -> Path:

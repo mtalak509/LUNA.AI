@@ -11,7 +11,8 @@ from pathlib import Path
 from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool, ToolException
 
-from core.agent.base import AgentConfig, BaseAgent, load_agent_prompt
+from core.agent.base import AgentConfig, BaseAgent
+from core.agent.procedures import load_agent_prompt
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
 from core.providers.history import HistoryPolicy
