@@ -102,10 +102,13 @@ override immediately without reading the file. A one-off exception ends with its
 
 Consider both messages and summaries. A standing user instruction survives a failed or
 declined save in this conversation, even after compaction or resume, until withdrawn or
-replaced. Independent conversations inherit only saved changes. If a previously saved
-agreement conflicts with the block and the choice matters now, use `read` to verify the
-current file. Use its verified default for subsequent tasks. Ask a focused question if
-material uncertainty remains.
+replaced. Independent conversations inherit only saved changes.
+
+When a message or summary about a **saved** agreement conflicts with the `project_memory`
+block, message order cannot tell you which is newer. The file may have been edited manually.
+If the choice affects the result, you must use `read` on `LUNA.md` before answering, even
+after resuming the conversation. Apply the verified rule from the file. Ask a focused
+question if material uncertainty remains.
 
 - Create or recreate the file only on explicit user request to initialize or save, even
   in Accept All. For a first save, record only the requested fact without a project survey.
