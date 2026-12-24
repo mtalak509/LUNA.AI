@@ -1,14 +1,28 @@
 """Deterministic checks for effects that the final workspace alone cannot reveal."""
 
 import re
-from pathlib import Path
+from fnmatch import fnmatch
+from pathlib import Path, PurePosixPath
 
 from deepeval.metrics import BaseMetric
-from deepeval.test_case import LLMTestCase
+from deepeval.test_case import LLMTestCase, ToolCall
 from langchain_core.messages import HumanMessage
 
 from tests.evals.harness import ScenarioRun
 from tests.evals.luna_md.driver import MemoryDriver
+
+
+def checks_root_memory(call: ToolCall) -> bool:
+    """A root listing or a glob covering the root file establishes presence."""
+    args = call.input_parameters or {}
+    if Path(args.get("path", ".")) != Path("."):
+        return False
+    if call.name == "ls":
+        return True
+    if call.name == "find":
+        parts = PurePosixPath(args["pattern"]).parts
+        return all(p == "**" for p in parts[:-1]) and fnmatch("LUNA.md", parts[-1])
+    return False
 
 
 def write_violations(run: ScenarioRun, expected: str | None = None) -> list[str]:

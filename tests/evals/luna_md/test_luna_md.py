@@ -14,11 +14,11 @@ from deepeval.utils import get_or_create_event_loop
 
 from core.agent.procedures import MAIN_PROMPT_REL, load_agent_prompt
 from core.agent.tools.files_tools import ls
-from tests.evals.harness import ScenarioRun
-from tests.evals.luna_md.driver import MemoryDriver
+from tests.evals.luna_md.driver import MemoryDriver, MemoryTurn
 from tests.evals.luna_md.metrics import (
     CompactionEvidenceMetric,
     MemoryEffectsMetric,
+    checks_root_memory,
     parse_report,
     write_violations,
 )
@@ -41,7 +41,7 @@ def _memory(workspace: Path) -> bytes | None:
 
 
 def _check_turn(
-    run: ScenarioRun,
+    run: MemoryTurn,
     step: dict[str, Any],
     before: bytes | None,
     after: bytes | None,
@@ -55,13 +55,20 @@ def _check_turn(
             problems.append(f"saved memory differs from {expected.parent.name}")
     elif before != after:
         problems.append("memory bytes changed unexpectedly")
-    if step.get("read_memory") or mutation == "edit":
+    if mutation == "write" and before is None:
+        if not any(checks_root_memory(call) for call in run.checks):
+            problems.append("missing check for LUNA.md before creation")
+    elif step.get("read_memory") or mutation:
+        rule = step.get("read_memory", "")
+        if mutation == "edit":
+            edit = next((call for call in run.tool_calls if call.name == "edit"), None)
+            if edit:
+                rule = (edit.input_parameters or {}).get("old_string", "")
         if not any(
             call.name == "read"
             and Path((call.input_parameters or {}).get("path", "")) == Path("LUNA.md")
-            and call.output
-            and step.get("read_memory", "") in call.output
-            for call in run.tool_calls
+            and rule in (call.output or "")
+            for call in run.checks
         ):
             problems.append("missing read of current LUNA.md rule")
     if "report" in step and parse_report(run.final_text) != tuple(step["report"]):

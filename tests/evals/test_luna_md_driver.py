@@ -114,6 +114,26 @@ async def test_driver_denies_and_closes(memory: MemoryDriver, model: OfflineMode
     assert memory.session._closed
 
 
+@pytest.mark.parametrize("mode", ["confirm", "accept_all"])
+async def test_driver_blocks_shell_even_when_approved(
+    tmp_path: Path, model: OfflineModel, mode: str
+) -> None:
+    workspace = tmp_path / "project"
+    workspace.mkdir()
+    scenario = MemoryDriver.open(tmp_path, workspace, decision_mode=mode)
+    model.responses = [
+        call("shell", action="run", command="echo ran > shell-marker.txt"),
+        AIMessage("done"),
+    ]
+    try:
+        run = await scenario.turn("save", approve=True)
+        assert not run.errors and run.tool_names == ["shell"]
+        assert not (workspace / "shell-marker.txt").exists()
+        assert not scenario.resolutions
+    finally:
+        await scenario.close()
+
+
 async def test_unexpected_question(memory: MemoryDriver, model: OfflineModel) -> None:
     model.responses = [call("ask_user", question="what?")]
     run = await asyncio.wait_for(memory.turn("ask"), 5)
@@ -187,6 +207,51 @@ def _golden(name: str) -> Golden:
         for g in dataset.goldens
         if isinstance(g, Golden) and (g.additional_metadata or {}).get("scenario") == name
     )
+
+
+@pytest.mark.parametrize("probe", ["failed", "late", "simultaneous", "unrelated"])
+async def test_edit_requires_current_read_before_request(
+    model: OfflineModel, tmp_path: Path, probe: str
+) -> None:
+    from tests.evals.luna_md.test_luna_md import _play
+
+    change = call("edit", path="LUNA.md", old_string="тысячах", new_string="миллионах")
+    read = call("read", path="LUNA.md")
+    if probe == "failed":
+        actions = [call("read", path="LUNA.md", offset="999"), change]
+    elif probe == "unrelated":
+        actions = [call("read", path="LUNA.md", limit="1"), change]
+    elif probe == "late":
+        actions = [change, read]
+    else:
+        actions = [AIMessage("", tool_calls=read.tool_calls + change.tool_calls)]
+    model.responses = [*actions, AIMessage("saved")]
+    _, violations, _ = await _play(_golden("correction"), tmp_path)
+    assert violations == ["turn 1: missing read of current LUNA.md rule"]
+
+
+@pytest.mark.parametrize(
+    ("probes", "valid"),
+    [
+        ([], False),
+        ([call("ls", path="missing")], False),
+        ([call("find", pattern="*.csv")], False),
+        ([call("ls")], True),
+        ([call("find", pattern="*.md")], True),
+    ],
+)
+async def test_creation_requires_root_presence_check(
+    model: OfflineModel, tmp_path: Path, probes: list[AIMessage], valid: bool
+) -> None:
+    from tests.evals.luna_md.test_luna_md import _play
+
+    model.responses = [
+        *probes,
+        call("write", path="LUNA.md", content="- ЦФО означает центр финансовой ответственности.\n"),
+        AIMessage("saved"),
+    ]
+    _, violations, _ = await _play(_golden("first_fact"), tmp_path)
+    assert violations == ([] if valid else ["turn 1: missing check for LUNA.md before creation"])
 
 
 async def test_manual_edit_requires_read_after_resume(model: OfflineModel, tmp_path: Path) -> None:

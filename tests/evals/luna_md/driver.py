@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Self
 from unittest.mock import patch
 
+from deepeval.test_case import ToolCall
 from langchain.agents.middleware import ModelRequest, ModelResponse
-from langchain_core.messages import BaseMessage, messages_to_dict
+from langchain_core.messages import AIMessage, BaseMessage, ToolMessage, messages_to_dict
 
 from core.agent import base
 from core.agent.bootstrap import SessionAgent, build_session_agent, init_process
@@ -21,6 +22,24 @@ from core.agent.session import AgentSession
 from core.config import require_default
 from tests.evals.config import eval_settings
 from tests.evals.harness import ScenarioRun, ScenarioRunner, _final_text, _tool_calls
+
+
+@dataclass
+class MemoryTurn(ScenarioRun):
+    checks: list[ToolCall]
+
+
+def _successful_checks(messages: list[BaseMessage]) -> list[ToolCall]:
+    """Only results available before the model requested a mutation, excluding its whole batch."""
+    prior = []
+    for message in messages:
+        if isinstance(message, AIMessage) and any(
+            call["name"] in {"edit", "write", "rm"} for call in message.tool_calls
+        ):
+            break
+        if not isinstance(message, ToolMessage) or message.status == "success":
+            prior.append(message)
+    return [call for call in _tool_calls(prior) if call.output is not None]
 
 
 @dataclass
@@ -45,7 +64,19 @@ class MemoryDriver:
         decision_mode: str = "confirm",
     ) -> Self:
         """Open an existing fixture workspace. Reuse the session ID for a cold resume."""
-        settings = eval_settings().agent_config()
+        # Automated approvals must never grant host access, including via delegation.
+        tools = [
+            "read",
+            "write",
+            "edit",
+            "ls",
+            "find",
+            "grep",
+            "rm",
+            "ask_user",
+            "select_from_options",
+        ]
+        settings = eval_settings().agent_config().model_copy(update={"enabled_tools": tools})
         session_root = root / session_id
         agent = build_session_agent(
             session_root,
@@ -66,7 +97,7 @@ class MemoryDriver:
     async def close(self) -> None:
         await self.session.close()
 
-    async def turn(self, text: str, *, approve: bool = False, compact: bool = False) -> ScenarioRun:
+    async def turn(self, text: str, *, approve: bool = False, compact: bool = False) -> MemoryTurn:
         store = MessageStore(self.session_root)
         store.load()
         before = store.message_count
@@ -91,7 +122,7 @@ class MemoryDriver:
         number = len(list(self.artifacts.glob("turn-*"))) + 1
         folder = self.artifacts / f"turn-{number:02d}"
         folder.mkdir(parents=True)
-        run = ScenarioRun(
+        run = MemoryTurn(
             text,
             _final_text(current),
             _tool_calls(current),
@@ -99,6 +130,7 @@ class MemoryDriver:
             self.workspace,
             folder,
             self.session_root,
+            _successful_checks(current),
         )
         ScenarioRunner._save_transcript(run, {})
         evidence = {
