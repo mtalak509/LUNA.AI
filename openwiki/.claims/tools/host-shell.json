@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ef56bb635616d82fe8550e8172ae7f3fba4035ccd770d57db5c8dba6f9f478ca",
+  "pageVersion": "sha256:5ca30b65392f2b3d5dcde758dd341da6ff90767ce750a2b5710c0c4a82d4f578",
   "claims": [
     {
       "id": "claim_0643a204100b4a62a3521cb52119e59d",
@@ -41,8 +41,8 @@
       "statement": "Each session receives its own ShellManager and delegation injects the same manager and parent's permission/decision modes into subagents.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py#L118-L146",
-          "version": "repo-lines-v1:sha256:2bb1c6d971c2a736d2ceff21b94d3c3918518cb1511b0a155197545981a07a08:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjcxODZkMWQ0MTA5MmE3ZTE0ZjUwMzE1NjFkNTQxNDY5MzM1ZDU4NDNiN2U0NjMxOTI2MTQ0YjI5N2FiM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZDkyYzBmZjdlNmE3NGI2NDlkZjJkMTQyM2Q0NDVmYmZhMDBkOWVkZDkxMzZmMGI5ODIwMzMwMTBlMmMzNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTdiN2Y2ODE3MjM3M2UyOTE4YTI1NjEzY2EwOTFhZmQ1NGZiY2NlOTNlMDMzMDZlMWM2ZDI4ZTAyNGNhNGYifQ"
+          "resource": "repo://core/agent/bootstrap.py#L158-L176",
+          "version": "repo-lines-v1:sha256:2a111287368a79d9490dfbe56663ba1f90813585cd40a0bb2b0c352842384c4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZTQwYjNiZjhlMGEyNmJlZmIxMDQ1NGY2ZTMyMDVhOWNhYTliYjljZTQ5OGJhY2EyYTBjNjM0ZWFkMmRhN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzZjExYjAxNTcwNjQ1NzRmNWU5MzNmMjRiOGY4NWQ1Njg3MTJlOTRkN2E3ZTU3MDMzMDZmMDEzOWY0MzY3MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYTNkN2I5MTQ1Y2RmMWIyODAzMTQzYTIzOTgzODM3NTU3YmI2NTgyM2FmZjU4N2Y1MmRjYmQ2MjY3NzY4YTIifQ"
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py#L125-L145",
@@ -153,7 +153,7 @@
       "statement": "The CLI calls ShellManager directly to list or stop tasks, including in Plan.",
       "evidence": [
         {
-          "resource": "repo://cli/commands.py#L130-L155",
+          "resource": "repo://cli/commands.py#L170-L195",
           "version": "repo-lines-v1:sha256:36bd53e6b440cf1428ca092c0f93dbace010a24134187dad9a7d6f19a0209111:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NDM4MjE4OWM5NmJmZDk0NGU5M2I4NjM2MmRkNDkxNjM3NTQyYWJiMjk1ZDk1MTU5ZGRhNTZiNGI0OThiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZTZlMDViYzkwZTkxOTRkYjQxYzE5YzA3NzE4OTIxOGZiZjhlYzFjMjZmMDJiN2IyNTQ3ZGIxYzllMTAyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZGQ2MTkyOTc4ODIzN2UxZDU3Mzg1NWRlMDk1MTVmZWM1NTRkNzYxNDkzOWQ1YzcxNTMxZWNjNDBmODYxOTEifQ"
         }
       ]
@@ -163,11 +163,11 @@
       "statement": "Session close cancels and awaits its turn and closes its shell manager. CLI exit closes all runners the process opened. CLI reset merely selects a fresh conversation; external workspace rebinding is blocked while shell jobs are running.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L79-L89",
+          "resource": "repo://cli/app.py#L80-L90",
           "version": "repo-lines-v1:sha256:0179f54107cb989eceed8b3449fbe90344ba257e407b15ee4b95b73a9ba956cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNDY1ZTBhMjQ0YTJjYTE1ZDVkOTYwYmZlZDBjOTUwMjBhNDMyZGNmNWRlZTdlNzJjN2Y2NzE3ZTZmMzgzZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGYxYTBmMDRjZmFkYzc0NTJkMDUwMTMxMzVkNjI2ZDg3MzRmZWVlMjkzYWM0MmU0MWQ1ZDJjZGY3YjQwNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMDk3NGMxMGQ4Njk4YjEwNDgyNmIzOGU5NmZkMTFhNTBjOTFkNjVhMzczNDhjMWZjNDQ1ZTdjNzc4MDllYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NGNmMTgxNGJkMDYzYmYyZDc1MGQ1NzM0ZTQ3MjZjOTA2YTBlMzdlOThjYjZlNzUxOTI0YWI4NTlmYTdkODgifQ"
         },
         {
-          "resource": "repo://cli/session.py#L46-L66",
+          "resource": "repo://cli/session.py#L56-L76",
           "version": "repo-lines-v1:sha256:c24e4fe78990956dac53a84c7e355b8edb677535dfdbe77cd151ae5a7a8444d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZmI3NTkwNTYzODZkMjMzMGUxOWQ4MzU4Y2ZhYzQ0YzE4MzgzZmM2MjdlMmM5ODRiMGRiNzRjNTI2NWQwNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZWM3ZWQ0ZTgwNzA0ZWZhM2UzZDRkOGE5MWJlYjM1N2MzNTQ4MDZhMmQ4MmJlYjY0ZDI1NzEwMjU1ZmYxNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMzlhOGJlZTY5ZmI2MzViODg1ZDg1ZGI3NTAyMDFhMDcyZjgyZTNmNmI5YjYwM2UzNzhiMTkyNmM5NGI0MjIifQ"
         },
         {
@@ -193,6 +193,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-20T19:20:53.024Z"
+    "at": "2026-12-24T21:42:35.851Z"
   }
 }

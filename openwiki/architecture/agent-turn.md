@@ -5,7 +5,7 @@ description: How BaseAgent.run_stream runs one turn of the think-act loop — hi
 tags: [runtime, agent, streaming, history, langgraph]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:48:37.665Z
+    at: 2026-12-24T21:42:35.851Z
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
@@ -21,7 +21,7 @@ sources:
     resource: repo://core/providers/base.py
   - id: openwiki-source-b89da5e55e19fbb2f897bff7
     resource: repo://core/providers/history.py
-generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 ---
 
 # A turn inside BaseAgent
@@ -33,6 +33,8 @@ A turn begins when the CLI admits a request for one conversation. The UUID ident
 AgentSession holds the session's interprocess lease while an asyncio task publishes events to its local queue. A competing submission receives a busy result. The owner records the terminal status before releasing the lease. If replacing the session record fails, it attempts to leave a turn-specific outcome marker for recovery.
 
 SessionAgent checks the saved provider, endpoint and protocol before building a model for the session’s original ID. The main graph, delegated agents and summarizer share that turn’s model. BaseAgent loads the main conversation from the journal. Subagents start with an empty history. The turn context supplies modes, session identity and directory, workspace, agent role, subagent zone and the shell manager.
+
+The graph is new on every turn, but the session agent reuses its assembled system instructions and [project guidance](../project/prompts-and-procedures.md). Its first stream drains any memory warnings as separate CLI events before running the graph.
 
 ## History and streaming
 

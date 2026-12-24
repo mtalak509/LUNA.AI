@@ -22,10 +22,12 @@ sources:
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-27ee44b17a928f4d359d8b25
     resource: repo://core/config.py
-generated: { by: "codex", at: "2026-12-13T17:57:01.149Z" }
+  - id: openwiki-source-11ae840fe50156aa29722dff
+    resource: repo://core/procedures/main_agent.ru.md
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:48:37.665Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # The flat tool pool and per-agent slices
@@ -41,6 +43,8 @@ FULL_POOL contains read, write, edit, ls, find, grep, rm, delegate_to_subagent, 
 ## Building the active pool
 
 assemble_pool removes tools of disabled features, main_only tools for subagents, tools whose fs_scope is outside the scope's zones, and write tools only when permission_mode is plan. At the start of each turn, `SessionAgent` validates the remaining names in `enabled_tools` and limits both the main pool and the subagent factory to the selected tools. Middleware applies Plan restrictions.
+
+Project memory uses the same file tools as ordinary work. The [main procedure](../project/prompts-and-procedures.md) directs the agent to inspect `LUNA.md` before an update and make a targeted edit. Availability of the file grants no extra tools.
 
 ## Dependencies and ownership
 

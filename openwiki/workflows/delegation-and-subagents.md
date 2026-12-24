@@ -8,6 +8,8 @@ sources:
     resource: repo://core/agent/base.py
   - id: openwiki-source-9cae2963ffbc49ec962d3395
     resource: repo://core/agent/bootstrap.py
+  - id: openwiki-source-dd85edee451d1cd631927428
+    resource: repo://core/agent/middleware/context_inject.py
   - id: openwiki-source-77582883137c489d92067600
     resource: repo://core/agent/tools/_subagents.py
   - id: openwiki-source-277976f7cb0a0aa61d455571
@@ -18,10 +20,10 @@ sources:
     resource: repo://core/procedures/agents/default-subagent/agent.md
   - id: openwiki-source-ab74b4a68368843c06ab3eba
     resource: repo://tests/agent/test_shell_integration.py
-generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:48:37.665Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # Delegation to subagents
@@ -35,6 +37,8 @@ The main agent and its helpers share the LangChain chat model and history policy
 delegate_to_subagent is declared main_only and not a write tool, so subagents cannot delegate and delegation is not gated by Plan or Confirm modes. delegate_to_subagent raises a self-correctable DelegationError before creating anything when agents/<type>/agent.md is missing.
 
 A new helper gets `notes/`, `artifacts/`, and `.runtime/` under `subagents/<uid>/` inside the explicit session root, plus a namespace `subagent.<type>.<uid6>`. The subagent factory builds a scoped tool pool and passes the workspace, service root, helper directory and shared shell manager explicitly into the new agent.
+
+The helper receives its own procedure without an automatic `LUNA.md` block. Include any project conventions that matter to the delegated task in the instructions you send it.
 
 ## Events and result
 

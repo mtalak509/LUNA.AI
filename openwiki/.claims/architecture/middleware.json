@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:676380ad1c25934c0b580d05203b8ef3ea0a1f3e0b319788bb32713e71e802eb",
+  "pageVersion": "sha256:553e49d5ab02bd49ad9f71f5bafab4415958c961ebc1a8cfe5ef01f975b306eb",
   "claims": [
     {
       "id": "claim_593cface45da43718cd8a5882915ff47",
       "statement": "Every BaseAgent uses the same middleware list in the order ToolErrorMiddleware, PermissionMiddleware, DecisionMiddleware, ContextInjectMiddleware, with ToolErrorMiddleware first so it is outermost in the tool-call chain.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L177-L184",
-          "version": "repo-lines-v1:sha256:73dbad593c915f5f7301aa86a82d3a6441774b88595d755ca3cffc52cf978e65:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
+          "resource": "repo://core/agent/base.py#L166-L173",
+          "version": "repo-lines-v1:sha256:6151a06e538cc32a99f96580115d31670c3b86ea2ae53799af0511ab39c6cda6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
         },
         {
           "resource": "repo://core/agent/middleware/tool_error.py#L18-L29",
@@ -48,11 +48,11 @@
     },
     {
       "id": "claim_c2f4cedc7ed04fb2ab38de4b63cf2cd7",
-      "statement": "ContextInjectMiddleware applies only to the main agent and appends one HumanMessage wrapped in a working_context envelope containing XML-tagged provider sections at the end of the model request.",
+      "statement": "For main requests only, context injection prepends escaped, source-labelled project memory when present and appends available live sections in a working_context message. The override leaves the original messages intact.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L76-L120",
-          "version": "repo-lines-v1:sha256:9c3f734213ef505014dd7dcaa67fd5660e2841a1dd4da3ab8606b6e525b17abc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3M2QxMWVlZjU0ZmNhYWYxZDY4YTQ5YjI2ODA3MTQ5NTIzOGI0ODhlYTZmMTA4OTQ3MDA5ODNjOTA2NmE3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYTFjYzlkMDA5NmQ0M2Y5YzA4YmRkOGExYWU4OTVjNDhkOTBmNDM5YTIyNmM4NmQzOWY3N2I2YTUyYmQ5ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py#L86-L136",
+          "version": "repo-lines-v1:sha256:a14954627bb6ccc4065c5dfa55a63b88bd2c74941102f34e6b906e83450ec4b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTY5NWNkN2FlOWRlOWI0N2I2ODc3MzliMDQzNjA0ZGRhMjViNTU3ODhhMTJiMTg5ZDZkMmFlOTRjOTRhYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlOWU3YjI3MWVhNDliYjhlYzc5ZTRmOWIxZjU0MWI3YWNhZjVkMzRhMDFlOGQ3MDMxMTJkOWNmOTFiMGFjMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/middleware/context_inject.py",
-          "version": "repo-file-v1:sha256:7f30a521fb3102c2f0d4e13852d60f892758f1ab05c03ecf3a7b6991e380533c"
+          "version": "repo-file-v1:sha256:25e7d0063a3647512b93a6425d3d0853979d37a3bc4a730eb0157a282bf8c56e"
         }
       ]
     },
@@ -86,7 +86,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:feaa30091163ab3ce5a509e122ad8d034861fe242d6c9d3e99a7ee8f398942d3"
+          "version": "repo-file-v1:sha256:8a3c0ada774300be4447cf4c617d7f828093e07ba00482a7661a30447ccb7d11"
         },
         {
           "resource": "repo://core/agent/middleware/decision.py",
@@ -105,6 +105,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T19:17:54.346Z"
+    "at": "2026-12-24T21:42:35.851Z"
   }
 }

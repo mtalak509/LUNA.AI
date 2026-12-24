@@ -6,10 +6,18 @@ tags: [testing, pytest, evals, deepeval, regression]
 sources:
   - id: openwiki-source-ab74b4a68368843c06ab3eba
     resource: repo://tests/agent/test_shell_integration.py
+  - id: openwiki-source-53f94c27226684dcf06ae901
+    resource: repo://tests/evals/config.py
   - id: openwiki-source-9343d7cdc219182be2b1dbbc
     resource: repo://tests/evals/conftest.py
   - id: openwiki-source-7d7075d33349ecde1b4043b8
     resource: repo://tests/evals/harness.py
+  - id: openwiki-source-405c883986bb55704a3450b2
+    resource: repo://tests/evals/luna_md/driver.py
+  - id: openwiki-source-5fa02c230a54646fdaa816bd
+    resource: repo://tests/evals/luna_md/metrics.py
+  - id: openwiki-source-063787efea44cc77f5a3ef2f
+    resource: repo://tests/evals/luna_md/test_luna_md.py
   - id: openwiki-source-cfd4a4c0a85eb289d0d21478
     resource: repo://tests/evals/luna_setup/.dataset.json
   - id: openwiki-source-24b8f89332e9669b4760cc79
@@ -28,10 +36,10 @@ sources:
     resource: repo://tests/evals/text_editing/test_text_editing.py
   - id: openwiki-source-5736a743bf6cd0ae9913ca5c
     resource: repo://tests/evals/truncation/.dataset.json
-generated: { by: "codex", at: "2026-12-21T17:48:37.665Z" }
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T19:17:54.346Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # Tests and live evals
@@ -42,13 +50,19 @@ Run `pytest` for offline regressions. Live scenarios add a real agent and an ind
 
 The eval conftest disables DeepEval telemetry, skips collection when DeepEval is not installed, and marks every test in a feature subfolder of tests/evals as integration while modules directly in tests/evals stay offline.
 
-ScenarioRunner copies a fixture to either a managed workspace or an external project, optionally seeds attachments, and runs a real turn on a shared event loop. It closes the session in finally, reads saved messages and writes transcript.json with tool calls and errors. Scenario tests build judge-backed metrics before running the agent so a missing judge fails early, and assert that the run produced no error events.
+ScenarioRunner copies a fixture to either a managed workspace or an external project, optionally seeds attachments, and runs a real turn on a shared event loop. It closes the session in finally, reads saved messages and writes transcript.json with tool calls and errors. The text editing tests build judge-backed metrics before running the agent so a missing judge fails early, and assert that the run produced no error events.
 
 ## Metrics and model configuration
 
-Tool trajectory requires all expected tools in order (threshold 1.0), argument correctness and GEval correctness use the judge with threshold 0.7, and WorkspaceStateMetric compares files with normalized line endings while ignoring hidden service folders.
+Tool trajectory requires all expected tools in order (threshold 1.0), argument correctness and GEval correctness use the judge with threshold 0.7, and WorkspaceStateMetric compares files with normalized line endings.
 
-Set `EVAL_JUDGE_MODEL` in the process environment or `~/.luna/.env` to an OpenRouter model different from the agent. An empty model raises a configuration error. OpenRouterJudge requests OpenRouter usage cost on each call, raises when the response lacks a billed cost, and refuses log-probability raw responses.
+Choose OpenAI or OpenRouter with `EVAL_PROVIDER` and set distinct `EVAL_AGENT_MODEL` and `EVAL_JUDGE_MODEL` values plus `EVAL_API_KEY` in `tests/evals/evals.env` or the process environment. OpenRouterJudge requests OpenRouter usage cost on each call, raises when the response lacks a billed cost, and refuses log-probability raw responses.
+
+## Project memory across turns
+
+Run `deepeval test run tests/evals/luna_md -m integration` with the configured model pair. The memory driver keeps one agent alive across turns until the scenario requests a restart. It excludes shell and delegation. For each turn, compare the transcript and evidence in `tests/evals/.runs/luna_md/<scenario>/` with the resulting workspace. The checks catch attempted writes even if the final bytes were restored.
+
+In `compaction_twice`, the original prefix still says thousands after the file changes to millions. The test forces compaction twice, leaving just the question after each summary. It checks the agent identity and prefix, then grades the two summaries separately from the reports. This distinguishes recalling a saved agreement from recovering the right number through a file read. Production compaction thresholds stay unchanged.
 
 ## Feature scenarios
 

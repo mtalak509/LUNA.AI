@@ -20,10 +20,10 @@ sources:
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
-generated: { by: "codex", at: "2026-12-13T16:54:15.030Z" }
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T19:17:54.346Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # Middleware stack
@@ -52,7 +52,7 @@ ToolError → Permission (gate) → Decision (confirm) → the tool itself
 and for a model call:
 
 ```
-Permission (hide write tools) → ContextInject (append context) → the model
+Permission (hide write tools) → ContextInject (compose the request) → the model
 ```
 
 Two consequences follow. `ToolErrorMiddleware` sits outside everything, so an exception raised
@@ -112,7 +112,9 @@ and `stop`. Plan therefore hides and blocks every shell invocation, and Confirm 
 one. Direct CLI task controls operate outside the agent middleware; users can still
 list or stop tasks in Plan. See [host shell](../tools/host-shell.md).
 
-## ContextInjectMiddleware — live working context
+## ContextInjectMiddleware — project guidance and live working context
+
+The main agent can have two request-only messages. When the session has [project guidance](../project/prompts-and-procedures.md), the middleware inserts a single user-role message before conversation history, just after the system instructions. Each `project_memory` section identifies its source. File text is escaped so a literal closing tag cannot terminate a section. The middleware works on a copy of the message list. Subagents skip both additions.
 
 Before every model call of the **main** agent (`agent_scope == "main"`; subagents keep a cold
 context), the middleware asks a list of *context providers* for blocks of text and appends them
@@ -134,11 +136,10 @@ Sections are XML tags, the same convention the agent prompts use. The default `A
 
 Design points worth knowing:
 
-- The block is **appended at the tail** instead of edited into the system prompt, which keeps
-  the provider's prompt cache valid across calls.
+- Putting changing attachments at the tail leaves the earlier prefix stable for providers that cache it.
 - It lives only inside the model request (`request.override`), so it is **never persisted** to
   `messages.jsonl` and is rebuilt from disk on every call.
-- Adding a context source means adding a provider (an object with `tag` and an async
+- Adding a live context source means adding a provider (an object with `tag` and an async
   `block(ctx)`), not touching the stack. Providers can be passed to the constructor.
 
 Attachments as a directory listing rather than an upload log is a deliberate choice explained

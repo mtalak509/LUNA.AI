@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bc628cfc578ebe73b93a43d067593555638055c7e0eafc8206f74493fc8fe934",
+  "pageVersion": "sha256:ba8a2f41e4cebdf49564711189adfb5e2769e68ba3d7811af77586daeeafb48c",
   "claims": [
     {
       "id": "claim_abf1df40a7a943afa5832875c25bade7",
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:1cd8e34555ec302da562ce77ade560a11ebd79f9b686869e6a27152a955af72d"
+          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
         }
       ]
     },
@@ -89,10 +89,38 @@
           "version": "repo-file-v1:sha256:b8076754ac9a42b7504638ca1eb546b818c3db5128c5571802ec5a4c7c7e6ee1"
         }
       ]
+    },
+    {
+      "id": "claim_14dfd9df2950490eae9d94fb4b8ae88a",
+      "statement": "The summarizer sees conversation messages without the request-only prefix and is asked to preserve agreement changes, scope, exceptions and save outcomes across repeated compaction.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/base.py#L175-L198",
+          "version": "repo-lines-v1:sha256:ef87d9fd9e84464b1148c90cfc2f0ea7648d597095382fbaa70f514dcd0301af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmI1NGQ2MDMxMTk3YTQxMDBlMjE2YjRhNDc1ZDZiOGU5ZWJjNjFkZGFiNzc4NDc4Y2Y4MmM0ZjVmNTc2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MTQ5ZWE4MWFjNDM3YWEwMjg3MDM1YjE1NmM5NjZjODc0MjQ2NGQ3YWE5NDc4MTVmM2FlMDA0MTAzY2U2ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZTI0ZDNmMGFhMTM0MmJlMmE4ZTM5MzYyYmI3ZGE5ODdiMTU1MjMzOWEyNjc3ZTViMjdmMGY5MGZmMTdmNTQifQ"
+        },
+        {
+          "resource": "repo://core/agent/base.py#L67-L75",
+          "version": "repo-lines-v1:sha256:bbf5ad8bed285d67adf08388c60d815d4cee1d0e36134ea1541322c4ce5b79b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg4M2U5Mjk3YjM5ZTc3Nzk3OWQ1YjM3MTFlYjhmMzZmNzJhN2JlNGI2NGFlOThiY2E2NmU0NTdmMGE4ZDZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE3ZGY0ZGJhNzNjZjMwM2I2YjMxZGVjYzMxMjI0YzIzMjg5YzA5NWUyYWM2NDc1NTA4NTg2OTE4NzUwZTNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://core/agent/middleware/context_inject.py#L105-L136",
+          "version": "repo-lines-v1:sha256:b420e506eeb348fb089ab0e15af02a9603ef604b3ec80b6c34a2d715d0fb1080:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZDA2ZTUyNjZiMTE3OGJkNWJiOTc3ZmI5NmQ2Y2I5ZjQwYjMwMmQzZDk1YjZkYzEzNzdlYTI5ODQwNDYyMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MTIyMjZlMjU4YzQ1OTM1ZGQxOTIxZjE5MWNkNjYxMmY2ZTQwNTFjYTVmODUzZWJhYzExYWFiMTFmOTU2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc7a8f6a927649b989824697e1ca2f64",
+      "statement": "The memory eval grades successive summaries separately from report correctness.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/luna_md/test_luna_md.py#L181-L235",
+          "version": "repo-lines-v1:sha256:2d84b33cb4f4f03cb3b41082f6cde6ba6fe2652de664d31cb5fb51a948f9a317:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZmZlMGYwMWU0ODFiNzU1ZGEzYjI0MDdkNzgzNWQ5Njg3YzlkYzgyNmI5NTRiNjdkZjAyMzYxODY5ZGE4NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjUwMjQ3ZjJiMTg2ZjcyMWY2ZTI3M2E2ZWMzYWJmOWNhMWY1MjJhNjg0YWU5ZjUyYmFhZDI0M2Q0MDY0NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZmY4ZmM1N2Q1ZDcyZmE3MjNhOWIxZWM4ZmMwYzM4NWFhYjMzZTQ4ZjQwZjZmMTJiNDg1NWNlZWU1NTlhZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:48:37.665Z"
+    "at": "2026-12-24T21:42:35.851Z"
   }
 }

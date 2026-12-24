@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f8bb2e7147f5353f67fc1a79dd3ce7be1b0738a6229d8fbcc7e8d0585e7d44f7",
+  "pageVersion": "sha256:0b3c7e52874748d9004a65dbea97d8bd44231749f7c521cc44b844dc54e457bd",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://pyproject.toml#L5-L10",
-          "version": "repo-lines-v1:sha256:e08b7ba72e475ef40f9aaa0bff2354993ea7c5f95fd923539f6be5576a12cc67:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYTgxYzM4MzZlZGVmMmQwYmExMWQyMzUzZmI2ZGFiYzc3NzE1MGE3Y2E4M2VhMGQ5ZTlhNzAzMTNmZWFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJhY2Q0ZTFiNzQyNDRmNTBkMzQ0MzUxYmU5YmJhNGU4OGEwODY5ZGE1ZjMxOWNjZTE3MmM5Y2Q1ZjZhNjY2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY5MjE3YTE5NmE1NzNiZTI0YTQwYzE0N2NlZjcwMjQ1OGM4NTYyYWE3ZmI3NWI5YWNmNGFiYWMwNjI2Y2UyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThjZWI2NDA1OWYzM2Q4NmMzYTE5ZmRkNDdmMWMwMzc1NGJkOWJkOWFhOTdlZWFjOWYzNDUyYTdlMTMxODI3ZiJ9"
+          "version": "repo-lines-v1:sha256:4e4c1548aa0c24d8f0e72c2f0b864a80ff7e3ae0c442b2a23bec137f7dedfea3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYTgxYzM4MzZlZGVmMmQwYmExMWQyMzUzZmI2ZGFiYzc3NzE1MGE3Y2E4M2VhMGQ5ZTlhNzAzMTNmZWFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJhY2Q0ZTFiNzQyNDRmNTBkMzQ0MzUxYmU5YmJhNGU4OGEwODY5ZGE1ZjMxOWNjZTE3MmM5Y2Q1ZjZhNjY2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY5MjE3YTE5NmE1NzNiZTI0YTQwYzE0N2NlZjcwMjQ1OGM4NTYyYWE3ZmI3NWI5YWNmNGFiYWMwNjI2Y2UyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThjZWI2NDA1OWYzM2Q4NmMzYTE5ZmRkNDdmMWMwMzc1NGJkOWJkOWFhOTdlZWFjOWYzNDUyYTdlMTMxODI3ZiJ9"
         },
         {
           "resource": "repo://pyproject.toml#L54-L58",
@@ -69,7 +69,7 @@
       "statement": "The transient OpenWiki run state openwiki/.run.json is git-ignored.",
       "evidence": [
         {
-          "resource": "repo://.gitignore#L51-L52",
+          "resource": "repo://.gitignore#L52-L53",
           "version": "repo-lines-v1:sha256:d13b355b4a4c0d6a260fcb366eb532595c1b9b701614d76127bcb20fae2cf115:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRhNmFlNGVhOGZkZGE5MzcxMWIyYzI0N2RjMDEzOGFlN2ZiMmFjMmY0ZjQzOGMwNDZhYWM0NTBlNzExZTI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRmZTU4OTY5MTk5OTdjYTI1ZGQzOWJiZGQ4M2IyNzQ3ODRhNDhmOGQwMzVkNzk1Y2MzMmE4MDYxNjk1NTNkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAwYTBlMTFlNDZmYzgzYWQ0ODJhODNhMmIxODdjOGE4ODUwZWZlOTE2YjYyM2IxZDdlZmQzMmQ2MmRhZDUyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzIwMjhjNTU0NmMzYjRmYjVmM2VhYmYzMDZlYzcyZDRmNTUwMTc0NDFkMTk3MDQ5ZGI5NGQzZjA2OWEwZjJkNCJ9"
         }
       ]
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md",
-          "version": "repo-file-v1:sha256:85e25b1f7b374712760d61a38bad298b0de79ef52c5592ac19e1d4f7a85b5576"
+          "version": "repo-file-v1:sha256:2eb12fe6110d6d3d835b61f7e6b396f7689107ccf7fa15d50cae7331739ef1f8"
         }
       ]
     },
@@ -126,7 +126,7 @@
         },
         {
           "resource": "repo://tests/test_core_wheel.py",
-          "version": "repo-file-v1:sha256:7d062f399f6abc77e2ae85b42ab0ccad2568e000ecb6c4c2418200ef6db79558"
+          "version": "repo-file-v1:sha256:89c60d1fa01d02a4f9c4b09ce6e3c0ac433454ad7aa44e9cdd7a2d51a300e697"
         }
       ]
     },
@@ -140,7 +140,7 @@
         },
         {
           "resource": "repo://scripts/build_standalone.py",
-          "version": "repo-file-v1:sha256:17a64abe2a7f2dac8378119e69d4030fa445e4b4efb967aa55e1d34d22c70c4c"
+          "version": "repo-file-v1:sha256:a8a14f6c29bbc0cedbc24f443db0c450a09e8a53b4e5a5f82d74522b3c35bd97"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/build_standalone.py",
-          "version": "repo-file-v1:sha256:17a64abe2a7f2dac8378119e69d4030fa445e4b4efb967aa55e1d34d22c70c4c"
+          "version": "repo-file-v1:sha256:a8a14f6c29bbc0cedbc24f443db0c450a09e8a53b4e5a5f82d74522b3c35bd97"
         }
       ]
     },
@@ -164,7 +164,7 @@
         },
         {
           "resource": "repo://scripts/build_standalone.py",
-          "version": "repo-file-v1:sha256:17a64abe2a7f2dac8378119e69d4030fa445e4b4efb967aa55e1d34d22c70c4c"
+          "version": "repo-file-v1:sha256:a8a14f6c29bbc0cedbc24f443db0c450a09e8a53b4e5a5f82d74522b3c35bd97"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:6d62e1528de3774fc2a291a2448e5084f2149115f25e9d005abb7a5005a79c15"
+          "version": "repo-file-v1:sha256:c323c0ebe5c1ebed12b0f1006a8081e04155027f45e74a702e5a0d468d04b3a5"
         },
         {
           "resource": "repo://core/agent/session.py",
@@ -323,10 +323,28 @@
           "version": "repo-lines-v1:sha256:7c24a6decf30180a020c77887f4c4478552d9ccc1a25a5423f8d43bb52d0f183:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOGVjZWU3MWYyZjQzYjQ0NWQwMTM1NDRhNzgwYjI2NzI5NjljMzUxZWI0NDYxZjU1OGU3NDU0OTUzMzMzYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZDZkY2IxMTEyZmIxYzc3YmEzM2Q1Y2RiMzhmN2M1Yzk3MDUwZDc4YTQwZDdkY2U5MjA5MzJlMTllOWE4YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_16050f04eb5e4e0dbb181f9797929ea7",
+      "statement": "The Core wheel regression and the standalone builder both require init_memory.ru.md.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build_standalone.py#L18-L24",
+          "version": "repo-lines-v1:sha256:a06c0c35723f251a40a2b90e4d0262d22000afff2ad87b02b484c50e9880abca:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwY2FmNDQxYTFhYWQyMjQwZTdhYWNjYmIyYTczOTE1ZmM1Y2U2MmE5MGViODU3ODM2ZDkwNWM2ODc2MGM3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJlN2UyNjUxZmEwOTRhNjJkNDljMmFhYjU4MzQyOWYwMTcwZjRlM2FhNDYxOWQ2ODk1OTgxMTdmOGY3M2VjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA0Y2U0ZWZiNzNlYzZiYjJiNjY1YWI0OWQ2NzYwYTZmOTgyMDdhNTIwODk4ZTBiNzE5MmVmY2JhODEyZjgzNiJ9"
+        },
+        {
+          "resource": "repo://scripts/build_standalone.py#L215-L229",
+          "version": "repo-lines-v1:sha256:0b1036771e639263791078456c9c8354812691dd95c3b778a177b78df6b501a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzM0MWEyMzE3NjU0Zjg0ZTE5NDg1ZjRjMzBlZTk2NTJiOWJmYzBiZjMwNTBhZDFjMjdlNjQyNTY1NjRlZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NjBhMWViZGYyNDliZDBmM2FhMDRlOTYwMzVhODY2NWMzYzhlMDUyNWE5NWE4MDQ3MDU2YTQ1MTcxZThmZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYTY1NzgxZjBjODczOGUyN2UyMWU2MmFlNzkyYWY3MTAzZWRiMDc2MWE3YjJmMzllZDRkM2M4NGY4NTVhYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5YjNiMTMzNDNhNjRjOTAxNzIxMDlhMDQxOGQxOTQ3MzI1MjgwMGEyYTcxMzU3YjVlYjBjMmY3NjAzOWU0OWMifQ"
+        },
+        {
+          "resource": "repo://tests/test_core_wheel.py#L32-L38",
+          "version": "repo-lines-v1:sha256:88cf6eb9e4096bb46e19af1ff42f9171fb59cdf0612ca7832846bf747d31c882:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ0N2M2MzE3MzYxMTU2Zjg3MTI3MWUzZDNkZjIwZGI4ZGJlMDdiYTU0NTQ2MDgzZDlmMmMzMmZhOTQyNmE5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E0NTljMzZiNTYzODEyNDhhOWQwOWY2N2E2NWE0Y2NlYWMzOWM3YTNjY2I1ZmI4ZWI2NDhhNDkxYTRkZjEwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVlYzRiMjgwOGYzMjM4Y2NmNDZmYmRhMzVlMDgxYWViMzAwM2Y2ZmI0Y2ZkOWIyZDlhMzg1MjE5MGVmNGJmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ2YjE5NTNjMTVjY2E3MTk2MTg5ZGY1MjM5NWM4NDdjMWJkOTI4ZGQ4N2E5YmVlMjY3ZGI5NjJiOWUxNzE1NyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T19:17:54.346Z"
+    "at": "2026-12-24T21:42:35.851Z"
   }
 }

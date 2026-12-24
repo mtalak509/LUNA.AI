@@ -6,6 +6,8 @@ tags: [modes, hitl, permissions, confirmation, workflow]
 sources:
   - id: openwiki-source-0999e357957975c8879ee999
     resource: repo://cli/commands.py
+  - id: openwiki-source-d23fb6387169d3d01a2355f0
+    resource: repo://core/agent/middleware/decision.py
   - id: openwiki-source-07e76361ddee296c51381ff5
     resource: repo://core/agent/session.py
   - id: openwiki-source-23ea0cffc72ce040b46eb998
@@ -16,10 +18,12 @@ sources:
     resource: repo://core/agent/tools/hitl_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
-generated: { by: "codex", at: "2026-12-13T16:57:37.236Z" }
+  - id: openwiki-source-11ae840fe50156aa29722dff
+    resource: repo://core/procedures/main_agent.ru.md
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T19:17:54.346Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # Permission and decision modes, human-in-the-loop
@@ -58,6 +62,8 @@ also gates their file writes and shell calls through the same session HITL surfa
 stop background work. Users can list and stop tasks through `/shell tasks` and `/shell stop <id>`
 without an agent turn or confirmation gate. These direct controls
 remain available in Plan; agent `shell` calls remain blocked. See [host shell](../tools/host-shell.md).
+
+These controls also apply to [project memory](../project/prompts-and-procedures.md). For example, declining a proposed save keeps the file unchanged. The agent is instructed to follow the standing preference in this conversation without retrying the write. Starting a new conversation restores the defaults from disk.
 
 ## Questions from the agent
 
