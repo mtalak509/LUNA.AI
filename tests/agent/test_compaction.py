@@ -9,10 +9,16 @@ Summarizer фейковый (инжектируется), `MessageStore` нас�
 
 from __future__ import annotations
 
+from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.tools import tool
 
+from core.agent.base import BaseAgent
 from core.agent.compaction import HistoryCompactor
+from core.agent.context_assembler import AgentContext, ContextBlock
 from core.agent.messages import MessageStore
+from core.providers.history import DefaultHistoryPolicy
+from tests.agent.test_base import _drain, make_main_config
 
 
 def _fake_summarizer(text: str = "СВОДКА"):
@@ -109,3 +115,54 @@ async def test_split_zero_means_no_compaction(tmp_path) -> None:
 
     assert result is msgs
     assert calls["n"] == 0
+
+
+async def test_injected_text_never_becomes_history(tmp_path) -> None:
+    requests = []
+
+    class Recorder(FakeMessagesListChatModel):
+        def bind_tools(self, tools, **kwargs):
+            return self
+
+        def _generate(self, messages, *args, **kwargs):
+            requests.append(messages)
+            return super()._generate(messages, *args, **kwargs)
+
+    @tool
+    def lookup() -> str:
+        """Look up the current value."""
+        return "tool result"
+
+    model = Recorder(
+        disable_streaming=True,
+        responses=[
+            AIMessage("", tool_calls=[{"name": "lookup", "args": {}, "id": "call_1"}]),
+            AIMessage("first answer"),
+            AIMessage("compact history"),
+            AIMessage("second answer"),
+            AIMessage("reopened answer"),
+        ],
+    )
+    marker = "private memory"
+    config = make_main_config(
+        context=AgentContext("system", (ContextBlock("LUNA.md", marker),)),
+        tool_pool=[lookup],
+        session_root=tmp_path,
+    )
+    agent = BaseAgent(model, config, DefaultHistoryPolicy())
+    agent._compactor = HistoryCompactor(
+        agent._store, agent._make_summarizer(), trigger_tokens=1, keep_messages=1
+    )
+    await _drain(agent)
+    await _drain(agent)
+    await _drain(BaseAgent(model, config, DefaultHistoryPolicy()))
+
+    first, tool_reply, summary, second, replay = requests
+    assert tool_reply[-1].text == "tool result"
+    assert "first answer" in summary[-1].text and marker not in str(summary)
+    assert marker not in (tmp_path / ".runtime/messages.jsonl").read_text("utf-8")
+    for request in (first, tool_reply, second, replay):
+        assert request[0].text == "system"
+        assert marker in request[1].text == first[1].text
+        assert str(request).count(marker) == 1
+    assert "compact history" in second[2].text == replay[2].text

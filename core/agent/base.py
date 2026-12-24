@@ -165,7 +165,7 @@ class BaseAgent:
             ToolErrorMiddleware(),
             PermissionMiddleware(),
             DecisionMiddleware(),
-            ContextInjectMiddleware(),
+            ContextInjectMiddleware(memory=self.agent_config.context.memory),
         ]
 
     def _make_summarizer(self) -> Summarizer:

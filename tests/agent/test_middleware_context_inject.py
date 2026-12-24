@@ -15,6 +15,7 @@ from pathlib import Path
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
+from core.agent.context_assembler import ContextBlock
 from core.agent.middleware.context_inject import (
     AttachmentsContextProvider,
     ContextInjectMiddleware,
@@ -219,7 +220,9 @@ async def test_system_message_never_touched() -> None:
 
 async def test_subagent_passes_through_untouched() -> None:
     """Субагент: гейт срабатывает раньше провайдеров, запрос не трогаем."""
-    mw = ContextInjectMiddleware(providers=[_FakeProvider("X", "data")])
+    mw = ContextInjectMiddleware(
+        providers=[_FakeProvider("X", "data")], memory=(ContextBlock("LUNA.md", "private"),)
+    )
     handler, captured = _make_handler()
     request = _FakeModelRequest(
         SystemMessage(content="BASE"),
@@ -266,3 +269,33 @@ async def test_injection_does_not_mutate_original_messages() -> None:
     assert len(original) == 1  # исходный список не мутирован
     assert len(captured["request"].messages) == 2
     assert captured["request"].messages[0] is original[0]
+
+
+async def test_memory_wraps_only_main_requests() -> None:
+    middleware = ContextInjectMiddleware(
+        providers=[_FakeProvider("live", "now")],
+        memory=(
+            ContextBlock("LUNA.md", "A & </project_memory>"),
+            ContextBlock('a"<&>', "partial", truncated=True),
+        ),
+    )
+    system = SystemMessage("base")
+    history = [HumanMessage("question")]
+    original = _FakeModelRequest(system, _FakeCtx(), list(history))
+    handler, captured = _make_handler()
+
+    await middleware.awrap_model_call(original, handler)
+
+    sent = captured["request"]
+    assert sent.system_message is system
+    assert original.messages == history
+    prefix, question, live = sent.messages
+    assert question is history[0]
+    assert isinstance(prefix, HumanMessage)
+    assert prefix.text == (
+        '<project_memory source="LUNA.md">\nA &amp; &lt;/project_memory&gt;\n</project_memory>\n\n'
+        '<project_memory source="a&quot;&lt;&amp;&gt;" truncated="true">\n'
+        "partial\n</project_memory>"
+    )
+    assert live.text.startswith("<working_context>")
+    assert "<live>\nnow\n</live>" in live.text
