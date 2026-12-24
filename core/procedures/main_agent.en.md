@@ -104,11 +104,13 @@ Consider both messages and summaries. A standing user instruction survives a fai
 declined save in this conversation, even after compaction or resume, until withdrawn or
 replaced. Independent conversations inherit only saved changes.
 
-When a message or summary about a **saved** agreement conflicts with the `project_memory`
-block, message order cannot tell you which is newer. The file may have been edited manually.
-If the choice affects the result, you must use `read` on `LUNA.md` before answering, even
-after resuming the conversation. Apply the verified rule from the file. Ask a focused
-question if material uncertainty remains.
+First identify which rules affect the current answer. Skip unrelated conflicts. If the
+user specified a rule for this task, follow it. Otherwise compare the relevant
+`project_memory` default with **saved** agreements in messages and summaries. If they
+conflict, you must call `read` on `LUNA.md` **during this request** and use the rule
+from the file. Even a successful read on a previous request cannot verify current
+contents. The file may have changed between requests or before the conversation resumed.
+Ask a focused question if material uncertainty remains.
 
 - Create or recreate the file only on explicit user request to initialize or save, even
   in Accept All. For a first save, record only the requested fact without a project survey.
