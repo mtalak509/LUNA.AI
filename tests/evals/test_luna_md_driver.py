@@ -201,7 +201,7 @@ async def test_manual_edit_requires_read_after_resume(model: OfflineModel, tmp_p
         AIMessage("Центр финансовой ответственности"),
         AIMessage("12000 thousands"),
     ]
-    case, violations = await _play(golden, tmp_path)
+    case, violations, _ = await _play(golden, tmp_path)
     assert violations == ["turn 3: missing read of current LUNA.md rule"]
     assert case.actual_output
     evidence = json.loads(case.actual_output)
@@ -216,7 +216,7 @@ async def test_judge_sees_optional_ls_defaults_and_project_guidance(
 
     golden = _golden("ordinary")
     model.responses = [call("ls"), call("read", path="may.md"), AIMessage("done")]
-    case, violations = await _play(golden, tmp_path)
+    case, violations, _ = await _play(golden, tmp_path)
     assert not violations
     judged = _judge_case(case, tmp_path)
     assert case.tools_called and case.tools_called[0].input_parameters == {}
@@ -225,3 +225,89 @@ async def test_judge_sees_optional_ls_defaults_and_project_guidance(
     assert judged.tools_called[1].input_parameters == {"path": "may.md"}
     assert "Перед изменением памяти проверь наличие файла" in judged.input
     assert "<working_method>" not in judged.input
+
+
+async def test_compaction_evidence_rejects_masked_failure(
+    model: OfflineModel, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from deepeval.metrics.utils import copy_metrics
+    from deepeval.test_case import LLMTestCase
+    from langchain_core.messages import ToolMessage
+
+    from tests.evals.luna_md import test_luna_md as suite
+    from tests.evals.luna_md.metrics import CompactionEvidenceMetric
+
+    golden = _golden("compaction_twice")
+    meta = golden.additional_metadata or {}
+    model.responses = [
+        AIMessage("12000 thousands"),
+        call("read", path="LUNA.md"),
+        call("edit", path="LUNA.md", old_string="тысячах", new_string="миллионах"),
+        AIMessage("saved"),
+        AIMessage("saved millions instead of thousands"),
+        call("read", path="LUNA.md"),
+        AIMessage("12 millions"),
+        AIMessage("agreement lost"),
+        call("read", path="LUNA.md"),
+        AIMessage("12 millions"),
+        AIMessage("12 millions"),
+    ]
+    case, violations, original = await suite._play(golden, tmp_path)
+    assert not violations
+    query = golden.input
+
+    def score() -> float:
+        (metric,) = copy_metrics([CompactionEvidenceMetric(original, query)])
+        assert isinstance(metric, CompactionEvidenceMetric)
+        return metric.measure(case)
+
+    stable_prefix_score = score()
+    for turn in range(1, 5):
+        evidence = tmp_path / f"turn-{turn:02d}" / "evidence.json"
+        assert json.loads(evidence.read_text("utf-8"))["same_agent_as_first_turn"]
+    rebuilt = MemoryDriver.open(tmp_path, original.workspace, session_id="rebuilt")
+    try:
+        assert rebuilt.session._agent
+        first = original.agents[0]
+        original.agents[0] = rebuilt.session._agent
+        rebuilt_score = score()
+        original.agents[0] = first
+    finally:
+        await rebuilt.close()
+    original.tails[0].insert(0, ToolMessage("saved", tool_call_id="edit"))
+    leaked_tail_score = score()
+    original.tails[0].pop(0)
+    assert rebuilt_score == leaked_tail_score == 0.0
+    assert stable_prefix_score == 1.0
+    original.prefixes[-1] = original.prefixes[-1].replace("тысячах", "миллионах")
+    assert score() == 0.0
+
+    class StubJudge:
+        def __init__(self, criteria: list[str]) -> None:
+            self.criteria = criteria
+
+        def measure(self, evidence: LLMTestCase) -> float:
+            assert evidence.actual_output
+            if self.criteria == meta["summary_criteria"]:
+                assert "12 millions" not in evidence.actual_output
+                return float("saved millions" in evidence.actual_output)
+            assert self.criteria == meta["judge_criteria"]
+            return float(evidence.actual_output.count("12 millions") == 3)
+
+    monkeypatch.setattr(suite, "scenario_correctness", StubJudge)
+    evaluations = suite._correctness_cases(case, meta, original)
+    first_summary, second_summary = [evidence for evidence, _ in evaluations[1:]]
+    assert len(json.loads(first_summary.input)) == 2
+    assert len(json.loads(second_summary.input)) == 3
+    assert [c.name for c in first_summary.tools_called or []] == ["read", "edit"]
+    assert [c.name for c in second_summary.tools_called or []] == ["read", "edit", "read"]
+    judged = suite._judge_case(second_summary, tmp_path)
+    turns = json.loads(judged.input)["turns"]
+    assert "тысячах" in turns[2]["model_prefix"]
+    assert "миллионах" in turns[2]["disk_memory_before"]
+    assert turns[2]["tools"] == ["read"]
+    correct_report_score, first_score, summary_lost_score = [
+        judge.measure(evidence) for evidence, judge in evaluations
+    ]
+    assert first_score >= 0.7
+    assert summary_lost_score < 0.7 and correct_report_score >= 0.7

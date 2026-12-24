@@ -16,6 +16,7 @@ from core.agent.bootstrap import SessionAgent, build_session_agent, init_process
 from core.agent.compaction import HistoryCompactor, Summarizer
 from core.agent.messages import MessageStore
 from core.agent.middleware import ContextInjectMiddleware
+from core.agent.runtime import AgentRuntimeContext
 from core.agent.session import AgentSession
 from core.config import require_default
 from tests.evals.config import eval_settings
@@ -102,6 +103,7 @@ class MemoryDriver:
         ScenarioRunner._save_transcript(run, {})
         evidence = {
             "session": self.session.session_id,
+            "same_agent_as_first_turn": self.agents[-1] is self.agents[0],
             "prefixes": self.prefixes[start:],
             "resolutions": self.resolutions[decisions:],
             "summaries": self.summaries[summaries:],
@@ -134,10 +136,10 @@ class MemoryDriver:
 
         async def observe(
             middleware: ContextInjectMiddleware,
-            request: ModelRequest,
-            handler: Callable[[ModelRequest], Awaitable[ModelResponse]],
+            request: ModelRequest[AgentRuntimeContext],
+            handler: Callable[[ModelRequest[AgentRuntimeContext]], Awaitable[ModelResponse]],
         ) -> ModelResponse:
-            async def capture(actual: ModelRequest) -> ModelResponse:
+            async def capture(actual: ModelRequest[AgentRuntimeContext]) -> ModelResponse:
                 if actual.runtime.context.agent_scope == "main":
                     first = actual.messages[0].text
                     self.prefixes.append(first if first.startswith("<project_memory ") else "")

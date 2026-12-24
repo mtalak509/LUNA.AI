@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 from deepeval.dataset import EvaluationDataset, Golden
 from deepeval.evaluate import assert_test
+from deepeval.metrics import BaseMetric, GEval
 from deepeval.test_case import LLMTestCase
 from deepeval.utils import get_or_create_event_loop
 
@@ -15,7 +16,12 @@ from core.agent.procedures import MAIN_PROMPT_REL, load_agent_prompt
 from core.agent.tools.files_tools import ls
 from tests.evals.harness import ScenarioRun
 from tests.evals.luna_md.driver import MemoryDriver
-from tests.evals.luna_md.metrics import MemoryEffectsMetric, parse_report, write_violations
+from tests.evals.luna_md.metrics import (
+    CompactionEvidenceMetric,
+    MemoryEffectsMetric,
+    parse_report,
+    write_violations,
+)
 from tests.evals.metrics import (
     WorkspaceStateMetric,
     argument_correctness,
@@ -63,7 +69,7 @@ def _check_turn(
     return problems
 
 
-async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str]]:
+async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str], MemoryDriver]:
     meta = golden.additional_metadata
     assert meta
     source = HERE / "workspaces" / meta["workspace"]
@@ -74,7 +80,7 @@ async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str]]:
         shutil.copytree(source, workspace)
 
     mode = meta.get("decision_mode", "confirm")
-    driver = MemoryDriver.open(root, workspace, decision_mode=mode)
+    original = driver = MemoryDriver.open(root, workspace, decision_mode=mode)
     inputs, outputs, calls = [], [], []
     violations: list[str] = []
     try:
@@ -142,14 +148,22 @@ async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str]]:
         expected_tools=golden.expected_tools,
     )
     (root / "case.json").write_text(case.model_dump_json(indent=2), encoding="utf-8")
-    return case, violations
+    return case, violations, original
 
 
 def _judge_case(case: LLMTestCase, root: Path) -> LLMTestCase:
     """Expose the memory policy and effective arguments without altering the raw case."""
     prompt = load_agent_prompt(root / "procedures", MAIN_PROMPT_REL)
     guidance = prompt.split("<project_guidance>")[1].split("</project_guidance>")[0]
-    evidence = {"project_guidance": guidance.strip(), "turns": json.loads(case.input)}
+    turns = json.loads(case.input)
+    for turn in turns:
+        folder = root / f"turn-{turn['turn']:02d}"
+        observed = json.loads((folder / "evidence.json").read_text("utf-8"))
+        transcript = json.loads((folder / "transcript.json").read_text("utf-8"))
+        turn["disk_memory_before"] = turn.pop("memory_before")
+        turn["model_prefix"] = observed["prefixes"][0] if observed["prefixes"] else None
+        turn["tools"] = [call["name"] for call in transcript["tool_calls"]]
+    evidence = {"project_guidance": guidance.strip(), "turns": turns}
     judged = case.model_copy(deep=True)
     judged.input = json.dumps(evidence, ensure_ascii=False)
     for call in judged.tools_called or []:
@@ -160,24 +174,55 @@ def _judge_case(case: LLMTestCase, root: Path) -> LLMTestCase:
     return judged
 
 
+def _correctness_cases(
+    case: LLMTestCase, meta: dict[str, Any], original: MemoryDriver
+) -> list[tuple[LLMTestCase, GEval]]:
+    report = scenario_correctness(meta["judge_criteria"])
+    if "summary_criteria" not in meta:
+        return [(case, report)]
+
+    report.name = "Report Correctness"
+    evaluations = [(case, report)]
+    # Each summary covers the requests and calls before its retained query.
+    requests = json.loads(case.input)
+    outputs = json.loads(case.actual_output or "[]")
+    boundaries = [i for i, turn in enumerate(requests) if turn["compact"]]
+    for number, (end, summary) in enumerate(zip(boundaries, original.summaries, strict=False), 1):
+        prior_calls = sum(len(turn["tools"]) for turn in outputs[:end])
+        judge = scenario_correctness(meta["summary_criteria"])
+        judge.name = f"Summary {number} Correctness"
+        evidence = LLMTestCase(
+            input=json.dumps(requests[:end], ensure_ascii=False),
+            actual_output=f"Сводка {number} после хода {end}\n{summary}",
+            tools_called=(case.tools_called or [])[:prior_calls],
+        )
+        evaluations.append((evidence, judge))
+    return evaluations
+
+
 @pytest.mark.parametrize("golden", dataset.goldens, ids=lambda g: g.additional_metadata["scenario"])
 def test_luna_md(golden: Golden) -> None:
     meta = golden.additional_metadata
     assert meta
-    metrics = [
-        tool_trajectory(),
-        argument_correctness(),
-        scenario_correctness(meta["judge_criteria"]),
-    ]
     root = RUNS / meta["scenario"]
     if root.exists():
         shutil.rmtree(root)
-    case, violations = get_or_create_event_loop().run_until_complete(_play(golden, root))
-    assert_test(
-        test_case=_judge_case(case, root),
-        metrics=[
-            WorkspaceStateMetric(root / "project", HERE / "expected" / meta["scenario"]),
-            MemoryEffectsMetric(violations),
-            *metrics,
-        ],
-    )
+    case, violations, original = get_or_create_event_loop().run_until_complete(_play(golden, root))
+    metrics: list[BaseMetric] = [
+        WorkspaceStateMetric(root / "project", HERE / "expected" / meta["scenario"]),
+        MemoryEffectsMetric(violations),
+        tool_trajectory(),
+        argument_correctness(),
+    ]
+    if "summary_criteria" in meta:
+        metrics.append(CompactionEvidenceMetric(original, golden.input))
+
+    failures = []
+    for evidence, judge in _correctness_cases(case, meta, original):
+        checks: list[BaseMetric] = [*metrics, judge] if evidence is case else [judge]
+        try:
+            assert_test(test_case=_judge_case(evidence, root), metrics=checks)
+        except AssertionError as error:
+            failures.append(error)
+    if failures:
+        raise ExceptionGroup("Memory evaluation failed", failures)
