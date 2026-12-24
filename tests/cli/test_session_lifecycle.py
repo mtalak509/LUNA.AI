@@ -296,3 +296,53 @@ async def test_repl_prompt_spacing(client, monkeypatch, capsys, interactive):
         else "Project\nSettings saved\nAnswer\n\n"
     )
     assert capsys.readouterr().out == expected
+
+
+@pytest.mark.parametrize("size,limit", [(8, None), (16, "8 KiB"), (40, "32 KiB")])
+async def test_memory_notice_first_use_after_attachment(client, monkeypatch, size, limit):
+    from core.agent import base, bootstrap
+    from core.agent.session import SessionManager
+
+    class Graph:
+        async def astream(self, *args, **kwargs):
+            yield "custom", {"type": "normal"}
+
+    monkeypatch.setattr(base, "create_agent", lambda **kwargs: Graph())
+    secret = "private-file-text"
+    (client.workspace / "LUNA.md").write_bytes(secret.encode().ljust(size * 1024, b"x"))
+    source = client.workspace / "incoming.txt"
+    source.touch()
+    client.attach(source, overwrite=False)
+    entry = client.entry
+    sessions_root = client.manager.catalog.root
+    factories = bootstrap.build_agent_factory(bootstrap.init_process(sessions_root.parent))
+
+    async def collect(runner):
+        runner.run_turn("hello")
+        await runner.wait_turn()
+        events = []
+        async for event in runner.events():
+            if event.mode == "control" and event.data.get("type") == "turn_done":
+                break
+            events.append(event)
+        assert events[-1].data == {"type": "normal"}
+        for notice in events[:-1]:
+            assert (notice.namespace, notice.mode) == ("main", "custom")
+            assert notice.data["type"] == "project_memory_warning"
+            assert limit is not None
+            assert "LUNA.md" in notice.data["message"] and limit in notice.data["message"]
+            assert secret not in notice.data["message"]
+            journal = (entry.root / ".runtime/messages.jsonl").read_text(encoding="utf-8")
+            assert notice.data["message"] not in journal
+        return len(events) - 1
+
+    counts = []
+    for turns in (2, 1):
+        manager = SessionManager(sessions_root, factories)
+        try:
+            runner = manager.get_session(entry.session_id)
+            for _ in range(turns):
+                counts.append(await collect(runner))
+        finally:
+            await manager.close()
+    assert counts == ([1, 0, 1] if limit else [0, 0, 0])

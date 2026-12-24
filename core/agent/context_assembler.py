@@ -92,11 +92,17 @@ class ContextAssembler:
             if truncated:
                 truncated_names.append(name)
             elif not size_notice and _MAX_BYTES - remaining > _WARN_BYTES:
-                size_notice = f"{name}: project memory exceeds {_WARN_BYTES} bytes."
+                size_notice = (
+                    f"{name}: loaded all project memory. Size exceeds "
+                    f"{_WARN_BYTES // 1024} KiB ({_WARN_BYTES} bytes)."
+                )
 
         if truncated_names:
             names = ", ".join(truncated_names)
-            self._warnings.append(f"{names}: project memory truncated at {_MAX_BYTES} bytes.")
+            self._warnings.append(
+                f"{names}: project memory truncated at {_MAX_BYTES // 1024} KiB "
+                f"({_MAX_BYTES} bytes). Later instructions may be missing."
+            )
         elif size_notice:
             self._warnings.append(size_notice)
         return AgentContext(prompt, tuple(memory))

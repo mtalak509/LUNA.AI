@@ -249,3 +249,34 @@ def test_managed_memory_tracks_creation_and_deletion_only_on_build(tmp_path, hol
     assert empty.agent_config.context.memory == ()
     assert loaded.agent_config.context.memory[0].content == "new"
     assert bootstrap.build_session_agent(root, procedures).agent_config.context.memory == ()
+
+
+async def test_interrupted_warning_stream_keeps_only_undelivered_notices(tmp_path, monkeypatch):
+    from core.config import InfraConfig
+
+    workspace = tmp_path / "project"
+    workspace.mkdir()
+    for source in ("LUNA.md", "other.md"):
+        (workspace / source).mkdir()
+    monkeypatch.setattr(bootstrap.ContextAssembler, "_sources", ("LUNA.md", "other.md"))
+    agent = bootstrap.build_session_agent(
+        tmp_path / "session", bootstrap.init_process(tmp_path), workspace_path=workspace
+    )
+
+    async def stream(*args, **kwargs):
+        yield bootstrap.StreamEvent("main", "custom", {"type": "normal"})
+
+    monkeypatch.setattr(bootstrap, "BaseAgent", FakeBaseAgent)
+    monkeypatch.setattr(FakeBaseAgent, "run_stream", stream, raising=False)
+
+    def turn():
+        return agent._stream(InfraConfig(), None, None, "hello", "act", "confirm", "s")
+
+    first = turn()
+    event = await anext(first)
+    assert event.data["type"] == "project_memory_warning"
+    assert "LUNA.md" in event.data["message"]
+    await first.aclose()
+    second = [event async for event in turn()]
+    assert [event.data["type"] for event in second] == ["project_memory_warning", "normal"]
+    assert "other.md" in second[0].data["message"]

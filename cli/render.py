@@ -428,7 +428,9 @@ class TurnView:
             return
 
         etype = data.get("type")
-        if etype == "namespace_open":
+        if etype == "project_memory_warning" and isinstance(data.get("message"), str):
+            self.note("⚠ " + _plain(data["message"]))
+        elif etype == "namespace_open":
             self._flush_md()
             ns = _plain(str(data.get("namespace") or ""))
             self.activity = f"subagent {ns}"

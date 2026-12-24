@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import tempfile
+from collections import deque
 from collections.abc import AsyncIterator, Callable
 from dataclasses import replace
 from pathlib import Path
@@ -72,7 +73,7 @@ class SessionAgent:
         warnings: tuple[str, ...] = (),
     ) -> None:
         self.agent_config = agent_config
-        self._pending_warnings = warnings
+        self._pending_warnings = deque(warnings)
         self.model_binding = model_binding
         self.settings = settings
         self.config_home = config_home
@@ -105,6 +106,14 @@ class SessionAgent:
         decision_mode: str,
         session_id: str,
     ) -> AsyncIterator[StreamEvent]:
+        while self._pending_warnings:
+            message = self._pending_warnings.popleft()
+            yield StreamEvent(
+                namespace="main",
+                mode="custom",
+                data={"type": "project_memory_warning", "message": message},
+            )
+
         tools = FULL_POOL
         if cfg.enabled_tools is not None:
             enabled = set(cfg.enabled_tools)
