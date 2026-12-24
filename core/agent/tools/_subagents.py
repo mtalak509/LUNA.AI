@@ -12,6 +12,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool, ToolException
 
 from core.agent.base import AgentConfig, BaseAgent
+from core.agent.context_assembler import AgentContext
 from core.agent.procedures import load_agent_prompt
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
@@ -64,7 +65,7 @@ class SubagentFactory:
         """
         agent_md = load_agent_prompt(self.procedures_root, _agent_md_rel(subagent_type))
         agent_config = AgentConfig(
-            agent_md=agent_md,
+            context=AgentContext(agent_md),
             tool_pool=assemble_pool(
                 self.full_pool,
                 agent_scope="subagent",

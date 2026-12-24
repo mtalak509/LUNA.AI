@@ -26,6 +26,7 @@ from core.agent.base import (
     BaseAgent,
     StreamEvent,
 )
+from core.agent.context_assembler import AgentContext
 from core.agent.messages import MessageStore
 from core.providers.history import ResponsesHistoryPolicy
 
@@ -33,7 +34,7 @@ from core.providers.history import ResponsesHistoryPolicy
 def make_main_config(**overrides) -> AgentConfig:
     """MainAgent-конфиг по умолчанию; отдельные поля переопределяются через overrides."""
     params = dict(
-        agent_md="# main agent",
+        context=AgentContext("# main agent"),
         tool_pool=[],
         namespace="main",
         workspace_path=Path("/session/workspace"),
@@ -63,14 +64,14 @@ def test_agent_config_defaults() -> None:
 def test_agent_config_holds_all_fields() -> None:
     pool = [object()]
     config = make_main_config(
-        agent_md="# sub",
+        context=AgentContext("# sub"),
         tool_pool=pool,
         namespace="subagent.worker.run1",
         agent_scope="subagent",
         is_subagent=True,
         response_format=object(),  # плейсхолдер ToolStrategy(ResultModel)
     )
-    assert config.agent_md == "# sub"
+    assert config.context == AgentContext("# sub")
     assert config.tool_pool is pool
     assert config.namespace == "subagent.worker.run1"
     assert config.agent_scope == "subagent"
@@ -175,7 +176,7 @@ def make_agent(
     we test run_stream logic, not create_agent.
     """
     config = AgentConfig(
-        agent_md="# test",
+        context=AgentContext("# test"),
         tool_pool=[],
         namespace=namespace,
         workspace_path=tmp_path,

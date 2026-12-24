@@ -6,6 +6,8 @@ from types import SimpleNamespace
 import pytest
 
 from core.agent import base, bootstrap
+from core.agent.context_assembler import AgentContext
+from core.agent.procedures import MAIN_PROMPT_REL
 from core.agent.shell.models import ShellArgs, ShellError
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import _subagents
@@ -22,7 +24,7 @@ async def test_bootstrap_creates_isolated_session_shell_managers(
 ) -> None:
     procedures = tmp_path / "procedures"
     procedures.mkdir()
-    (procedures / bootstrap._MAIN_PROMPT_REL).write_text("# main", encoding="utf-8")
+    (procedures / MAIN_PROMPT_REL).write_text("# main", encoding="utf-8")
     monkeypatch.setattr(bootstrap, "BaseAgent", capture_config)
     first_root = tmp_path / "first"
     second_root = tmp_path / "second"
@@ -66,7 +68,7 @@ async def test_runtime_passes_shared_manager_and_current_decision_mode(
 
     manager = ShellManager(tmp_path / "session")
     config = base.AgentConfig(
-        agent_md="# test",
+        context=AgentContext("# test"),
         tool_pool=[],
         namespace="main",
         workspace_path=tmp_path,

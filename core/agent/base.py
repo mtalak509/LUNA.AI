@@ -18,6 +18,7 @@ from langgraph.errors import GraphRecursionError
 from openai import APIConnectionError
 
 from core.agent.compaction import HistoryCompactor, Summarizer
+from core.agent.context_assembler import AgentContext
 from core.agent.messages import MessageStore
 from core.agent.middleware import (
     ContextInjectMiddleware,
@@ -72,7 +73,7 @@ _SUMMARY_PROMPT = (
 
 @dataclass(frozen=True)
 class AgentConfig:
-    agent_md: str
+    context: AgentContext
     tool_pool: list
     namespace: str
     workspace_path: Path
@@ -116,7 +117,7 @@ class BaseAgent:
         self._graph = create_agent(
             model=model,
             tools=agent_config.tool_pool,
-            system_prompt=agent_config.agent_md,
+            system_prompt=agent_config.context.system_prompt,
             middleware=self._build_middleware(),
             context_schema=AgentRuntimeContext,
             response_format=agent_config.response_format,
