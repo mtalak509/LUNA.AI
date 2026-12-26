@@ -55,6 +55,13 @@ async def test_rebind_missing_project_after_preview(client, tmp_path, monkeypatc
     assert "recover this conversation" in capsys.readouterr().out
     assert client.manager.catalog.read(a.session_id).workspace == original
 
+    script_repl(monkeypatch, "/init")
+    await app._run_repl()
+    assert "Saved project:" in capsys.readouterr().out
+    assert state["projects"].selected == a.session_id
+    assert client.manager.catalog.read(a.session_id).workspace == original
+    assert [m.content for m in store.load()] == ["recover this conversation"]
+
     async def confirm(*_):
         return True
 
@@ -241,7 +248,7 @@ async def test_attachment_fixes_model_before_first_message(client, tmp_path, mon
     assert client.current_binding() == a
 
 
-async def test_legacy_is_view_only(client, capsys):
+async def test_legacy_is_view_only(client, capsys, monkeypatch):
     import json
 
     client.runner()
@@ -259,6 +266,11 @@ async def test_legacy_is_view_only(client, capsys):
     await commands.handle_command("/plan")
     prompt.toggle_permission_mode()
     assert not (client.entry.root / "attachments").exists()
+    capsys.readouterr()
+    monkeypatch.setattr(prompt, "is_interactive", lambda: True)
+    script_repl(monkeypatch, "/init")
+    await app._run_repl()
+    assert "view-only" in capsys.readouterr().out
     assert path.read_bytes() == before
     await commands.handle_command("/reset")
     assert prompt.model_label() == "ollama · first"
@@ -296,3 +308,151 @@ async def test_repl_prompt_spacing(client, monkeypatch, capsys, interactive):
         else "Project\nSettings saved\nAnswer\n\n"
     )
     assert capsys.readouterr().out == expected
+
+
+@pytest.mark.parametrize(
+    "size,expected",
+    [
+        (8, None),
+        (16, "LUNA.md: loaded 16384 of 32768 bytes. Warning threshold: 8192."),
+        (40, "32 KiB"),
+    ],
+)
+async def test_memory_notice_first_use_after_attachment(client, monkeypatch, size, expected):
+    from core.agent import base, bootstrap
+    from core.agent.session import SessionManager
+
+    class Graph:
+        async def astream(self, *args, **kwargs):
+            yield "custom", {"type": "normal"}
+
+    monkeypatch.setattr(base, "create_agent", lambda **kwargs: Graph())
+    secret = "private-file-text"
+    (client.workspace / "LUNA.md").write_bytes(secret.encode().ljust(size * 1024, b"x"))
+    source = client.workspace / "incoming.txt"
+    source.touch()
+    client.attach(source, overwrite=False)
+    entry = client.entry
+    sessions_root = client.manager.catalog.root
+    factories = bootstrap.build_agent_factory(bootstrap.init_process(sessions_root.parent))
+
+    async def collect(runner):
+        runner.run_turn("hello")
+        await runner.wait_turn()
+        events = []
+        async for event in runner.events():
+            if event.mode == "control" and event.data.get("type") == "turn_done":
+                break
+            events.append(event)
+        assert events[-1].data == {"type": "normal"}
+        for notice in events[:-1]:
+            assert (notice.namespace, notice.mode) == ("main", "custom")
+            assert notice.data["type"] == "project_memory_warning"
+            assert expected is not None
+            if size == 16:
+                assert notice.data["message"] == expected
+            else:
+                assert "LUNA.md" in notice.data["message"] and expected in notice.data["message"]
+            assert secret not in notice.data["message"]
+            journal = (entry.root / ".runtime/messages.jsonl").read_text(encoding="utf-8")
+            assert notice.data["message"] not in journal
+        return len(events) - 1
+
+    counts = []
+    for turns in (2, 1):
+        manager = SessionManager(sessions_root, factories)
+        try:
+            runner = manager.get_session(entry.session_id)
+            for _ in range(turns):
+                counts.append(await collect(runner))
+        finally:
+            await manager.close()
+    assert counts == ([1, 0, 1] if expected else [0, 0, 0])
+
+
+def script_repl(monkeypatch, *lines):
+    commands = iter((*lines, "/quit"))
+
+    class Input:
+        async def read(self):
+            return next(commands)
+
+    monkeypatch.setattr(app, "Prompter", Input)
+
+
+@pytest.mark.parametrize(
+    "line,asset,output",
+    [
+        ("/init\tunexpected", None, "usage: /init"),
+        ("/initialize", None, "unknown command"),
+        ("/init", None, "init_memory.en.md"),
+        ("/init", "---\nmetadata\n---\n   ", "empty"),
+    ],
+)
+async def test_invalid_init_keeps_prospective_session(
+    client, monkeypatch, capsys, line, asset, output
+):
+    if asset is not None:
+        root = client.manager.catalog.root.parent / "procedures"
+        root.mkdir()
+        (root / "init_memory.en.md").write_text(asset, encoding="utf-8")
+    script_repl(monkeypatch, line)
+    await app._run_repl()
+    assert output in capsys.readouterr().out
+    assert client.selected is None
+    assert client.manager.list_sessions() == []
+
+
+@pytest.mark.parametrize("outcome", ["decline", "interrupt", "accept"])
+async def test_init_runs_normal_turns_in_selected_session(client, monkeypatch, outcome):
+    from core.agent import base, bootstrap
+    from core.agent.session import SessionManager
+    from core.agent.tools._hitl import get_hitl_registry
+
+    calls = []
+    answers = []
+
+    class Graph:
+        async def astream(self, inputs, *, context, **kwargs):
+            calls.append(
+                (context.session_id, context.permission_mode, inputs["messages"][-1].content)
+            )
+            if context.permission_mode == "act":
+                hid, future = get_hitl_registry().register(context.session_id)
+                yield "custom", {"type": "hitl_confirm", "hitl_id": hid, "kind": "confirm"}
+                answers.append(await future)
+
+    async def choose(*_):
+        if outcome == "interrupt":
+            raise KeyboardInterrupt
+        return outcome == "accept"
+
+    root = client.manager.catalog.root
+    procedures = bootstrap.init_process(root.parent)
+    (procedures / "init_memory.en.md").write_text(
+        "---\nmeta\n---\nExpanded turn\n", encoding="utf-8"
+    )
+    manager = SessionManager(root, bootstrap.build_agent_factory(procedures))
+    selected = ProjectSessions(manager, client.workspace)
+    monkeypatch.setitem(state, "projects", selected)
+    monkeypatch.setattr(base, "create_agent", lambda **kwargs: Graph())
+    monkeypatch.setattr(prompt, "ask_choice", choose)
+    script_repl(monkeypatch, "/plan", "/init", "/act", "/confirm", "/init")
+    try:
+        await app._run_repl()
+        assert calls == [
+            (selected.selected, "plan", "Expanded turn"),
+            (selected.selected, "act", "Expanded turn"),
+        ]
+        assert len(manager.list_sessions()) == 1
+        assert selected.entry.turn_status == (
+            "cancelled" if outcome == "interrupt" else "completed"
+        )
+        assert answers == ([] if outcome == "interrupt" else [outcome == "accept"])
+        assert [m.content for m in MessageStore(selected.entry.root).load()] == [
+            "Expanded turn",
+            "Expanded turn",
+        ]
+        assert not (client.workspace / "LUNA.md").exists()
+    finally:
+        await manager.close()

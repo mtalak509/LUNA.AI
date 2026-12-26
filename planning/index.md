@@ -17,3 +17,4 @@
 | 031 | Notify users of updates at CLI startup | accepted | own |
 | 032 | Make CLI setup and long menus easier to navigate | accepted | own |
 | 033 | Launch, list and collect subagent tasks | accepted | own |
+| 034 | Load project memory from LUNA.md | accepted | own |

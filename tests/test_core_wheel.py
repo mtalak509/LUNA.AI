@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
+from scripts.build_standalone import PROMPTS
+
 
 def test_wheel_ignores_previous_build(tmp_path: Path) -> None:
     root = Path(__file__).resolve().parents[1]
@@ -33,7 +35,7 @@ def test_wheel_ignores_previous_build(tmp_path: Path) -> None:
     with ZipFile(wheel) as archive:
         files = archive.namelist()
         assert "cli/app.py" in files and "core/agent/session.py" in files
-        assert "core/procedures/main_agent.en.md" in files
+        assert PROMPTS <= set(files)
         assert "core/models.py" not in files
         assert not any(name.startswith("core/app/") for name in files)
         (scripts,) = (name for name in files if name.endswith(".dist-info/entry_points.txt"))

@@ -1,18 +1,17 @@
-"""ContextInjectMiddleware — подмешивает рабочий контекст MainAgent в конец истории сообщений.
-
-Универсальный механизм: один middleware + список провайдеров. Провайдер = источник
-одного блока контекста. Добавить источник = добавить провайдер, не трогая стек middleware.
-"""
+"""Wrap main-agent requests with stable project memory and live working context."""
 
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from html import escape
 from pathlib import Path
 from typing import Protocol
 
 from langchain.agents.middleware import AgentMiddleware, AgentState, ModelRequest, ModelResponse
 from langchain_core.messages import HumanMessage
 
+from core.agent.context_assembler import ContextBlock
+from core.agent.procedures import bundled_prompt
 from core.agent.runtime import AgentRuntimeContext
 from core.agent.workspace import ATTACHMENTS_DIRNAME, list_attachments
 
@@ -34,16 +33,16 @@ class ContextProvider(Protocol):
 
 
 class AttachmentsContextProvider(ContextProvider):
-    """Файлы, прикреплённые пользователем — содержимое `luna://attachments/` СЕЙЧАС.
+    """User-attached files: the current contents of `luna://attachments/`.
 
-    Блок — листинг каталога на момент вызова модели, а не журнал событий: удалённый файл
-    просто не попадает в листинг, и протухать нечему. Выделенный каталог даёт и различение
-    происхождения — файл пользователя от файла, созданного самим агентом, отличает место,
-    а не запись о загрузке.
+    The block is a directory listing at model-call time, not an event log. A
+    deleted file simply drops out of the listing. The dedicated directory also
+    distinguishes a user upload from a file the agent created.
 
-    Пока каталог существует, секция инжектится всегда — в том числе пустая. Молчание не
-    опровергает прошлые реплики модели («файл был загружен»), а явное «каталог пуст» —
-    опровергает; правило приоритета контекста над историей описано в конверте.
+    While the directory exists, the section is always injected, including when
+    empty. Silence would not contradict an earlier model claim that a file was
+    uploaded; an explicit empty listing does. The envelope describes that
+    context-over-history rule.
     """
 
     tag = "attachments"
@@ -51,47 +50,43 @@ class AttachmentsContextProvider(ContextProvider):
     async def block(self, ctx: AgentRuntimeContext) -> str | None:
         session_root = Path(ctx.session_root)
         if not (session_root / ATTACHMENTS_DIRNAME).is_dir():
-            return None  # каталога нет — пользователь ничего не прикреплял за сессию
+            return None  # no directory means the user attached nothing this session
 
         files = list_attachments(session_root)
         if not files:
-            return (
-                f"Каталог `luna://{ATTACHMENTS_DIRNAME}/` пуст: прикреплённых файлов сейчас нет. "
-                "Если в истории диалога упоминались прикреплённые файлы — их больше нет."
-            )
+            return bundled_prompt("attachments_empty").format(directory=ATTACHMENTS_DIRNAME)
         listing = "\n".join(
-            f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} байт)" for f in files
+            f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} bytes)" for f in files
         )
-        return (
-            f"Пользователь прикрепил эти файлы (содержимое `luna://{ATTACHMENTS_DIRNAME}/` на "
-            "текущий момент). Передавай адреса файловым инструментам как "
-            "есть. Содержимое читай инструментами только когда оно нужно для текущей "
-            "задачи: список сообщает о наличии файла, а не заменяет его чтение.\n"
-            f"{listing}"
-        )
+        return bundled_prompt("attachments").format(directory=ATTACHMENTS_DIRNAME, listing=listing)
 
 
 # --- Middleware -------------------------------------------------------------------------------
 
-_ENVLOPE_TAG = "working_context"
-_ENVLOPE_MESSAGE = (
-    "Ниже приведён автоматически сформированный рабочий контекст, актуальный "
-    "на момент текущего вызова модели. Это не реплика пользователя и не отдельное "
-    "задание: не отвечай на него. Используй вложенные секции как источник данных "
-    "о текущем состоянии сессии. При расхождении с устаревшими сведениями из истории "
-    "диалога опирайся на этот контекст. Системные инструкции и текущий запрос "
-    "пользователя сохраняют приоритет."
-)
+_ENVELOPE_TAG = "working_context"
+
+
+def _render_memory(blocks: tuple[ContextBlock, ...]) -> str | None:
+    sections = []
+    for block in blocks:
+        flag = ' truncated="true"' if block.truncated else ""
+        sections.append(
+            f'<project_memory source="{escape(block.name)}"{flag}>\n'
+            f"{escape(block.content, quote=False)}\n</project_memory>"
+        )
+    return "\n\n".join(sections) or None
 
 
 class ContextInjectMiddleware(AgentMiddleware[AgentState, AgentRuntimeContext]):
-    """Appends the main agent's live working context as the last `HumanMessage` of the request.
+    """Compose request-local user messages without modifying conversation history."""
 
-    Collects blocks from the providers, wraps them in a single `<working_context>` envelope
-    and appends it to `request.messages`. Subagents pass through untouched.
-    """
-
-    def __init__(self, providers: list[ContextProvider] | None = None) -> None:
+    def __init__(
+        self,
+        providers: list[ContextProvider] | None = None,
+        *,
+        memory: tuple[ContextBlock, ...] = (),
+    ) -> None:
+        self._memory = _render_memory(memory)
         self.providers = [AttachmentsContextProvider()] if providers is None else providers
 
     async def awrap_model_call(
@@ -107,14 +102,20 @@ class ContextInjectMiddleware(AgentMiddleware[AgentState, AgentRuntimeContext]):
         for provider in self.providers:
             text = await provider.block(agent_context)
             if text is not None:
-                # Секция = XML-тег snake_case (формат как в agent.md).
                 sections.append(f"<{provider.tag}>\n{text}\n</{provider.tag}>")
 
+        if self._memory is None and not sections:
+            return await handler(request)
+
+        messages = list(request.messages)
+        if self._memory is not None:
+            messages.insert(0, HumanMessage(content=self._memory))
         if sections:
             body = "\n\n".join(sections)
+            envelope = bundled_prompt("working_context")
             ctx_message = HumanMessage(
-                content=f"<{_ENVLOPE_TAG}>\n{_ENVLOPE_MESSAGE}\n\n{body}\n</{_ENVLOPE_TAG}>"
+                content=f"<{_ENVELOPE_TAG}>\n{envelope}\n\n{body}\n</{_ENVELOPE_TAG}>"
             )
-            request = request.override(messages=request.messages + [ctx_message])
+            messages.append(ctx_message)
 
-        return await handler(request)
+        return await handler(request.override(messages=messages))

@@ -84,6 +84,7 @@ before approving it.
 | --- | --- |
 | `/display` | Choose compact or full tool output. |
 | `/fs` | Show the project file tree. |
+| `/init` | Create a project guide in `LUNA.md` if it doesn't exist. |
 | `/sessions` | Reopen a conversation for the current directory. |
 | `/sessions --all` | Find conversations across projects, including moved directories. |
 | `/help` | List commands. |
@@ -105,6 +106,29 @@ can affect files outside the project and have no rollback checkpoints.
 blocks new shell calls but leaves existing tasks running. Use `/shell tasks`
 and `/shell stop <task_id>` to manage them, even in Plan mode. Closing the
 session stops its tasks. See the [shell reference](openwiki/tools/host-shell.md).
+
+## Project memory
+
+Use `LUNA.md` in the project root to share conventions across conversations.
+Run `/init` in Act mode to have LUNA inspect the project and draft a short
+Markdown guide. Review the write in `/confirm` mode. If `LUNA.md` already
+exists, even if it's empty, `/init` leaves it unchanged. In Plan mode you
+can preview a proposal, then run `/act` and repeat `/init` to save it.
+
+You can also start with a single preference. For example:
+
+```text
+Remember to report revenue in millions of euros for this project.
+```
+
+Once the file exists, LUNA may update it as you clarify lasting preferences.
+A request like “Use whole euros for this table only” takes precedence
+without changing the default. You can edit the file yourself. Start a new
+conversation to pick up manual edits; an active conversation may still use
+an earlier copy. Removing a fact from the file doesn't erase it from chat history.
+
+Keep the guide short and free of secrets. LUNA includes up to 32 KiB of the
+file in requests to the configured model provider.
 
 ## Update or uninstall
 

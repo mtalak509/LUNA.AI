@@ -20,6 +20,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "/act": ("", "carry out the task (write tools available)"),
     "/confirm": ("", "ask before each write tool or shell call"),
     "/accept": ("", "execute tools without confirmation"),
+    "/init": ("", "create LUNA.md for this project"),
     "/attach": ("<path> [--overwrite]", "copy a file from disk into attachments/"),
     "/fs": ("[path]", "workspace file tree"),
     "/shell": ("tasks | stop <task_id>", "list or stop shell tasks, including in Plan"),

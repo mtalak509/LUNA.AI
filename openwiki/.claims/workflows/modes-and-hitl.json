@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:32a19289fbce1adbce8adb5e196be59830e2d1de5adbcde19b3bb13d75dbc7c0",
+  "pageVersion": "sha256:c88a99adbe0c95dd39a08cd1d48eff3a9ff64b444a1fe29879dbc07b790cd3d3",
   "claims": [
     {
       "id": "claim_d89d297e7a614724a3b1640990499570",
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://cli/commands.py",
-          "version": "repo-file-v1:sha256:feaa30091163ab3ce5a509e122ad8d034861fe242d6c9d3e99a7ee8f398942d3"
+          "version": "repo-file-v1:sha256:8a3c0ada774300be4447cf4c617d7f828093e07ba00482a7661a30447ccb7d11"
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
@@ -101,10 +101,24 @@
           "version": "repo-file-v1:sha256:848178044f47aec0ccd9b6ff2aea4b2756f1e0fd62a7c365824510eee6c021fc"
         }
       ]
+    },
+    {
+      "id": "claim_6a6124ce8ffd456691a0b45b0b400a85",
+      "statement": "Declining a memory update leaves the prior project defaults in place. The main prompt still applies the standing instruction within that conversation and prohibits unauthorized retries.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/middleware/decision.py#L29-L57",
+          "version": "repo-lines-v1:sha256:70b71ad2b786d883cecf3d7d94d2c1e7b00bb9df05cba0ecd9100b759a872aff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMjllMmYxMWI1ZjFjMmU4MjQwMTAyOThjMjA0OGI0ZWQ1OTNmZjI2OTQ1ZGZhNDg3MzBjN2Q1NTNiNGMxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ODI1MWI2ZWUzY2Q0MzMwODVjYWExODI1OGQ2MWVjMTkyZGM5ZTMxM2ZmMzdlZmEyNmMwM2NkOWQyNWQ0MDkifQ"
+        },
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L128-L157",
+          "version": "repo-lines-v1:sha256:695e9d11b4631e7f667fcfadcb801add88a26260609b1de4438c65bdffcdb912:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYmM2ZTY1NmNiNzRhNWJlODRlMTkwY2VkZjE4NmI2NTJmMjY4ZGVjNzQyYWQzNDYyYzFlMDAzZjYzZTkyNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWFjZWQ5ZmM5M2NkYjEzY2VkNTE5NjllMGYxNGZjZjE4YjBiZmQ5NjQ4Y2IxNDZkNzIyYjRjNGRlYWU2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYTQ3MWUwNTAwNDE2NjU4NDIzMWE3MTk5ZDdlNDAyNWMxYjNiM2M1MmMwZDBjODg2ZGYwMTNkOGM0MmM3MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjkyNzhiZTkxM2YyNjc2NTM5NzI0MDEzZjIzMDQ0MjIzNTMyNTc5YzgzYmIyZDhiN2I3ZGE0YTYyNTYxNWYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T19:17:54.346Z"
+    "at": "2026-12-24T21:42:35.851Z"
   }
 }

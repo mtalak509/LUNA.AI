@@ -258,3 +258,96 @@ def test_explicit_binding_and_legacy_admission(session_root):
         with manager.attachment_mutation(session_id):
             pytest.fail("legacy attachment allowed")
     assert manager.ownership.observe(session_id).turn_status == "idle"
+
+
+@pytest.fixture
+def recording_sessions(session_root, monkeypatch):
+    from core.agent import base, bootstrap
+    from core.agent.context_assembler import ContextAssembler
+
+    assemblies = []
+    turn_contexts = []
+    model_calls = []
+    assemble = ContextAssembler.assemble
+
+    def record_assembly(self):
+        context = assemble(self)
+        assemblies.append(context)
+        return context
+
+    class Graph:
+        async def astream(self, payload, **kwargs):
+            model_calls.append(payload["messages"][-1].content)
+            yield "custom", {}
+
+    class RecordingAgent(base.BaseAgent):
+        def __init__(self, model, agent_config, history_policy):
+            turn_contexts.append(agent_config.context)
+            super().__init__(model, agent_config, history_policy)
+
+    monkeypatch.setattr(ContextAssembler, "assemble", record_assembly)
+    monkeypatch.setattr(base, "create_agent", lambda **kwargs: Graph())
+    monkeypatch.setattr(bootstrap, "BaseAgent", RecordingAgent)
+    procedures = bootstrap._materialize_procedures(session_root.parent)
+    factories = bootstrap.build_agent_factory(procedures)
+
+    def manager():
+        return SessionManager(session_root, factories)
+
+    return manager, assemblies, turn_contexts, model_calls
+
+
+async def test_context_survives_edit_delete_and_warm_switch(tmp_path, recording_sessions):
+    new_manager, assemblies, turn_contexts, model_calls = recording_sessions
+    manager = new_manager()
+    other_id, _ = manager.create_session("standalone")
+    assemblies.clear()
+    project = tmp_path / "project"
+    project.mkdir()
+    source = project / "LUNA.md"
+    source.write_text("old")
+    session_id, session = manager.create_session("standalone", project)
+    (first_context,) = assemblies
+    session.run_turn("first")
+    await session.wait_turn()
+    source.write_text("edited")
+    session.run_turn("edited")
+    await session.wait_turn()
+    source.unlink()
+    assert manager.get_session(other_id) is not None
+    resumed = manager.get_session(session_id)
+    resumed.run_turn("deleted")
+    await resumed.wait_turn()
+    assert model_calls == ["first", "edited", "deleted"]
+    assert len(assemblies) == 1
+    assert first_context.memory[0].content == "old"
+    assert all(context is first_context for context in turn_contexts)
+    await manager.close()
+
+
+async def test_cold_resume_and_rebind_use_bound_workspace(tmp_path, recording_sessions):
+    new_manager, assemblies, turn_contexts, model_calls = recording_sessions
+    project = tmp_path / "project"
+    project.mkdir()
+    source = project / "LUNA.md"
+    source.write_text("old")
+    first = new_manager()
+    session_id, _ = first.create_session("standalone", project)
+    await first.close()
+    source.write_text("edited")
+    second = new_manager()
+    resumed = second.get_session(session_id)
+    assert len(assemblies) == 1
+    resumed.run_turn("cold")
+    await resumed.wait_turn()
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "LUNA.md").write_text("other")
+    await second.rebind(session_id, other)
+    assert len(assemblies) == 2
+    resumed.run_turn("rebound")
+    await resumed.wait_turn()
+    assert [context.memory[0].content for context in assemblies] == ["old", "edited", "other"]
+    assert turn_contexts == assemblies[1:]
+    assert model_calls == ["cold", "rebound"]
+    await second.close()

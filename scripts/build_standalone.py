@@ -17,9 +17,17 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = {
-    "core/procedures/main_agent.en.md",
-    "core/procedures/main_agent.ru.md",
-    "core/procedures/agents/default-subagent/agent.md",
+    f"core/procedures/{name}.{language}.md"
+    for name in (
+        "init_memory",
+        "main_agent",
+        "agents/default-subagent/agent",
+        "summary",
+        "working_context",
+        "attachments",
+        "attachments_empty",
+    )
+    for language in ("en", "ru")
 }
 
 

@@ -37,7 +37,7 @@ sources:
 generated: { by: "codex", at: "2026-12-13T18:42:53.735Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-20T19:20:53.024Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # Host shell and session tasks

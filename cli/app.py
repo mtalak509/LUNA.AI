@@ -8,7 +8,7 @@ answer and calls `session.resolve_hitl(...)`, on esc/ctrl+c it calls
 `session.cancel_turn()`. Use /setup to configure a model.
 
 Run:     python -m cli   (or the `luna` console script)
-Commands: /plan /act  /confirm /accept  /attach <path>  /fs [path]
+Commands: /init  /plan /act  /confirm /accept  /attach <path>  /fs [path]
           /reset  /setup  /display [compact|full]  /help  /quit
 Keys:    esc/ctrl+c — interrupt the turn; shift+tab — plan/act; alt+enter — new line;
          ctrl+c twice on an empty line, or ctrl+d — quit.
@@ -32,6 +32,7 @@ from cli.render import console
 from cli.session import bootstrap_process, projects
 from cli.setup.flow import run_setup
 from cli.turn import drive_turn
+from core.agent.procedures import INIT_PROMPT_REL
 from core.config import get_config, require_default
 
 EXIT_WINDOW = 2.0  # seconds between two ctrl+c on an empty line to quit
@@ -113,13 +114,22 @@ async def _run_repl() -> None:
             continue
 
         try:
-            if line.startswith("/"):
-                if not await handle_command(line):
+            if line.startswith("/") and line != "/init":
+                if line.split(maxsplit=1)[0] == "/init":
+                    console.print("usage: /init")
+                elif not await handle_command(line):
                     break
                 continue
             if not await ensure_workspace():
                 continue
-            await drive_turn(projects().runner(), line)
+            current = projects()
+            if line == "/init":
+                try:
+                    line = current.init_memory_prompt()
+                except (OSError, ValueError) as exc:
+                    console.print(Text(f"Cannot load {INIT_PROMPT_REL}: {exc}", style="bold red"))
+                    continue
+            await drive_turn(current.runner(), line)
             if not interactive:
                 console.print()
         except (EOFError, KeyboardInterrupt):

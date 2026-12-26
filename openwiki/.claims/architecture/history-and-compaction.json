@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bc628cfc578ebe73b93a43d067593555638055c7e0eafc8206f74493fc8fe934",
+  "pageVersion": "sha256:c22b93b3812c2287517bdeead19446fd96cd9c812b3af49c6b279dd16e259c64",
   "claims": [
     {
       "id": "claim_abf1df40a7a943afa5832875c25bade7",
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:1cd8e34555ec302da562ce77ade560a11ebd79f9b686869e6a27152a955af72d"
+          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
         }
       ]
     },
@@ -89,10 +89,62 @@
           "version": "repo-file-v1:sha256:b8076754ac9a42b7504638ca1eb546b818c3db5128c5571802ec5a4c7c7e6ee1"
         }
       ]
+    },
+    {
+      "id": "claim_14dfd9df2950490eae9d94fb4b8ae88a",
+      "statement": "The summarizer sees conversation messages without the request-only prefix and is asked to preserve agreement changes, scope, exceptions and save outcomes across repeated compaction.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/base.py#L175-L198",
+          "version": "repo-lines-v1:sha256:ef87d9fd9e84464b1148c90cfc2f0ea7648d597095382fbaa70f514dcd0301af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmI1NGQ2MDMxMTk3YTQxMDBlMjE2YjRhNDc1ZDZiOGU5ZWJjNjFkZGFiNzc4NDc4Y2Y4MmM0ZjVmNTc2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MTQ5ZWE4MWFjNDM3YWEwMjg3MDM1YjE1NmM5NjZjODc0MjQ2NGQ3YWE5NDc4MTVmM2FlMDA0MTAzY2U2ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZTI0ZDNmMGFhMTM0MmJlMmE4ZTM5MzYyYmI3ZGE5ODdiMTU1MjMzOWEyNjc3ZTViMjdmMGY5MGZmMTdmNTQifQ"
+        },
+        {
+          "resource": "repo://core/agent/base.py#L67-L75",
+          "version": "repo-lines-v1:sha256:bbf5ad8bed285d67adf08388c60d815d4cee1d0e36134ea1541322c4ce5b79b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg4M2U5Mjk3YjM5ZTc3Nzk3OWQ1YjM3MTFlYjhmMzZmNzJhN2JlNGI2NGFlOThiY2E2NmU0NTdmMGE4ZDZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE3ZGY0ZGJhNzNjZjMwM2I2YjMxZGVjYzMxMjI0YzIzMjg5YzA5NWUyYWM2NDc1NTA4NTg2OTE4NzUwZTNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://core/agent/middleware/context_inject.py#L105-L136",
+          "version": "repo-lines-v1:sha256:b420e506eeb348fb089ab0e15af02a9603ef604b3ec80b6c34a2d715d0fb1080:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZDA2ZTUyNjZiMTE3OGJkNWJiOTc3ZmI5NmQ2Y2I5ZjQwYjMwMmQzZDk1YjZkYzEzNzdlYTI5ODQwNDYyMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MTIyMjZlMjU4YzQ1OTM1ZGQxOTIxZjE5MWNkNjYxMmY2ZTQwNTFjYTVmODUzZWJhYzExYWFiMTFmOTU2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc7a8f6a927649b989824697e1ca2f64",
+      "statement": "The memory eval grades successive summaries separately from report correctness.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/luna_md/test_luna_md.py#L177-L200",
+          "version": "repo-lines-v1:sha256:7d3d0472d5f2aea6fc455b36aed821a55a0f7c039c2c67a19a094a94c3601394:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNDgxNDczYTZlNDUwNjhmNmJmNjQ4NzY5NjFjOTY1NWFmZmI0ZTE5NDM5ODU4MWJhMTgwNTk4NTZjZTBkZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NjIzMDllMzkyNzYzZDk2ZDA0M2UwMWU2MTIwNWEyMThhZDFjMTBhZTM3ZmFjZGFjZjgwZDZhN2YwMGIxOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMjE5YWNhOTQyODRhM2YxZDlkZTVlYmY1OGM3ZmYwOTI4MTBkZjM3MDU5NTAzM2NhZTNjY2FiMTQ2NDlhZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiN2NkNjcyYjA4MTVhOGZmODNiNjY3NjEzMjk2NTQ1NjYzZThmMTE2ZDM1Y2UxN2M3MWRiYTk3NDdiMTg0OTkifQ"
+        },
+        {
+          "resource": "repo://tests/evals/luna_md/test_luna_md.py#L217-L228",
+          "version": "repo-lines-v1:sha256:973e592e4a68a421a4aa74af74ce177e143e073c58a3802771029a9bedd57866:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMTVhMWQyNzI3MzNjYmMzNGJhNThiYjY1Yjg1MzEwZjc3YzAyZjE1ZjQwYmVkMTA0NzlmZDkyNTE2YjhjZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjUwMjQ3ZjJiMTg2ZjcyMWY2ZTI3M2E2ZWMzYWJmOWNhMWY1MjJhNjg0YWU5ZjUyYmFhZDI0M2Q0MDY0NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNGMxNmQ2OTBiMWQwMmJlOTM1MWU5ZmU4MTgzMGFmODM4N2U2ZDlmNjg3MDNkMzAyOTlkOTZiMWZmMDY0YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c2ad3307d5349d9a71561b86b0da680",
+      "statement": "Each summary is graded on the standing revenue rule and the successful save, independently of any later report.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/luna_md/.dataset.json#L257-L265",
+          "version": "repo-lines-v1:sha256:e60b42998f802f505e696d443644b96bda4e0631054a8ae5de7fc7b6f2ac33ff:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ5NTk5MWQ5N2ZmOWUzMWZlMmVjNWUxNmYxNWIwMDNhZjdjMzBiYzBjYWJhYWQ4NjQ1N2IxODBkZDgzMDM2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiNmIxMmZhZGFhMjY2NjgxZjY3N2JmYzY5YzRmNmQzYWM0ODNjZDQwOGRiOGYzM2FhZmRmMDY5YTI4YjIwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdlNzgxNmQ2NTZmMjNkYzRjNjQ5ZDBlNTg3ZmE1OTc5ZGUwOWFiZDM0OWVmZTg4MjdiY2RmYjEwMThjYjQwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FhMDhhZGVhOTIzZWFlMzc2MzVhMzQxOTY2MDIyNGZlY2FlM2VhNDMzZDY3MzgyNjU0YjM0NjEyYjc5ZmRkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31e6498d343a4fc086cb12dae83be4a0",
+      "statement": "An unsaved standing instruction applies within the same conversation after compaction and resume, while fresh conversations inherit saved changes.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L127-L140",
+          "version": "repo-lines-v1:sha256:f0a24eda4a2b8e2f88c447e406c63658ed05899b2dde47471d88368121a05a22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YjMxMDNkYTRhN2M0MDVjZGM2NDUwZWM1NTY1ZGIzYzExOGU2ZmM3MWVmOGVmMGExOGY5YmQzOWZlOTRiNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YWYwNDNlMTM0MmE4YTNhNjQ2OWQxOTViZmNiYmQ3Mjg3ODE3ZTdjYzA1MzhkYjI0ZjgyZTgyMTQ3Yjc0MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:48:37.665Z"
+    "at": "2026-12-26T12:01:20.211Z"
   }
 }

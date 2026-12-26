@@ -91,9 +91,10 @@ async def test_attach_is_dispatched_by_handle_command(client, tmp_path, capsys):
     assert "attached:" in capsys.readouterr().out
 
 
-async def test_help_lists_attach(capsys):
+async def test_help_lists_attach_and_init(capsys):
     await commands.handle_command("/help")
-    assert "/attach" in capsys.readouterr().out
+    help_text = capsys.readouterr().out
+    assert "/attach" in help_text and "/init" in help_text
 
 
 def test_attach_rejects_other_session_storage_before_creating_session(client):

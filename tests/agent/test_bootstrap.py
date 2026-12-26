@@ -9,6 +9,7 @@ from __future__ import annotations
 import pytest
 
 from core.agent import bootstrap
+from core.agent.procedures import MAIN_PROMPT_REL
 from core.agent.tools import _hitl, _subagents
 
 
@@ -41,7 +42,7 @@ def test_init_process_materializes_procedures_and_sets_holders(tmp_path, holders
 
     # процедурная память материализована в <root>/procedures, промпт main на месте
     assert procedures_root == tmp_path / "procedures"
-    assert (procedures_root / bootstrap._MAIN_PROMPT_REL).is_file()
+    assert (procedures_root / MAIN_PROMPT_REL).is_file()
 
     assert _hitl.get_hitl_registry() is not None
 
@@ -69,9 +70,8 @@ def test_build_session_agent_layout_and_config(tmp_path, holders_reset, fake_age
     assert cfg.namespace == "main"
     assert cfg.agent_scope == "main"
     assert cfg.is_subagent is False
-    # промпт загружен из ОБЩЕГО procedures_root (не пустой, frontmatter срезан)
-    assert cfg.agent_md
-    assert not cfg.agent_md.lstrip().startswith("---")
+    assert cfg.context.system_prompt
+    assert not cfg.context.system_prompt.lstrip().startswith("---")
 
 
 def test_build_session_agent_two_sessions_isolated_layout(tmp_path, holders_reset, fake_agent_cls):
@@ -236,3 +236,47 @@ async def test_history_follows_saved_binding_when_default_changes(tmp_path, monk
         ):
             pass
     assert seen == [[{"type": "text", "text": "done"}], [block]]
+
+
+def test_managed_memory_tracks_creation_and_deletion_only_on_build(tmp_path, holders_reset):
+    procedures = bootstrap.init_process(tmp_path)
+    root = tmp_path / "sessions/s"
+    empty = bootstrap.build_session_agent(root, procedures)
+    memory = root / "workspace/LUNA.md"
+    memory.write_text("new")
+    loaded = bootstrap.build_session_agent(root, procedures)
+    memory.unlink()
+    assert empty.agent_config.context.memory == ()
+    assert loaded.agent_config.context.memory[0].content == "new"
+    assert bootstrap.build_session_agent(root, procedures).agent_config.context.memory == ()
+
+
+async def test_interrupted_warning_stream_keeps_only_undelivered_notices(tmp_path, monkeypatch):
+    from core.config import InfraConfig
+
+    workspace = tmp_path / "project"
+    workspace.mkdir()
+    for source in ("LUNA.md", "other.md"):
+        (workspace / source).mkdir()
+    monkeypatch.setattr(bootstrap.ContextAssembler, "_sources", ("LUNA.md", "other.md"))
+    agent = bootstrap.build_session_agent(
+        tmp_path / "session", bootstrap.init_process(tmp_path), workspace_path=workspace
+    )
+
+    async def stream(*args, **kwargs):
+        yield bootstrap.StreamEvent("main", "custom", {"type": "normal"})
+
+    monkeypatch.setattr(bootstrap, "BaseAgent", FakeBaseAgent)
+    monkeypatch.setattr(FakeBaseAgent, "run_stream", stream, raising=False)
+
+    def turn():
+        return agent._stream(InfraConfig(), None, None, "hello", "act", "confirm", "s")
+
+    first = turn()
+    event = await anext(first)
+    assert event.data["type"] == "project_memory_warning"
+    assert "LUNA.md" in event.data["message"]
+    await first.aclose()
+    second = [event async for event in turn()]
+    assert [event.data["type"] for event in second] == ["project_memory_warning", "normal"]
+    assert "other.md" in second[0].data["message"]

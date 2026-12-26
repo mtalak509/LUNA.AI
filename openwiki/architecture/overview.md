@@ -12,6 +12,8 @@ sources:
     resource: repo://core/agent/base.py
   - id: openwiki-source-9cae2963ffbc49ec962d3395
     resource: repo://core/agent/bootstrap.py
+  - id: openwiki-source-45f514862bd81591fbe0cc62
+    resource: repo://core/agent/context_assembler.py
   - id: openwiki-source-8663d578d4a41ad0e6edc1c1
     resource: repo://core/agent/pool.py
   - id: openwiki-source-ef44557fa5de39f25a459d70
@@ -24,14 +26,16 @@ sources:
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
+  - id: openwiki-source-11ae840fe50156aa29722dff
+    resource: repo://core/procedures/main_agent.ru.md
   - id: openwiki-source-373836ae53305510d1eb9182
     resource: repo://core/providers/registry.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "codex", at: "2026-12-17T20:29:58.811Z" }
+generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:48:37.665Z
+    at: 2026-12-24T21:42:35.851Z
 ---
 
 # Architecture overview
@@ -43,6 +47,8 @@ LUNA turns a request about files into model calls and tool results. The CLI runs
 The CLI opens the session catalog under `~/.luna/sessions` and closes its session manager on exit. The REPL opens in the launch directory and drives AgentSession directly. Save and start creates the first session during onboarding. Later prospective conversations become durable on the first message or attachment.
 
 Process startup materializes prompts and initializes the HITL registry. A SessionAgent retains its shell manager between turns and binds the subagent factory for each turn.
+
+For project conventions, the main agent loads the workspace’s [LUNA.md](../project/prompts-and-procedures.md) once when built. Each turn combines that stable guidance with the conversation from disk. Ordinary file tools let the agent maintain the guide under the same permissions as other project documents.
 
 ## From turn to tools
 

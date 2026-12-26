@@ -18,6 +18,7 @@ from langgraph.errors import GraphRecursionError
 from openai import APIConnectionError
 
 from core.agent.compaction import HistoryCompactor, Summarizer
+from core.agent.context_assembler import AgentContext
 from core.agent.messages import MessageStore
 from core.agent.middleware import (
     ContextInjectMiddleware,
@@ -25,6 +26,7 @@ from core.agent.middleware import (
     PermissionMiddleware,
     ToolErrorMiddleware,
 )
+from core.agent.procedures import bundled_prompt
 from core.agent.runtime import AgentRuntimeContext as AgentRuntimeContext
 from core.agent.shell.shell_manager import ShellManager
 from core.providers.history import HistoryPolicy
@@ -63,16 +65,9 @@ class _NamespaceLogAdapter(logging.LoggerAdapter):
         return f"[{self.extra['namespace']}] {msg}", kwargs
 
 
-_SUMMARY_PROMPT = (
-    "Сожми диалог ниже в краткую сводку для продолжения работы: цель сессии, ключевые "
-    "решения и их причины, затронутые артефакты/файлы, что осталось сделать. "
-    "Ответь только сводкой, без вступлений."
-)
-
-
 @dataclass(frozen=True)
 class AgentConfig:
-    agent_md: str
+    context: AgentContext
     tool_pool: list
     namespace: str
     workspace_path: Path
@@ -82,22 +77,6 @@ class AgentConfig:
     response_format: Any = None
     subagent_path: Path | None = None
     shell_manager: ShellManager | None = None
-
-
-def _strip_frontmatter(text: str) -> str:
-    """Срезать YAML-frontmatter из agent.md (метаданные модели не нужны в system prompt).
-
-    frontmatter (`---`…`---`) — машинные поля (name/description), в модель не уходят
-    (конвенция формата промптов). Без frontmatter — текст возвращается как есть.
-    """
-    if text.startswith("---"):
-        text = text.split("---", 2)[-1]
-    return text.strip()
-
-
-def load_agent_prompt(procedures_root: Path, rel_path: str) -> str:
-    """Единый загрузчик промпта агента из процедурной памяти (срез frontmatter)."""
-    return _strip_frontmatter((procedures_root / rel_path).read_text(encoding="utf-8"))
 
 
 @dataclass
@@ -132,7 +111,7 @@ class BaseAgent:
         self._graph = create_agent(
             model=model,
             tools=agent_config.tool_pool,
-            system_prompt=agent_config.agent_md,
+            system_prompt=agent_config.context.system_prompt,
             middleware=self._build_middleware(),
             context_schema=AgentRuntimeContext,
             response_format=agent_config.response_format,
@@ -175,16 +154,16 @@ class BaseAgent:
         return ""
 
     def _build_middleware(self) -> list[AgentMiddleware[AgentState, AgentRuntimeContext]]:
-        """Построить middleware-стек для агента."""
+        """Build the middleware stack for this agent."""
         return [
             ToolErrorMiddleware(),
             PermissionMiddleware(),
             DecisionMiddleware(),
-            ContextInjectMiddleware(),
+            ContextInjectMiddleware(memory=self.agent_config.context.memory),
         ]
 
     def _make_summarizer(self) -> Summarizer:
-        """Фабрика summarizer для HistoryCompactor: один LLM-вызов → текст сводки."""
+        """Build a HistoryCompactor summarizer that turns messages into summary text."""
 
         async def summarize(messages: list[BaseMessage]) -> str:
             approx_tokens = count_tokens_approximately(messages)
@@ -196,7 +175,10 @@ class BaseAgent:
             rendered = "\n\n".join(f"{m.type}: {m.text}" for m in messages)
             try:
                 resp = await self.model.ainvoke(
-                    [SystemMessage(content=_SUMMARY_PROMPT), HumanMessage(content=rendered)]
+                    [
+                        SystemMessage(content=bundled_prompt("summary")),
+                        HumanMessage(content=rendered),
+                    ]
                 )
                 summary = resp.text
             except Exception:

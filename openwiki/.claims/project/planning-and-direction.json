@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:937574ac32e68c22347a5ecde737792cfa3b92145c12bf5e601fd7771a1fb5a1",
+  "pageVersion": "sha256:89fd16f0634ac83b765fff614874a3b06368de17ff5cced6a18a7eff517171a9",
   "claims": [
     {
       "id": "claim_4a6c6a278f8948048cc61113cf17a04f",
@@ -41,7 +41,7 @@
       "statement": "The main agent keeps its own in-memory message history with a filesystem-backed MessageStore.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L143-L154",
+          "resource": "repo://core/agent/base.py#L132-L143",
           "version": "repo-lines-v1:sha256:28e874a1acc1f48c811de525c46d9e619dac56493d1cb3771e7b9500c02de4c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0M2IzODU5NTRiN2ZjYjI5NzQ4YWVkNGYzY2QzNjZlNGIwZjk1YWNlOTliYTIzZjFiMDcyNGE0YzYzNGQ5MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MzRkYWZmYTk5ODRkYjhiYjkzYzBkNjNiNDMwOGY0MzUyMjIxMWMzNDdmNTgwN2QyMzI5OTg3OTU0MjQ0MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NWUzMmJiOGFiM2Q1ZThiMTdmMTlkMzcyN2YxZTFhYTM5MmZkNTY5YTM0MWE0NzA5NTJkMzgzNTRhN2IwNDYifQ"
         }
       ]
@@ -55,10 +55,38 @@
           "version": "repo-lines-v1:sha256:bd0ca6290e9893ed26abe6a2c7fa308e6cce104c94e9737b6371b20da972aee4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYzBhZWIwMTc4ZGVjMWRmNzQ5NGE3OTk2MGM1NzJmZjQzZDU2YzQyN2ZkZmQyZDkyNWNjZjQzYTgzZjU1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NDQwNzFiYTZlNzY1NmE4ZjQxOTA0YzBhZDQ2YWExMzUxZmY2YWJjOTUwMDg0MzkyY2RkOGM4YmQ5ZWM4ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxYjE3NmI2ZmRlZjA5OGQxZTQxN2M4YTNjOWVhYjJlYzE2ZWQ3N2JmNDU4Mjc4MWE4NjUxNzY3ZWZkOGFlNTAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_eabb2db80d3b4aa9b3359e215b809af9",
+      "statement": "Card 034 explains the cache reuse rationale for assembling project memory once when constructing the main agent.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/bootstrap.py#L152-L176",
+          "version": "repo-lines-v1:sha256:e381763739855b389f94f5ea9764d33566ba293bda6643a6902a757d4680fba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMjg3ZDUwZmJmNTQzNDMwNDBkNGYzNzJhNzQ5NDM2Nzk5YzEzMTE1ZWMyMTc3YzYwMjAyYjM3MzBiZDBiMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MGU5ZjExNTRlYjRhMDE2OGIxMDNiMGI2OWVmN2VlZTQzYzNiZjkzZDk5MzBlYTFjNDExOWFiZWNlNjgwODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYTNkN2I5MTQ1Y2RmMWIyODAzMTQzYTIzOTgzODM3NTU3YmI2NTgyM2FmZjU4N2Y1MmRjYmQ2MjY3NzY4YTIifQ"
+        },
+        {
+          "resource": "repo://planning/ideas/034-luna-md.md#L20-L33",
+          "version": "repo-lines-v1:sha256:5f5bf2a0657669773ef5556ce8d3223b9b685d45dff834dec879b859cdedb675:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OTFiYmU2MDdiZTg5ODk4NjdjODgxOWY5ODg5OTdlZWZhODI1NDhkZjMwYTRhMWZlNjM1MTdlYjIyMjliZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNmU4NmJhZGQ4OWE5NWE4N2ZiNGI5NGU4ZjA0MmE3ZmIwYjZlMmJhZjYxYmI4OTVhZDVjOWJiYzNjYWNhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMjc1MzhhZWMwMjE3MThhYTk3ZTdkMTg4YTFhNTNhMGViODhjNjk0ODZlMTkxZGVjYjk3ZWY2OWZiNTk5ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmZTU5NDZiYmQwNTM3NGQ4NTk5YTA5MGEyYjQ1MGRjY2FjOGJjMWY5MmM4ZGQwNjZjMDNjMDA0ZmQ4Zjk2OWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06b49f0d15794a93b6e055bb4e91f4c2",
+      "statement": "Card 029 proposes character counts for session diagnostics, while the current project memory notice reports a byte budget.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L91-L108",
+          "version": "repo-lines-v1:sha256:0f5caf8678906ad89ed5517d2d90f6d86dce30205ac0f60a5b823b8cb06ede15:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGUxZTVjMjFiNGM4ZGZhNTk1N2IxNWI4MjMzN2ZiMmE5ODVlODJiZjFjNjkxNjQ1MzdjMjczOWE5NzQ5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1OTZjZWY4M2U5ZTU3OWEzZGVmNzdkNGJhY2Q1ZGRkZTgwZTViNDE5YzVkYjg0MzFjYWZiN2M1ZjFkYzdmZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOWI4MTA4NmYyNGIwNTkyMGYzNmEyN2M4NjUzYzEwNjBmM2Y0MDZmODEzYjg1OGZiMjI1ODQ3ZDgxMTMzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgifQ"
+        },
+        {
+          "resource": "repo://planning/ideas/029-session-logging.md#L17-L25",
+          "version": "repo-lines-v1:sha256:7707af3ad88ca6331021d67bcfb6fa20df062291329e0b7d0cbe6404d6387d79:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYxNjlkMDU5MWMzNWRjZmJiOGRlMjhiOGM2ZTc3OWZmN2Q4OWQ3ZTAzZTk2ZWZhNjk5NmRiYjcyMDQ2ZDE4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzYzYzM2RlYTMxOWU2NTE0NjcwZDcwOGQ0NzgxNzFiMDE4MTk3OGM4NmQ1OWIyY2Q4MTlmMTc5MWVkYjAzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY3NzNiNmNiOGY5N2Y0OTk2MWZjY2Y2ZDUzY2E2MTFjN2JlN2Q1MmZmMzNlZjZiMDc0MzUzNzU2ZGQ3ZmZiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZhMWRkMmY3NzlkY2FiZDZhNjA0ZGRjMTJkODQ3MDhkYmI5OWJiZjNmMGM4YmJkMTQ2NjU1OTJkOWZhYzIyMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:48:37.665Z"
+    "at": "2026-12-26T12:01:20.211Z"
   }
 }

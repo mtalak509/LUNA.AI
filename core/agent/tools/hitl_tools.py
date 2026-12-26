@@ -35,19 +35,16 @@ async def ask_user(
     context_for_main: str | None = None,
     allow_main_dismissal: bool = True,
 ) -> dict:
-    """Задать пользователю уточняющий вопрос со свободным ответом и дождаться его.
+    """Ask the user a free-form clarification question and wait for the answer.
 
-    Используй, если:
-    - для продолжения не хватает информации
-    - есть логическая развилка по смыслу
-    - есть неоднозначность в полученных результатах
+    Use when information is missing, a decision is required or results are ambiguous.
 
     Args:
-        question: Вопрос пользователю, самодостаточный и конкретный.
-        context_for_main: Зачем тебе ответ и что ты сделаешь дальше.
-        allow_main_dismissal: Можно ли снять вопрос без пользователя. Всегда True.
+        question: A specific, self-contained question.
+        context_for_main: Why you need the answer and what you will do next.
+        allow_main_dismissal: Whether the question can be dismissed. Always True.
 
-    Возвращает `{"value": <ответ пользователя>, "source": "user"}`.
+    Returns `{"value": <answer>, "source": "user"}`.
     """
     try:
         runtime_context = get_runtime().context
@@ -76,24 +73,20 @@ async def select_from_options(
     allow_free_text: bool = True,
     allow_main_dismissal: bool = True,
 ) -> dict:
-    """Предложить пользователю выбор из готовых вариантов и дождаться его решения.
+    """Ask the user to choose from options and wait for a decision.
 
-    Позволяет предложить пользователю выбрать один из вариантов,
-    который был получен по результатам работы предыдущего тура.
-    **Варианты формируются только из предыдущих результатов работы инструмента**
-    — не сочиняй их сам.
+    Use only options from previous tool results. Never invent options.
 
     Args:
-        question: Что выбираем и зачем.
-        options: 1..10 вариантов, каждый — объект `{"id": ..., "label": ..., "metadata"?: {...}}`.
-            `id` — машинный идентификатор для последующих тулов, `label` — текст для пользователя.
-        source: Имя тула-источника вариантов (напр. "find").
-        allow_free_text: Разрешить ответ свободным текстом помимо вариантов.
-        allow_main_dismissal: True по умолчанию, всегда форвардится пользователю.
+        question: What the user is choosing and why.
+        options: 1..10 objects with an id for subsequent tools, a user-facing label
+            and optional metadata.
+        source: Name of the tool that supplied the options (e.g. "find").
+        allow_free_text: Allow a free-form answer alongside the options.
+        allow_main_dismissal: Defaults to True. Always forwarded to the user.
 
-    Возвращает либо:
-    - `{"type": "selected", "id": <id варианта>, "source": ...}`;
-    - либо (при `allow_free_text`): `{"type": "free_text", "value": <текст>, "source": ...}`.
+    Returns `{"type": "selected", "id": ..., "source": ...}` or, when allowed,
+    `{"type": "free_text", "value": ..., "source": ...}`.
     """
     if not options:
         raise HitlToolsError("select_from_options: options пуст — нужен хотя бы один вариант")

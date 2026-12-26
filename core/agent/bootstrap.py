@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import tempfile
+from collections import deque
 from collections.abc import AsyncIterator, Callable
 from dataclasses import replace
 from pathlib import Path
 
 from langchain_core.language_models import BaseChatModel
 
-from core.agent.base import AgentConfig, BaseAgent, StreamEvent, load_agent_prompt
+from core.agent.base import AgentConfig, BaseAgent, StreamEvent
+from core.agent.context_assembler import ContextAssembler
 from core.agent.pool import FULL_POOL
+from core.agent.procedures import BUNDLED_PROCEDURES
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
 from core.agent.tools._hitl import HitlRegistry, set_hitl_registry
@@ -20,15 +23,12 @@ from core.agent.tools._subagents import (
 from core.agent.tools._subagents import (
     from_model as subagent_factory_from_model,
 )
-from core.agent.tools.fs_paths import validate_project_root
+from core.agent.tools.fs_paths import PathScope, validate_project_root
 from core.config import InfraConfig, ModelBinding, load_settings
 from core.providers.history import HistoryPolicy
 from core.providers.registry import resolve
 
-# Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
-_REPO_PROCEDURES = Path(__file__).parents[1] / "procedures"
-# Имя промпта MainAgent внутри procedures_root (субагенты — agents/<type>/agent.md).
-_MAIN_PROMPT_REL = "main_agent.ru.md"
+_REPO_PROCEDURES = BUNDLED_PROCEDURES
 
 
 def _materialize_procedures(root: Path) -> Path:
@@ -69,8 +69,11 @@ class SessionAgent:
         config_home: Path,
         model_binding: ModelBinding | None,
         settings: InfraConfig | None = None,
+        *,
+        warnings: tuple[str, ...] = (),
     ) -> None:
         self.agent_config = agent_config
+        self._pending_warnings = deque(warnings)
         self.model_binding = model_binding
         self.settings = settings
         self.config_home = config_home
@@ -103,6 +106,14 @@ class SessionAgent:
         decision_mode: str,
         session_id: str,
     ) -> AsyncIterator[StreamEvent]:
+        while self._pending_warnings:
+            message = self._pending_warnings.popleft()
+            yield StreamEvent(
+                namespace="main",
+                mode="custom",
+                data={"type": "project_memory_warning", "message": message},
+            )
+
         tools = FULL_POOL
         if cfg.enabled_tools is not None:
             enabled = set(cfg.enabled_tools)
@@ -136,9 +147,16 @@ def build_session_agent(
         workspace_path = session_root / "workspace"
         workspace_path.mkdir(parents=True, exist_ok=True)
     else:
-        workspace_path = validate_project_root(workspace_path)
+        workspace_path = validate_project_root(workspace_path, config_home)
+    scope = PathScope(
+        agent_scope="main",
+        workspace_path=workspace_path,
+        session_root=session_root,
+        home=config_home,
+    )
+    assembler = ContextAssembler(procedures_root, scope)
     agent_config = AgentConfig(
-        agent_md=load_agent_prompt(procedures_root, _MAIN_PROMPT_REL),
+        context=assembler.assemble(),
         tool_pool=[],
         namespace="main",
         workspace_path=workspace_path,
@@ -154,6 +172,7 @@ def build_session_agent(
         config_home or session_root.parent.parent,
         model_binding,
         settings,
+        warnings=assembler.warnings,
     )
 
 

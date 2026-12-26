@@ -363,3 +363,12 @@ def test_compact_call_fits_terminal():
     assert len(text.splitlines()) == 1
     assert "[red]報告" in text and "\x1b" not in text
     assert text.rstrip().endswith("…")
+
+
+def test_memory_warning_is_a_literal_note_in_both_modes():
+    for mode in ("compact", "full"):
+        _, out = _view()
+        view = TurnView(out, display=mode)
+        message = "[bold]LUNA.md[/bold] could not be read."
+        view.handle(_ev("custom", {"type": "project_memory_warning", "message": message}))
+        assert out.export_text().splitlines() == [f"⚠ {message}"]

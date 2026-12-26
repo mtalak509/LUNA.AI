@@ -11,15 +11,12 @@ from pathlib import Path
 from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool, ToolException
 
-from core.agent.base import AgentConfig, BaseAgent, load_agent_prompt
+from core.agent.base import AgentConfig, BaseAgent
+from core.agent.context_assembler import AgentContext
+from core.agent.procedures import load_agent_prompt, prompt_filename
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
 from core.providers.history import HistoryPolicy
-
-
-def _agent_md_rel(subagent_type: str) -> str:
-    """Относительный путь к промпту субагента в процедурной памяти."""
-    return f"agents/{subagent_type}/agent.md"
 
 
 @dataclass(frozen=True)
@@ -28,18 +25,20 @@ class SubagentFactory:
 
     `build()` lives on the factory rather than the tool: the thin
     `delegate_to_subagent` calls `factory.build(...)`, and the factory
-    encapsulates reading `agent.md` + `assemble_pool` + assembling
+    encapsulates reading the subagent prompt + `assemble_pool` + assembling
     `AgentConfig`. Tests replace the holder with a stub.
     """
 
     model: BaseChatModel
     full_pool: list[BaseTool]  # shared pool; assemble_pool(subagent) subtracts from it
-    procedures_root: Path  # .../procedures/  → agents/<type>/agent.md
+    procedures_root: Path
     history_policy: HistoryPolicy
 
     def resolve_agent_md(self, subagent_type: str) -> Path:
-        """Путь к `agent.md` специализации. Существование проверяет вызывающий (6.2)."""
-        return self.procedures_root / _agent_md_rel(subagent_type)
+        """Prefer localized instructions while supporting legacy custom agents."""
+        folder = self.procedures_root / f"agents/{subagent_type}"
+        localized = folder / prompt_filename("agent")
+        return localized if localized.is_file() else folder / "agent.md"
 
     def build(
         self,
@@ -57,13 +56,14 @@ class SubagentFactory:
         it read-only through `PathScope`); `zone` is the subagent RW zone
         (`<session_root>/subagents/<uid>/`), passed by the caller — the factory
         does not store session paths (15.2). The pool is the shared pool minus
-        `main_only` (`assemble_pool(scope="subagent")`). Missing `agent.md`
+        `main_only` (`assemble_pool(scope="subagent")`). Missing the subagent prompt
         raises `FileNotFoundError` (handler 6.2 converts it to `DelegationError`
         — self-correctable "unknown type").
         """
-        agent_md = load_agent_prompt(self.procedures_root, _agent_md_rel(subagent_type))
+        path = self.resolve_agent_md(subagent_type)
+        agent_md = load_agent_prompt(path.parent, path.name)
         agent_config = AgentConfig(
-            agent_md=agent_md,
+            context=AgentContext(agent_md),
             tool_pool=assemble_pool(
                 self.full_pool,
                 agent_scope="subagent",

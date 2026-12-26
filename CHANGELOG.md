@@ -7,6 +7,22 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Save project conventions in `LUNA.md` at the workspace root. Run `/init` to
+  create a guide if none exists, or ask LUNA to remember a specific preference.
+  Normal file permissions and confirmations apply.
+- The main agent loads project guidance once when it starts. A new conversation
+  picks up edits. The active conversation keeps its original copy and can read
+  the file to resolve conflicts. Subagents receive no automatic copy. LUNA warns
+  above 8 KiB and includes at most 32 KiB of guidance automatically.
+
+### Changed
+
+- LUNA now uses English prompts by default and replies in the user's language
+  unless asked otherwise. Bundled prompts include matching Russian versions.
+  Custom subagents can use `agent.en.md` or keep their existing `agent.md`.
+
 ## [0.4.2] — 2026-12-21
 
 ### Added

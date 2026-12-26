@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c2797c1b7f83f3c73f7c463c898c07d7e3d03f7ec791c8e94c8761bfc1249c1b",
+  "pageVersion": "sha256:f106159583bb1e3f0ffaa0c98684c851fad565f3f2c4c934928236dc59ecc5dc",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
+          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
         },
         {
           "resource": "repo://tests/agent/test_bootstrap.py",
-          "version": "repo-file-v1:sha256:13dedd709896a87408fef151a18447010834ca7cf887a7b3f33ea3595e30a7cc"
+          "version": "repo-file-v1:sha256:2d889bbaf7a7088947b6a2c91634943fd09d01aac0834b2c5a0a1cafe6622e23"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "statement": "load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L87-L100",
-          "version": "repo-lines-v1:sha256:49acdadf33f91c8dc71ed71d993971331693af24b8a36c4b3914e9d1f298a563:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDllZDExOGQwMDA3NTVjYTRkNGJhZmY5ZDRhNWJlMDhmNzE0MThhNGE1OTU5Mjg2ZWFlN2M1ZGI0ZWViNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzZmNGEwMDExYjIwMGIxODY1NjFjNzEzNmM0ZjE4MTE4OTI3NGVjYzRlMGZhYzBkNTU3MmRmM2RkMGNhN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNjY1ZmYxOTc0MTNiYjc4YzNjN2IxNzFmNjU5ZDJmYzcxZjViZWE2MTNiMmY2ZmI2NTYzMzI1MWJlODk1YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMWYwMmZkN2VjMWQ0NjJjMGNiODE4Yjk0OGZmZTRmNzE1YjJjMmM0MzI2MzBjMjMyZGZlMzRkNDI3NDNmYTkifQ"
+          "resource": "repo://core/agent/procedures.py#L8-L13",
+          "version": "repo-lines-v1:sha256:5487ec2e80c73d082fad504376b65db455987694822064f686be69afa9da54c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIwMjgwNDMwYjU1YjRhZWVjMDBkZTMzYmYzNGQ4OWU0NjkxZWYxZjkzNjNiNmYwMzE1MGJkYzExOTM2YzBmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTRjYzJjZjg0OWU3OTc4NjYxYTVlYWQ4ZWE4N2Y0OWU2MTc1YjBmMzEwMzFkNDk1NGUwYTlmOGViYWM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQzZDkwODBiYWZhZGU4NTAxODA4ZjU4ZGRjNmE0OTg1YzAxNzcxNDgwZmY0ODI2MTViYjU2ZGNmZjE0NmQwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -31,12 +31,20 @@
       "statement": "The main agent always loads main_agent.ru.md, while a subagent of a given type loads agents/<type>/agent.md from the same procedures root.",
       "evidence": [
         {
-          "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
+          "resource": "repo://core/agent/context_assembler.py#L61-L67",
+          "version": "repo-lines-v1:sha256:4ca43d139524760dfe100ee12dbf970c1c45c0c0d3829d0c32541e2fbf8e2172:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcyNzZkNTI3YzNkOTA2YWRjOWE1ZWQ1YmMyMThmNmEwNWM3YTlmODEwOTgwMDhmNTVjYWZjYzNmZmIwNGZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVkNTMyM2Q4YzRiZDI0MThiZTc4ODYwM2QwMDI3ZTg5NzIwN2UwMzgwMmJlZWQzYjBjZjI2MzFmZGNjZDFlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk5NGQ5YmRmOTZiOTRhYWM0ZjYwN2M2M2I2MTQzOTIwZjkyNWEyNThlMzFmMTcwMTc1YmZiOWVlMWFkMDBlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlMzIzMTY4YzE4ZDMxYWI2N2EwNDFkNGU0NmE3ZWQyYzNmOWM0ZWI2ODQ3NWE4M2UyZmIzNjFjM2Q2MzY0NCJ9"
         },
         {
-          "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:8a35f9be0b377df3bb6d8517bd1615681f150cfb5c6140b3b145eb8686c77147"
+          "resource": "repo://core/agent/procedures.py#L5-L13",
+          "version": "repo-lines-v1:sha256:8763b2146ba9806323b768f5e8799db9e99d3562e64c07097e47df14e318a14a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBhNTkwNDdlMjg0YzQ3MWU1YzI4M2I1OThiZDdhNzVhOTFiOGFhNWE5YmNlMWU2Y2RmZDViOWI5MmNmMTk0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTRjYzJjZjg0OWU3OTc4NjYxYTVlYWQ4ZWE4N2Y0OWU2MTc1YjBmMzEwMzFkNDk1NGUwYTlmOGViYWM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjY2M1ZjE3ZmMxMzczYWNiNThiMzNhNWJjZjk4MzlkOTA2ZDQ1ZWNiMDJmYzFjYjI3OWI1YzA1Mzg3ZmU4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/agent/tools/_subagents.py#L22-L25",
+          "version": "repo-lines-v1:sha256:fcfa76c2b94516520e009bd31fec8b84302d714d2eccee2216a070ec098c7311:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU3ZTUyZjQwYzNlZTAyMmM1Njk5ZWI3ZTVlN2MyNDBiNWJiMDdiNjRkODIzYzhkODg5NjUwYzc2NzJlY2M0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY3MTFlNDUzOTVhMGY2NTdjNGZiNWMwMjRkMjEyZWIzZGQ4NThiMjhkZjRmNDI0ZTBjOTY4OWU4NjllNTIwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzEzNmI4YmU2OWY5M2Q0OWM0ZWE1ZTA4ZTk0ODdlNTQ2OWRlYzM0MmIxZTY4MDk3ZWFjNzI3MWY0YzNlYzBhZSJ9"
+        },
+        {
+          "resource": "repo://core/agent/tools/_subagents.py#L66-L70",
+          "version": "repo-lines-v1:sha256:1f76ef35e2bf43357e0d4a4263e1587318c272ffc995979a4c45f3344455ac84:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEwMmJjNzlmYjBhYmQ0NDI2NTNmYThlMjc2YTQ3ZTJiMzA3MWJlMzVlMjExYWE0OWRlMmQzN2JmMGIyNTE1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVhOGI5ZTdmNDk2OTQwY2MwZGI4NzE3YzU1MzJkZDVhMDA1M2NkYzM0NjMzZmEyMjcyYzFhMTllM2RkN2JlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU0OTViMjkzYmI4Y2RiZWU1NGYyY2FmZGU0NmEyNjEyNjEzNWM2YTBiN2ExNzZjOWI0NWZkZDY5NTU1YjFhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI3NjdkNTJjYjU0N2NjNGVkOTdiYWJkZGNmOGQ5YzM1ODU5MGYzZTAyMTBjY2EzNTJiZDA0NGRkZjFjNWFlZCJ9"
         }
       ]
     },
@@ -52,15 +60,15 @@
     },
     {
       "id": "claim_116f4400f7fd45c88330c50c4ec18be1",
-      "statement": "The Russian main prompt is organized in XML sections role, environment, tools, delegation, working_method, constraints and response_style, while the English copy lacks the delegation section.",
+      "statement": "Both main prompts include project_guidance, constraints and response_style. Only the Russian prompt has a delegation section.",
       "evidence": [
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:01b19fbaa551489392fdf2d44d1cbe7be3c86c29ba8b2d07c1ba232951af6dcb"
+          "version": "repo-file-v1:sha256:0dea1133ebee6ecd1d144269f5b43bd2f1bc5c2f6fbd0fb6584c5db5b15c89f6"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:ec6f0af754f15a75173fde8c489c79817f923229585c02f29b8256ef9d1bb3c4"
+          "version": "repo-file-v1:sha256:76ae468eac683cafcfde4ba36d5e9e09142aeb0b6f1629acce67b86938daf803"
         }
       ]
     },
@@ -115,10 +123,118 @@
           "version": "repo-lines-v1:sha256:0346a1276a3ff2f33abfe754b8a4f36727f7d114d4beb6d161cffd40f9228f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhiNjA5MWVlYjY1Y2VjYjczMjc1NTg3NDdhYWI3MjA0YTdmMTQ3ODFmOTY2MDBlZWFhMmYyZTY2OTg3MzY3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNkM2YxYWEyNjBhODhhNTJkZjFjNjk1YWM1NTY1MmEwMGQzMDIzNTA1NTMxOTVmOGQ5OTg0OTZlMWRiOGQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjMwZmEyOWFiZWI1N2ZlYzljZDViMWE3ZjEwMTU5ZWU3NGFmZjUwZjJiZWFkMTFmYjEwNjMxNWFjZmZkYzVhNSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_3ed4446b56754156a3869aa6f37b570b",
+      "statement": "The initialization procedure checks for an existing guide and uses a minimal heading in an empty workspace.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/init_memory.ru.md#L1-L5",
+          "version": "repo-lines-v1:sha256:2a96c1c15814a7d46294a3d9b83eeb159ceb6764c0bdde73d436ba279d86534d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYmQyZGVmMTkyYmE2YzNjNDZmODU4NjYyMDQzMWVlYTQyMWEzMDBhNWIwOTJjNjQ5OWI3OWU3MTRhOWVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzOTdmNmE0NjAxOTcxNmEwNGI5NzNlZTEwNTAyZjdjYTVlOTBmMzNiODJkYWY4MWE1MGNjODNjNDlmNTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b0262d32f0242c28da307f5de7db45f",
+      "statement": "The main prompt allows proactive maintenance only for an existing file, requests selective edits and explains that deleting a fact can leave it in conversation history and active context.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L141-L157",
+          "version": "repo-lines-v1:sha256:22d549e99899e06f029ee8cf79bc327cb70ade3e1f1035865207c65a5843c326:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWFjZWQ5ZmM5M2NkYjEzY2VkNTE5NjllMGYxNGZjZjE4YjBiZmQ5NjQ4Y2IxNDZkNzIyYjRjNGRlYWU2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYjY5YWMxMDU3OGMzMzk5MTJlYzAxZWY4YjFmZTE0YmZkYTk3NTc2NmRiOTk1Y2I5NjA1NjFmM2RhMTM4ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjkyNzhiZTkxM2YyNjc2NTM5NzI0MDEzZjIzMDQ0MjIzNTMyNTc5YzgzYmIyZDhiN2I3ZGE0YTYyNTYxNWYifQ"
+        },
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L168-L176",
+          "version": "repo-lines-v1:sha256:ee6611e49be6fd6584e354c3ba219dd385a5e2c9e18eea6ced58e18c96b43732:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRiYjRjNmZhZTIyODIwN2M0NWVjOTJhZTcwY2QwMjBjZTJmN2M3NzMyZmYwYjk4ZWJmOTFhOGUyOGY2Yjk3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViYjVjMmFlYzcyNDU5NjM0YTY0OTZlNTNhNzQ1YThlNzBjM2EzZWM0ZTIzNjM1ODY5ZTY5ZmIyYzY1ZDczYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRjODM0ZGJmZTE5OTdkMzIwMGJjNjU4MzZlZWNhNjg2N2RhMGM2MDFiNGIxM2U0MmNkYzc1NjdjNmUwYWQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea95f746d4534ca69968091c9a266c95",
+      "statement": "The main assembler reads workspace-root LUNA.md through PathScope with a shared 8192-byte warning and 32768-byte limit, a one-byte overflow probe and UTF-8 boundary handling.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L10-L109",
+          "version": "repo-lines-v1:sha256:4597edff5e5862fb1cdff422044add28e4da819fd01e45dd30c01a7381f4c479:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZjM2OWJlY2ZjZWNjYzI4Y2ViYWMxY2FjZjI3YzI1MzRiMWE2NTU5NzAyZjMwMzkzMWRiZTc0NzQwYWQ5NmNjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNTg3ODRiYWExNmI0N2Y5ZjY1OTliZTYxMjdkNzU4YjI5MjMzNTEyMzdhMGE2ZWFkZmVmOGVjMWM1MGI3NmQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMDM4YWNjYTc2YTVmYzAxZjY0NmI4OGQyNzNhNzY3MjYzODFlOWYyMTdjMDdiM2U0YTJiZDljNTVjZTI0ODUyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2125d6a6fc734fc0a0d6ce37a9cf8f77",
+      "statement": "Missing and fully blank sources are silent, unavailable or invalid sources warn, and a truncated blank prefix still signals omitted text.",
+      "evidence": [
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L117-L170",
+          "version": "repo-lines-v1:sha256:8b7a3b79872ef4217caf2f22df4ec5b259319d842863fca0854743d4192cb798:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYjQwZDJkZGVkZTJiMGQ2MzJhZjFiODU0NTExZjBmODZlYTg0YzU0YWY0OTI3MWQ1ZGI1ZTBiMWNjZTg2M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NGMzZTE5NWMyYTk2ODhlM2Y4OTk0YmE4ZDliOTMyNWNmZWYzZTcxZjY3ZGNlNWZlNTk3Zjc2YmE3YTc0ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZDhhY2RjN2ViNmVhZDcxZTZhMzE2YzQwM2MwZDMyNjRkODFiZjZjMDVhY2MyZjM3ZWM4NDlmNGMzMDZkNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1MjcxNTkyOTEyNTk1MDNjNGMxNGE2YjIwZmVmZGRhZjc1ZjFiOGJkMmU4NzI4MTM5ZGY3OTU2YTg1ZjllYmMifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L186-L190",
+          "version": "repo-lines-v1:sha256:17accb2339d901611bc9a11a68eeab4690255021b175a6d9e393d716b62ae387:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgyZGE3NGNmZTAxYzQ1ZTlhNzc0M2E1ZjI4YTM5ZDcyNWU2Zjk1Zjg2N2E0OTMwYjdjMjQ0MmQ2ZjM3ODk0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFhMjEwMzNmOGZlMmJlOTg4ZTZlNWM4ODQ1NDRkOGNiZWM5NWVhNjE4N2NjZmQxYWQ3ZTFmNmRiNWMzMGM0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M2ZGVjZTRhMzZjNjIwYzc0MTRjMGY0ZTFkYmFhZWY2NDM0MzZiNjc4OWI3NGI4OGZhMzZkY2U0N2JhNDU2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGMwMTNmMjQ0MTYxZmZhOWY1ODMxOWM1MWJhY2U0Yjc2NmVmMjI4MDliOWVkZDNkNTU1ZmM4NDkwMjQzODAzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_29df9f72fa354dc8912d1330d9c938d8",
+      "statement": "The main agent reuses assembled memory before conversation history. Subagents receive no project prefix, and explicit initialization enters the normal turn path.",
+      "evidence": [
+        {
+          "resource": "repo://cli/app.py#L122-L131",
+          "version": "repo-lines-v1:sha256:b0456ab09239f2af8249a34c7746c64ece33646505c20b939ad3858fcc627aa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOGRkNzBlOTVmNWMzYTBkNWYyM2E2MTVlNWU5N2EzZmNiYmJkYmQ1ZTM4ZDliMDBmOGUwMzA4OGYwNWJkOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NmNmNjRhZWYyZjlhOTQwM2Q0NjMxOGI3NGI4M2UwOWFiYmMzZWNkZjhhNTQ1NzMzYmE0YmFhYzlkYTJhYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5OWVlYmQ2ZTkwZWFhZWQ2ZjhhZmI1MDU2YzgwNzdhMmIyODk1NGIyZGVmZWJiMjMzMTQxYzM0ZjllODNjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWU4MjYyYTUyNTE3Nzg0ZjlmMmRhYTk5YTc4ZjFmOWJmOWVkZTYwNzQwMjc3YTE5YWQwNWJkMTA2ODhhMTEifQ"
+        },
+        {
+          "resource": "repo://core/agent/bootstrap.py#L118-L133",
+          "version": "repo-lines-v1:sha256:f4f82d117eb15f3433bc1e9ba3c3df47acbd2a2fba331271d0baf9e941bdd4db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0Mjk3MTJmMzhjYzVmOTA1MTg4ZGNmZDgwOWYwNjFiYzZiOTVkMDI3ZWFmMTczODZlZmMwMGEwNDA5MWYyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzcxNmJkMDNjZjRkYTU0MjI5MzFlN2QzN2Y2MjhlNzM2ZDU0Y2JmYzJjZTA5MWUzZWQ5Yjk1YTVhMDgwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlOTk0YmY5MDkxZDUyMDRjZTY3YWZjMzVmZDYzOTVlYmMzMzI3MmNmMmI4MmQzMTJiY2QwYzY4MzhmOTZkNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MmMxZTVkYjYwYTE4MWFkOGY1ZTlkZDU4MmRkNjQ0Y2I3NDI4NzA5MDY0ZGNkZTc3NDA3NGNiYzc2MDdlZDEifQ"
+        },
+        {
+          "resource": "repo://core/agent/middleware/context_inject.py#L106-L136",
+          "version": "repo-lines-v1:sha256:3613accb203c203cdd633e06586c7751b6c5f597f2436c07133c3156cdfd18ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyODdjODM5YjEyMjEzODM0MmYyN2Q2MzNiYTNiMWQ0YjU1MTc4ZWI2NTYwNWI4YWYxMTc0YjNkNTUyNmNmNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYmQ4OThkMGYwMjAwNjJiZjI5ZWVjYzNiMzUzMzY0YTkwMzU0NmVlMDkzZWY0MDU2ZWE3NzE4NjNjMTUzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/agent/tools/_subagents.py#L66-L81",
+          "version": "repo-lines-v1:sha256:2d85fc67057378bcf1cf963ac85db80368df09196e482f3786d3ba667b7d147b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMDJiYzc5ZmIwYWJkNDQyNjUzZmE4ZTI3NmE0N2UyYjMwNzFiZTM1ZTIxMWFhNDlkZTJkMzdiZjBiMjUxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZWE4MGNmZWQ2OTMyMGZlMzkwOGUzYzBiMGEyMGMyY2ZkZGE1YWE3NTFhNWY0OWY2ZTI0ZGIwNTZiZjZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDk1YjI5M2JiOGNkYmVlNTRmMmNhZmRlNDZhMjYxMjYxMzVjNmEwYjdhMTc2YzliNDVmZGQ2OTU1NWIxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YTA1MzJiYjEyZmQ2N2MzN2RkZGI1YmFjYjBiNjdjMWRkOGNmMzI2MGI0NDM1YTJlMjljNGQxYzNjMGFmYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72671f2b93544e2db33f0432b5589e89",
+      "statement": "The prompt prioritizes explicit requests and unsaved conversation rules over disk, and requests a fresh read for material conflicts over previously saved defaults.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L118-L140",
+          "version": "repo-lines-v1:sha256:dc60608082f144fa610951f8379ec761417839a35245b68a2393158d97ec69ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjU2NzI5N2Q3ZDg3YzllNzdmMDk4OTE0NWQxYWYzN2NmYmEwYmEzMjNiZmY2YjZlN2RlMmRhYzg3NzIxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTRjYWE2ODgxYTZmMmFmMDA2MmMxNjMxYzU0NzZiYjQ1YjljZjVmNzcxOGMyNmVmNjc3ZjE4MGQ0NDE4ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbcfd9cd9b484f2a9ffd048533a2dbb8",
+      "statement": "The assembler checks regular-file identity before reading and skips a replacement between inspection and opening.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L41-L55",
+          "version": "repo-lines-v1:sha256:29d9a42256d55cc92135e9c2b2f8b0affdb3d21bfe28a0b31fb3d369e5b3021a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NGYwMGNhM2ZkMjM2M2FiNDcwMzI4ZWU3YWIwZWM5M2I4ZjExMWM5MWI0MDZkMGZkNjVhZGFiMGVjNjFlYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDgyODg5MGJmOTU0ZGFkNjExOTgzN2RkMzk2ZDdjNjA1MDJhMzI3NjBlM2VjYjJhMzU2YTg5MWNlZWZiNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViOTVkOTdhODg3ODc1M2MxM2NiNzY4YThhMWE4NTg0N2I2M2JlNzJkNGM0ZWY2NGZlYWI0OGM1NTBjYTRiYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhYmJkZmNkMzA1ZGFlNTcyNDg5Mjc2MWVmZGQyYTZkYzBkNGVkNTU3NzMxNjY0ZmZkZjExODZiNzZkOTQwNTIifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L194-L208",
+          "version": "repo-lines-v1:sha256:4ceaea3483256fa522155ba82c44366b7123e31874b130d53ec75c8ce96b15ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNWQzZTlmMGQ4NWYyY2U4ZWFlMDFkNDNhZDM4ODk0NjIwMjcxZWQ0NGU4YzQ3OGY0OWZkZTZiZDkzNDc3MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTIxMDMzZjhmZTJiZTk4OGU2ZTVjODg0NTQ0ZDhjYmVjOTVlYTYxODdjY2ZkMWFkN2UxZjZkYjVjMzBjNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjMDEzZjI0NDE2MWZmYTlmNTgzMTljNTFiYWNlNGI3NjZlZjIyODA5YjllZGQzZDU1NWZjODQ5MDI0MzgwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZWNhNTQ5NGU3MDIyM2I2YjMxNzRlYmEwNzcxMDM1ZWE4MDhkMmMyMmJlNDQwMTVlNmYzOTBhMWMyM2QwMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efce23c585074f8db0128c1804e45e9e",
+      "statement": "For a complete nonblank guide above 8192 bytes, the size notice includes the actual byte count through the exact 32768-byte boundary.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L91-L109",
+          "version": "repo-lines-v1:sha256:7fef92fed3bdd6fb6560abe0e348e06dcc820e88835100132c55408b5685248b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGUxZTVjMjFiNGM4ZGZhNTk1N2IxNWI4MjMzN2ZiMmE5ODVlODJiZjFjNjkxNjQ1MzdjMjczOWE5NzQ5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOWI4MTA4NmYyNGIwNTkyMGYzNmEyN2M4NjUzYzEwNjBmM2Y0MDZmODEzYjg1OGZiMjI1ODQ3ZDgxMTMzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L36-L61",
+          "version": "repo-lines-v1:sha256:f00c127bfe60d198be61296ca3165bc63fcc0581748e7ba75675379f8f92a76e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0YzEyNGVmOThkY2ZhN2IxMGMzZTNlZmU4NWFmMWUxYzA4ZDE5YzA0YTI3NjQ0NWU1ZDBiYzU2ZjRkM2JlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YzEyNGVmOThkY2ZhN2IxMGMzZTNlZmU4NWFmMWUxYzA4ZDE5YzA0YTI3NjQ0NWU1ZDBiYzU2ZjRkM2JlMjcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:48:37.665Z"
+    "at": "2026-12-26T12:01:20.211Z"
   }
 }

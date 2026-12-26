@@ -147,3 +147,9 @@ def test_windows_timezone_dependency(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "win32timezone" in [
         args[i + 1] for i, arg in enumerate(args) if arg == "--hidden-import"
     ]
+
+
+def test_standalone_requires_init_procedure() -> None:
+    from scripts.build_standalone import PROMPTS
+
+    assert "core/procedures/init_memory.ru.md" in PROMPTS

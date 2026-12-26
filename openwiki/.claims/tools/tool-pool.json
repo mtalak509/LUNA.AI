@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:93edf17316b9a0c505164d3ea3d4dbc0071f7d20b78e799132c8efc5a2fea077",
+  "pageVersion": "sha256:aee9dbdbb4f9795bba1a68d71ba6b7fd86d67bf937e3b892e9450aa6f8ac9887",
   "claims": [
     {
       "id": "claim_940dc48d798a4d44bd192dd963e5de60",
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
+          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
         },
         {
           "resource": "repo://core/agent/middleware/permission.py",
@@ -84,7 +84,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
+          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
         },
         {
           "resource": "repo://core/agent/tools/_hitl.py",
@@ -92,7 +92,7 @@
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:8a35f9be0b377df3bb6d8517bd1615681f150cfb5c6140b3b145eb8686c77147"
+          "version": "repo-file-v1:sha256:30e0ad2dce2f796fe2d3aca43551992f2236906ff1452bc7ff9cf0973c8db39c"
         }
       ]
     },
@@ -102,21 +102,35 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:1cd8e34555ec302da562ce77ade560a11ebd79f9b686869e6a27152a955af72d"
+          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:41bf018ede776032bbc58e87225167c9681269c2c09d53d66b5dd63733f6403c"
+          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
           "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
         }
       ]
+    },
+    {
+      "id": "claim_1e15a09b00224d268a4162b5e0e6bc12",
+      "statement": "Changes to LUNA.md rely on the ordinary tool pool and follow normal permission rules.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/pool.py#L23-L35",
+          "version": "repo-lines-v1:sha256:ad23cc95869d606d4a9dcdd1aca9dd48f479690a3d7c7d657ea4cb4e9db98ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTcyYjlmZGEwMmFhMDgxY2Y1MTMwZmM2NTI2MzkzMGY3ZGRjMjcwMTJkNjY0ZWRlNjllN2MyMWI0M2VlYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZGQ5ODNmYWY0Mzc5NTEyOTE5N2M3MjFjZTEzMDJiOTU1MTdlNDM2NzVmYzhkMzM0ZTZmNDdmYzczZDhmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L141-L158",
+          "version": "repo-lines-v1:sha256:011b57e33240027505cc5ec880c1976c3f8697b3df281f58d50dac61528a712e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YWM3MTJlNTMyMTUzN2Q2NjRlNDA1OTkwOGE3ZmIyZTFjYzMxZjk4ZTgzNTJkM2IxNWViYTJkOTgxNTk1YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYjY5YWMxMDU3OGMzMzk5MTJlYzAxZWY4YjFmZTE0YmZkYTk3NTc2NmRiOTk1Y2I5NjA1NjFmM2RhMTM4ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYmJmNjI4ZWEwOTEyMWFiNTZiMDkzMzY0YzQxNjJjZmExZGM1ZTM1ZmFlNDI2NmI5N2I1NGQ2MDExZWFkNDMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T17:48:37.665Z"
+    "at": "2026-12-24T21:42:35.851Z"
   }
 }

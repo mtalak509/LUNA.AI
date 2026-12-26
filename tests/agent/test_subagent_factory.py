@@ -9,6 +9,7 @@ from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from langchain_core.tools import ToolException
 
 import core.agent.tools._subagents as holder
+from core.agent.context_assembler import AgentContext
 from core.agent.tools import agent_tool
 from core.agent.tools._subagents import (
     SubagentFactory,
@@ -47,7 +48,7 @@ def _factory_with_agent_md(
 ):
     proc = tmp_path / "procedures"
     (proc / "agents" / subagent_type).mkdir(parents=True)
-    (proc / "agents" / subagent_type / "agent.md").write_text(
+    (proc / "agents" / subagent_type / "agent.en.md").write_text(
         f"---\nname: {subagent_type}\ndescription: x\n---\n{body}\n", encoding="utf-8"
     )
     return SubagentFactory(
@@ -120,8 +121,11 @@ def test_build_assembles_subagent_config(tmp_path):
     assert cfg.subagent_path == zone  # зона — аргументом, фабрика путей не хранит
 
 
-def test_build_strips_frontmatter(tmp_path):
+def test_build_uses_own_prompt_without_memory(tmp_path):
+    (tmp_path / "LUNA.md").write_text("parent memory")
     factory = _factory_with_agent_md(tmp_path, body="# sub prompt")
+    legacy = factory.procedures_root / "agents/counter-specialist/agent.md"
+    legacy.write_text("old prompt")
     sub = factory.build(
         subagent_type="counter-specialist",
         uid="abcdef",
@@ -129,7 +133,7 @@ def test_build_strips_frontmatter(tmp_path):
         session_root=tmp_path,
         zone=tmp_path / "zone",
     )
-    assert sub.agent_config.agent_md == "# sub prompt"
+    assert sub.agent_config.context == AgentContext("# sub prompt")
 
 
 def test_build_subtracts_main_only_from_pool(tmp_path):
