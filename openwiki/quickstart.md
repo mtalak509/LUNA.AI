@@ -38,10 +38,10 @@ sources:
     resource: repo://scripts/pack_npm.py
   - id: openwiki-source-d517b58e1fe669cb17cf150c
     resource: repo://tests/agent/test_session_manager.py
-generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
+generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-24T21:42:35.851Z
+    at: 2026-12-26T12:01:20.211Z
 ---
 
 # LUNA quickstart and task map
@@ -84,7 +84,9 @@ On the first interactive launch, choose a provider and a model in the setup wiza
 | change session layout or startup | [sessions and storage](concepts/sessions-and-storage.md) | `core/agent/session.py`, `bootstrap.py`, `core/config.py` |
 | add or change a subagent | [delegation](workflows/delegation-and-subagents.md), [prompts](project/prompts-and-procedures.md) | `delegation_tools.py`, `core/procedures/agents/` |
 | change agent questions / confirmations | [modes and HITL](workflows/modes-and-hitl.md) | `core/agent/tools/_hitl.py`, `hitl_tools.py` |
-| save project conventions with `/init` | [project guidance](project/prompts-and-procedures.md#project-guidance-in-lunamd) | `LUNA.md`, `core/agent/context_assembler.py` |
+| create or change a project guide with `/init` and follow-up requests | [using LUNA.md across conversations](workflows/project-memory.md) | `core/procedures/init_memory.ru.md` |
+| understand when an edited guide takes effect | [project guidance](project/prompts-and-procedures.md#project-guidance-in-lunamd) | `core/agent/context_assembler.py`, `core/agent/middleware/context_inject.py` |
+| diagnose a memory regression after resume or compaction | [memory scenarios](testing/tests-and-live-evals.md#project-memory-across-turns) | `tests/evals/luna_md/` |
 | edit the agent's instructions | [prompts and procedures](project/prompts-and-procedures.md) | `core/procedures/main_agent.ru.md` |
 | touch the CLI | [CLI](interfaces/cli.md) | `cli/` |
 | configure a provider and default model | [LLM providers](integrations/llm-providers-and-config.md) | `cli/setup/flow.py`, `core/providers/registry.py` |
@@ -100,7 +102,9 @@ Start `luna` in the directory you want to work on. First-run setup creates a ses
 
 Use `luna://attachments/<name>` to read an uploaded input. A plain path with the same filename means a project file. Shell commands run with host-user access and share a task manager within the session. Plan blocks agent shell calls, but direct task controls remain available.
 
-Use `/init` to ask LUNA to create a short `LUNA.md` in the project root. If you only need one preference, ask LUNA to remember it. For example, “Remember that our monthly reports use thousands of rubles.” A fresh conversation loads the saved guide. The current agent keeps its original starting context and can check the file when needed.
+Use `/init` to ask LUNA to create a short [project guide](workflows/project-memory.md) in the project root. Start in `/plan` to preview it. To review the actual write, enter `/act`, then `/confirm`, then `/init`. If `LUNA.md` already exists, ask for a specific change. If you only need one preference, ask LUNA to remember it. For example, “Remember that our monthly reports use thousands of rubles.” A fresh conversation loads the saved guide. The current agent keeps its original starting context and can check the file when needed.
+
+Keep secrets out of `LUNA.md`. The configured model provider receives up to 32 KiB of the guide in the main agent’s requests.
 
 The main prompt is `main_agent.ru.md`. CLI menus and shell metadata are in English.
 

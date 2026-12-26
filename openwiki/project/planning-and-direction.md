@@ -6,18 +6,26 @@ tags: [planning, decisions, roadmap, governance, documentation]
 sources:
   - id: openwiki-source-364a89a77ff1b7418dc1c6c3
     resource: repo://core/agent/base.py
+  - id: openwiki-source-9cae2963ffbc49ec962d3395
+    resource: repo://core/agent/bootstrap.py
+  - id: openwiki-source-45f514862bd81591fbe0cc62
+    resource: repo://core/agent/context_assembler.py
   - id: openwiki-source-9be528868079f7d782a23170
     resource: repo://planning/ideas/006-general-purpose-subagent.md
+  - id: openwiki-source-3594f2d6e5a07ff4e10a4fea
+    resource: repo://planning/ideas/029-session-logging.md
+  - id: openwiki-source-50a5fefc3885182ec06b8baa
+    resource: repo://planning/ideas/034-luna-md.md
   - id: openwiki-source-e432da7dc734f250204cb203
     resource: repo://planning/ideas/archive/index.md
   - id: openwiki-source-1e08ee0705b8be367ac2f608
     resource: repo://planning/index.md
   - id: openwiki-source-a01ee747afcc71ec1338db0e
     resource: repo://planning/README.md
-generated: { by: "codex", at: "2026-12-21T17:11:09.400Z" }
+generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T17:48:37.665Z
+    at: 2026-12-26T12:01:20.211Z
 ---
 
 # Planning, digests and design rules
@@ -47,6 +55,10 @@ Some code comments still use the parent's vocabulary (references to "V2", princi
 The archive lists host shell (003), CLI project sessions (007), npm delivery (016) and provider history preparation (030) as done. The main index retains the dropped browser proposal (015).
 
 Card 006 documents why the default subagent still describes itself as a stub and where the English prompt copy has fallen behind the Russian runtime prompt. See [prompts and procedures](prompts-and-procedures.md).
+
+[Card 034](../../planning/ideas/034-luna-md.md) explains why the main agent keeps a stable copy of project guidance. Reusing the same prefix can help a provider reuse cached input. See [using LUNA.md across conversations](../workflows/project-memory.md) for the effects of a later edit.
+
+The [logging proposal](../../planning/ideas/029-session-logging.md) describes a character count after decoding. For current troubleshooting, use the [CLI size warning](../interfaces/cli.md#reading-output), which measures bytes. A non-ASCII character can occupy several UTF-8 bytes.
 
 ## Parent-release digests (`digests/`)
 

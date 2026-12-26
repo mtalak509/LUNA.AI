@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3ba95ebc88305b08a4831a75823b8e0f6d78fc28a0a3f1aeaa01f43ab17a2f66",
+  "pageVersion": "sha256:f106159583bb1e3f0ffaa0c98684c851fad565f3f2c4c934928236dc59ecc5dc",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -153,8 +153,8 @@
       "statement": "The main assembler reads workspace-root LUNA.md through PathScope with a shared 8192-byte warning and 32768-byte limit, a one-byte overflow probe and UTF-8 boundary handling.",
       "evidence": [
         {
-          "resource": "repo://core/agent/context_assembler.py#L10-L108",
-          "version": "repo-lines-v1:sha256:10a92c6103003e4eca4b7e52f922bb94747256367c9b982bc172969c4d78aa27:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMzY5YmVjZmNlY2NjMjhjZWJhYzFjYWNmMjdjMjUzNGIxYTY1NTk3MDJmMzAzOTMxZGJlNzQ3NDBhZDk2Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMzhhY2NhNzZhNWZjMDFmNjQ2Yjg4ZDI3M2E3NjcyNjM4MWU5ZjIxN2MwN2IzZTRhMmJkOWM1NWNlMjQ4NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/context_assembler.py#L10-L109",
+          "version": "repo-lines-v1:sha256:4597edff5e5862fb1cdff422044add28e4da819fd01e45dd30c01a7381f4c479:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZjM2OWJlY2ZjZWNjYzI4Y2ViYWMxY2FjZjI3YzI1MzRiMWE2NTU5NzAyZjMwMzkzMWRiZTc0NzQwYWQ5NmNjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNTg3ODRiYWExNmI0N2Y5ZjY1OTliZTYxMjdkNzU4YjI5MjMzNTEyMzdhMGE2ZWFkZmVmOGVjMWM1MGI3NmQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMDM4YWNjYTc2YTVmYzAxZjY0NmI4OGQyNzNhNzY3MjYzODFlOWYyMTdjMDdiM2U0YTJiZDljNTVjZTI0ODUyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -163,11 +163,11 @@
       "statement": "Missing and fully blank sources are silent, unavailable or invalid sources warn, and a truncated blank prefix still signals omitted text.",
       "evidence": [
         {
-          "resource": "repo://tests/agent/test_context_assembler.py#L113-L166",
+          "resource": "repo://tests/agent/test_context_assembler.py#L117-L170",
           "version": "repo-lines-v1:sha256:8b7a3b79872ef4217caf2f22df4ec5b259319d842863fca0854743d4192cb798:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYjQwZDJkZGVkZTJiMGQ2MzJhZjFiODU0NTExZjBmODZlYTg0YzU0YWY0OTI3MWQ1ZGI1ZTBiMWNjZTg2M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NGMzZTE5NWMyYTk2ODhlM2Y4OTk0YmE4ZDliOTMyNWNmZWYzZTcxZjY3ZGNlNWZlNTk3Zjc2YmE3YTc0ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZDhhY2RjN2ViNmVhZDcxZTZhMzE2YzQwM2MwZDMyNjRkODFiZjZjMDVhY2MyZjM3ZWM4NDlmNGMzMDZkNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1MjcxNTkyOTEyNTk1MDNjNGMxNGE2YjIwZmVmZGRhZjc1ZjFiOGJkMmU4NzI4MTM5ZGY3OTU2YTg1ZjllYmMifQ"
         },
         {
-          "resource": "repo://tests/agent/test_context_assembler.py#L182-L186",
+          "resource": "repo://tests/agent/test_context_assembler.py#L186-L190",
           "version": "repo-lines-v1:sha256:17accb2339d901611bc9a11a68eeab4690255021b175a6d9e393d716b62ae387:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgyZGE3NGNmZTAxYzQ1ZTlhNzc0M2E1ZjI4YTM5ZDcyNWU2Zjk1Zjg2N2E0OTMwYjdjMjQ0MmQ2ZjM3ODk0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFhMjEwMzNmOGZlMmJlOTg4ZTZlNWM4ODQ1NDRkOGNiZWM5NWVhNjE4N2NjZmQxYWQ3ZTFmNmRiNWMzMGM0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M2ZGVjZTRhMzZjNjIwYzc0MTRjMGY0ZTFkYmFhZWY2NDM0MzZiNjc4OWI3NGI4OGZhMzZkY2U0N2JhNDU2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGMwMTNmMjQ0MTYxZmZhOWY1ODMxOWM1MWJhY2U0Yjc2NmVmMjI4MDliOWVkZDNkNTU1ZmM4NDkwMjQzODAzZCJ9"
         }
       ]
@@ -203,10 +203,38 @@
           "version": "repo-lines-v1:sha256:dc60608082f144fa610951f8379ec761417839a35245b68a2393158d97ec69ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjU2NzI5N2Q3ZDg3YzllNzdmMDk4OTE0NWQxYWYzN2NmYmEwYmEzMjNiZmY2YjZlN2RlMmRhYzg3NzIxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTRjYWE2ODgxYTZmMmFmMDA2MmMxNjMxYzU0NzZiYjQ1YjljZjVmNzcxOGMyNmVmNjc3ZjE4MGQ0NDE4ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_dbcfd9cd9b484f2a9ffd048533a2dbb8",
+      "statement": "The assembler checks regular-file identity before reading and skips a replacement between inspection and opening.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L41-L55",
+          "version": "repo-lines-v1:sha256:29d9a42256d55cc92135e9c2b2f8b0affdb3d21bfe28a0b31fb3d369e5b3021a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NGYwMGNhM2ZkMjM2M2FiNDcwMzI4ZWU3YWIwZWM5M2I4ZjExMWM5MWI0MDZkMGZkNjVhZGFiMGVjNjFlYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDgyODg5MGJmOTU0ZGFkNjExOTgzN2RkMzk2ZDdjNjA1MDJhMzI3NjBlM2VjYjJhMzU2YTg5MWNlZWZiNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViOTVkOTdhODg3ODc1M2MxM2NiNzY4YThhMWE4NTg0N2I2M2JlNzJkNGM0ZWY2NGZlYWI0OGM1NTBjYTRiYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhYmJkZmNkMzA1ZGFlNTcyNDg5Mjc2MWVmZGQyYTZkYzBkNGVkNTU3NzMxNjY0ZmZkZjExODZiNzZkOTQwNTIifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L194-L208",
+          "version": "repo-lines-v1:sha256:4ceaea3483256fa522155ba82c44366b7123e31874b130d53ec75c8ce96b15ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNWQzZTlmMGQ4NWYyY2U4ZWFlMDFkNDNhZDM4ODk0NjIwMjcxZWQ0NGU4YzQ3OGY0OWZkZTZiZDkzNDc3MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTIxMDMzZjhmZTJiZTk4OGU2ZTVjODg0NTQ0ZDhjYmVjOTVlYTYxODdjY2ZkMWFkN2UxZjZkYjVjMzBjNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjMDEzZjI0NDE2MWZmYTlmNTgzMTljNTFiYWNlNGI3NjZlZjIyODA5YjllZGQzZDU1NWZjODQ5MDI0MzgwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZWNhNTQ5NGU3MDIyM2I2YjMxNzRlYmEwNzcxMDM1ZWE4MDhkMmMyMmJlNDQwMTVlNmYzOTBhMWMyM2QwMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efce23c585074f8db0128c1804e45e9e",
+      "statement": "For a complete nonblank guide above 8192 bytes, the size notice includes the actual byte count through the exact 32768-byte boundary.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L91-L109",
+          "version": "repo-lines-v1:sha256:7fef92fed3bdd6fb6560abe0e348e06dcc820e88835100132c55408b5685248b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGUxZTVjMjFiNGM4ZGZhNTk1N2IxNWI4MjMzN2ZiMmE5ODVlODJiZjFjNjkxNjQ1MzdjMjczOWE5NzQ5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOWI4MTA4NmYyNGIwNTkyMGYzNmEyN2M4NjUzYzEwNjBmM2Y0MDZmODEzYjg1OGZiMjI1ODQ3ZDgxMTMzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L36-L61",
+          "version": "repo-lines-v1:sha256:f00c127bfe60d198be61296ca3165bc63fcc0581748e7ba75675379f8f92a76e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0YzEyNGVmOThkY2ZhN2IxMGMzZTNlZmU4NWFmMWUxYzA4ZDE5YzA0YTI3NjQ0NWU1ZDBiYzU2ZjRkM2JlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YzEyNGVmOThkY2ZhN2IxMGMzZTNlZmU4NWFmMWUxYzA4ZDE5YzA0YTI3NjQ0NWU1ZDBiYzU2ZjRkM2JlMjcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-26T12:01:20.211Z"
   }
 }

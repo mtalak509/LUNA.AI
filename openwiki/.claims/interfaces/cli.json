@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0f254abc7f89b61abff9bc91521494716f0410b71861ccfc6cf4a88cdd4c2750",
+  "pageVersion": "sha256:2ba99a058d1184e002309034132c6726b566fb6c8de9bf7a52427f99715bcbb6",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
@@ -252,7 +252,7 @@
         },
         {
           "resource": "repo://tests/cli/test_session_lifecycle.py",
-          "version": "repo-file-v1:sha256:f2b4577e55a2603a32516e8b6329d34d4279f0126fc7acc4c87ab65b5909faa0"
+          "version": "repo-file-v1:sha256:b279ad768f0413a70eb06aa8ed237173c9e41045dc4f058d4b377c64531121c6"
         }
       ]
     },
@@ -287,14 +287,42 @@
           "version": "repo-lines-v1:sha256:b39f586c8d45d8830929a3e36d528c250a5b254b0dbc192565ffab0b15eefc08:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxZjE0NDE4MjhmMTQ0YjhhNTYyMmI1MmFkMTc4ZjdiMzFkODM3ZTk2NTI5ZTIwYmM0MzliZjNiMTAxMDJlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE2YWMzMzdhNWE0MTE4Y2Q3OTUyOWVhMjI5N2FiZDM1ZDNmZTYxMDQ5YmQ0NjUwMzUxMDE2NzBhODc3YzFjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0MDk2ZTVlMDQ0ODIxY2M5OWYzODE2YWQ3ZmMwMzMyODY2YWJkY2RlYjU0YjNjZDg4NWZhZmRiY2MxMzI0OCJ9"
         },
         {
-          "resource": "repo://core/agent/context_assembler.py#L64-L108",
-          "version": "repo-lines-v1:sha256:2c77689b196c41459885f8ebc5a15b867686cb7ec7dd648225fd8931c766e1a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZTY2YzE2ZDNlZTYxNWYwNzkyNDc1YzFlZjhlNzYxYTg4NjMzM2M3MjYxZGUwZDIxYTY2ODhjOWQ2NWEzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/context_assembler.py#L64-L109",
+          "version": "repo-lines-v1:sha256:639062938fc3432065bca6303b9e40f77ef0cdc20f97c644ac402c06278feb89:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZTY2YzE2ZDNlZTYxNWYwNzkyNDc1YzFlZjhlNzYxYTg4NjMzM2M3MjYxZGUwZDIxYTY2ODhjOWQ2NWEzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30de5a14778241158651059b1c83e11d",
+      "statement": "A complete guide above 8 KiB produces a byte-count notice, while a guide over 32 KiB produces a truncation notice instead.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L12-L13",
+          "version": "repo-lines-v1:sha256:55c06b22982b9b8774580feb70d501590805482677854ddb66a1734e79434a37:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAzM2JkNzE5OTE1M2U0NmY2NDFkOGYzNmY0MmFiZTUwNWNmMDJkYmM4YTUwYzRhNDkzNDgxMTE5ZjlkM2FlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzOTJlNWYwMDc5MWQwYmRkNWQ2OTY0NjUyMThlZGIwMDEzYjQwOWRlM2M2MDhkYjQyYzFkNjk5OTE4M2UxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNiNTNkNGQ0YmE1OTU4NzgyMTJiZmNiNzRlNGM3MjkyMzEwOTRjYWUxNzlhYzA0NmZmMTk4MGJjZTUzM2IxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://core/agent/context_assembler.py#L91-L109",
+          "version": "repo-lines-v1:sha256:7fef92fed3bdd6fb6560abe0e348e06dcc820e88835100132c55408b5685248b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGUxZTVjMjFiNGM4ZGZhNTk1N2IxNWI4MjMzN2ZiMmE5ODVlODJiZjFjNjkxNjQ1MzdjMjczOWE5NzQ5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOWI4MTA4NmYyNGIwNTkyMGYzNmEyN2M4NjUzYzEwNjBmM2Y0MDZmODEzYjg1OGZiMjI1ODQ3ZDgxMTMzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/cli/test_session_lifecycle.py#L313-L321",
+          "version": "repo-lines-v1:sha256:12d7221358b8b74e3fa575bd2787f596c07fc58f2b3aed214732ed2992c20112:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYzNDU4M2E1OTg3NjdiZjU2YWVmZWI2NWUyMDMzYTE2NTFjYzRjOGQ3ZTZmMGFmM2U1Y2ZkMzI5M2Y5MzNiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVhMDc0NmMzYjliN2I0ZGJiYjIyMTBkNDIwYTUxYzJlMThmODY3YWQ2MGQ2YTM3ZDc4YTI3MWQyYzFlZDg1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQwNzdiYzBkZWQ5MGU2YTQ2MmNmNGVkMGU2YjkxOTQ0YTFlMDFiZTExODdiNTE3OWU1MjkzNjlkMjBiNWI0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMyMGMxZjgxNGNlMTJlOGVlYWI3MmRiZmViMmNjMzFkMmY2ZjhhZmRjZWIwOTZmNzRkMTY3MGM0YzAyYmY5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_34721d62c1774fadb6c1ed100f335c23",
+      "statement": "The assembler silently skips an absent guide and warns when access or UTF-8 decoding fails.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L72-L89",
+          "version": "repo-lines-v1:sha256:a1a23b5bed61ffe29c6d6e85f8861e72e6ac11943e175e3f4279b7f1e6183bd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOWMwZDM0YzI0N2YwNmIwYWRhMjAwMzlhNGE1ZTU4YmU4NDFiMDA4ZDY3NDVkNDJkNjk3OTdiMjEyOWZiNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNmU0MzY4ZjIxZjg4OTFjZWQyNGNmYWY3Y2EzYmY5OTg1YjNmNDY5ZDRhNjgyNTZlMTYwOWQ2NTZmMWE3OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0MzZkMTM2OTk5Yjc4YjgzOTYxNjllYjQ5YjcxZmIxMjRmYzM5ODI2ZDA2YWYzZGQ3M2Y1MzcwNDUwMjdlMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMDIwMjE3NDdmMTZiMDliNmU0YjQ0MzI0NzBmNzU0ODI1N2ZlYTJlZjM3MDlmZWMxOGExNTNkMjkzMzc4ZTcifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-26T12:01:20.211Z"
   }
 }

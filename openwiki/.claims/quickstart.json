@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6d018cb16376dac9d3f3c1a855a4d0f8e68f3279198af5c9a86428647b6b5789",
+  "pageVersion": "sha256:be11542ce9fc3cb3c55598ada9871a846c5497242229179a567bb5aeed784571",
   "claims": [
     {
       "id": "claim_c81e2bf0d2fd40e4a77df0d51e70109e",
@@ -173,10 +173,34 @@
           "version": "repo-lines-v1:sha256:3f4c29238254c09418bfd1a35e9babd64df34c6d69be148e2749b228b41a8106:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMTdjYjBmY2ZhMzQ2NTY1MThkNjE5NDkwNzQzNzZlY2JkZmNiZjU5NjFhYjA2YWE4MWFkZTZlYjdkNmI0MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNjE4ODdhNjA3YjlmZjhhOGFlMzc5MmMxMDhhODU5YTgyYjUzMjM4MDc2Y2YxYjA2YmFlODVjMGY4ODkwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYjY4NjI4YTU0MTEzOGU0ZDNjY2RkMWZhNWRiZTZkNGYxMTQ2YzFlYmMyN2ExZGY5MDIxMTdmOGEwMjAwNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YmIxMDRhZjYzNTJkNWZmZTgzN2Y5ZjcwZjE5ZTY1ZDJmMWFkZDM2ODM5MzQ1OGE3ZDMwZTkwOTkyZTNmM2MifQ"
         }
       ]
+    },
+    {
+      "id": "claim_27e58a3ffe4f4d8085815f0c603790f2",
+      "statement": "Users can preview /init in Plan, request a confirmed write in Act and ask for targeted changes to an existing guide.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L110-L128",
+          "version": "repo-lines-v1:sha256:8337af8cb9a644e6ff841b4b30d9afe65f3b25c77a96e2547db9f5bda4c43f69:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYTlkMTRhNGZmNTlmYzVmNTI1MWE5YzkxZTUxNzFkOWI3YmNkMmQ2MDVmNTFkY2ZjYmMxODMwZjE1ZTRhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MTNlYjhlNDEyMTAwZGI4MTNjYzE3YzQ4MTg5MTEwMDFiMDgzYWQ2YTY4MDc1ODRjN2VmYzJlMDRjZWY2NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NDcyMDg2NmE0ZWIyOWIxOTZjNzdhZWY0ODdiMDhiZmM1YjljODIxM2VmYzg5MjY3NDgwMzliYjlhMzk3OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMTllYjhkYzI0NGZhZTE4NjI2ODg5MzNiZTViOTg1NjliOGRjY2Y5MTExM2E5ZTRlMjNiZWU4OGQzZGZiNDUifQ"
+        },
+        {
+          "resource": "repo://core/procedures/init_memory.ru.md#L1-L5",
+          "version": "repo-lines-v1:sha256:2a96c1c15814a7d46294a3d9b83eeb159ceb6764c0bdde73d436ba279d86534d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYmQyZGVmMTkyYmE2YzNjNDZmODU4NjYyMDQzMWVlYTQyMWEzMDBhNWIwOTJjNjQ5OWI3OWU3MTRhOWVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzOTdmNmE0NjAxOTcxNmEwNGI5NzNlZTEwNTAyZjdjYTVlOTBmMzNiODJkYWY4MWE1MGNjODNjNDlmNTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e7cfc907acb43d091a4f5094e9d68db",
+      "statement": "Project guidance can send up to 32 KiB to the configured model provider and should be free of secrets.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L130-L131",
+          "version": "repo-lines-v1:sha256:63b8c9abddeeb623804d1a1fd312312111d76f75301484e641106d4ef4d3e8d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA0ZWQzYzA5NDJlZjgyYjNmMzdmMTJjZDVkNzA4ODAyMGU0ZDMwMWNiNzQ4YzAwOTBmN2IwMzFiOWNiODYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA0MDczMTUwYWY3M2FlMzI4YjkzMWQzZGFjNzlhYzVmNGRiNDBlYTBjODI2ODI0OTZkMGRlMTliOWUyOGNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjVlMTg5MzUzMjE4MTQxZmNkNjM5M2I5N2VmNTc2OGZiZmNkMDQzOGZlMzViN2FhNGFhNjlmN2JhOTBkNmIyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNlMmIyNTdjNmE3M2ZiMzk5ZDNjNjI0MjlhZDQxYjExYzEwYjZhMmVlZDdhMzIzOGI2ZTM5ZDg2M2QxOGY1OSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-26T12:01:20.211Z"
   }
 }

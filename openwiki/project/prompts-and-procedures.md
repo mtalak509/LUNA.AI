@@ -30,10 +30,10 @@ sources:
     resource: repo://tests/agent/test_bootstrap.py
   - id: openwiki-source-6619c444e5166cf5a5427d6a
     resource: repo://tests/agent/test_context_assembler.py
-generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
+generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-24T21:42:35.851Z
+    at: 2026-12-26T12:01:20.211Z
 ---
 
 # Agent prompts (procedures)
@@ -48,13 +48,15 @@ The main agent always loads main_agent.ru.md, while a subagent of a given type l
 
 ## Project guidance in LUNA.md
 
-Keep durable terminology, reporting conventions and confirmed decisions in `LUNA.md` at the root of the current workspace. To start a guide, use [`/init`](../interfaces/cli.md). It asks the agent to inspect the project selectively and leave an existing guide alone. In an empty workspace the starting text is just `# LUNA.md`. You can also ask LUNA to remember one fact. That request calls for a single entry without a project survey.
+Keep durable terminology, reporting conventions and confirmed decisions in `LUNA.md` at the root of the current workspace. See the [worked example](../workflows/project-memory.md) for how a preference travels between reports. To start a guide, use [`/init`](../interfaces/cli.md). It asks the agent to inspect the project selectively and leave an existing guide alone. In an empty workspace the starting text is just `# LUNA.md`. You can also ask LUNA to remember one fact. That request calls for a single entry without a project survey.
 
 The main prompt tells LUNA to create the file only on an explicit request. Once it exists, even if empty, LUNA may maintain it proactively. It checks the current text before editing, preserves unrelated material and leaves one-off requests out. These are instructions to the model. The ordinary Plan and Confirm controls still govern writes. Asking LUNA to forget an entry removes it from the guide when the edit succeeds. The conversation and its active context may still contain that fact.
 
 ### What the model receives
 
-At agent construction, `ContextAssembler` loads the bundled prompt and reads the workspace guide through `PathScope`. It skips missing and fully blank files. A blocked, unreadable or malformed UTF-8 source produces a warning while the conversation can continue. The shared budget counts source bytes before markup. Above 8 KiB the CLI warns. Above 32 KiB the assembler keeps only a valid UTF-8 prefix and marks the source as truncated. It reads at most one extra byte to detect overflow. Even an all-whitespace prefix gets a truncation marker when the remainder is unknown.
+At agent construction, `ContextAssembler` loads the bundled prompt and reads the workspace guide through `PathScope`. It skips missing and fully blank files. A blocked, unreadable or malformed UTF-8 source produces a warning while the conversation can continue. The reader checks that the opened file is the same regular file it inspected. If another process replaces it between inspection and opening, LUNA skips the replacement and warns.
+
+The shared budget counts source bytes before markup. The [CLI notice](../interfaces/cli.md#reading-output) shows the number loaded above 8 KiB. Exactly 32 KiB still fits. Above that limit the assembler keeps only a valid UTF-8 prefix and marks the source as truncated. It reads at most one extra byte to detect overflow. Even an all-whitespace prefix gets a truncation marker when the remainder is unknown.
 
 The [request middleware](../architecture/middleware.md) puts that guidance before the journal on main-agent requests. Editing the file leaves this prefix unchanged until a new agent is built. Subagents start with their own procedure and receive no automatic copy. The initialization request and ordinary tool results can appear in history.
 

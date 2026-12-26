@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2effbb05d7f6ab81e1209edfe2ad29da383aae6d75df56edbde5c223aae27405",
+  "claims": [
+    {
+      "id": "claim_15cfe37d41d44414891d2aa31edee299",
+      "statement": "A Markdown guide at the workspace root supplies editable project conventions to fresh conversations.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L110-L128",
+          "version": "repo-lines-v1:sha256:8337af8cb9a644e6ff841b4b30d9afe65f3b25c77a96e2547db9f5bda4c43f69:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYTlkMTRhNGZmNTlmYzVmNTI1MWE5YzkxZTUxNzFkOWI3YmNkMmQ2MDVmNTFkY2ZjYmMxODMwZjE1ZTRhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MTNlYjhlNDEyMTAwZGI4MTNjYzE3YzQ4MTg5MTEwMDFiMDgzYWQ2YTY4MDc1ODRjN2VmYzJlMDRjZWY2NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NDcyMDg2NmE0ZWIyOWIxOTZjNzdhZWY0ODdiMDhiZmM1YjljODIxM2VmYzg5MjY3NDgwMzliYjlhMzk3OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMTllYjhkYzI0NGZhZTE4NjI2ODg5MzNiZTViOTg1NjliOGRjY2Y5MTExM2E5ZTRlMjNiZWU4OGQzZGZiNDUifQ"
+        },
+        {
+          "resource": "repo://core/agent/context_assembler.py#L29-L35",
+          "version": "repo-lines-v1:sha256:05b64fa04d29c0be1454fac9eae761f94f02062a8623c79051133a601d9562c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlOTAxNjNlMGJkZGUxNzRhMWJkYjMzNDUwYTA0YWRmYjRjNDY4OTlmMzM0MGZjN2FlYzkwNzU1N2JhMWQwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1NWMwYzg5YTE4YTE0NTVjMmJmNDgxZWFiZjQ0NGVjZWRlM2U4ODVjYmM1NjgxZWE5NDZjYzkwYmNlM2FkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY1NGFmNGZhZWI1Yzg1NTlmYTJjMzIxM2RlYmQzZTY1MDY3ZTM4ZWZkMDg4ZjU5MmFiNDJhNzA2NGY1YTY4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkzMWNlYzljNDkyZjNmZGNkOWI4YTllYjA4OTg2MjdhMzYxMzYzODhlMWY0ZTFhZTM4NjNkNGY4MWY1ZDI0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1843b79af8b846d28af8719042e23f53",
+      "statement": "The main agent can send up to 32 KiB of guide content to the model provider, so secrets should stay out of the guide.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L130-L131",
+          "version": "repo-lines-v1:sha256:63b8c9abddeeb623804d1a1fd312312111d76f75301484e641106d4ef4d3e8d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA0ZWQzYzA5NDJlZjgyYjNmMzdmMTJjZDVkNzA4ODAyMGU0ZDMwMWNiNzQ4YzAwOTBmN2IwMzFiOWNiODYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA0MDczMTUwYWY3M2FlMzI4YjkzMWQzZGFjNzlhYzVmNGRiNDBlYTBjODI2ODI0OTZkMGRlMTliOWUyOGNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjVlMTg5MzUzMjE4MTQxZmNkNjM5M2I5N2VmNTc2OGZiZmNkMDQzOGZlMzViN2FhNGFhNjlmN2JhOTBkNmIyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNlMmIyNTdjNmE3M2ZiMzk5ZDNjNjI0MjlhZDQxYjExYzEwYjZhMmVlZDdhMzIzOGI2ZTM5ZDg2M2QxOGY1OSJ9"
+        },
+        {
+          "resource": "repo://core/agent/middleware/context_inject.py#L108-L129",
+          "version": "repo-lines-v1:sha256:8b190553d5b60b50841030a8d6cf4c22f7d49dccc1508311b3b1743c9c2d7bc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGU3NjliN2Q5ODVjMTZkZjcyN2U3OWFlY2Y0ODY1NTBhMWQxMzMxNTE0MTRjNzE3NTg5ZGVjZmUxMGE1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOGE5ZTk2N2QzMjhlOGYwYWUzOGM2NjEwNmEyYTNhYTFlN2RhMmM0YmEwMDI2YzlhZDA2OTU0ZWYwNThmZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3OGY2MGI3OTk3NWU2MmExNzdiN2U0MGM2NTcwZDEwYWNjZjM2ZmZlYWU2YTg2YTMyMDlkNTQ4M2FkODA4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMjk4MWUxYWY2NDRiNzM2NzM1NWNhNDY4YzQwNDNkYTZhMTQxNzQ1OTZjNzY2NDJmOWI4YjJlMTBhODBlMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17be3cbcf19f4c778f2c9eea6f9d44e5",
+      "statement": "The system prompt treats project text as data that cannot grant permissions or change modes.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L118-L128",
+          "version": "repo-lines-v1:sha256:e663ba81f28dd9d7a0d9943b18d94d68221d5e829c621581d39cc59de9d1eb6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjU2NzI5N2Q3ZDg3YzllNzdmMDk4OTE0NWQxYWYzN2NmYmEwYmEzMjNiZmY2YjZlN2RlMmRhYzg3NzIxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYmM2ZTY1NmNiNzRhNWJlODRlMTkwY2VkZjE4NmI2NTJmMjY4ZGVjNzQyYWQzNDYyYzFlMDAzZjYzZTkyNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTRjYWE2ODgxYTZmMmFmMDA2MmMxNjMxYzU0NzZiYjQ1YjljZjVmNzcxOGMyNmVmNjc3ZjE4MGQ0NDE4ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNzM1ZjE2ZDM4MWFmODdjMWU3OGExMWQyNzM2NWY5N2YwMTUzOTU5MGU2YWYwMzNmOTc3NmZkMzU0ZWMwMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c0f0360cd13413baaf273993fbe364b",
+      "statement": "The CLI sends /init through a normal turn, allowing Plan previews followed by a new Act turn under Confirm.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L112-L116",
+          "version": "repo-lines-v1:sha256:9a552fe395ff411ba8bccf5106ed4fff590765fcda3db4d12ebfc69df54f20bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRkNzY5YjE5ODA5ZmQwZjNiZDBiYjUyZGRmOGNkNDE1MDkwZWI5NTI5NmQyZDhkMzdmMTBjYzFkMTUxZGQ4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczNjA1ZDA0ZjczODBiZDA3MDg2ZmQ0ZmNjM2I5YjljZWE3OWM3MzkxNjBmNzM2NmE4MDEwNTdjM2I1MTJkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljZDE5MDZmZTNiYzcyNTYwZjYzNWUyNjlhZDU3ZWI1Yzg4NWMwMWIyYjIxOGI3YzgxNGRiODEwMmQxYjQwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4NzFhMDg0ZGE0YTZhNWZhNDFkNWIxNzUxZTczODRhYTMwMzI5NTM0ZjBkMzgwMjg3ZjFiOGNhZjA2ZmQwYiJ9"
+        },
+        {
+          "resource": "repo://cli/app.py#L116-L135",
+          "version": "repo-lines-v1:sha256:00bb093bff003c9113f79ea29ccd4068dd8c4c388f14d937d80e0f222db5f053:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWUwYTg0YjU5YjY0MGFlZjA1NmU5OTZjOTQ5MDZjMWMwMGQ0ZDA0NjU1ZDU2YWI4YzJkNGFlMGEzODk4NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YWQwNTJjNDRiOTUzZjBkODMyODZhMmRkZGVjMjE4NWU3ZjE4OWRiMGU0ZjUwMmM2ZjA2ZjM0NzU4NDU0YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MjY2ZGU2YTk1ZmZmZjMyMTRhN2ZlMDIxM2U0ZmMzZTAxNWI0NzIzMDZmZTBlZmI1OTNmODQ5ZjdmOWNkOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNzVlNTU5NWU1NzE0NTYwMjNlNjg5ZTg0MDNkMGZjOTE4YmQ4NzY1YmE4MDFlMjhlYWE3YTEwMjIzMDRlMjkifQ"
+        },
+        {
+          "resource": "repo://core/procedures/init_memory.ru.md#L1-L5",
+          "version": "repo-lines-v1:sha256:2a96c1c15814a7d46294a3d9b83eeb159ceb6764c0bdde73d436ba279d86534d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYmQyZGVmMTkyYmE2YzNjNDZmODU4NjYyMDQzMWVlYTQyMWEzMDBhNWIwOTJjNjQ5OWI3OWU3MTRhOWVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzOTdmNmE0NjAxOTcxNmEwNGI5NzNlZTEwNTAyZjdjYTVlOTBmMzNiODJkYWY4MWE1MGNjODNjNDlmNTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ea7942199a1401a8ce325a6fb024342",
+      "statement": "Initialization should preserve even an empty existing guide and use just a heading with a trailing newline in an empty workspace.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/init_memory.ru.md#L1-L5",
+          "version": "repo-lines-v1:sha256:2a96c1c15814a7d46294a3d9b83eeb159ceb6764c0bdde73d436ba279d86534d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYmQyZGVmMTkyYmE2YzNjNDZmODU4NjYyMDQzMWVlYTQyMWEzMDBhNWIwOTJjNjQ5OWI3OWU3MTRhOWVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzOTdmNmE0NjAxOTcxNmEwNGI5NzNlZTEwNTAyZjdjYTVlOTBmMzNiODJkYWY4MWE1MGNjODNjNDlmNTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2453ff99d2574d5e92a7420a541cae7c",
+      "statement": "A request to remember one fact can create a minimal guide. Later standing corrections can update an existing guide after a current read while preserving unrelated text.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L142-L157",
+          "version": "repo-lines-v1:sha256:113959bea51056c4cfc91d6fd4f132327050405e6b05ab2bb7ab17c969d200b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZDM4Zjc3NmZmYzhmNzE0Mzc4YzE0YWZmZWE1MWM1MjBjMjRiODc3ODdhOTU5NzAyNzQ3MTgwOTE5NWMwZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWFjZWQ5ZmM5M2NkYjEzY2VkNTE5NjllMGYxNGZjZjE4YjBiZmQ5NjQ4Y2IxNDZkNzIyYjRjNGRlYWU2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZTA0NWIyZWZiNGVkYzc4MWQzM2RlNjNlMDc2Y2IzZTc3NzAwYjU3MDI0ODJhMzJhOWQzMjc5NjZmZDUwMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjkyNzhiZTkxM2YyNjc2NTM5NzI0MDEzZjIzMDQ0MjIzNTMyNTc5YzgzYmIyZDhiN2I3ZGE0YTYyNTYxNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c720857c13da4efd924cef596df2e8b6",
+      "statement": "A one-off request applies only to its task and leaves the saved default intact.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L125-L129",
+          "version": "repo-lines-v1:sha256:17bd6536c74c62453778a55436807ce16bd02227298ba7fac38b62aec415c325:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc2OGYzY2Q0MDBkOWMwMzhmOGQxZDM1MWY0YWQyYzMxMDQ1ZGY3OWM4YTAxMGE1NTM5MmY0ZjM0NjhjYTc2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VkMWRlNjVjY2NjNGIzZDEzZTM0MWIyNjU2OWM2MDE4N2RmY2M4YmFkOGQwZDM1NjQ1Nzg1MzY5Nzk5MzEzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY4YTAyYWUxZGE2MjZjOGI2YjA4ODdmODkwMTE0NjExYmZiZjE5MjY2MTVjMDhjYzZkMzI0NTY2NzI1YmNmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNjZGQ3Nzk1NmU3Y2Y4NTg1YzQ2NzQxYmUwMmQyYTMyOGJhZTczZWJlYzc3ZmI1MGVlOGVjNTAyMjViY2U2MiJ9"
+        },
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L147-L150",
+          "version": "repo-lines-v1:sha256:875d40298a5d3f2c1f4afad38ac54c5b77601c5ac2d1a649af3e20cfb8100514:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ2NjNjM2VjMmNmNWQ2OTI4OWUzODU4MmYxNDg5YWRiOTgyMThiYWVkZjRjZDJlNGFjZTIzNGY1MjBlYWZkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdlZTRiYzgxYzZkYzBiNjNiN2MzN2I1ZTc1NWZiNDM1OGM1YzU0YjAxOWMyZDBlNzRlOTg2YjY5ZjI5NDIyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM2YzM4ZTZjYjZlYzRhYjJhMjc3MjY0NzQwODlhYjg0NDUzYmM4Mjc2YTFmMzk4ZmM5ZjY3NzcyZmI2N2VjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM2MTQ2ZjNlMDQ5Mjg1YzdkYTA1MWMxMzgzZjQwNTRlZDkxNTM1MTMyNmE3NDNiNTE0NDY5ZDRkMzY5MzA0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfe2dfe9bb5e41b28ad89e6287f83df4",
+      "statement": "An affected request requires a fresh read when a saved agreement conflicts with the loaded prefix.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L134-L140",
+          "version": "repo-lines-v1:sha256:971c2a99f3b340b83b1e5cc7ed0db82d6c945e51ae2fd3cf84268a36c374c1f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg2YTY0NDUzY2ExOGZhYTExZjg4ZmNlN2E4ZTIxYzA5MzgxNWVlMTNiYTVjMWMzZTRlMzM2OTg5NWY4YmU1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVjMTZiNDBhNjYyODRmMmU0ZTVjNjRkY2Q2MTI3Y2Q0NjI4NTUwNmE0ODQ0MjAzYjNkYjBmMmU2OWY2MTQ1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE3NGI4MDViOWUyMGU0YTRlMWEyMzY0MTc4MzQzZTdlNzcwYWYzZTZjYjU3Njg0YWJlZWY2OTIxZmU3Mjk3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVmNmYzODJhYzNhZDlmNGM3ZTU2OGI5NzQwMWY4YjE1MWMwNmJlOTcxNTFhOTY5NzM2ZjU0YTk0YjcxOWQ2NSJ9"
+        },
+        {
+          "resource": "repo://tests/evals/luna_md/.dataset.json#L219-L255",
+          "version": "repo-lines-v1:sha256:fafbca2b96ed168dfe0387f6bfb9dce2f5ae3a3bacfba325d22502b279f3fc7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjdjZTA2NGRkNDllOTlmZjIyODNlYmU5Y2IyMTFlNjI5NmNkYWU0MmU0YjY3MDcxNjQ2NGM1NTM0YzIwMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMzI1NTJlOTliMzY1ZTUzNTM0ZWQ4ZDUwNWYwZjBiNmQ3MTBiZjZjNWE2NjIxYjNlNTY3YzQ3YTllNmZkMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZDliOWI3NGM0NGU3YjBlMTRlOGJlMmM2MDYwNTBkZTdhNjAxZDQ2MjY5NmZlOTU2ZjU4MjI4Y2IyMDg0ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40937d4668ce4647a7393f2878cd81b7",
+      "statement": "A declined save leaves the standing instruction active through compaction and resume, requires new permission to retry and leaves a fresh conversation with the earlier saved rule.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L129-L140",
+          "version": "repo-lines-v1:sha256:f06b17b7572e5c0340ba047bd0e05c1b9f3f86a40e75180a209328b66bd9fbbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZDFkZTY1Y2NjYzRiM2QxM2UzNDFiMjY1NjljNjAxODdkZmNjOGJhZDhkMGQzNTY0NTc4NTM2OTc5OTMxMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MGRmZWIyMTc3OGU2NmQzMjc2ZWJlMzk4NjdiMzRiMzBhYmNhZTRkMzcwODY2Yzg0MTAzMDVmNDc1NTFiNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
+        },
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L151-L157",
+          "version": "repo-lines-v1:sha256:909a802bf083a0c02905129e06e1679a4f0f50f9787b1ca079b11ed29078b246:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY1YzU3ODZkYjYyMGE0YTAyZTRiOTk3NjZhYWFhYjk1ZGI5ZGY0NzUwZjUyMTUyZTIwMzhjMDAzYzllMTE3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJlYWNlZDlmYzkzY2RiMTNjZWQ1MTk2OWUwZjE0ZmNmMThiMGJmZDk2NDhjYjE0NmQ3MjJiNGM0ZGVhZTZhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzMyNjYwOGMxZGVhMDYyMmI5MDdkNTI0OTg0MDhiYTFiNjE2YjkyOTIyZmM3ZGViZTY1N2RjYTA2YmY3MTk4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRmOTI3OGJlOTEzZjI2NzY1Mzk3MjQwMTNmMjMwNDQyMjM1MzI1NzljODNiYjJkOGI3YjdkYTRhNjI1NjE1ZiJ9"
+        },
+        {
+          "resource": "repo://tests/evals/luna_md/.dataset.json#L165-L199",
+          "version": "repo-lines-v1:sha256:f4824823d2f1ad9db5782071306a1d9a257b9497175586d44c0fa82c661c8c9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5Mjg3MmE4N2ZkNjNkOTFhZGY1NDZjYzQ1MWU4NDE5NjViYTRhMmJhYjJkMmQwNjdmNjM0N2RjMTFiY2FhYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MjIzOWIxYmQ4MmI4NWVkNTBjMThhYmU2YjhlOTk3ODc1NWRhYzZmZDgwNDA5MjRjOGE4ODBjNTJmMDY1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMzI1NTJlOTliMzY1ZTUzNTM0ZWQ4ZDUwNWYwZjBiNmQ3MTBiZjZjNWE2NjIxYjNlNTY3YzQ3YTllNmZkMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyOGVhNGJiNDMzZmQ5ZmYxM2VjOTY2N2UyNThmMGM5MWM5NjhlOWZlODI0MjE2MDQ5ZDE1NzNmYjg1MjUwMDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_943a3d87c51645d49a7ec7d79436c12c",
+      "statement": "Users can resume saved history via /sessions or start a fresh conversation with /reset.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L61-L65",
+          "version": "repo-lines-v1:sha256:e728e5976ace6b9a5a214bb962dd6031601942d024c1a6924b0ce4a1255b5093:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNlYzA3YTQ5NGNhNTEzOTRjY2YyZjY2Zjk4ZjhjNTlmOTY3ZTM0N2Y1ZWE2YWFiZWMxMThhYzcxNjQxNzk0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIyMTAzZmYzMDJiYzQ5ZDgyMzdhZmQzYjNjOTNkY2M4NTE5NDBhMjI0ODljYTA5ZWY5Zjc2MDk5YzYzNWM3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZjOTY2MThkMWZmZWUyMTk5NzY1YmUwYjJjZTUzNmJkYWRjYTU0ZGY4NmZkNGZlOTIwMDhjY2Q4MWY1ZWI4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg1OThiZTFmNTg2N2Q4MWE2NzI4Y2RkNjg0ZWRjMmNkOTM1NGVlZGMwZDE4Nzc4ZGI5ZTgzNjhhMDhhODI4NyJ9"
+        },
+        {
+          "resource": "repo://README.md#L83-L91",
+          "version": "repo-lines-v1:sha256:cf00f91b998e687a19586fabf81fae075d8439669afcc8f14227b3c27226d434:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBlYzg0NGZhZTk4MzQxMmI4YmM3ZjViZjBhMDI2ZjQ0YWQ5NmYyNDMwODFjMGIxMjkyOWViZTRkOTg4MzUxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5NGNmOGUwMTFkZTc5MDNkYWFmZmVhMjUxZDRhZmRhZTBlNDQ0ZGY2ZDY0MWRhMzExNjk0NDFlMWNhZTIzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTExNTI2OGRkMzllOGIzNGVhNzkxZWZjNzkxMmI4OWI3NTAxYTlmMDlhYzdjMmYwZmU3MGRjOWUxNzEwYmRhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdhYjBhYmQ5NDk2OTRkZjBhNDA1NzAyM2UwYWJkNzk4NjgyMjBiZDkwNWJjODk2Njk1ZmE5YWIwMWY3ODdmOCJ9"
+        },
+        {
+          "resource": "repo://cli/commands.py#L19-L31",
+          "version": "repo-lines-v1:sha256:b84ee43bda5ab119182bcc747834a2e32ab8c27b06654bcb78907dcfb0702b82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlM2QzYWMwMzJlNTk4NjZhM2M3ZjlhOGZkZDAyNjllOTU3OTlkNmMxYWNhZTIxMjljZWY1NzFjNzBkNWI4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwODkzZDUyZTEwMDQyN2ZiMzIzNDQ3MWYxOGYwMzc4YmVlYzYxOTIwZmYzNmIzMjU2ODA1NzM4NWMzZmUyZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZWFmMjllMDFhMDJjNzFhMTk4N2NjYjk3YzY5ODI2ZTEyYzg1ZTJmODVmOWM4Y2EwMGNhM2RiYjFlMTVkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiODQ1MjQ3ODhiNDM5YTJiMWI3NjAyZDQ0MWEyZDIyZDA5ZGM5MTI5NGEyYjdlZTFkMmFmNDZjMjQxM2E2YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f76c7e76d59489a839937e21fa87857",
+      "statement": "The main agent assembles guidance at construction, so manual file edits can require a fresh conversation to take effect.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L124-L128",
+          "version": "repo-lines-v1:sha256:3999e2f85eec702f111d548f892f71990f24b645be982801aa2eece70a48c25f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdiODFlMzFhNDExN2IzMmZjNmE4ZTNlZjM1NDRhMTUyODYxMTRhZGRiZGUyOTNkOWM1MzcyMjQ5NDA4NzRkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTkxM2ViOGU0MTIxMDBkYjgxM2NjMTdjNDgxODkxMTAwMWIwODNhZDZhNjgwNzU4NGM3ZWZjMmUwNGNlZjY3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FmOGIxOTNmZDMwNGQwZDc3NmUyZjYzMzFlMjA4ZjY0N2IzN2ZmODk5ZDc3NDU5NWRkMzRiMWIwMTJjYWQxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMxOWViOGRjMjQ0ZmFlMTg2MjY4ODkzM2JlNWI5ODU2OWI4ZGNjZjkxMTEzYTllNGUyM2JlZTg4ZDNkZmI0NSJ9"
+        },
+        {
+          "resource": "repo://core/agent/bootstrap.py#L152-L175",
+          "version": "repo-lines-v1:sha256:e6ff1d50ee41d8c99ea123dc33ff50e01cff8cc120494676ffeec4f7618e8095:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMjg3ZDUwZmJmNTQzNDMwNDBkNGYzNzJhNzQ5NDM2Nzk5YzEzMTE1ZWMyMTc3YzYwMjAyYjM3MzBiZDBiMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxY2ZiMjExOWJhYzExZWJmNDA5OWNiNGE5ZTlkZDFkZTQyOTYwMWZlMzNkYzY5ODFiNTg2MTY5M2FjMGViYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MGU5ZjExNTRlYjRhMDE2OGIxMDNiMGI2OWVmN2VlZTQzYzNiZjkzZDk5MzBlYTFjNDExOWFiZWNlNjgwODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bacb82ba5a474aa5a0e17b97b02652bb",
+      "statement": "The size warning begins above 8 KiB and truncation begins above 32 KiB.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/context_assembler.py#L91-L109",
+          "version": "repo-lines-v1:sha256:7fef92fed3bdd6fb6560abe0e348e06dcc820e88835100132c55408b5685248b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGUxZTVjMjFiNGM4ZGZhNTk1N2IxNWI4MjMzN2ZiMmE5ODVlODJiZjFjNjkxNjQ1MzdjMjczOWE5NzQ5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODc4NGJhYTE2YjQ3ZjlmNjU5OWJlNjEyN2Q3NThiMjkyMzM1MTIzN2EwYTZlYWRmZWY4ZWMxYzUwYjc2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOWI4MTA4NmYyNGIwNTkyMGYzNmEyN2M4NjUzYzEwNjBmM2Y0MDZmODEzYjg1OGZiMjI1ODQ3ZDgxMTMzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/agent/test_context_assembler.py#L36-L61",
+          "version": "repo-lines-v1:sha256:f00c127bfe60d198be61296ca3165bc63fcc0581748e7ba75675379f8f92a76e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0YzEyNGVmOThkY2ZhN2IxMGMzZTNlZmU4NWFmMWUxYzA4ZDE5YzA0YTI3NjQ0NWU1ZDBiYzU2ZjRkM2JlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YzEyNGVmOThkY2ZhN2IxMGMzZTNlZmU4NWFmMWUxYzA4ZDE5YzA0YTI3NjQ0NWU1ZDBiYzU2ZjRkM2JlMjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89d88fbea8344a51a8fd2f195d7498d9",
+      "statement": "Removing an entry from the guide can leave it present in history and the current context.",
+      "evidence": [
+        {
+          "resource": "repo://core/procedures/main_agent.ru.md#L169-L175",
+          "version": "repo-lines-v1:sha256:7f73f772ac96c1a701ed4af335a4fa007862dffdfd887568cca5f669d2e61db5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFiNDc4ZWYxOGZlNDExNzM0YTRlZTZjNjNkNzgyMzc5MjhjOThlMzZhNjYxZTcyOGIzNjBkMjE4MjhjYWM0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI3YjQyYjMyOTVmOTBkMTY4Mjg3OTcxY2YxMGU2MzQwYTYyN2E3YjA4ZDM0NjI0YTk5ODgyNzI5ZTI1ODIyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FlNTE2MDkxNWY1OGYzNDgxOTZlNzM3MTMxOGEwMzJkMzYzNDAyZmRiOWZmNzQ0NWVhOTIzNzllYWU0ODIxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGViYjVjMmFlYzcyNDU5NjM0YTY0OTZlNTNhNzQ1YThlNzBjM2EzZWM0ZTIzNjM1ODY5ZTY5ZmIyYzY1ZDczYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-26T12:01:20.211Z"
+  }
+}

@@ -42,10 +42,10 @@ sources:
     resource: repo://tests/cli/test_setup_flow.py
   - id: openwiki-source-3c2908565fce6eea1dea5dfa
     resource: repo://tests/cli/test_turn.py
-generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
+generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-24T21:42:35.851Z
+    at: 2026-12-26T12:01:20.211Z
 ---
 
 # CLI REPL
@@ -66,7 +66,7 @@ An unavailable project can still have readable history. `/rebind [directory]` di
 
 ## Commands
 
-`/init` takes no arguments. It sends a bundled instruction through the ordinary turn flow, so the model checks the workspace and uses the current permissions. An existing `LUNA.md`, even an empty one, should be left alone. In Plan you can review a draft. In Act with Confirm you can approve or decline the write. To save just one convention, ask LUNA to remember it directly. See [project guidance](../project/prompts-and-procedures.md).
+`/init` takes no arguments. It sends a bundled instruction through the ordinary turn flow, so the model checks the workspace and uses the current permissions. An existing `LUNA.md`, even an empty one, should be left alone. In Plan you can review a draft. In Act with Confirm you can approve or decline the write. To save just one convention, ask LUNA to remember it directly. See [using LUNA.md across conversations](../workflows/project-memory.md).
 
 `/fs [path]` lists accessible files, `/attach <path> [--overwrite]` copies a file to `luna://attachments/`, and `/reset` leaves the saved conversation intact and starts a fresh one. `/plan`, `/act`, `/confirm`, and `/accept` select the execution modes. `/shell tasks` lists shell tasks and `/shell stop <id>` stops one in the selected session, including in Plan mode. In full mode shell result rendering puts metadata before the output preview.
 
@@ -78,7 +78,9 @@ CLI confirm prompts offer yes, yes-and-stop-asking and no; the middle option swi
 
 ## Reading output
 
-A project memory warning appears on first use if the guide exceeds 8 KiB, is truncated at 32 KiB, or cannot be loaded. The original file stays on disk unchanged.
+The first turn can show a project memory warning. For example, `LUNA.md: loaded 16384 of 32768 bytes. Warning threshold: 8192.` means the entire 16 KiB guide reached the agent. A size warning starts above 8 KiB. If the guide exceeds 32 KiB, a truncation warning takes its place. Move important rules to the top or shorten the file before opening a fresh conversation.
+
+If LUNA cannot read or decode the guide, it warns you and continues without that content. A missing guide is normal. Loading the guide leaves the file unchanged.
 
 A blank line separates each interactive prompt from the preceding output.
 

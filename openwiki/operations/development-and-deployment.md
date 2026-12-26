@@ -50,10 +50,10 @@ sources:
     resource: repo://tests/test_pack_npm.py
   - id: openwiki-source-806962ee2fed3a647cdba7ba
     resource: repo://tests/test_release.py
-generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
+generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-24T21:42:35.851Z
+    at: 2026-12-26T12:01:20.211Z
 ---
 
 # Development setup, tooling and deployment
@@ -62,7 +62,7 @@ On Linux x64 or Windows x64, run `npm install -g luna-core` and start `luna` in 
 
 ## Source installation
 
-In a Python 3.11 virtual environment, run `python -m pip install -e '.[dev]'` from the checkout. Start `luna` in the project directory.
+In a Python 3.11 virtual environment, run `python -m pip install -e '.[dev]'` from the checkout. Change to the project directory and run `python -m cli` from that environment to test the checkout. For [live evaluations](../testing/tests-and-live-evals.md), install `python -m pip install -e '.[dev,eval]'` from the repository root. Both sets of dependencies are defined in `pyproject.toml`.
 
 ## Local development
 
@@ -114,6 +114,6 @@ The script publishes Linux, Windows and then the launcher. It checks each versio
 
 ## Documentation
 
-OpenWiki generates repository documentation under openwiki/ and excludes private files from its source material. The transient OpenWiki run state openwiki/.run.json is git-ignored.
+OpenWiki generates the documentation under `openwiki/`. Start at the [task map](../quickstart.md). [Scope and voice](../INSTRUCTIONS.md) guide generation. The [exclusions](../../.openwikiignore) keep private material and the repository's own `LUNA.md` out of the source material. The [project memory workflow](../workflows/project-memory.md) is documented from the runtime and tests. Git ignores the transient run state in `openwiki/.run.json`.
 
 The changelog records release and unreleased work using Keep a Changelog and Semantic Versioning.
