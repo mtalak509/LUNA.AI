@@ -104,7 +104,7 @@ async def delegate_to_subagent(
     uid6 = uid[:6]
     namespace = f"subagent.{subagent_type}.{uid6}"
 
-    # 3. Зона субагента (RW): notes/ — scratch, artifacts/ — deliverable'ы.
+    # Subagent RW zone: notes/ is scratch, artifacts/ holds deliverables.
     zone = subagents_root / uid
     for subdir in _ZONE_SUBDIRS:
         (zone / subdir).mkdir(parents=True, exist_ok=True)
@@ -121,7 +121,7 @@ async def delegate_to_subagent(
     )
     error_text: str | None = None
     try:
-        # 5. Сборка субагента (зона — аргументом, фабрика сессионных путей не хранит).
+        # Build the subagent; the zone is an argument because the factory stores no session paths.
         sub = factory.build(
             subagent_type=subagent_type,
             uid=uid,
@@ -150,11 +150,11 @@ async def delegate_to_subagent(
                 },
             )
 
-        # 7. Сборка контракта: summary — финальное сообщение субагента; artifacts — листинг ФС.
+        # Contract: summary is the subagent's final message; artifacts come from the filesystem.
         artifacts = _list_artifacts(zone, session_root)
         return {"summary": sub.final_text, "artifacts": artifacts}
 
-    except Exception as e:  # noqa: BLE001 — краш субагента изолирован, ход MainAgent не падает
+    except Exception as e:  # noqa: BLE001 — a subagent crash must not fail the MainAgent turn
         _logger.warning("subagent %s failed", namespace, exc_info=True)
         error_text = str(e)
         return {

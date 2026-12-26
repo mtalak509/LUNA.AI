@@ -33,16 +33,16 @@ class ContextProvider(Protocol):
 
 
 class AttachmentsContextProvider(ContextProvider):
-    """Файлы, прикреплённые пользователем — содержимое `luna://attachments/` СЕЙЧАС.
+    """User-attached files: the current contents of `luna://attachments/`.
 
-    Блок — листинг каталога на момент вызова модели, а не журнал событий: удалённый файл
-    просто не попадает в листинг, и протухать нечему. Выделенный каталог даёт и различение
-    происхождения — файл пользователя от файла, созданного самим агентом, отличает место,
-    а не запись о загрузке.
+    The block is a directory listing at model-call time, not an event log. A
+    deleted file simply drops out of the listing. The dedicated directory also
+    distinguishes a user upload from a file the agent created.
 
-    Пока каталог существует, секция инжектится всегда — в том числе пустая. Молчание не
-    опровергает прошлые реплики модели («файл был загружен»), а явное «каталог пуст» —
-    опровергает; правило приоритета контекста над историей описано в конверте.
+    While the directory exists, the section is always injected, including when
+    empty. Silence would not contradict an earlier model claim that a file was
+    uploaded; an explicit empty listing does. The envelope describes that
+    context-over-history rule.
     """
 
     tag = "attachments"
@@ -50,7 +50,7 @@ class AttachmentsContextProvider(ContextProvider):
     async def block(self, ctx: AgentRuntimeContext) -> str | None:
         session_root = Path(ctx.session_root)
         if not (session_root / ATTACHMENTS_DIRNAME).is_dir():
-            return None  # каталога нет — пользователь ничего не прикреплял за сессию
+            return None  # no directory means the user attached nothing this session
 
         files = list_attachments(session_root)
         if not files:

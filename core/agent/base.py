@@ -154,7 +154,7 @@ class BaseAgent:
         return ""
 
     def _build_middleware(self) -> list[AgentMiddleware[AgentState, AgentRuntimeContext]]:
-        """Построить middleware-стек для агента."""
+        """Build the middleware stack for this agent."""
         return [
             ToolErrorMiddleware(),
             PermissionMiddleware(),
@@ -163,7 +163,7 @@ class BaseAgent:
         ]
 
     def _make_summarizer(self) -> Summarizer:
-        """Фабрика summarizer для HistoryCompactor: один LLM-вызов → текст сводки."""
+        """Build a HistoryCompactor summarizer that turns messages into summary text."""
 
         async def summarize(messages: list[BaseMessage]) -> str:
             approx_tokens = count_tokens_approximately(messages)
