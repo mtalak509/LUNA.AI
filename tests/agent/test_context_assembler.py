@@ -18,7 +18,7 @@ def project(tmp_path: Path, request: pytest.FixtureRequest) -> tuple[ContextAsse
     workspace.mkdir(parents=True)
     procedures = tmp_path / "procedures"
     procedures.mkdir()
-    (procedures / "main_agent.ru.md").write_text("---\nname: bundled\n---\nmain", encoding="utf-8")
+    (procedures / "main_agent.en.md").write_text("---\nname: bundled\n---\nmain", encoding="utf-8")
     scope = PathScope(agent_scope="main", workspace_path=workspace, session_root=session)
     return ContextAssembler(procedures, scope), workspace
 
@@ -178,7 +178,7 @@ def test_unavailable_source(project, monkeypatch, failure):
 
 def test_missing_system_prompt_is_fatal(project, tmp_path):
     assembler, _ = project
-    (tmp_path / "procedures" / "main_agent.ru.md").unlink()
+    (tmp_path / "procedures" / "main_agent.en.md").unlink()
     with pytest.raises(FileNotFoundError):
         assembler.assemble()
 

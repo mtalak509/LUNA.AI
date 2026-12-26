@@ -32,6 +32,7 @@ from cli.render import console
 from cli.session import bootstrap_process, projects
 from cli.setup.flow import run_setup
 from cli.turn import drive_turn
+from core.agent.procedures import INIT_PROMPT_REL
 from core.config import get_config, require_default
 
 EXIT_WINDOW = 2.0  # seconds between two ctrl+c on an empty line to quit
@@ -126,7 +127,7 @@ async def _run_repl() -> None:
                 try:
                     line = current.init_memory_prompt()
                 except (OSError, ValueError) as exc:
-                    console.print(Text(f"Cannot load init_memory.ru.md: {exc}", style="bold red"))
+                    console.print(Text(f"Cannot load {INIT_PROMPT_REL}: {exc}", style="bold red"))
                     continue
             await drive_turn(current.runner(), line)
             if not interactive:

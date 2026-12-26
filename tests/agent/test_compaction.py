@@ -71,13 +71,13 @@ async def test_compacts_and_persists_with_correct_head(tmp_path) -> None:
     # keep=2 → хвост = последние 2; саммари по первым 4
     assert calls["n"] == 1
     assert isinstance(result[0], HumanMessage)
-    assert result[0].content.startswith("[Сводка предыдущего диалога]")
+    assert result[0].content.startswith("[Previous conversation summary]")
     assert "из 4 сообщений" in result[0].content
     assert [m.content for m in result[1:]] == ["u3", "a3"]
 
     # reload из журнала: маркер-саммари + raw[head:] = summary + [u3, a3]
     reloaded = MessageStore(tmp_path).load()
-    assert reloaded[0].content.startswith("[Сводка предыдущего диалога]")
+    assert reloaded[0].content.startswith("[Previous conversation summary]")
     assert [m.content for m in reloaded[1:]] == ["u3", "a3"]
 
 

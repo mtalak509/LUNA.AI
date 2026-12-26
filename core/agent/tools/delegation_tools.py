@@ -77,18 +77,14 @@ async def delegate_to_subagent(
     task_text: str,
     task_id: str | None = None,
 ) -> dict:
-    """Делегировать закрытую подзадачу субагенту-специалисту и получить его результат.
-
-    Позволяет делегировать закрытую подзадачу субагенту-специалисту
-    (доступные перечислены в твоём промпте) и получить его результат.
-    Субагент всегда возвращает ссылки на артифакты и итог своей работы.
+    """Delegate a self-contained task to a specialist listed in your prompt.
 
     Args:
-        subagent_type: Тип специализации субагента.
-        task_text: Самодостаточная постановка задачи.
-        task_id: Опциональная привязка к пункту плана.
+        subagent_type: Specialist type.
+        task_text: Complete assignment, including the allowed scope of changes.
+        task_id: Optional plan item identifier.
 
-    Возвращает `{"summary": <итог субагента>, "artifacts": [<пути файлов>]}`.
+    Returns a summary and artifact addresses in `{"summary": ..., "artifacts": [...]}`.
     """
     factory = get_subagent_factory()
     ctx = get_runtime().context

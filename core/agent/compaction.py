@@ -51,7 +51,7 @@ class HistoryCompactor:
 
         head, tail = messages[:split], messages[split:]
         summary_text = await self._summarize(head)
-        summary_msg = HumanMessage(content=f"[Сводка предыдущего диалога]\n{summary_text}")
+        summary_msg = HumanMessage(content=f"[Previous conversation summary]\n{summary_text}")
 
         # head = индекс в message-записях лога, с которого начинается удержанный хвост.
         # Считаем от message_count (саммари-маркеры в нём не учитываются), НЕ от len(messages):

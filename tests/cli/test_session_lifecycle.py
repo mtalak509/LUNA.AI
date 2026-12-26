@@ -385,7 +385,7 @@ def script_repl(monkeypatch, *lines):
     [
         ("/init\tunexpected", None, "usage: /init"),
         ("/initialize", None, "unknown command"),
-        ("/init", None, "init_memory.ru.md"),
+        ("/init", None, "init_memory.en.md"),
         ("/init", "---\nmetadata\n---\n   ", "empty"),
     ],
 )
@@ -395,7 +395,7 @@ async def test_invalid_init_keeps_prospective_session(
     if asset is not None:
         root = client.manager.catalog.root.parent / "procedures"
         root.mkdir()
-        (root / "init_memory.ru.md").write_text(asset, encoding="utf-8")
+        (root / "init_memory.en.md").write_text(asset, encoding="utf-8")
     script_repl(monkeypatch, line)
     await app._run_repl()
     assert output in capsys.readouterr().out
@@ -429,7 +429,7 @@ async def test_init_runs_normal_turns_in_selected_session(client, monkeypatch, o
 
     root = client.manager.catalog.root
     procedures = bootstrap.init_process(root.parent)
-    (procedures / "init_memory.ru.md").write_text(
+    (procedures / "init_memory.en.md").write_text(
         "---\nmeta\n---\nExpanded turn\n", encoding="utf-8"
     )
     manager = SessionManager(root, bootstrap.build_agent_factory(procedures))

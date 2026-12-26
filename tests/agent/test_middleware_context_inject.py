@@ -117,7 +117,7 @@ async def test_attachments_provider_reflects_a_deletion(tmp_path) -> None:
     text = await AttachmentsContextProvider().block(ctx)
 
     assert "report.json" not in text
-    assert "пуст" in text  # пустой каталог говорит об этом прямо, а не молчит
+    assert "empty" in text  # пустой каталог говорит об этом прямо, а не молчит
 
 
 async def test_attachments_provider_ignores_the_rest_of_the_zone(tmp_path) -> None:
@@ -160,7 +160,7 @@ async def test_empty_directory_still_injects_the_section(tmp_path) -> None:
 
     tail = captured["request"].messages[-1].content
     assert "<attachments>" in tail
-    assert "пуст" in tail
+    assert "empty" in tail
 
 
 async def test_no_attachments_directory_injects_no_section(tmp_path) -> None:

@@ -13,6 +13,7 @@ from langchain_core.language_models import BaseChatModel
 from core.agent.base import AgentConfig, BaseAgent, StreamEvent
 from core.agent.context_assembler import ContextAssembler
 from core.agent.pool import FULL_POOL
+from core.agent.procedures import BUNDLED_PROCEDURES
 from core.agent.shell.shell_manager import ShellManager
 from core.agent.tools import assemble_pool
 from core.agent.tools._hitl import HitlRegistry, set_hitl_registry
@@ -27,8 +28,7 @@ from core.config import InfraConfig, ModelBinding, load_settings
 from core.providers.history import HistoryPolicy
 from core.providers.registry import resolve
 
-# Процедурная память репозитория — источник для дев-материализации (промпты main + субагентов).
-_REPO_PROCEDURES = Path(__file__).parents[1] / "procedures"
+_REPO_PROCEDURES = BUNDLED_PROCEDURES
 
 
 def _materialize_procedures(root: Path) -> Path:

@@ -26,6 +26,7 @@ from core.agent.middleware import (
     PermissionMiddleware,
     ToolErrorMiddleware,
 )
+from core.agent.procedures import bundled_prompt
 from core.agent.runtime import AgentRuntimeContext as AgentRuntimeContext
 from core.agent.shell.shell_manager import ShellManager
 from core.providers.history import HistoryPolicy
@@ -62,17 +63,6 @@ class _NamespaceLogAdapter(logging.LoggerAdapter):
     def process(self, msg: str, kwargs: Any) -> tuple[str, Any]:
         assert self.extra is not None
         return f"[{self.extra['namespace']}] {msg}", kwargs
-
-
-_SUMMARY_PROMPT = (
-    "Сожми диалог ниже в краткую сводку для продолжения работы: цель сессии, ключевые "
-    "решения и их причины, затронутые артефакты/файлы, что осталось сделать. "
-    "Даже при повторном сжатии явно сохрани последние договорённости с пользователем: "
-    "что изменилось, какое правило заменено, где и как долго действует новое, "
-    "какие есть разовые исключения. Если известен результат записи, укажи его, "
-    "включая отказ или ошибку. Не считай прошлую запись проверкой текущего файла. "
-    "Ответь только сводкой, без вступлений."
-)
 
 
 @dataclass(frozen=True)
@@ -185,7 +175,10 @@ class BaseAgent:
             rendered = "\n\n".join(f"{m.type}: {m.text}" for m in messages)
             try:
                 resp = await self.model.ainvoke(
-                    [SystemMessage(content=_SUMMARY_PROMPT), HumanMessage(content=rendered)]
+                    [
+                        SystemMessage(content=bundled_prompt("summary")),
+                        HumanMessage(content=rendered),
+                    ]
                 )
                 summary = resp.text
             except Exception:

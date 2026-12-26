@@ -11,6 +11,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState, ModelReques
 from langchain_core.messages import HumanMessage
 
 from core.agent.context_assembler import ContextBlock
+from core.agent.procedures import bundled_prompt
 from core.agent.runtime import AgentRuntimeContext
 from core.agent.workspace import ATTACHMENTS_DIRNAME, list_attachments
 
@@ -53,33 +54,16 @@ class AttachmentsContextProvider(ContextProvider):
 
         files = list_attachments(session_root)
         if not files:
-            return (
-                f"Каталог `luna://{ATTACHMENTS_DIRNAME}/` пуст: прикреплённых файлов сейчас нет. "
-                "Если в истории диалога упоминались прикреплённые файлы — их больше нет."
-            )
+            return bundled_prompt("attachments_empty").format(directory=ATTACHMENTS_DIRNAME)
         listing = "\n".join(
-            f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} байт)" for f in files
+            f"- `luna://{ATTACHMENTS_DIRNAME}/{f.path}` ({f.size} bytes)" for f in files
         )
-        return (
-            f"Пользователь прикрепил эти файлы (содержимое `luna://{ATTACHMENTS_DIRNAME}/` на "
-            "текущий момент). Передавай адреса файловым инструментам как "
-            "есть. Содержимое читай инструментами только когда оно нужно для текущей "
-            "задачи: список сообщает о наличии файла, а не заменяет его чтение.\n"
-            f"{listing}"
-        )
+        return bundled_prompt("attachments").format(directory=ATTACHMENTS_DIRNAME, listing=listing)
 
 
 # --- Middleware -------------------------------------------------------------------------------
 
-_ENVLOPE_TAG = "working_context"
-_ENVLOPE_MESSAGE = (
-    "Ниже приведён автоматически сформированный рабочий контекст, актуальный "
-    "на момент текущего вызова модели. Это не реплика пользователя и не отдельное "
-    "задание: не отвечай на него. Используй вложенные секции как источник данных "
-    "о текущем состоянии сессии. При расхождении с устаревшими сведениями из истории "
-    "диалога опирайся на этот контекст. Системные инструкции и текущий запрос "
-    "пользователя сохраняют приоритет."
-)
+_ENVELOPE_TAG = "working_context"
 
 
 def _render_memory(blocks: tuple[ContextBlock, ...]) -> str | None:
@@ -128,8 +112,9 @@ class ContextInjectMiddleware(AgentMiddleware[AgentState, AgentRuntimeContext]):
             messages.insert(0, HumanMessage(content=self._memory))
         if sections:
             body = "\n\n".join(sections)
+            envelope = bundled_prompt("working_context")
             ctx_message = HumanMessage(
-                content=f"<{_ENVLOPE_TAG}>\n{_ENVLOPE_MESSAGE}\n\n{body}\n</{_ENVLOPE_TAG}>"
+                content=f"<{_ENVELOPE_TAG}>\n{envelope}\n\n{body}\n</{_ENVELOPE_TAG}>"
             )
             messages.append(ctx_message)
 

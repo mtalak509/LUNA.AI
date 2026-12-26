@@ -12,7 +12,7 @@ from deepeval.metrics import BaseMetric, GEval
 from deepeval.test_case import LLMTestCase
 from deepeval.utils import get_or_create_event_loop
 
-from core.agent.procedures import MAIN_PROMPT_REL, load_agent_prompt
+from core.agent.procedures import INIT_PROMPT_REL, MAIN_PROMPT_REL, load_agent_prompt
 from core.agent.tools.files_tools import ls
 from tests.evals.luna_md.driver import MemoryDriver, MemoryTurn
 from tests.evals.luna_md.metrics import (
@@ -102,7 +102,7 @@ async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str], Mem
 
             prompt = step["input"]
             if prompt == "/init":
-                prompt = load_agent_prompt(root / "procedures", "init_memory.ru.md")
+                prompt = load_agent_prompt(root / "procedures", INIT_PROMPT_REL)
             approve = bool(step.get("mutation")) and not step.get("decline")
             compact = step.get("compact", False)
             start = len(driver.resolutions)

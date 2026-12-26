@@ -284,7 +284,11 @@ async def test_judge_sees_optional_ls_defaults_and_project_guidance(
     assert judged.tools_called and judged.tools_called[0].input_parameters == {"path": "."}
     assert "{}" in (judged.tools_called[0].description or "")
     assert judged.tools_called[1].input_parameters == {"path": "may.md"}
-    assert "Перед изменением памяти проверь наличие файла" in judged.input
+    guidance = json.loads(judged.input)["project_guidance"]
+    english = (tmp_path / "procedures/main_agent.en.md").read_text("utf-8")
+    assert (
+        guidance == english.split("<project_guidance>")[1].split("</project_guidance>")[0].strip()
+    )
     assert "<working_method>" not in judged.input
 
 

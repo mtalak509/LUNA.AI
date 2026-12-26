@@ -9,7 +9,7 @@ from cli.history import render_history
 from core.agent.bootstrap import build_agent_factory, init_process
 from core.agent.catalog import CatalogEntry
 from core.agent.messages import MessageStore
-from core.agent.procedures import load_agent_prompt
+from core.agent.procedures import INIT_PROMPT_REL, load_agent_prompt
 from core.agent.session import AgentSession, SessionManager
 from core.agent.tools.fs_paths import PathScope
 from core.agent.workspace import SavedFile, WorkspaceError, WorkspaceManager
@@ -29,7 +29,7 @@ class ProjectSessions:
         self.selected: str | None = None
 
     def init_memory_prompt(self) -> str:
-        text = load_agent_prompt(self.procedures_root, "init_memory.ru.md")
+        text = load_agent_prompt(self.procedures_root, INIT_PROMPT_REL)
         if not text:
             raise ValueError("The procedure is empty.")
         return text

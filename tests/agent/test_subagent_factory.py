@@ -48,7 +48,7 @@ def _factory_with_agent_md(
 ):
     proc = tmp_path / "procedures"
     (proc / "agents" / subagent_type).mkdir(parents=True)
-    (proc / "agents" / subagent_type / "agent.md").write_text(
+    (proc / "agents" / subagent_type / "agent.en.md").write_text(
         f"---\nname: {subagent_type}\ndescription: x\n---\n{body}\n", encoding="utf-8"
     )
     return SubagentFactory(
@@ -124,6 +124,8 @@ def test_build_assembles_subagent_config(tmp_path):
 def test_build_uses_own_prompt_without_memory(tmp_path):
     (tmp_path / "LUNA.md").write_text("parent memory")
     factory = _factory_with_agent_md(tmp_path, body="# sub prompt")
+    legacy = factory.procedures_root / "agents/counter-specialist/agent.md"
+    legacy.write_text("old prompt")
     sub = factory.build(
         subagent_type="counter-specialist",
         uid="abcdef",

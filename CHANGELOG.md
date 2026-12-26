@@ -17,6 +17,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
   the file to resolve conflicts. Subagents receive no automatic copy. LUNA warns
   above 8 KiB and includes at most 32 KiB of guidance automatically.
 
+### Changed
+
+- LUNA now uses English prompts by default and replies in the user's language
+  unless asked otherwise. Bundled prompts include matching Russian versions.
+  Custom subagents can use `agent.en.md` or keep their existing `agent.md`.
+
 ## [0.4.2] — 2026-12-21
 
 ### Added
