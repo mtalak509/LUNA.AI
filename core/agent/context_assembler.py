@@ -92,9 +92,10 @@ class ContextAssembler:
             if truncated:
                 truncated_names.append(name)
             elif not size_notice and _MAX_BYTES - remaining > _WARN_BYTES:
+                loaded = _MAX_BYTES - remaining
                 size_notice = (
-                    f"{name}: loaded all project memory. Size exceeds "
-                    f"{_WARN_BYTES // 1024} KiB ({_WARN_BYTES} bytes)."
+                    f"{name}: loaded {loaded} of {_MAX_BYTES} bytes. "
+                    f"Warning threshold: {_WARN_BYTES}."
                 )
 
         if truncated_names:

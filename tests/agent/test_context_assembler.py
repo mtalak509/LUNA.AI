@@ -52,9 +52,13 @@ def test_size_boundaries(project, size, notice, partial):
         ContextBlock("LUNA.md", "a" * min(size, 32768), partial),
     )
     assert len(assembler.warnings) == int(notice)
-    if notice:
+    if notice and partial:
         assert "LUNA.md" in assembler.warnings[0]
-        assert str(32768 if partial else 8192) in assembler.warnings[0]
+        assert "32768" in assembler.warnings[0]
+    elif notice:
+        assert assembler.warnings == (
+            f"LUNA.md: loaded {size} of 32768 bytes. Warning threshold: 8192.",
+        )
     assert (root / "LUNA.md").read_bytes() == data
 
 

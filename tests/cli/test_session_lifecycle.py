@@ -310,8 +310,15 @@ async def test_repl_prompt_spacing(client, monkeypatch, capsys, interactive):
     assert capsys.readouterr().out == expected
 
 
-@pytest.mark.parametrize("size,limit", [(8, None), (16, "8 KiB"), (40, "32 KiB")])
-async def test_memory_notice_first_use_after_attachment(client, monkeypatch, size, limit):
+@pytest.mark.parametrize(
+    "size,expected",
+    [
+        (8, None),
+        (16, "LUNA.md: loaded 16384 of 32768 bytes. Warning threshold: 8192."),
+        (40, "32 KiB"),
+    ],
+)
+async def test_memory_notice_first_use_after_attachment(client, monkeypatch, size, expected):
     from core.agent import base, bootstrap
     from core.agent.session import SessionManager
 
@@ -341,8 +348,11 @@ async def test_memory_notice_first_use_after_attachment(client, monkeypatch, siz
         for notice in events[:-1]:
             assert (notice.namespace, notice.mode) == ("main", "custom")
             assert notice.data["type"] == "project_memory_warning"
-            assert limit is not None
-            assert "LUNA.md" in notice.data["message"] and limit in notice.data["message"]
+            assert expected is not None
+            if size == 16:
+                assert notice.data["message"] == expected
+            else:
+                assert "LUNA.md" in notice.data["message"] and expected in notice.data["message"]
             assert secret not in notice.data["message"]
             journal = (entry.root / ".runtime/messages.jsonl").read_text(encoding="utf-8")
             assert notice.data["message"] not in journal
@@ -357,7 +367,7 @@ async def test_memory_notice_first_use_after_attachment(client, monkeypatch, siz
                 counts.append(await collect(runner))
         finally:
             await manager.close()
-    assert counts == ([1, 0, 1] if limit else [0, 0, 0])
+    assert counts == ([1, 0, 1] if expected else [0, 0, 0])
 
 
 def script_repl(monkeypatch, *lines):
