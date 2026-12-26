@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.3] — 2026-12-26
+
 ### Added
 
 - Save project conventions in `LUNA.md` at the workspace root. Run `/init` to
@@ -292,7 +294,8 @@ files.
   read from installed metadata (`cli/banner.py`), with `pyproject.toml` as the single source of
   truth.
 
-[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/mtalak509/LUNA.AI/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.3
 [0.4.2]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.2
 [0.4.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.1
 [0.4.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.0

@@ -182,10 +182,12 @@ chore(docs): update project documentation
 > **Releases are performed by the maintainer, manually. Never cut a release automatically —
 > no version bump+tag, no `chore(release)` commit, no `git tag` — except on an explicit request.**
 
-Current version: **0.4.1**.
+Current version: **0.4.3**.
 
 Release history (one line each; full detail in `CHANGELOG.md`):
 
+- **0.4.3** — project memory in `LUNA.md`, `/init` and English prompts by default
+- **0.4.2** — update hints, tool display settings, provider fixes and npm upgrade checks
 - **0.4.1** — rename the Windows npm package and resume partial npm releases safely
 - **0.4.0** — standalone and npm packages for Linux and Windows x64, provider setup and per-session models
 - **0.3.1** — remove built-in RAG and its dependencies from Core
