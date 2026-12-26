@@ -151,6 +151,11 @@ ruff check . ; black . ; mypy core     # lint / format / type-check (line length
   pieces: `tests/evals/` `conftest.py`, `harness.py` (`ScenarioRunner`), `metrics.py` (judge +
   metrics). Details: `tests/evals/README.md`.
 
+  **Document every live eval group.** When adding or changing evals, create or update
+  `tests/evals/<feature>/README.md` in English, following `tests/evals/luna_md/README.md`.
+  Explain the group's purpose, each scenario's code checks and judge criteria, metrics and
+  pass thresholds, how to run the group and where to inspect its artifacts.
+
 ## Commit style — Conventional Commits (English)
 
 Format:
