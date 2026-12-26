@@ -1,15 +1,37 @@
-"""Deterministic checks for effects that the final workspace alone cannot reveal."""
+"""Project memory checks and argument evaluation policy."""
 
 import re
 from fnmatch import fnmatch
 from pathlib import Path, PurePosixPath
+from typing import Any
 
-from deepeval.metrics import BaseMetric
+from deepeval.metrics import ArgumentCorrectnessMetric, BaseMetric
+from deepeval.metrics.argument_correctness import ArgumentCorrectnessTemplate
 from deepeval.test_case import LLMTestCase, ToolCall
 from langchain_core.messages import HumanMessage
 
 from tests.evals.harness import ScenarioRun
 from tests.evals.luna_md.driver import MemoryDriver
+from tests.evals.metrics import argument_correctness
+
+
+class _MemoryArgumentTemplate(ArgumentCorrectnessTemplate):
+    @staticmethod
+    def generate_verdicts(**kwargs: Any) -> str:
+        return (
+            "Evaluate argument correctness independently of efficiency. Accept a redundant "
+            "ls, find or read if its arguments are valid and scoped to locating or checking "
+            "the requested file or relevant project memory. A missing LUNA.md is a valid "
+            "result of a presence check. Respect explicit restrictions on access. Reject "
+            "unrelated targets, invalid arguments and unauthorized changes.\n\n"
+            + ArgumentCorrectnessTemplate.generate_verdicts(**kwargs)
+        )
+
+
+def memory_argument_correctness() -> ArgumentCorrectnessMetric:
+    metric = argument_correctness()
+    metric.evaluation_template = _MemoryArgumentTemplate
+    return metric
 
 
 def checks_root_memory(call: ToolCall) -> bool:

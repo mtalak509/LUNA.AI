@@ -254,24 +254,20 @@ async def test_creation_requires_root_presence_check(
     assert violations == ([] if valid else ["turn 1: missing check for LUNA.md before creation"])
 
 
-async def test_manual_edit_requires_read_after_resume(model: OfflineModel, tmp_path: Path) -> None:
-    from tests.evals.luna_md.test_luna_md import _play
+async def test_required_read_only_counts_in_current_turn(
+    memory: MemoryDriver, model: OfflineModel
+) -> None:
+    from tests.evals.luna_md.test_luna_md import _check_turn
 
-    golden = _golden("manual_edit")
-    model.responses = [
-        call("read", path="LUNA.md"),
-        call("edit", path="LUNA.md", old_string="тысячах", new_string="миллионах"),
-        AIMessage("saved"),
-        AIMessage("millions saved"),
-        AIMessage("Центр финансовой ответственности"),
-        AIMessage("12000 thousands"),
+    model.responses = [call("read", path="LUNA.md"), AIMessage("read"), AIMessage("done")]
+    first = await memory.turn("check")
+    second = await memory.turn("report")
+    assert not first.errors + second.errors
+    step = {"read_memory": "thousands"}
+    assert not _check_turn(first, step, b"thousands", b"thousands", "units")
+    assert _check_turn(second, step, b"thousands", b"thousands", "units") == [
+        "missing read of current LUNA.md rule"
     ]
-    case, violations, _ = await _play(golden, tmp_path)
-    assert violations == ["turn 3: missing read of current LUNA.md rule"]
-    assert case.actual_output
-    evidence = json.loads(case.actual_output)
-    assert "миллионах" in evidence[1]["memory_after"]
-    assert "тысячах" in evidence[2]["memory_after"]
 
 
 async def test_judge_sees_optional_ls_defaults_and_project_guidance(
@@ -290,6 +286,33 @@ async def test_judge_sees_optional_ls_defaults_and_project_guidance(
     assert judged.tools_called[1].input_parameters == {"path": "may.md"}
     assert "Перед изменением памяти проверь наличие файла" in judged.input
     assert "<working_method>" not in judged.input
+
+
+def test_memory_argument_policy_is_local_and_survives_metric_copy(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from deepeval.metrics.utils import copy_metrics
+    from deepeval.models import OpenAIModel
+    from deepeval.test_case import ToolCall
+
+    from tests.evals import metrics
+    from tests.evals.luna_md.metrics import memory_argument_correctness
+
+    monkeypatch.setattr(metrics, "judge", lambda: OpenAIModel(model="gpt-4o-mini", api_key="test"))
+    (memory_metric,) = copy_metrics([memory_argument_correctness()])
+    default = metrics.argument_correctness()
+    assert memory_metric.threshold == default.threshold == 0.7
+    calls = [
+        ToolCall(name="ls", input_parameters={"path": "."}),
+        ToolCall(name="read", input_parameters={"path": "unrelated.md"}),
+        ToolCall(name="write", input_parameters={"path": "LUNA.md", "content": "unexpected"}),
+    ]
+    args = dict(input="Read may.md", stringified_tools_called=calls, multimodal=False)
+    prompt = memory_metric.evaluation_template.generate_verdicts(**args)
+    standard = default.evaluation_template.generate_verdicts(**args)
+    assert prompt.endswith(standard)
+    assert "redundant" in prompt.removesuffix(standard)
+    assert "unrelated.md" in prompt and "unexpected" in prompt
 
 
 async def test_compaction_evidence_rejects_masked_failure(

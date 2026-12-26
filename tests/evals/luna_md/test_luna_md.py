@@ -19,12 +19,12 @@ from tests.evals.luna_md.metrics import (
     CompactionEvidenceMetric,
     MemoryEffectsMetric,
     checks_root_memory,
+    memory_argument_correctness,
     parse_report,
     write_violations,
 )
 from tests.evals.metrics import (
     WorkspaceStateMetric,
-    argument_correctness,
     scenario_correctness,
     tool_trajectory,
 )
@@ -50,7 +50,7 @@ def _check_turn(
     mutation = step.get("mutation")
     problems = write_violations(run, mutation)
     if mutation and not step.get("decline"):
-        expected = HERE / "expected" / step.get("saved_as", scenario) / "LUNA.md"
+        expected = HERE / "expected" / scenario / "LUNA.md"
         if after is None or after.decode().replace("\r\n", "\n") != expected.read_text("utf-8"):
             problems.append(f"saved memory differs from {expected.parent.name}")
     elif before != after:
@@ -95,12 +95,6 @@ async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str], Mem
         for number, step in enumerate(steps, 1):
             if step.get("reopen"):
                 await driver.close()
-            external = step.get("external")
-            if external == "delete":
-                (workspace / "LUNA.md").unlink()
-            elif external == "restore":
-                shutil.copyfile(source / "LUNA.md", workspace / "LUNA.md")
-            if step.get("reopen"):
                 session_id = "fresh" if step["reopen"] == "fresh" else "eval"
                 driver = MemoryDriver.open(
                     root, workspace, session_id=session_id, decision_mode=mode
@@ -132,7 +126,6 @@ async def _play(golden: Golden, root: Path) -> tuple[LLMTestCase, list[str], Mem
                     turn=number,
                     user=prompt,
                     reopen=step.get("reopen"),
-                    external=external,
                     compact=compact,
                     memory_before=before.decode() if before else None,
                 )
@@ -219,7 +212,7 @@ def test_luna_md(golden: Golden) -> None:
         WorkspaceStateMetric(root / "project", HERE / "expected" / meta["scenario"]),
         MemoryEffectsMetric(violations),
         tool_trajectory(),
-        argument_correctness(),
+        memory_argument_correctness(),
     ]
     if "summary_criteria" in meta:
         metrics.append(CompactionEvidenceMetric(original, golden.input))
