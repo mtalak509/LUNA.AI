@@ -202,7 +202,7 @@ The [release workflow](.github/workflows/release.yml) tests both builds on
 native runners. Manual runs produce private npm tarballs. Pushing a release
 tag also prepares publishable tarballs and a GitHub Release draft with the
 standalone archives and checksums. The separate [npm workflow](.github/workflows/publish-npm.yml)
-publishes the verified packages for that tag.
+publishes the verified packages for that tag with npm Trusted Publishing.
 
 ### Test local npm packages
 

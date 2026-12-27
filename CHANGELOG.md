@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Publish `luna-core`, `luna-core-linux-x64` and `luna-core-windows-x64` with npm
+  Trusted Publishing (OIDC) from the `Publish to npm` workflow.
+
 ## [0.4.3] — 2026-12-26
 
 ### Added

@@ -50,6 +50,7 @@ def test_release_handoff(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     npm = output / "npm"
     with pytest.raises(ValueError, match="publication mode"):
         validate_package(npm / "luna-core-1.2.3.tgz", "luna-core", "1.2.3", False)
+    validate_package(npm / "luna-core-1.2.3.tgz", "luna-core", "1.2.3", True)
 
     stub = tmp_path / "npm"
     stub.write_text("""#!/bin/bash
