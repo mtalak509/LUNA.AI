@@ -9,7 +9,9 @@ for package in "${packages[@]}"; do
   file="$package-$version.tgz"
   grep -Fx "$(sha256sum "$file")" SHA256SUMS
   tar -xOf "$file" package/package.json | jq -e --arg name "$package" --arg v "$version" \
-    '.name == $name and .version == $v and .private == false'
+    '.name == $name and .version == $v and .private == false
+     and .repository.type == "git"
+     and .repository.url == "git+https://github.com/mtalak509/LUNA.AI.git"'
 done
 
 registry_view() {

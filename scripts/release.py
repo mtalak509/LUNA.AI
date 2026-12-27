@@ -39,6 +39,11 @@ def validate_package(path: Path, name: str, expected: str, publishable: bool) ->
         or manifest["private"] is not (not publishable)
     ):
         raise ValueError(f"Unexpected package identity or publication mode: {path}")
+    if manifest.get("repository") != {
+        "type": "git",
+        "url": "git+https://github.com/mtalak509/LUNA.AI.git",
+    }:
+        raise ValueError(f"Package repository does not match the GitHub source: {path}")
     if name == NAME:
         deps = {native_package_name(host): expected for host in TARGETS}
         if manifest["optionalDependencies"] != deps:

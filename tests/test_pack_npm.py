@@ -96,6 +96,10 @@ def test_local_global_upgrade_rollback(tmp_path, monkeypatch):
                 assert not any(".env" in name for name in archive.getnames())
                 meta = json.load(archive.extractfile("package/package.json"))
                 assert meta["version"] == version and meta["private"]
+                assert meta["repository"] == {
+                    "type": "git",
+                    "url": "git+https://github.com/mtalak509/LUNA.AI.git",
+                }
                 if "bin" in meta:
                     assert meta["bin"] == {"luna": "bin/luna.cjs"}
                     assert meta["name"] == "luna-core"
