@@ -1,4 +1,4 @@
-"""A single, time-bounded GitHub release check for the startup banner."""
+"""A single, time-bounded npm registry check for the startup banner."""
 
 import re
 from concurrent.futures import Future
@@ -8,7 +8,7 @@ import httpx
 
 TIMEOUT = 1.0
 RELEASES = "https://github.com/mtalak509/LUNA.AI/releases/latest"
-_API = "https://api.github.com/repos/mtalak509/LUNA.AI/releases/latest"
+_REGISTRY = "https://registry.npmjs.org/luna-core/latest"
 _NUMBER = r"(?:0|[1-9][0-9]*)"
 _IDENTIFIER = rf"(?:{_NUMBER}|[0-9]*[A-Za-z-][A-Za-z0-9-]*)"
 _VERSION = re.compile(
@@ -19,19 +19,19 @@ _VERSION = re.compile(
 
 
 def _latest() -> object:
-    response = httpx.get(_API, timeout=TIMEOUT)
+    response = httpx.get(_REGISTRY, timeout=TIMEOUT)
     response.raise_for_status()
     return response.json()
 
 
 def _newer(current: str, data: object) -> str | None:
-    if not isinstance(data, dict) or data.get("draft") or data.get("prerelease"):
+    if not isinstance(data, dict):
         return None
-    tag = data.get("tag_name")
-    if not isinstance(tag, str):
+    raw = data.get("version")
+    if not isinstance(raw, str):
         return None
     installed = _VERSION.fullmatch(current)
-    version = tag.removeprefix("v")
+    version = raw.removeprefix("v")
     latest = _VERSION.fullmatch(version)
     if not installed or not latest or latest["pre"]:
         return None
