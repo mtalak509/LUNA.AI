@@ -15,6 +15,7 @@ from core.config import ProviderSettings
 from core.providers.catalog import ModelsCatalog
 from core.providers.chat_completions import ChatCompletionsChatOpenAI
 from core.providers.history import DefaultHistoryPolicy, HistoryPolicy, ResponsesHistoryPolicy
+from core.providers.responses import ResponsesChatOpenAI
 
 
 @dataclass(frozen=True)
@@ -107,8 +108,11 @@ class BaseProvider(ABC):
 
     def build_model(self, model_id: str) -> BaseChatModel:
         chat_model_cls = self.chat_model_cls
-        if chat_model_cls is ChatOpenAI and self.settings.api_type == "chat_completions":
-            chat_model_cls = ChatCompletionsChatOpenAI
+        if chat_model_cls is ChatOpenAI:
+            if self.settings.api_type == "chat_completions":
+                chat_model_cls = ChatCompletionsChatOpenAI
+            elif self.settings.api_type == "responses":
+                chat_model_cls = ResponsesChatOpenAI
         return chat_model_cls(
             model=model_id,
             api_key=self.settings.api_key or SecretStr("EMPTY"),

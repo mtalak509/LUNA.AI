@@ -7,14 +7,13 @@ import openai
 import pytest
 import respx
 from langchain_anthropic import ChatAnthropic
-from langchain_openai import ChatOpenAI
 from pydantic import SecretStr
 
 from core.agent.tools.shell_tools import shell
 from core.config import InfraConfig, ProviderSettings, provider_defaults
 from core.providers.chat_completions import ChatCompletionsChatOpenAI
-from core.providers.openai import ResponsesChatOpenAI
 from core.providers.registry import connect, resolve
+from core.providers.responses import ResponsesChatOpenAI
 
 
 @pytest.mark.parametrize(
@@ -43,7 +42,13 @@ from core.providers.registry import connect, resolve
             "/v1/chat/completions",
             ChatCompletionsChatOpenAI,
         ),
-        ("openai_compatible", "https://local/prefix", "responses", "/responses", ChatOpenAI),
+        (
+            "openai_compatible",
+            "https://local/prefix",
+            "responses",
+            "/responses",
+            ResponsesChatOpenAI,
+        ),
         (
             "openai_compatible",
             "https://local/v1",
@@ -131,7 +136,8 @@ async def test_provider_contract(name, root, protocol, path, expected, monkeypat
     [
         ("openai", {}, False),
         ("openai", {"strict": True}, True),
-        ("openai_compatible", {}, None),
+        ("openai_compatible", {}, False),
+        ("openai_compatible", {"strict": True}, True),
     ],
 )
 async def test_responses_tool_schema(provider, options, expected, monkeypatch):

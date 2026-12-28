@@ -12,6 +12,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - Publish `luna-core`, `luna-core-linux-x64` and `luna-core-windows-x64` with npm
   Trusted Publishing (OIDC) from the `Publish to npm` workflow.
 
+### Fixed
+
+- Send `strict: false` for ordinary tools on OpenAI-compatible Responses
+  connections, matching the OpenAI account adapter. Optional arguments stay
+  optional even when the installed `langchain-openai` still omits `strict`.
+
 ## [0.4.3] — 2026-12-26
 
 ### Added
