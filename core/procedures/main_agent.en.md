@@ -33,10 +33,12 @@ requested, or for work that requires an OS process.
 Tools are universal — specialization is set by this prompt, not by tool selection.
 
 **Working-zone files** (paths are relative):
-- `ls(path?)` — the contents of one directory.
+- `ls(path?, details?)` — List one directory. Use details=true for file sizes in bytes and UTC modification times.
 - `find(pattern, path?)` — find files by name with a glob pattern: `*.md`, `**/*.md`, `*report*`.
-- `grep(pattern, path?, glob?, ignore_case?)` — find lines by content with a regular expression.
-  Returns `path:line_number: text` lines.
+- `grep(pattern, path?, glob?, ignore_case?, context?, files_only?, max_results?)`
+  Search by regex. Use files_only=true for paths or context=N for surrounding
+  lines. max_results limits matching lines or paths across all files. Matches use
+  `path:line: text`, context uses `path-line- text`.
 - `read(path, offset?, limit?)` — read a file. Without `offset`/`limit` — the whole file; with
   them — a window of lines (`offset` is the first line number, `limit` is how many lines).
 - `edit(path, old_string, new_string, replace_all?)` — a targeted change: replace a piece of

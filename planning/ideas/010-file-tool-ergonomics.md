@@ -1,31 +1,25 @@
-# 010. Fewer round trips in grep, edit and ls
+# 010. Fewer round trips in grep and ls
 
 - id: 010
-- status: seed
+- status: building
 - source: own
 - value: medium
 
 ## Why
 
-Some answers from the file tools are too thin, so the agent makes an extra call after them:
-
-- `grep` returns only the matching line. Understanding a hit almost always takes a `read`
-  with an offset. There is also no way to list matching files only, or to cap the number of
-  hits.
-- `edit` returns only `замен: N`. To see what changed, the agent re-reads the file.
-- `ls` returns names only. "Which file is newest?" cannot be answered without reading
-  everything.
+Agents often need the names of matching files or the lines around a match.
+A targeted search can answer these questions without a follow-up read.
+A detailed directory listing lets the agent compare sizes and modification times.
 
 ## What changes
 
-Candidates, each small and independent:
+- `grep` accepts a non-negative `context` line count. Merge overlapping windows.
+- `files_only` returns each matching path once and requires zero context.
+- A positive `max_results` limits matching lines or paths across all files. Context
+  lines do not count toward this limit.
+- `ls(details=true)` adds file size in bytes and UTC modification time.
 
-- `grep`: `context` lines around a hit, `files_only`, `max_results`.
-- `edit`: return the changed fragment or a short diff.
-- `ls`: an opt-in `details` flag with size and modification time.
-
-Each one is weighed against the extra tokens it adds to the output. Output truncation
-(card [002](archive/002-truncate-tool-output.md)) already caps the worst case.
+Keep existing defaults and [output limits](archive/002-truncate-tool-output.md).
 
 ## Why this is LUNA
 
@@ -34,5 +28,6 @@ shorter.
 
 ## Out of scope
 
+- Returning a diff from `edit` would repeat the supplied text in the conversation.
 - An undo tool over checkpoints. Rewinding is a user action today and stays one.
 - File inputs for `delegate_to_subagent`.

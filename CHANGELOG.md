@@ -9,6 +9,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Ask `grep` for nearby lines with `context`, unique paths with `files_only`, or
+  a limit across all files with `max_results`. Use `ls(details=true)` to see
+  file sizes in bytes and UTC modification times.
+
 - Use `rm` to remove an empty directory. It refuses non-empty directories,
   working zone roots and paths redirected through links.
 
