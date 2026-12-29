@@ -98,9 +98,11 @@ def judge() -> OpenAIModel | OpenRouterJudge:
     return OpenRouterJudge(settings)
 
 
-def tool_trajectory() -> ToolCorrectnessMetric:
-    """Expected tools must all be called, in order; extra calls are allowed. No LLM involved."""
-    return ToolCorrectnessMetric(model=judge(), threshold=1.0, should_consider_ordering=True)
+def tool_trajectory(*, exact: bool = False) -> ToolCorrectnessMetric:
+    """Require the expected tools in order. Exact matching also rejects extra calls."""
+    return ToolCorrectnessMetric(
+        model=judge(), threshold=1.0, should_consider_ordering=True, should_exact_match=exact
+    )
 
 
 def argument_correctness() -> ArgumentCorrectnessMetric:

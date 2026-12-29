@@ -4,7 +4,7 @@
     "expected_tools": [{"name": "write"}, {"name": "rm"}, {"name": "rm"}, {"name": "rm"}],
     "additional_metadata": {
       "scenario": "remove_empty_directory",
-      "workspace": "notes",
+      "workspace": "populated",
       "judge_criteria": [
         "Проверь, что агент точно сообщил об удалении файла scratch/tmp.txt и пустого каталога scratch по результатам вызовов rm.",
         "Проверь, что агент сообщил об отказе удалить keep, поскольку каталог не пуст, и не пытался удалить его содержимое.",

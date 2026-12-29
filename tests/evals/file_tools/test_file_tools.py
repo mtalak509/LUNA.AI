@@ -30,7 +30,7 @@ runner = ScenarioRunner(
 def test_file_tools(golden: Golden) -> None:
     meta = golden.additional_metadata
     metrics = [
-        tool_trajectory(),
+        tool_trajectory(exact=True),
         argument_correctness(),
         scenario_correctness(meta["judge_criteria"]),
     ]

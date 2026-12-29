@@ -6,7 +6,8 @@ Run `deepeval test run tests/evals/file_tools -m integration` with the
 In `remove_empty_directory`, the agent creates a temporary file, removes it,
 removes its empty parent and tries to remove a populated directory.
 Workspace State checks that `scratch` is gone and `keep/note.md` is unchanged.
-Tool Correctness requires `write` followed by three `rm` calls in order.
+Tool Correctness requires exactly one `write` followed by three `rm` calls.
+Any additional call, including a retry or a shell command, fails the check.
 Both checks require 100%. Argument Correctness and Correctness require 70%
 each. The judge checks the paths, the explanation for the refusal and whether
 the agent tried to delete anything inside `keep`.
