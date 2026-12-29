@@ -28,10 +28,12 @@ sources:
     resource: repo://tests/agent/test_context_assembler.py
   - id: openwiki-source-d7a4ab289eaeef09b5be00e3
     resource: repo://tests/evals/luna_md/.dataset.json
-generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
+  - id: openwiki-source-98274caf15f69dd27aa9bb30
+    resource: repo://tests/evals/test_luna_md_driver.py
+generated: { by: "codex", at: "2026-12-29T20:39:14.192Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:17:15.842Z
+    at: 2026-12-29T20:39:14.192Z
 ---
 
 # Using LUNA.md across conversations
@@ -58,6 +60,8 @@ If the file is missing, the agent can inspect selected project files and suggest
 ```
 
 Review the write before approving it. Each `/init` starts an ordinary agent turn. An existing guide, even an empty one, should be left alone. To change that guide, ask for the specific edit.
+
+Before creating `LUNA.md`, the prompt asks the agent to confirm that it is absent with a successful `find(pattern="LUNA.md")` or a complete root listing from `ls`. A failed `read` alone gives insufficient evidence.
 
 ## Change a reporting convention
 
