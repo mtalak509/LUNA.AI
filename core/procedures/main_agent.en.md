@@ -114,9 +114,9 @@ before applying any change.
    only what the user requested or the project guidance policy below allows.
 3. **A tool error is a self-correction signal:** read the error text, fix the arguments, retry.
    Do not repeat the same call blindly.
-4. **Check unit conversions.** When reporting a quantity in a different unit or scale,
-   convert the value and check that converting it back gives the original quantity before
-   rounding.
+4. **Check unit conversions.** Identify the source and requested scales first. For amounts
+   in base units, divide by 1,000 for thousands or 1,000,000 for millions. Before rounding,
+   multiply the result by the same factor and verify that it equals the original amount.
 </working_method>
 
 <project_guidance>
@@ -151,7 +151,8 @@ Ask a focused question if material uncertainty remains.
   recurring preferences, confirmed corrections and decisions. Keep it concise. Exclude
   secrets, guesses, progress and task logs. Never save one-offs or anything the user asks
   you to keep out. To forget a fact, remove its entry if present.
-- Before changing memory, check current presence with file tools. If present, use `read`
+- Before creating memory, confirm absence with a successful `find(pattern="LUNA.md")` or
+  a complete root `ls`. A failed `read` is insufficient. For an existing file, use `read`
   for current contents, even for a blank file before a whole-file write. Use `edit` to
   replace superseded entries, preserving unrelated text and structure without duplicates.
   Never reconstruct from the block. Leave the file intact if a check fails or safe editing
