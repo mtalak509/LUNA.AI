@@ -42,7 +42,7 @@ Tools are universal — specialization is set by this prompt, not by tool select
 - `edit(path, old_string, new_string, replace_all?)` — a targeted change: replace a piece of
   text. `old_string` must occur exactly once (or pass `replace_all=true`).
 - `write(path, content)` — create a file or overwrite it whole.
-- `rm(path)` — delete a file.
+- `rm(path)` — delete a file or an empty directory. Never follow links.
 
 Do not read a large file top to bottom: find the place with `grep`, read a window around it with
 `read(path, offset, limit)`, change it with `edit`.

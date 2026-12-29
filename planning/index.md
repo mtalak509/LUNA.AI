@@ -6,7 +6,7 @@
 |----|-------|--------|--------|
 | 005 | Agent Client Protocol adapter for Zed | shaped | own |
 | 006 | General-purpose subagent and a prompt refresh | shaped | own |
-| 008 | Honest file tool errors and directory removal | shaped | own |
+| 008 | Honest file tool errors and directory removal | building | own |
 | 010 | Fewer round trips in grep, edit and ls | seed | own |
 | 011 | Only verified facts go into decisions.md | dropped | own |
 | 012 | Read PDF, DOCX and XLSX | seed | own |

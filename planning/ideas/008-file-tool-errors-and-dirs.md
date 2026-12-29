@@ -1,7 +1,7 @@
 # 008. Honest file tool errors and directory removal
 
 - id: 008
-- status: shaped
+- status: building
 - source: own
 - value: medium
 

@@ -7,6 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Use `rm` to remove an empty directory. It refuses non-empty directories,
+  working zone roots and paths redirected through links.
+
+### Fixed
+
+- `ls` and `find` distinguish a missing path from a file passed as a directory.
+  The `find` description explains that results include files only.
+
 ### Changed
 
 - Publish `luna-core`, `luna-core-linux-x64` and `luna-core-windows-x64` with npm

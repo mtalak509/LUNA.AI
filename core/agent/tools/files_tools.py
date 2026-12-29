@@ -10,7 +10,9 @@ subagent (its own zone + a read-only view of workspace).
 
 from __future__ import annotations
 
+import errno
 import re
+import stat
 from pathlib import Path
 
 from core.agent.runtime import get_runtime
@@ -33,6 +35,27 @@ def _read_text(p: Path, path: str) -> str:
         raise FileAccessError(f"не текстовый файл или неверная кодировка: {path!r}") from e
     except OSError as e:
         raise FileAccessError(f"не удалось прочитать {path!r}: {e}") from e
+
+
+def _mode(target: Path, path: str) -> int:
+    try:
+        return target.stat().st_mode
+    except FileNotFoundError as e:
+        raise FileAccessError(f"путь не найден: {path!r}") from e
+    except NotADirectoryError as e:
+        raise FileAccessError(f"компонент пути не каталог: {path!r}") from e
+    except OSError as e:
+        raise FileAccessError(f"не удалось проверить путь: {path!r}: {e}") from e
+
+
+def _directory(scope: PathScope, path: str) -> Path:
+    target = scope.resolve_read(path)
+    mode = _mode(target, path)
+    if stat.S_ISREG(mode):
+        raise FileAccessError(f"это файл, а не каталог: {path!r}")
+    if not stat.S_ISDIR(mode):
+        raise FileAccessError(f"не каталог: {path!r}")
+    return target
 
 
 def _rel(f: Path, root: Path) -> str:
@@ -78,26 +101,24 @@ async def read(path: str, offset: int | None = None, limit: int | None = None) -
 @truncate_output("head")
 async def ls(path: str = ".") -> str:
     """List the files in a directory (one level). The path is relative (e.g. 'notes/')."""
-    d = _scope().resolve_read(path)
-    if not d.is_dir():
-        raise FileAccessError(f"директория не найдена: {path!r}")
+    scope = _scope()
+    _directory(scope, path)
     # Directories first, then files; service directories (.runtime/, spilled output) hidden.
-    entries = [child.name + ("/" if child.is_dir() else "") for child in _scope().entries(path)]
+    entries = [child.name + ("/" if child.is_dir() else "") for child in scope.entries(path)]
     return "\n".join(entries) if entries else "(пусто)"
 
 
 @agent_tool(is_write=False)
 @truncate_output("head")
 async def find(pattern: str, path: str = ".") -> str:
-    """Find files by name with a glob pattern: '*.md' — in the directory, '**/*.md' — in all
+    """Find files only, never directories. Globs: '*.md' — in the directory, '**/*.md' — in all
     subdirectories, '*report*' — by part of the name. path is the directory to search from;
     paths in the answer are relative to it.
     """
-    root = _scope().resolve_read(path)
-    if not root.is_dir():
-        raise FileAccessError(f"не каталог: {path!r}")
+    scope = _scope()
+    root = _directory(scope, path)
     try:
-        files = sorted(set(_scope().files(path, pattern)))
+        files = sorted(set(scope.files(path, pattern)))
     except (NotImplementedError, ValueError) as e:
         raise FileAccessError(f"неверный шаблон {pattern!r}: {e}") from e
     return "\n".join(_rel(f, root) for f in files) if files else _NOTHING_FOUND
@@ -184,12 +205,18 @@ async def edit(path: str, old_string: str, new_string: str, replace_all: bool = 
 
 @agent_tool(is_write=True)
 async def rm(path: str) -> str:
-    """Delete a file from the working zone (RW). Directories are not deleted."""
-    p = _scope().resolve_write(path)
-    if not p.is_file():
-        raise FileAccessError(f"файл не найден: {path!r}")
+    """Delete a file or an empty directory in the working zone. Never follow links."""
+    target = _scope().resolve_removal(path)
+    mode = _mode(target, path)
     try:
-        p.unlink()
+        if stat.S_ISDIR(mode):
+            target.rmdir()
+        elif stat.S_ISREG(mode):
+            target.unlink()
+        else:
+            raise FileAccessError(f"не файл и не каталог: {path!r}")
     except OSError as e:
+        if e.errno in (errno.ENOTEMPTY, errno.EEXIST):
+            raise FileAccessError(f"каталог не пуст: {path!r}") from e
         raise FileAccessError(f"не удалось удалить {path!r}: {e}") from e
     return f"Удалён: {path}"

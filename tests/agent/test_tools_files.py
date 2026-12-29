@@ -361,6 +361,82 @@ async def test_edit_missing_file_raises(env, monkeypatch) -> None:
 # --- rm ------------------------------------------------------------------------------
 
 
+@pytest.mark.parametrize("tool", [ft.ls, ft.find], ids=["ls", "find"])
+@pytest.mark.parametrize(
+    ("path", "message"), [("missing", "путь не найден"), ("note.md", "файл, а не каталог")]
+)
+async def test_directory_error_identifies_cause(env, monkeypatch, tool, path, message) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    (workspace / "note.md").touch()
+    args = {"path": path}
+    if tool is ft.find:
+        args["pattern"] = "*"
+    with pytest.raises(FileAccessError, match=message) as error:
+        await tool.ainvoke(args)
+    assert path in str(error.value)
+
+
+def test_find_describes_file_only_results() -> None:
+    assert "files only" in ft.find.description.lower()
+
+
+async def test_delete_empty_directory_in_own_zone(env, monkeypatch) -> None:
+    workspace, subagent = env
+    _patch(monkeypatch, workspace=workspace, agent_scope="subagent", subagent=subagent)
+    await ft.rm.ainvoke({"path": "notes/"})
+    assert not (subagent / "notes").exists()
+    assert (workspace / "notes").is_dir()
+    with pytest.raises(FileAccessError):
+        await ft.rm.ainvoke({"path": "luna://workspace/notes"})
+    _patch(monkeypatch, workspace=workspace)
+    await ft.rm.ainvoke({"path": "./notes"})
+    assert not (workspace / "notes").exists()
+
+
+async def test_delete_nonempty_directory_preserves_hidden_contents(env, monkeypatch) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    hidden = workspace / "notes" / ".runtime"
+    hidden.mkdir()
+    with pytest.raises(FileAccessError, match="каталог не пуст"):
+        await ft.rm.ainvoke({"path": "notes"})
+    assert hidden.is_dir()
+
+
+@pytest.mark.parametrize("agent_scope", ["main", "subagent"])
+async def test_delete_refuses_empty_zone_root(env, monkeypatch, agent_scope) -> None:
+    workspace, subagent = env
+    own = subagent if agent_scope == "subagent" else None
+    zone = own or workspace
+    _patch(monkeypatch, workspace=workspace, agent_scope=agent_scope, subagent=own)
+    (zone / ".runtime").rmdir()
+    (zone / "notes").rmdir()
+    with pytest.raises(FileAccessError):
+        await ft.rm.ainvoke({"path": "./."})
+    assert zone.is_dir()
+
+
+@pytest.mark.parametrize("path", ["link", "link/child", "link/file.md"])
+async def test_delete_does_not_follow_links(env, monkeypatch, path) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    target = workspace / "notes"
+    if path == "link/child":
+        (target / "child").mkdir()
+    elif path == "link/file.md":
+        (target / "file.md").touch()
+    link = workspace / "link"
+    try:
+        link.symlink_to(target, target_is_directory=True)
+    except OSError:
+        pytest.skip("Directory symlinks unavailable")
+    with pytest.raises(FileAccessError):
+        await ft.rm.ainvoke({"path": path})
+    assert link.is_symlink()
+    assert (workspace / path).exists()
+
+
 async def test_delete_file(env, monkeypatch) -> None:
     workspace, _ = env
     _patch(monkeypatch, workspace=workspace)
@@ -373,7 +449,7 @@ async def test_delete_file(env, monkeypatch) -> None:
 async def test_delete_missing_raises(env, monkeypatch) -> None:
     workspace, _ = env
     _patch(monkeypatch, workspace=workspace)
-    with pytest.raises(FileAccessError):
+    with pytest.raises(FileAccessError, match="путь не найден"):
         await ft.rm.ainvoke({"path": "ghost.md"})
 
 
