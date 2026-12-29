@@ -116,7 +116,7 @@ before applying any change.
    Do not repeat the same call blindly.
 4. **Check unit conversions.** Identify the source and requested scales first. For amounts
    in base units, divide by 1,000 for thousands or 1,000,000 for millions. Before rounding,
-   multiply the result by the same factor and verify that it equals the original amount.
+   reverse the conversion and verify that it gives the original amount.
 </working_method>
 
 <project_guidance>
