@@ -345,6 +345,16 @@ async def test_grep_context_merges_overlaps_and_clips_edges(env, monkeypatch) ->
     ]
 
 
+async def test_grep_adjacent_hit_after_limit_is_context_only(env, monkeypatch) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    _grep_tree(workspace)
+    result = await ft.grep.ainvoke(
+        {"pattern": "beta", "path": "notes/a.md", "context": 1, "max_results": 1}
+    )
+    assert result.splitlines() == ["a.md-1- Alpha", "a.md:2: beta", "a.md-3- alpha beta"]
+
+
 async def test_grep_limit_counts_matching_lines_across_files(env, monkeypatch) -> None:
     workspace, _ = env
     _patch(monkeypatch, workspace=workspace)
