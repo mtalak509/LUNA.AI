@@ -33,7 +33,7 @@ sources:
 generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:39:14.192Z
+    at: 2026-12-29T20:43:38.637Z
 ---
 
 # Agent prompts (procedures)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3864ea8730fbb01a01b96f5b676b9e620ec9de4321781c81c39347eacd1a33f4",
+  "pageVersion": "sha256:43a1d5b4f01b752661a97b167a8ea92c1f37930c3eba3057402fb6e8336a2afd",
   "claims": [
     {
       "id": "claim_a8f095be6f7246a4bfcd7c11ae948446",
@@ -64,7 +64,7 @@
         },
         {
           "resource": "repo://core/agent/tools/tool_output.py",
-          "version": "repo-file-v1:sha256:133e8593f1345081cc1e913378a61ca8c127173e9a815ddb87fbe63bee41a11c"
+          "version": "repo-file-v1:sha256:743137251b09cb2bb50eca028ab21a0c71f0878f8a0981c03b4be3fd94f5e9da"
         }
       ]
     },
@@ -137,6 +137,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:35:30.319Z"
+    "at": "2026-12-29T20:43:38.637Z"
   }
 }

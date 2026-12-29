@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:24f1b28cc8f337d876592ecc151454d61fad627a0034d2d91ca6a9c6f22bb9a8",
+  "pageVersion": "sha256:0c325292537147253f9132544e381184ece270fada945e66ed5dd48be13366b2",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -64,11 +64,11 @@
       "evidence": [
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:8a232f9fbf746e3c1df72334e2d620a48e489e515a35e0e9da27b8eb05f9478b"
+          "version": "repo-file-v1:sha256:609ee553e2cfcff39949bf99eb0ba7c11d0ddae24e551243f77ba9842f956ce7"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:b2067ae50d7b72c8f12e216b5f673a12be5920035be853fd7ba8945cdc429022"
+          "version": "repo-file-v1:sha256:5cdad3ca04d100956c0c284fc94c0f10d03dbb310c95478a87b2d0cefd88ed3f"
         }
       ]
     },
@@ -102,11 +102,11 @@
         },
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:8a232f9fbf746e3c1df72334e2d620a48e489e515a35e0e9da27b8eb05f9478b"
+          "version": "repo-file-v1:sha256:609ee553e2cfcff39949bf99eb0ba7c11d0ddae24e551243f77ba9842f956ce7"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:b2067ae50d7b72c8f12e216b5f673a12be5920035be853fd7ba8945cdc429022"
+          "version": "repo-file-v1:sha256:5cdad3ca04d100956c0c284fc94c0f10d03dbb310c95478a87b2d0cefd88ed3f"
         }
       ]
     },
@@ -231,6 +231,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:39:14.192Z"
+    "at": "2026-12-29T20:43:38.637Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9f1fe5c536588fec6d6a2155eea139257ff0ef2c3b66a6a5dc3767e5a65028b0",
+  "pageVersion": "sha256:c54e7a751f4a88ec345a1e65d485d70ff9f1cf64c5a895e0b931624e9cf57b23",
   "claims": [
     {
       "id": "claim_09c728e79cfe46f38f016e5ba3a7631b",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://core/agent/tools/tool_output.py",
-          "version": "repo-file-v1:sha256:133e8593f1345081cc1e913378a61ca8c127173e9a815ddb87fbe63bee41a11c"
+          "version": "repo-file-v1:sha256:743137251b09cb2bb50eca028ab21a0c71f0878f8a0981c03b4be3fd94f5e9da"
         }
       ]
     },
@@ -83,12 +83,8 @@
           "version": "repo-lines-v1:sha256:b13b49141ffcf472620e1b07523a34a779e50b9d02de511c8816b6e25e12e380:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDAwY2YyNzA5NjRkNDRhMTNkZmFjODc1MmIwOWZjYzQzNWIwZjE5YjMxNmFiY2Y4MWE3YWE2NGJiMTIyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZGQ5YjcwMzI3NDFlZTY0ODUyMTlkYTdmN2Q4ODA3ZWQyYmZjMTRjZWYxOThjOGFiOGI5NWU0ZGM0YWE5MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYzdkMDA0ZTUzZWQ4ZWNlNjRkOTZlNmYyYzg5MmEyYjU5M2Y5NDI5ZGZhNDcxZGFmODc4OWUzNDI2ZTU0ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMmMyYjk2Nzc1ZGE5OWMyYjQ2YTRiZmY5NzQ0NWY5YzFjNzI5NzBjZWRmNzE4MzI2NmFmMjU5YjUxNDZlODkifQ"
         },
         {
-          "resource": "repo://core/agent/tools/tool_output.py#L162-L176",
-          "version": "repo-lines-v1:sha256:c95a9796d119ec48a08623804556803402f928c1200abb8375aa1473064001d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZjcyMjY0MWU2Zjk2NTAxMGU5MmEwYzE2NmI1NDNiYmRjZGNhNzNjODE3NmU0OGFiYzgxNDBlZTI0NTk5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZGU3ODJjNzMzZWFkOGMyZDk1MjBjZDI3ZTQ3ZDFmOWUwMWIzM2YzZmJhYjY2MjA4NzIyOGZlNjY4NGI2ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZDlmNjFmYmEzNzdhZjhmZTczMGRkMjhhNzhhNzE5YjhmZTlmZTM5MDkzYWI5NWI2OTc5OTg0ODAyZTkzNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://core/agent/tools/tool_output.py#L97-L127",
-          "version": "repo-lines-v1:sha256:639fde2c02f2c2cd97533776bd65b7f0079ebe3e5bbfb7c052b53a881abae7cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNGUwZjk0Nzk2YTVkMmMyNzZjNWVmNGU0NWEyMTIxZmQ0ZmRhYzVkZTYwNTZkNmRmOWZjOTJlZWJkMWJiOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4M2Q2Mjk4MGQ5NmI0Nzc5M2Y3MjA0NDJmN2U2YTk5YTFkZTkyM2M0Y2U1NTUwOWVkYmQ4NzUzYjFkZmRlOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNDMyNTEwMzFjMzFhZWVhZTU0NTAyMzllZjUwOGE3ZTJlNjMyZGFiZDgyMDgzZjA4ODg2ZTYwZDgwNmFkZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMzMwYTcwNzRlMzg1ZDk5YmM3MTVkMjEyOTFiNGZmYjIwZjZlMTllZWFlYTRlYjYxOWRkOGNmMWIwMjA0YWMifQ"
+          "resource": "repo://core/agent/tools/tool_output.py",
+          "version": "repo-file-v1:sha256:743137251b09cb2bb50eca028ab21a0c71f0878f8a0981c03b4be3fd94f5e9da"
         }
       ]
     },
@@ -102,7 +98,7 @@
         },
         {
           "resource": "repo://core/agent/tools/tool_output.py",
-          "version": "repo-file-v1:sha256:133e8593f1345081cc1e913378a61ca8c127173e9a815ddb87fbe63bee41a11c"
+          "version": "repo-file-v1:sha256:743137251b09cb2bb50eca028ab21a0c71f0878f8a0981c03b4be3fd94f5e9da"
         }
       ]
     },
@@ -187,10 +183,24 @@
           "version": "repo-lines-v1:sha256:07dde1d042edc93017595b59fe4d5a66f5117f51819c103b4478f3d192e2ba15:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OTZiN2U3NWZhMmYxNjU4YzkyNjAwMWUxYzkyMzFmOWY5MjY4ZDU5NTUyMWY2MzE5NWJiOTc5MDQ2ZDBlYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzUzNDUzNzBkZGVkYTJiMTBmOGM1NTkyOWQ0Y2VmM2U0NDRkMDUwMDg2MTdlNzhjZDQ3YmRkNDRmZWJlMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NGFkMDM1ZTI2MjI2ZmViYWUxZjNmYzI5NWE2MjVlZTUxOGQ4NTU5MjgxZGM4MTc4ZmNmODJiY2U3MGUzYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzYmRjYWM1ZTM0YWY3OTQ2OTViOTZiODliYjkwMmNkZTVmZThmNzdjNzM0OWVhODE2NGM0YTYxZjI5ZGRlODkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_68d1bbd7dd614c7eb50660e946b729b2",
+      "statement": "For a saved `grep` result, the notice shows a `read` call for its last line. That offset belongs to the saved search output. Use the line numbers printed beside matches to read the original file.",
+      "evidence": [
+        {
+          "resource": "repo://core/agent/tools/files_tools.py#L213-L224",
+          "version": "repo-lines-v1:sha256:7d6e0fa7123c3f8f32a0306a148a61210369c991b25bf965db42bd99043f2c1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTk3ODFiMzhmY2U2NmQ4MzlhNDQwMzI3YzcwYjlmMDY3ZTc0YjBmYTE2M2M0YTIyZDdjMzRjOWYwOWNmY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmZjNzY5MDIxNmQ0OGU3MTk3N2Y0NDU0ZDk5ODgzOGNjZDYwZmMwNDVjNWRjMWRmMWYwNDA4MzQ1YzU1YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYWVjNDA3ODM3MThjYTMwZGNkMTg5Y2Q5MWYyYmQzMmNjOTQyZjE1YzA4MDQwNDhhOGQ2NTQyNWY5NzRkYzkifQ"
+        },
+        {
+          "resource": "repo://core/agent/tools/tool_output.py",
+          "version": "repo-file-v1:sha256:743137251b09cb2bb50eca028ab21a0c71f0878f8a0981c03b4be3fd94f5e9da"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:35:30.319Z"
+    "at": "2026-12-29T20:43:38.637Z"
   }
 }

@@ -10,10 +10,10 @@ sources:
     resource: repo://core/agent/tools/fs_paths.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-generated: { by: "codex", at: "2026-12-29T20:35:30.319Z" }
+generated: { by: "codex", at: "2026-12-29T20:43:38.637Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:35:30.319Z
+    at: 2026-12-29T20:43:38.637Z
 ---
 
 # File tools and output truncation
@@ -47,3 +47,5 @@ edit requires old_string to occur exactly once unless replace_all is true, and w
 Tool output is limited to 2000 lines or 50 KB; OutputTruncator cuts on line boundaries and only byte-cuts a single oversized line without splitting characters. ls, find and grep all declare the head truncation strategy.
 
 When `ls`, `find`, or `grep` exceeds its output budget, the tool writes the complete result under the session-owned, agent-specific output directory and returns a `luna://outputs/<name>` address. A failed spill asks the caller to narrow the query. read does not spill; cut_window cuts the selected lines first and then builds the header and note naming the shown lines and the exact offset to continue from.
+
+For a saved `grep` result, the notice shows a `read` call for its last line. That offset belongs to the saved search output. Use the line numbers printed beside matches to read the original file.
