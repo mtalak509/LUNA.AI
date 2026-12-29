@@ -16,14 +16,14 @@ sources:
     resource: repo://core/agent/tools/delegation_tools.py
   - id: openwiki-source-bc779d44eeaa18d27c90f893
     resource: repo://core/agent/tools/fs_paths.py
-  - id: openwiki-source-8094eb2d8ff4d4977387259c
-    resource: repo://core/procedures/agents/default-subagent/agent.md
+  - id: openwiki-source-fadeee80ae11640b57e4adbf
+    resource: repo://core/procedures/agents/default-subagent/agent.en.md
   - id: openwiki-source-ab74b4a68368843c06ab3eba
     resource: repo://tests/agent/test_shell_integration.py
-generated: { by: "codex", at: "2026-12-24T21:42:35.851Z" }
+generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-24T21:42:35.851Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # Delegation to subagents
@@ -34,7 +34,7 @@ Delegation starts a helper with its own logical context and writable directory. 
 
 The main agent and its helpers share the LangChain chat model and history policy selected for the session binding. Each helper keeps its own messages in memory and never appends them to the main journal.
 
-delegate_to_subagent is declared main_only and not a write tool, so subagents cannot delegate and delegation is not gated by Plan or Confirm modes. delegate_to_subagent raises a self-correctable DelegationError before creating anything when agents/<type>/agent.md is missing.
+delegate_to_subagent is declared main_only and not a write tool, so subagents cannot delegate and delegation is not gated by Plan or Confirm modes. Before creating a working directory, `delegate_to_subagent` checks for `agents/<type>/agent.en.md` or the legacy `agent.md` and raises `DelegationError` if neither exists.
 
 A new helper gets `notes/`, `artifacts/`, and `.runtime/` under `subagents/<uid>/` inside the explicit session root, plus a namespace `subagent.<type>.<uid6>`. The subagent factory builds a scoped tool pool and passes the workspace, service root, helper directory and shared shell manager explicitly into the new agent.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c22b93b3812c2287517bdeead19446fd96cd9c812b3af49c6b279dd16e259c64",
+  "pageVersion": "sha256:6ac88ad24b065dfbd0c6cf66db6c37688abce1ca7ff06fa38a88f132957700b7",
   "claims": [
     {
       "id": "claim_abf1df40a7a943afa5832875c25bade7",
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/compaction.py#L23-L59",
-          "version": "repo-lines-v1:sha256:86d8f4785f9f53d11510b119b2fd89d54564c2a87f5cedba9f73fba881c374ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMDFkOGM0NWYyMGI5NGJjZDdiMTA0ZTQ0MWQ3ZGExOTk0YzFiOTAwMzQyYjVlYTYwOWM5YWRhZjczNTNhOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYzY2NjU5N2ZhNWQwYjUyMWEyZmMyNTJjMDFiZWQ2NjUyMGFhZTUxNTIzNTI4YzA1MDM4YWZiNGYxZGM2YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZmQxN2IwMDhmM2I4ODczZTNkOTAxMDQ3ODUxYjAyMDExZDFiN2M3MmY4MTVmZGIzMjM1ZGVlMWU0NzU0NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGQ3MzUyMThmN2VjYWFhMzdlZjVjZDQxZDE3Y2YzM2RhNGU0NDk1ZDUwZmY0YWY0N2I0MDliZTliZjJlZTkifQ"
+          "version": "repo-lines-v1:sha256:e931cf7f9d89de7df63ec12fe545e4fb0580adfe4c7d93084ebd560802c1edc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNjYyYWY3MWNhNWYwYjQ0MjE3ZTU5YTVkYzI0OGVlMDAyZDIzODZmNDYyYWFhYmQyNzNlODMzMzk3ZGM5NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYzY2NjU5N2ZhNWQwYjUyMWEyZmMyNTJjMDFiZWQ2NjUyMGFhZTUxNTIzNTI4YzA1MDM4YWZiNGYxZGM2YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZmQxN2IwMDhmM2I4ODczZTNkOTAxMDQ3ODUxYjAyMDExZDFiN2M3MmY4MTVmZGIzMjM1ZGVlMWU0NzU0NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGQ3MzUyMThmN2VjYWFhMzdlZjVjZDQxZDE3Y2YzM2RhNGU0NDk1ZDUwZmY0YWY0N2I0MDliZTliZjJlZTkifQ"
         }
       ]
     },
@@ -61,8 +61,8 @@
       "statement": "The compaction split moves backwards while the first tail message is a ToolMessage so tool calls and their results are never separated.",
       "evidence": [
         {
-          "resource": "repo://core/agent/compaction.py#L61-L71",
-          "version": "repo-lines-v1:sha256:cca9d79fcdb1b86e137ab1d38ff063c12d82538ed98dd14e19debc68751de945:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZmVlZjY2ZDcyZGZhNzRhNWU0Yzg2YmE5ZjFlYzRiM2RkZGUyY2FjZDkyNTZhMDZjMzA0MTBiZTNiNjU4NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMDA0MzVjZTg5YmE5NzIzN2E0NmRjNGIxMGFjZjE4OGQ3MTgxZjhjOTE1Y2NjMTU4MGJiNWFmZGRhZDNhODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOGU5ZTQ0NjIzNzhjNWZlZmU4OTg1ZjMyNzc2M2U5NDYzYjYxYTA5Y2RlZmY2NjE3NTNhN2I0NWVhODlmMDIifQ"
+          "resource": "repo://core/agent/compaction.py#L62-L72",
+          "version": "repo-lines-v1:sha256:7aa946c99e3a79de1893637759d44e86baa6af251b6d557a5746fa72d146c125:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NDc3ZDdlYjQ2ZTI5N2M0YzUzZDU2ZjE4NjAzZjlmYzRkOGRhYjQwNzM3OWJmNGM3ZjdmM2YwM2M4MmMwYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOGU5ZTQ0NjIzNzhjNWZlZmU4OTg1ZjMyNzc2M2U5NDYzYjYxYTA5Y2RlZmY2NjE3NTNhN2I0NWVhODlmMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwOTdmOTJmOGE1YjlkNTE2MmYzYTBiNjM2MDEzODQxYWM2NmQ0ZGI2ZmQwZTQzNTI3MzA2MWE0ZWFhNDQ4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         }
       ]
     },
@@ -95,16 +95,16 @@
       "statement": "The summarizer sees conversation messages without the request-only prefix and is asked to preserve agreement changes, scope, exceptions and save outcomes across repeated compaction.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L175-L198",
-          "version": "repo-lines-v1:sha256:ef87d9fd9e84464b1148c90cfc2f0ea7648d597095382fbaa70f514dcd0301af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmI1NGQ2MDMxMTk3YTQxMDBlMjE2YjRhNDc1ZDZiOGU5ZWJjNjFkZGFiNzc4NDc4Y2Y4MmM0ZjVmNTc2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MTQ5ZWE4MWFjNDM3YWEwMjg3MDM1YjE1NmM5NjZjODc0MjQ2NGQ3YWE5NDc4MTVmM2FlMDA0MTAzY2U2ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZTI0ZDNmMGFhMTM0MmJlMmE4ZTM5MzYyYmI3ZGE5ODdiMTU1MjMzOWEyNjc3ZTViMjdmMGY5MGZmMTdmNTQifQ"
+          "resource": "repo://core/agent/base.py#L165-L186",
+          "version": "repo-lines-v1:sha256:11995e1c44bea64175fbfd7228fe40ab8fe96c434939622a6b266394901ddc96:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmI1NGQ2MDMxMTk3YTQxMDBlMjE2YjRhNDc1ZDZiOGU5ZWJjNjFkZGFiNzc4NDc4Y2Y4MmM0ZjVmNTc2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZWNmMDE4NmRjNTJhYzgyMTYzNDdhOTJhY2JjMDU2NTA1MGFlNjQ1MzhiN2M0MTBkNTcxZTNmMDI4N2U2NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MTQ5ZWE4MWFjNDM3YWEwMjg3MDM1YjE1NmM5NjZjODc0MjQ2NGQ3YWE5NDc4MTVmM2FlMDA0MTAzY2U2ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTA2YjA2MzRjNmVmMzkxODViYTRjZDU1N2NmZjdmNWJlMzM1ZGYzZDhhZWQ2YWQ2N2JkNjA1ZGIyYTkwMmUifQ"
         },
         {
-          "resource": "repo://core/agent/base.py#L67-L75",
-          "version": "repo-lines-v1:sha256:bbf5ad8bed285d67adf08388c60d815d4cee1d0e36134ea1541322c4ce5b79b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg4M2U5Mjk3YjM5ZTc3Nzk3OWQ1YjM3MTFlYjhmMzZmNzJhN2JlNGI2NGFlOThiY2E2NmU0NTdmMGE4ZDZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE3ZGY0ZGJhNzNjZjMwM2I2YjMxZGVjYzMxMjI0YzIzMjg5YzA5NWUyYWM2NDc1NTA4NTg2OTE4NzUwZTNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+          "resource": "repo://core/agent/middleware/context_inject.py",
+          "version": "repo-file-v1:sha256:271a14b2afdebb6ed5c37614a7030d0752bf611b0c25f8344842f035f70ea914"
         },
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L105-L136",
-          "version": "repo-lines-v1:sha256:b420e506eeb348fb089ab0e15af02a9603ef604b3ec80b6c34a2d715d0fb1080:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZDA2ZTUyNjZiMTE3OGJkNWJiOTc3ZmI5NmQ2Y2I5ZjQwYjMwMmQzZDk1YjZkYzEzNzdlYTI5ODQwNDYyMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MTIyMjZlMjU4YzQ1OTM1ZGQxOTIxZjE5MWNkNjYxMmY2ZTQwNTFjYTVmODUzZWJhYzExYWFiMTFmOTU2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/procedures/summary.en.md",
+          "version": "repo-file-v1:sha256:9a4d660486e82d3c0cf68641da5e145495edf8ca59847a9f98f5c65f9b0d7c37"
         }
       ]
     },
@@ -137,7 +137,7 @@
       "statement": "An unsaved standing instruction applies within the same conversation after compaction and resume, while fresh conversations inherit saved changes.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L127-L140",
+          "resource": "repo://core/procedures/main_agent.ru.md#L129-L142",
           "version": "repo-lines-v1:sha256:f0a24eda4a2b8e2f88c447e406c63658ed05899b2dde47471d88368121a05a22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YjMxMDNkYTRhN2M0MDVjZGM2NDUwZWM1NTY1ZGIzYzExOGU2ZmM3MWVmOGVmMGExOGY5YmQzOWZlOTRiNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YWYwNDNlMTM0MmE4YTNhNjQ2OWQxOTViZmNiYmQ3Mjg3ODE3ZTdjYzA1MzhkYjI0ZjgyZTgyMTQ3Yjc0MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
         }
       ]
@@ -145,6 +145,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-26T12:01:20.211Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

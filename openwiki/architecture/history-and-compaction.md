@@ -16,6 +16,8 @@ sources:
     resource: repo://core/agent/ownership.py
   - id: openwiki-source-11ae840fe50156aa29722dff
     resource: repo://core/procedures/main_agent.ru.md
+  - id: openwiki-source-18777cbed54af6ca4d40bc05
+    resource: repo://core/procedures/summary.en.md
   - id: openwiki-source-d7a4ab289eaeef09b5be00e3
     resource: repo://tests/evals/luna_md/.dataset.json
   - id: openwiki-source-063787efea44cc77f5a3ef2f
@@ -23,7 +25,7 @@ sources:
 generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # Conversation history and compaction

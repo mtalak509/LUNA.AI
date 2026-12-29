@@ -10,10 +10,12 @@ sources:
     resource: repo://core/agent/tools/fs_paths.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-generated: { by: "codex", at: "2026-12-08T16:09:08.305Z" }
+  - id: openwiki-source-ffc19a83e2d6faca523d2337
+    resource: repo://tests/agent/test_tools_files.py
+generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-13T17:57:01.149Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # File tools and output truncation
@@ -28,9 +30,13 @@ read returns the whole file without a window, or the requested offset/limit line
 
 Directory listings and searches prune hidden or unauthorized entries. Recursive searches avoid linked directories. A readable file address, including a spill file, can be passed directly to `grep`.
 
+`find` returns files only. A directory containing only subdirectories can produce no matches for `*`. Use `ls` to see those subdirectories. Both tools distinguish a missing path from a file supplied as the directory.
+
 ## Editing files
 
 edit requires old_string to occur exactly once unless replace_all is true, and write creates parent directories before overwriting the whole file. `write`, `edit`, and `rm` declare `is_write=True` and resolve their targets through the writable working zone. `read`, `ls`, `find`, and `grep` are read-only.
+
+`rm` removes a file or an empty directory. It refuses the working zone root and paths redirected through links. A non-empty directory stays intact, even when `ls` hides the entries inside it.
 
 ## Handling large results
 

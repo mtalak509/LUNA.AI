@@ -3,9 +3,6 @@ type: workflow
 title: Using LUNA.md across conversations
 description: Create a project guide, change a reporting convention and check what survives a declined edit, a resume or a new conversation.
 tags: [project-memory, cli, sessions, permissions, compaction]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
 sources:
   - id: openwiki-source-a87578127072d9fd00cf3737
     resource: repo://cli/app.py
@@ -17,8 +14,12 @@ sources:
     resource: repo://core/agent/context_assembler.py
   - id: openwiki-source-dd85edee451d1cd631927428
     resource: repo://core/agent/middleware/context_inject.py
+  - id: openwiki-source-3c07a15f2fe640e3fd3b1972
+    resource: repo://core/procedures/init_memory.en.md
   - id: openwiki-source-26e0e39b9efec33e7e31fd9a
     resource: repo://core/procedures/init_memory.ru.md
+  - id: openwiki-source-16fc89533f62b78bc2b4b9ac
+    resource: repo://core/procedures/main_agent.en.md
   - id: openwiki-source-11ae840fe50156aa29722dff
     resource: repo://core/procedures/main_agent.ru.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
@@ -28,6 +29,9 @@ sources:
   - id: openwiki-source-d7a4ab289eaeef09b5be00e3
     resource: repo://tests/evals/luna_md/.dataset.json
 generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # Using LUNA.md across conversations

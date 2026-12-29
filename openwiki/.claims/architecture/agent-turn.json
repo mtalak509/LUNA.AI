@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c16f3779abf72a29648c621ab3a66669af7b6b2db64fbdf645122db4bf276ad8",
+  "pageVersion": "sha256:301c04673cb894d38be1d08b49afd05c6767a051a22de78788bdc5a6d3501f59",
   "claims": [
     {
       "id": "claim_e26660a374514b8fac3d65e2aba4d016",
@@ -8,15 +8,15 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
+          "version": "repo-file-v1:sha256:3ee59e00e08845cea273da8ef6008517fad1abfadbbeef71f705e3525e68c0cf"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:30e0ad2dce2f796fe2d3aca43551992f2236906ff1452bc7ff9cf0973c8db39c"
+          "version": "repo-file-v1:sha256:c86bd3249d7a398ad7cf458e617fb234a03e72cc4efadbf449fab4a5f0cbc462"
         }
       ]
     },
@@ -26,7 +26,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         }
       ]
     },
@@ -36,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         }
       ]
     },
@@ -55,11 +55,11 @@
       "statement": "Graph recursion limits produce an error event. An OpenAI connection failure or HTTP 404 yields `model_unavailable`. Other unexpected graph failures surface as a generic runtime error to avoid exposing provider details.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L103-L106",
+          "resource": "repo://core/agent/base.py#L93-L96",
           "version": "repo-lines-v1:sha256:c38f0b2ff10d8d0d3b3982284468fc74a7400f27478600d975077f53af7b124e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E3YmM2NGFhYTI0MTFkNGMxZjFjMTAzNTEzYjJjM2ZjYWFhM2NlYTQ2NDllODRjODY1YzQ0MjRkNjA0YWM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBjODNhZWJiNjA1MGEyZjQyODM0ZDg4OGE1ZGI5YmUxNWNiYzA4MmY1ZGVlMTY2MDBhNTMzMGI4MDljZWZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA5M2YwYTVlOTc5OWIzMTMwMDAyMGQwZTNhZTI4MzI1NmU0YmI0ZjQ2YzQ0OGQ0Njk5OTUyOWU0OTM1MTRhYiJ9"
         },
         {
-          "resource": "repo://core/agent/base.py#L311-L348",
+          "resource": "repo://core/agent/base.py#L304-L341",
           "version": "repo-lines-v1:sha256:944ed12a297479d5a8587ad3e1acddf9e8a308789b12462a6e498ae79fb1b3c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYmJmMzY2MzQ4MmU0YjJiYjhkMzI3YzM3ZDZjMTdkM2E3ZmQzOWU3NTFmODQzMjJhYmU5ZDBiMmZkYzhiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MmY3NThkNDc0YTRkMzUzMTUxMDM0YTNhZjI4MjNjYmU3ZGFiMDQ0ODk1YjZiYWZkNGQ4ZmRmMWE4ZTRlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NzZjZDljODllMzg4MDgyYmUxMTk5MTRlOWZmNzVjOTNiOWEwMzQwMmM4MjM0ZjNiZTk4OTcxNThjOTc3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -70,11 +70,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
+          "version": "repo-file-v1:sha256:3ee59e00e08845cea273da8ef6008517fad1abfadbbeef71f705e3525e68c0cf"
         }
       ]
     },
@@ -126,15 +126,15 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
+          "version": "repo-file-v1:sha256:3ee59e00e08845cea273da8ef6008517fad1abfadbbeef71f705e3525e68c0cf"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:30e0ad2dce2f796fe2d3aca43551992f2236906ff1452bc7ff9cf0973c8db39c"
+          "version": "repo-file-v1:sha256:c86bd3249d7a398ad7cf458e617fb234a03e72cc4efadbf449fab4a5f0cbc462"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "statement": "Each turn rebuilds the graph using the same session context. The first stream drains pending project memory diagnostics before graph execution.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L118-L130",
+          "resource": "repo://core/agent/base.py#L108-L120",
           "version": "repo-lines-v1:sha256:3624add6a1d70c894e5178144c770405c8ae4fc16ad75f9a6ae911de17774eba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3OTZkYzFiNzRlMWYwMGQ5OWY1ZGVhYmFjZTRlYmJjNjY3MTE5NzM5NjZlMDgzY2JiNWFkOTJlMzllNmE1ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4Y2NlODllNjUzODVlNjIwZDkyNzc2YTc1NWFkMzRjYzMzNjU4MTQyMWE3MDU5NTU0MGMwMWJiMGI5Y2Q0ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYjNmYzFjZDlhYTc4ZWZkZDg2NjM2MThhYzYwM2E2MWQwMTY1NzQ5MmNhNjUwNjg3MGVlOWQzZDcyOWJlZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YmQ5NDBlOGZhYjZmZWYyNWZjZmFmYWQ1MTgwZDQ1ODRjNzNhNzRlOWRiYTE5Mzk3OWQ3M2JhMGEzM2Q2YTQifQ"
         },
         {
@@ -159,6 +159,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

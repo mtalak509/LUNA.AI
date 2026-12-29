@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2ba99a058d1184e002309034132c6726b566fb6c8de9bf7a52427f99715bcbb6",
+  "pageVersion": "sha256:9e0c83ca5d15d1f648de9d8809d3f5e7883d786209b070d460884d3b352fe3b7",
   "claims": [
     {
       "id": "claim_2ffc3cddf2f4411e83ca5b1d6f664255",
       "statement": "The REPL logs to ~/.luna/cli/repl.log, routes /init through the normal turn driver, handles other slash commands locally and closes its session manager on exit.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L40-L46",
+          "resource": "repo://cli/app.py#L41-L47",
           "version": "repo-lines-v1:sha256:90f08b3b481413d95ff77d46a362b14bc5a929e4585a1d20467edb699e33268d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVkNTM1Zjg1YzBmNTkzZjM5YjU4ZDQzOGUyN2IzYTVmYTAxMTNjMWQwYzA4MjQ5MzY2MmZlOGRlZGNlZGFlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3NjI4MjI5OWFlOGE2MDVhNGYxOGJjODNmODRlZWQ1ZDVjNmI1Y2I5ODQwZjA2YjA1OTc1YzdiYzFiMjM2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM5YzBlNzQ5ZTk3MzFmZDZlMTdkOWU5NmNhZWRhODFjNzU4ZDY5OGUzYzI5ZjQ4NWU5NGMxNjQ2ZGE4ZjA5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJlZDExODI3YmM4ZGZjYzg3OTVhNDU0MDMwNDYxYzJjNDc3YWYxMWFiNGZmYzQwMzc0NWE3M2YyYjI2OTIwOSJ9"
         },
         {
-          "resource": "repo://cli/app.py#L85-L131",
-          "version": "repo-lines-v1:sha256:17efb3bfdcc0d6e0ada634988b680ea796946568fcd7d9b781c5e9850c8f1f8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZDI2NzYwZGUzODQxNTY3MWM2YTNiNzQ0MDBlMmRjMjk4MjUxMWRhNWY1ZTgzMzY2ZTcyOWRjYWY5MGM0ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NmNmNjRhZWYyZjlhOTQwM2Q0NjMxOGI3NGI4M2UwOWFiYmMzZWNkZjhhNTQ1NzMzYmE0YmFhYzlkYTJhYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYzY1MjNjZDAyNmYxMTJkNTIyM2MyYTQ0MzE1MTAxZDAyMmNmYWZkODBhNGQxZTIxYjFjMzMxZjVlZjI0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWU4MjYyYTUyNTE3Nzg0ZjlmMmRhYTk5YTc4ZjFmOWJmOWVkZTYwNzQwMjc3YTE5YWQwNWJkMTA2ODhhMTEifQ"
+          "resource": "repo://cli/app.py#L86-L132",
+          "version": "repo-lines-v1:sha256:64e92daa360278de71fb2da1f83ab7d5896075d49c6d9336a4ff911853bf049b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZDI2NzYwZGUzODQxNTY3MWM2YTNiNzQ0MDBlMmRjMjk4MjUxMWRhNWY1ZTgzMzY2ZTcyOWRjYWY5MGM0ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NmNmNjRhZWYyZjlhOTQwM2Q0NjMxOGI3NGI4M2UwOWFiYmMzZWNkZjhhNTQ1NzMzYmE0YmFhYzlkYTJhYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYzY1MjNjZDAyNmYxMTJkNTIyM2MyYTQ0MzE1MTAxZDAyMmNmYWZkODBhNGQxZTIxYjFjMzMxZjVlZjI0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWU4MjYyYTUyNTE3Nzg0ZjlmMmRhYTk5YTc4ZjFmOWJmOWVkZTYwNzQwMjc3YTE5YWQwNWJkMTA2ODhhMTEifQ"
         }
       ]
     },
@@ -21,7 +21,7 @@
       "statement": "Save and start creates the first conversation immediately. On later launches the CLI waits for a prompt or successful attachment before persisting a new conversation in the launch directory.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L48-L86",
+          "resource": "repo://cli/app.py#L49-L87",
           "version": "repo-lines-v1:sha256:a724b525f914d418542dff6a8310c70e726678dedef11f1bd7bdde1ccfd3000f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjc2OWI5NmJmMjY2ZDNjNDViMjAwNTVlZDk4NzUyMWViNmI3ZjlhMDEyODIyNmMyZWVjOTJkNTg2NzA3MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MGRhMDMyZmJmZGJkMWI0MjRlODE0YzIxMmFlNTg0ODRlNzZmNTdkYzU2ZGJmZDEzYmY4MDM3MzZkMzI0YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMjhhMDU5NjMzYzVlNmIwZDA0NmUzNzAxNmRmMTQwMWM1ZWRkZGQwMDBmYzA5MGUwNTJlZDcwMmNjMjQ4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MGUxZDQzMTBjMjJjZjRlZGM5ZWIzMjZiNDk4YTVkMTQ1NzYwNTRjOGZjYmQyZDQ2YmNjYjIzNWM2ZTY5ZjkifQ"
         },
         {
@@ -178,7 +178,7 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:c323c0ebe5c1ebed12b0f1006a8081e04155027f45e74a702e5a0d468d04b3a5"
+          "version": "repo-file-v1:sha256:0f00c1be153bdf0e9c49a1f42afc80dad1cf61aadf789602dafdee345f27fa93"
         },
         {
           "resource": "repo://cli/commands.py",
@@ -200,7 +200,7 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:c323c0ebe5c1ebed12b0f1006a8081e04155027f45e74a702e5a0d468d04b3a5"
+          "version": "repo-file-v1:sha256:0f00c1be153bdf0e9c49a1f42afc80dad1cf61aadf789602dafdee345f27fa93"
         },
         {
           "resource": "repo://cli/banner.py",
@@ -248,11 +248,11 @@
       "evidence": [
         {
           "resource": "repo://cli/app.py",
-          "version": "repo-file-v1:sha256:c323c0ebe5c1ebed12b0f1006a8081e04155027f45e74a702e5a0d468d04b3a5"
+          "version": "repo-file-v1:sha256:0f00c1be153bdf0e9c49a1f42afc80dad1cf61aadf789602dafdee345f27fa93"
         },
         {
           "resource": "repo://tests/cli/test_session_lifecycle.py",
-          "version": "repo-file-v1:sha256:b279ad768f0413a70eb06aa8ed237173c9e41045dc4f058d4b377c64531121c6"
+          "version": "repo-file-v1:sha256:481c2c288716f53ee8230ea197633d372520be54425cae14125a837a536389d4"
         }
       ]
     },
@@ -261,16 +261,16 @@
       "statement": "The argument-free /init submits the materialized procedure as a normal turn with regular mode controls and directions to leave existing memory untouched.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L116-L131",
-          "version": "repo-lines-v1:sha256:647bf9c00f690dd74b3a86adf869ece783fb43cf11643db8339fba3602ff98a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWUwYTg0YjU5YjY0MGFlZjA1NmU5OTZjOTQ5MDZjMWMwMGQ0ZDA0NjU1ZDU2YWI4YzJkNGFlMGEzODk4NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NmNmNjRhZWYyZjlhOTQwM2Q0NjMxOGI3NGI4M2UwOWFiYmMzZWNkZjhhNTQ1NzMzYmE0YmFhYzlkYTJhYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MjY2ZGU2YTk1ZmZmZjMyMTRhN2ZlMDIxM2U0ZmMzZTAxNWI0NzIzMDZmZTBlZmI1OTNmODQ5ZjdmOWNkOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWU4MjYyYTUyNTE3Nzg0ZjlmMmRhYTk5YTc4ZjFmOWJmOWVkZTYwNzQwMjc3YTE5YWQwNWJkMTA2ODhhMTEifQ"
+          "resource": "repo://cli/app.py#L117-L135",
+          "version": "repo-lines-v1:sha256:5bbffbcf248d75260240a17f9e21ad6cab89aa9bf00f3b390b68620e1d268620:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWUwYTg0YjU5YjY0MGFlZjA1NmU5OTZjOTQ5MDZjMWMwMGQ0ZDA0NjU1ZDU2YWI4YzJkNGFlMGEzODk4NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MmM0NTJhYjRkMzYyNzUxZGYyYjI3MzIwZDdiNjZhMDEwMDdmN2NhMjA2NjY5ZjZhYzg5YWE5MjcyZmNkODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MjY2ZGU2YTk1ZmZmZjMyMTRhN2ZlMDIxM2U0ZmMzZTAxNWI0NzIzMDZmZTBlZmI1OTNmODQ5ZjdmOWNkOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzOTMyYTA5OThiZjRiOTQ1YWVlNmQ4Mjc2ODdkNjVmM2NhZWI4MmYzMzJiZGJhNmM1MjNlOGU1MmQzMmUwNjYifQ"
         },
         {
-          "resource": "repo://cli/session.py#L31-L36",
-          "version": "repo-lines-v1:sha256:57220710c265577e115ecee078e6bf1de1992e8fda70cb173b98b0bbe1bd32f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhhNDY5ZDc4NWRlMWQyZjQ3Mjk4OWVlMTVmMWIyZTFlMTVlZjZmOWQxY2IxZmUyMTI4Y2QzOWZiYjc4MmRjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JjMjA1NjcxZjJlZDQzNjMwNGQxYjZhZjRlZmVlZGQ1ZjM1MmE2YWYxYjg1MGE4MzRmZWI2MDJkOGUwZDk4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNkNjIxYTcwZGE3YzQwOTdjMGU4MjU5NjZkNGQ4N2ZjNTcwODA1MzY1YmZkMDQ1MGUyNTI3YmQ4ZTlhODE2NiJ9"
+          "resource": "repo://cli/session.py",
+          "version": "repo-file-v1:sha256:f4bcffcd83395e749b4ae560422613b9751ea88b9885cf5a4dc3d6fc25b921cc"
         },
         {
-          "resource": "repo://core/procedures/init_memory.ru.md#L1-L5",
-          "version": "repo-lines-v1:sha256:2a96c1c15814a7d46294a3d9b83eeb159ceb6764c0bdde73d436ba279d86534d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYmQyZGVmMTkyYmE2YzNjNDZmODU4NjYyMDQzMWVlYTQyMWEzMDBhNWIwOTJjNjQ5OWI3OWU3MTRhOWVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzOTdmNmE0NjAxOTcxNmEwNGI5NzNlZTEwNTAyZjdjYTVlOTBmMzNiODJkYWY4MWE1MGNjODNjNDlmNTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://core/procedures/init_memory.en.md",
+          "version": "repo-file-v1:sha256:66dd8d1922d73658a5043161a0dd7b9b3e51678555e4cdab5e80dc52f0bbaa85"
         }
       ]
     },
@@ -323,6 +323,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-26T12:01:20.211Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

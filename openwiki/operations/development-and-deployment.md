@@ -50,10 +50,10 @@ sources:
     resource: repo://tests/test_pack_npm.py
   - id: openwiki-source-806962ee2fed3a647cdba7ba
     resource: repo://tests/test_release.py
-generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
+generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # Development setup, tooling and deployment
@@ -76,7 +76,7 @@ Shell starts Bash without profiles on POSIX and non-interactive profile-free Pow
 
 Setuptools stages each build in a temporary directory. The wheel regression test seeds an old build with removed modules and verifies that the new package excludes them.
 
-The wheel and standalone checks require the bundled `init_memory.ru.md` procedure used by `/init`. A missing procedure can otherwise go unnoticed until somebody runs the command.
+The wheel and standalone checks require both the English and Russian versions of the `init_memory` procedure used by `/init`. A missing procedure can otherwise go unnoticed until somebody runs the command.
 
 ### Standalone builds
 

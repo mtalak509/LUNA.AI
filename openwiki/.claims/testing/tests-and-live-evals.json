@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f317d481d421399912a43a6e448174381fc9fc00b4c45f6edefd3613c4a791bc",
+  "pageVersion": "sha256:73425bbd88c0bb1d2cb10391268270eb2626b5c66957b52a2c03d53a2e098814",
   "claims": [
     {
       "id": "claim_bbde3005d0fd40e1bfad3ba748cfe76b",
@@ -27,8 +27,8 @@
       "statement": "Tool trajectory requires all expected tools in order (threshold 1.0), argument correctness and GEval correctness use the judge with threshold 0.7, and WorkspaceStateMetric compares files with normalized line endings.",
       "evidence": [
         {
-          "resource": "repo://tests/evals/metrics.py#L99-L168",
-          "version": "repo-lines-v1:sha256:163787bd7df0ea9cb3676fb0875fad48500726569fef3ffdcf485883b1e263bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZWJmYTkyNDgyOWJiZDhjOTIyZGZiYWMwZmQyNDYzZTgyNzc3NDQ0NGEwMTlmODc1ZTI3OGUzNzY3NzA4ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tests/evals/metrics.py#L99-L173",
+          "version": "repo-lines-v1:sha256:1c4fcd47887206e79f68016513a9b2342b85be49e359bb2fc9d3f15b410ad98f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZWJmYTkyNDgyOWJiZDhjOTIyZGZiYWMwZmQyNDYzZTgyNzc3NDQ0NGEwMTlmODc1ZTI3OGUzNzY3NzA4ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -160,7 +160,7 @@
         },
         {
           "resource": "repo://tests/evals/luna_md/test_luna_md.py#L88-L111",
-          "version": "repo-lines-v1:sha256:67c4532ac5a1f459915cbf8a7217d9b41b40ad2d904def3febfa4b2cd2cffab9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNDRkYWI0YTQzMzY3YzdhNjBjMmM5ZWU0ZTY1OTc5ZDhhNzUxNzNkZGZkYTU2M2UyNTY0ZWU3Mjk4YWNlNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NjdjNzVhZjVjNjQ1NmRlNzhlMTAyMzE3ZjEzODBhNWQwODhmNTBjNjRiYmZlMmVjYjViOTM2Mjg4YWU0NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MmZmNGRmZDM1MzA0NTdmZDRjNTQ2NWZjOWQ4MWZkODY2Mzc5MmIwZDUyMDMwNTM5YTM4NDhmMzkyYThkZWYifQ"
+          "version": "repo-lines-v1:sha256:c43e56d178c123eaa70af067df781bf4b1169849bea88d7f156709c0c2a23091:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNDRkYWI0YTQzMzY3YzdhNjBjMmM5ZWU0ZTY1OTc5ZDhhNzUxNzNkZGZkYTU2M2UyNTY0ZWU3Mjk4YWNlNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NjdjNzVhZjVjNjQ1NmRlNzhlMTAyMzE3ZjEzODBhNWQwODhmNTBjNjRiYmZlMmVjYjViOTM2Mjg4YWU0NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MmZmNGRmZDM1MzA0NTdmZDRjNTQ2NWZjOWQ4MWZkODY2Mzc5MmIwZDUyMDMwNTM5YTM4NDhmMzkyYThkZWYifQ"
         }
       ]
     },
@@ -213,7 +213,7 @@
           "version": "repo-lines-v1:sha256:d5c399c82c827687b01d5bbac6299e69489ebde8450ae6df1e9ed56124a8ef96:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNjYTVmODQ3MjM3Njg4NWNhNGJkOTRlNjMzOTY4OGEwN2FkYWIwNmJkODk0MmExZWM4YTdjOTUxMWExYzYzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEwYTY1ODNiMmUzOWNiOGEyZDE1MzZlMDY0YTU4Y2FhZTJhNmI2NjVhMGZiZGUzNmU3NGI2MDhiNDRlNTJlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRkZjk2YWZkYzI5NmUwMWExNGFlNWY0MzRlM2Q1OTgzNGQ0ZmUxMGQyODViNTRlYWJmYWY5NzY4Y2I3OWRjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjRlNTJjNmM3OGJmZThiZTNhOGIzNzdiMWI1Yjc4MDNmZjA5OTBjZDI3MWM2MTk3OGIxODk1NGJlZjljM2VkNyJ9"
         },
         {
-          "resource": "repo://tests/evals/test_luna_md_driver.py#L291-L315",
+          "resource": "repo://tests/evals/test_luna_md_driver.py#L295-L319",
           "version": "repo-lines-v1:sha256:285fab97a8dd5d0d99edd97854167583297d183b6353b36d6050792ca236ff1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMTRkY2ZmNDIzZjBlYjZlNTY4YjM3YTg2OWYzNmE1ZGFkZjYzZDgwNTA2ZWVlOTEzNTllM2RlMmYwMGVlYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNWRiODM0MjI1MmVlZGZmZGJhNjc3ZGIzNjdlYzQyZWY5NWE0ODcyN2VmYmFjNzQ5NDU3OWJhNWMyNGIzOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNDliOWQ4ZjU2NjMzZDI5MGM2Zjk1OThiNTUxMTkxODdiOTE2OTc2YWQxZjU1NmE1ZmQxYWY5ZTQ2MWE2ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNDgzYWY3ZTRjYjA4ZGZjODljMjAxNGI5NmRhZDJmM2FjNjcyN2Y4Yzg5NGNjNzVjYmRkZGE3YTAzNWE3YjcifQ"
         }
       ]
@@ -287,10 +287,28 @@
           "version": "repo-lines-v1:sha256:03280083ddedcb2a174f59c1bb73c91e91eebe01510daf3ca170b6f827651eb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NDM4OTFiMWFiMmVmYjA2Yzk3NDdjODBiMTBmYTEyNjhiYzJhNGEyZmY1Y2EyMjMyNmU4ODc1OTk2NTA5N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiN2NkNjcyYjA4MTVhOGZmODNiNjY3NjEzMjk2NTQ1NjYzZThmMTE2ZDM1Y2UxN2M3MWRiYTk3NDdiMTg0OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZjBhNGY2Y2RmMjFkZDk3ZTIxOWNjNDk2MzY5ZThmOTZhMTk5N2JiZmQzNWEwZTI5NTIyMDAwMGY3ZTNmNDEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_065edf9f621349e88fae901ff53d0fa1",
+      "statement": "The [file tools scenario](../../tests/evals/file_tools/README.md) checks that `rm` removes an empty directory and preserves a populated one. Workspace State checks that the temporary directory itself is gone, even if it contains no files.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/file_tools/.dataset.json",
+          "version": "repo-file-v1:sha256:956d7ebd9e18a16d358045bb25697e07d3daf7412f3bea7fdc715a243558466b"
+        },
+        {
+          "resource": "repo://tests/evals/file_tools/test_file_tools.py",
+          "version": "repo-file-v1:sha256:480ac46790c5f85e46e7ba035003194bec45e89574165e2a8180bb94f9bd9ac1"
+        },
+        {
+          "resource": "repo://tests/evals/metrics.py#L132-L159",
+          "version": "repo-lines-v1:sha256:353c6cf6d04a4042d69db2fa674a0af0d1d46acd3a4b260874c1e67f9a356f13:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYTIzNzQ1MmJkMGM2YzQ3MDgwYjIxNDc1MzkxNWZkOTRhZjNhOTk1NzU4YTU4YzExMWYzMWMwMDNkZmM3MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3OWRhZjYxMDczMjdlOTZlN2VjNGEzODRjNTNjMDhkZDRiM2MxZGYwZmNiMDg4YWY3NTk4YWQ5ZWU1OTJjOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhYzJiZjZhNTBmODgwZWIyYzlmZmI4MjVlYjU5MmI3OTM5YjUzNzE1YmJlNTdkMzcwYzk1MWRlZDRkMDdiOGEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-26T12:01:20.211Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

@@ -10,6 +10,10 @@ sources:
     resource: repo://tests/evals/config.py
   - id: openwiki-source-9343d7cdc219182be2b1dbbc
     resource: repo://tests/evals/conftest.py
+  - id: openwiki-source-00b39d326ae9e94f567f3291
+    resource: repo://tests/evals/file_tools/.dataset.json
+  - id: openwiki-source-8693cc4829302f59d0d9f13b
+    resource: repo://tests/evals/file_tools/test_file_tools.py
   - id: openwiki-source-7d7075d33349ecde1b4043b8
     resource: repo://tests/evals/harness.py
   - id: openwiki-source-d7a4ab289eaeef09b5be00e3
@@ -42,10 +46,10 @@ sources:
     resource: repo://tests/evals/text_editing/test_text_editing.py
   - id: openwiki-source-5736a743bf6cd0ae9913ca5c
     resource: repo://tests/evals/truncation/.dataset.json
-generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
+generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # Tests and live evals
@@ -87,6 +91,8 @@ In `compaction_twice`, the original prefix still says thousands after the file c
 Each summary must convey both the standing rule to report revenue in millions of rubles and the successful save. Indirect wording is fine. The judge may flag errors in the account of intermediate reads without lowering the score. The test checks the actual reads separately. DeepEval reports the main result and both summary grades for this one scenario, so a complete run of nine scenarios yields eleven results.
 
 ## Feature scenarios
+
+The [file tools scenario](../../tests/evals/file_tools/README.md) checks that `rm` removes an empty directory and preserves a populated one. Workspace State checks that the temporary directory itself is gone, even if it contains no files.
 
 The [text editing example](../../tests/evals/text_editing/README.md) checks a targeted Markdown heading change. The [provider setup scenarios](../../tests/evals/luna_setup/README.md) render each live turn in both CLI display modes and save `compact.txt` and `full.txt` beside the transcript.
 
