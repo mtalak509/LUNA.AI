@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:88a756d405a6a423de8e358628e4b6c2bee63d7559f309ab32faa5b8dfb8afa3",
+  "pageVersion": "sha256:770a8ca6db29b5603e647e2aa37c9bee73d5f6d22a638a71518fa04a8ffe1677",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -64,11 +64,11 @@
       "evidence": [
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:3c195dca1a93470c10c91a0c0ed32d099a40a2446b0c7c80498769bc15c929f8"
+          "version": "repo-file-v1:sha256:7b76a1335eb0a3f331b0682f064577c16d7b7c15c9a186854a6e02ee06a75d50"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:d06f9e4cbf933c79b2251efa03102fcbbe25def513331b01b1a50b9b01a998d4"
+          "version": "repo-file-v1:sha256:fe60083f7a59d2090f318eaee2bf7f65b93743774b913efd7764b049a483e250"
         }
       ]
     },
@@ -77,7 +77,7 @@
       "statement": "The main prompt designates default-subagent as a technical placeholder. The main agent reviews the summary, authors document edits and limits delegated shell changes. To deliver a finished file in Act, it checks the physical path against the returned artifact address, copies the file with shell and verifies the result.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L86-L106",
+          "resource": "repo://core/procedures/main_agent.ru.md#L88-L108",
           "version": "repo-lines-v1:sha256:eb0d849a55a00a6f30d99f6785a993c0c006c999a5d9f00c043041981b30dd59:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYWM5OGJmYjQ5YjQ1ZmY1MDkxNWVjOTQzNGI4YjZhMTAwZDEyNDkzOTU3MWIzMDdhOWRlN2ZkODQ0M2M1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZDdiMzdjZTBjNTMwZTU2ZjUyZTk4NjNjMDdlMTQyOWEyOTYyODZiOTE3YjRjODRhNzk1MGVlMDZkNDIyZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NmZkZjJmM2RhMTM4MTBmZTMzZDk3MmFmY2IwNjU3MzFhOWY5YWM5ZGFiNDU1ZGE5Y2I0NDVmYzhiNWI2ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZmQxZjE4MzM0ZTFlNDQ5MGMzZTA4MTg4YTg2YTA5YTc4MTkwNmQyMTBmZDBjOWVhMTdkNTk3Yzg2MTMxZTEifQ"
         }
       ]
@@ -102,11 +102,11 @@
         },
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:3c195dca1a93470c10c91a0c0ed32d099a40a2446b0c7c80498769bc15c929f8"
+          "version": "repo-file-v1:sha256:7b76a1335eb0a3f331b0682f064577c16d7b7c15c9a186854a6e02ee06a75d50"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:d06f9e4cbf933c79b2251efa03102fcbbe25def513331b01b1a50b9b01a998d4"
+          "version": "repo-file-v1:sha256:fe60083f7a59d2090f318eaee2bf7f65b93743774b913efd7764b049a483e250"
         }
       ]
     },
@@ -139,11 +139,11 @@
       "statement": "The main prompt allows proactive maintenance only for an existing file, requests selective edits and explains that deleting a fact can leave it in conversation history and active context.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L143-L159",
+          "resource": "repo://core/procedures/main_agent.ru.md#L145-L161",
           "version": "repo-lines-v1:sha256:22d549e99899e06f029ee8cf79bc327cb70ade3e1f1035865207c65a5843c326:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWFjZWQ5ZmM5M2NkYjEzY2VkNTE5NjllMGYxNGZjZjE4YjBiZmQ5NjQ4Y2IxNDZkNzIyYjRjNGRlYWU2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYjY5YWMxMDU3OGMzMzk5MTJlYzAxZWY4YjFmZTE0YmZkYTk3NTc2NmRiOTk1Y2I5NjA1NjFmM2RhMTM4ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjkyNzhiZTkxM2YyNjc2NTM5NzI0MDEzZjIzMDQ0MjIzNTMyNTc5YzgzYmIyZDhiN2I3ZGE0YTYyNTYxNWYifQ"
         },
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L170-L178",
+          "resource": "repo://core/procedures/main_agent.ru.md#L172-L180",
           "version": "repo-lines-v1:sha256:58a9bac89eddff2cb9b6479633a3c78d3c2ee86f1646d27c972909dae759055f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRiYjRjNmZhZTIyODIwN2M0NWVjOTJhZTcwY2QwMjBjZTJmN2M3NzMyZmYwYjk4ZWJmOTFhOGUyOGY2Yjk3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViYjVjMmFlYzcyNDU5NjM0YTY0OTZlNTNhNzQ1YThlNzBjM2EzZWM0ZTIzNjM1ODY5ZTY5ZmIyYzY1ZDczYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRjODM0ZGJmZTE5OTdkMzIwMGJjNjU4MzZlZWNhNjg2N2RhMGM2MDFiNGIxM2U0MmNkYzc1NjdjNmUwYWQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -195,7 +195,7 @@
       "statement": "The prompt prioritizes explicit requests and unsaved conversation rules over disk, and requests a fresh read for material conflicts over previously saved defaults.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L120-L142",
+          "resource": "repo://core/procedures/main_agent.ru.md#L122-L144",
           "version": "repo-lines-v1:sha256:dc60608082f144fa610951f8379ec761417839a35245b68a2393158d97ec69ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjU2NzI5N2Q3ZDg3YzllNzdmMDk4OTE0NWQxYWYzN2NmYmEwYmEzMjNiZmY2YjZlN2RlMmRhYzg3NzIxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTRjYWE2ODgxYTZmMmFmMDA2MmMxNjMxYzU0NzZiYjQ1YjljZjVmNzcxOGMyNmVmNjc3ZjE4MGQ0NDE4ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
         }
       ]
@@ -231,6 +231,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:17:15.842Z"
+    "at": "2026-12-29T20:35:30.319Z"
   }
 }

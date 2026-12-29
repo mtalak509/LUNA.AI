@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2f686485f477d4d9df3e221113fb965e73f3fde8f5c6e75809c6852f6c705803",
+  "pageVersion": "sha256:6b34af7e6ea4d4c0813d7e560ff95df20c4eb97d6b13daab5d802d32d6ce2870",
   "claims": [
     {
       "id": "claim_bbde3005d0fd40e1bfad3ba748cfe76b",
@@ -294,21 +294,35 @@
       "evidence": [
         {
           "resource": "repo://tests/evals/file_tools/.dataset.json",
-          "version": "repo-file-v1:sha256:57caabd78804850ed3e6a0f394984a6620cfdc5fa8051a7bdbd020819d1cccf8"
+          "version": "repo-file-v1:sha256:c0381ef882aef5c2eb1503ba8b225dac8c338ba3b4ba3d652f3acda2f0b89334"
         },
         {
           "resource": "repo://tests/evals/file_tools/test_file_tools.py",
-          "version": "repo-file-v1:sha256:9b396f6dcf594a5c9b44bfac230f6631933d22b291cd082afab86563ebfa629e"
+          "version": "repo-file-v1:sha256:47e13b6ba191312148384e3b8bd70a412aafc84526057ca29914e3c33a6c2d70"
         },
         {
           "resource": "repo://tests/evals/metrics.py#L101-L162",
           "version": "repo-lines-v1:sha256:340937c8fb8421b194276805f17fc93e3d544cb977a974a0bea8987a828e1f3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzc1YTRlMzhmMDE3NWYzYmNhYTEyN2RiMGNhZjQzMmIxYmUyM2U0OGVmMDkyODdhMzRlYzg5NDJmZTM1NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNDg4ZTQ2MmI4YTMyYzY3NTdlYWI4ZmU4NTA2MzhmNzA3YmI4OGEwYTk1Yzg0YTU4MDhmMDMwZjYzYTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YjcwZmQwNWQ2NjgzYmMxNTQxNjNjYzUwMDAzNmUyODU4YjdmZDkxZDU3MTQzOTU5ZDc2MjdjMzc2ZGUyZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYWZlY2FlNWViYjYzZDZhODM3OWQyNzNlMDM5MDhmOWI4ZDhlMzEzMDVlMmRkNDM1OGE1MGE5YzhhNTliY2MifQ"
         }
       ]
+    },
+    {
+      "id": "claim_40ba64f564c24924bbc62b279ab0b7cf",
+      "statement": "Three more cases each require exactly one call. `grep` must return two distinct paths or the first alert with its neighbours. `ls` must report a file’s byte size and UTC modification time. Compare the answer with the actual listing because checkout times vary.",
+      "evidence": [
+        {
+          "resource": "repo://tests/evals/file_tools/.dataset.json",
+          "version": "repo-file-v1:sha256:c0381ef882aef5c2eb1503ba8b225dac8c338ba3b4ba3d652f3acda2f0b89334"
+        },
+        {
+          "resource": "repo://tests/evals/file_tools/test_file_tools.py",
+          "version": "repo-file-v1:sha256:47e13b6ba191312148384e3b8bd70a412aafc84526057ca29914e3c33a6c2d70"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:21:24.270Z"
+    "at": "2026-12-29T20:35:30.319Z"
   }
 }

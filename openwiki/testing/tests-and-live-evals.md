@@ -46,10 +46,10 @@ sources:
     resource: repo://tests/evals/text_editing/test_text_editing.py
   - id: openwiki-source-5736a743bf6cd0ae9913ca5c
     resource: repo://tests/evals/truncation/.dataset.json
-generated: { by: "codex", at: "2026-12-29T20:21:24.270Z" }
+generated: { by: "codex", at: "2026-12-29T20:35:30.319Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:21:24.270Z
+    at: 2026-12-29T20:35:30.319Z
 ---
 
 # Tests and live evals
@@ -93,6 +93,8 @@ Each summary must convey both the standing rule to report revenue in millions of
 ## Feature scenarios
 
 The [file tools scenario](../../tests/evals/file_tools/README.md) checks that `rm` removes an empty directory and preserves a populated one. Workspace State checks that the temporary directory itself is gone, even if it contains no files. This scenario requires exactly one `write` followed by three `rm` calls. Even one extra call fails Tool Correctness.
+
+Three more cases each require exactly one call. `grep` must return two distinct paths or the first alert with its neighbours. `ls` must report a file’s byte size and UTC modification time. Compare the answer with the actual listing because checkout times vary.
 
 The [text editing example](../../tests/evals/text_editing/README.md) checks a targeted Markdown heading change. The [provider setup scenarios](../../tests/evals/luna_setup/README.md) render each live turn in both CLI display modes and save `compact.txt` and `full.txt` beside the transcript.
 

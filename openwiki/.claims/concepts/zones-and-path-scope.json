@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e9db7824b4fffae701d6b247d544ab87c990c0e31a7fc64ff67dd725f80dc7d8",
+  "pageVersion": "sha256:3864ea8730fbb01a01b96f5b676b9e620ec9de4321781c81c39347eacd1a33f4",
   "claims": [
     {
       "id": "claim_a8f095be6f7246a4bfcd7c11ae948446",
@@ -45,12 +45,12 @@
       "statement": "Service addresses grant read access. The agent writes a separate working file to produce an edited version of an attachment.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/fs_paths.py#L99-L158",
-          "version": "repo-lines-v1:sha256:9ac1ba60785eb288ccb15177e95e5c3beceb3534383df4d48304115c83f42679:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZjg1YmUwODc4NTdlNmZjZDBiOWVhNDczYzdhMjFjMDE2NjFkNDhlNGZkOGE5Y2FhNjhlZmZmYjdmN2EzMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MmFhNjhlMzlmNmVmNThjYzM1MjQ5YWEwNGI0ZmYwYTg0ZGU3NDM5Y2E3YjUzNDI3YzYwM2EwMDU0NDY3MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYzk2NTFiN2EyNWNmODk4NDJiOTNkZDIyNDM1NWU0ZDc2NmUxNjY1NGVjNzFkNmVkZDE1Mzk5OGQ2ODI5NGUifQ"
+          "resource": "repo://core/agent/tools/fs_paths.py#L105-L149",
+          "version": "repo-lines-v1:sha256:a215904f7df88bd0447a0c0bd11001c6348c669218cb91ab85f06010b1680e8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMjE1MWMyMTA5NDhkYjQyYWQ2YjcyNDYxMjhkZTg5MGFiYjJhMWE0ODY0OWRjZWY5NDYwZGEzYjNhMTliNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMzFjYjZhMzg2Mjk0MGE5MTgxMjBiMzU4MzYyMGY5MTk3OGFlYmY5N2FlYjg3MDNiMzQ5YzI4M2ViYzk5MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmZDdhOTNmMjAyYTFjNzgxMTNhNGQxOWQ5YjViOWRiNTA2NzU0NDcyNTgzMmEzNDM1NmYxZDZhMmM2NjcwZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMTg2NDRmZDgzYWZjNTUwNGE2YTJiNDk1OTkzMWZhZDNiNjMwNTU1NGQwZGQwNmY0YThhYzY0Zjc3NThmMTQifQ"
         },
         {
-          "resource": "repo://core/procedures/main_agent.en.md#L15-L37",
-          "version": "repo-lines-v1:sha256:51d5a12359ba11b9f737c0d9beb277d32a6d77a4681e0ee299f7a5ac32da3bb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YTIzNGRkZTUzMmYyNjE5MWI2M2MyZGU5ZDgxYjJjMGI5YTM5NjIwZjRjNzBkMmY5MTAxMDU1MDY1Nzg2MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ODg3ZGZhNDI5MDBiNTM5MWY2MzE2ZTBiYjQ5YWVjNjU3ZDBhMzZhOTU2Njk3YzY0ZjZiNGU0MWY3YmU2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYTk3ZTY4YTcwMmIyNTM0YTU3YTA1Yjg2ODZkNjEwNjk1ZjlmMmZkODk2OTM3M2NiYjFkNTU2NGNhY2IyMjUifQ"
+          "resource": "repo://core/procedures/main_agent.en.md#L16-L23",
+          "version": "repo-lines-v1:sha256:23585341d0cc1d89958405e614adbb9354b9ce5919e97866f2ff6dedec63ee91:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM1MzE4OTQwYWUwM2E0MDIzMzJiOGM5YjlhYWZiZTA4YjRkYmQ5YTFlMjZlNDUzMWFjMDBjMGJkOWJlYWUxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmMGM1NjI1NjAxZjIzMmY4NjA2NWY5NDJmN2Y3ZWFmMWQxNzBlMDE3MThlYjMxMzlkZDNhYmYwMTNkNTYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWRlNTU4N2UzN2QxOWMyY2VkZmEwZjIyMDVhOWI2NWJlYWIzYWFhZDQ4ZjA5NTA0OWU5NDYxMzk3Y2YyMzM5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM0OTM4ZGE0ODllM2M2NjYxODdkYTA0YTY2NDAwMDAxY2U4ZGJkMTAyYjExNjgyN2QzOGRhODIyOWJlYzQ4YiJ9"
         }
       ]
     },
@@ -101,7 +101,7 @@
       "statement": "The file tools obtain a PathScope from the calling agent's runtime context.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/files_tools.py#L17-L28",
+          "resource": "repo://core/agent/tools/files_tools.py#L19-L30",
           "version": "repo-lines-v1:sha256:1b6714da515f182c87140845e72e5c63c653f9b6b64e8b35ac1ba4f4405a0dec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNjZhMTlhNjNiMzUxNTZiYzVlMDkxNGZmNTc5OWFhNjQ5YWE0MGQyMWM3OTc4YTU4YzQ1ZWM0Y2QwYjBmNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZDVhNDBlNzgyMjU4Mjg0OWRlOWJhNDg2NzI1Mzk4YTI2NjkzN2QzNjFjMmQwYWIyZjFkMjU5MTU5ZjNkNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYTUwZTg1MTI2NDc0ZGE0ZDdjZDc4NGFkYzhmNzg2NTM2NDM2YzE1ODM1Y2Y1ODdjMzUyMzFmMDQzODBhYjAifQ"
         },
         {
@@ -137,6 +137,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:17:15.842Z"
+    "at": "2026-12-29T20:35:30.319Z"
   }
 }

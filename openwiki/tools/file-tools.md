@@ -10,12 +10,10 @@ sources:
     resource: repo://core/agent/tools/fs_paths.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-  - id: openwiki-source-ffc19a83e2d6faca523d2337
-    resource: repo://tests/agent/test_tools_files.py
-generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
+generated: { by: "codex", at: "2026-12-29T20:35:30.319Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:17:15.842Z
+    at: 2026-12-29T20:35:30.319Z
 ---
 
 # File tools and output truncation
@@ -31,6 +29,12 @@ read returns the whole file without a window, or the requested offset/limit line
 Directory listings and searches prune hidden or unauthorized entries. Recursive searches avoid linked directories. A readable file address, including a spill file, can be passed directly to `grep`.
 
 `find` returns files only. A directory containing only subdirectories can produce no matches for `*`. Use `ls` to see those subdirectories. Both tools distinguish a missing path from a file supplied as the directory.
+
+Use `ls(details=true)` to compare file sizes and modification times without opening the files. Each row adds two tab-separated fields, bytes and a UTC timestamp. A dash marks an unavailable field, including size for a directory.
+
+For the first error and the lines around it, use `grep(pattern="ERROR", context=1, max_results=1)`. The matching line uses `path:line: text` and neighbours use `path-line- text`. Overlapping windows share lines. The limit counts matching lines across files and excludes context.
+
+For a list of documents, use `grep(pattern="ERROR", files_only=true)`. Each matching path appears once. Here `max_results` limits paths, and `context` must be zero.
 
 ## Editing files
 
