@@ -19,6 +19,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - Point changelog links for v0.3.0, v0.2.1, v0.2.0, v0.1.1 and v0.1.0 at the
   tagged source tree. Those versions have git tags and no GitHub Releases.
 
+### Fixed
+
+- Send `strict: false` for ordinary tools on OpenAI-compatible Responses
+  connections, matching the OpenAI account adapter. Optional arguments stay
+  optional even when the installed `langchain-openai` still omits `strict`.
+
 ## [0.4.3] — 2026-12-26
 
 ### Added
