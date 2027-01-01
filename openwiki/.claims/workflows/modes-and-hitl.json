@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c88a99adbe0c95dd39a08cd1d48eff3a9ff64b444a1fe29879dbc07b790cd3d3",
+  "pageVersion": "sha256:ef8afe3ccec5722cb472335e6799e735e40d8b21c430b9f1337c52d1db126981",
   "claims": [
     {
       "id": "claim_d89d297e7a614724a3b1640990499570",
@@ -37,8 +37,8 @@
       "statement": "ask_user is a read-only tool available to all agents that returns the answer as value with source user.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/hitl_tools.py#L31-L68",
-          "version": "repo-lines-v1:sha256:a7631ba9424e1d8f4a38fa7fd611e87b2e84959e74e3a26802563038502d3449:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGYyYzQzNGU2NTU5MzBlN2Q0ODhkMTYzYzBlOTM5ZTFiODJmOTMwNzAzYzFlMDJhZDllYjllMDNhOTRmZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjFkYTJiZWIzNWI2YzhkNmU1ZDMwOGU0MjE4MzM5NGQ5N2ZjMmY5ZTM1MjVlMGJiMjEyYzJiMzdjNjc0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZjNjY2RiZjIxMzAwZTA3ODUyZGUwYmMxNWM3ZjA3ZGE3NGYwOGI5MGNlNGNjMmY3MmQ2NmNjNGRhNDYzM2QifQ"
+          "resource": "repo://core/agent/tools/hitl_tools.py#L31-L65",
+          "version": "repo-lines-v1:sha256:32ed307b472dc235b224a068db3e64b869a4259438346a2a899e53d2ad3ebd27:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGYyYzQzNGU2NTU5MzBlN2Q0ODhkMTYzYzBlOTM5ZTFiODJmOTMwNzAzYzFlMDJhZDllYjllMDNhOTRmZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjFkYTJiZWIzNWI2YzhkNmU1ZDMwOGU0MjE4MzM5NGQ5N2ZjMmY5ZTM1MjVlMGJiMjEyYzJiMzdjNjc0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZjNjY2RiZjIxMzAwZTA3ODUyZGUwYmMxNWM3ZjA3ZGE3NGYwOGI5MGNlNGNjMmY3MmQ2NmNjNGRhNDYzM2QifQ"
         }
       ]
     },
@@ -47,12 +47,8 @@
       "statement": "select_from_options validates 1 to 10 options each with id and label before parking, and returns the response merged with the source tool name.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/hitl_tools.py#L21-L21",
-          "version": "repo-lines-v1:sha256:c20d8abb97b490fe0a97f073e53d25436609ff8a32d285f8f7c5e8b69b86e412:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIwZDhhYmI5N2I0OTBmZTBhOTdmMDczZTUzZDI1NDM2NjA5ZmY4YTMyZDI4NWY4ZjdjNWU4YjY5Yjg2ZTQxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIwZDhhYmI5N2I0OTBmZTBhOTdmMDczZTUzZDI1NDM2NjA5ZmY4YTMyZDI4NWY4ZjdjNWU4YjY5Yjg2ZTQxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAxYjIyMmE1N2RmNzQzOWY5ODIzZTFlOTEwZmIwZjM0NTcwMDJhNmYxZWFiNmI3ZDgyMjIxZmUwODI4ZTBmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjlkMWRkNzdhYWEwNDEyMzljOWYzYjUyY2Y5Nzg2YTA4NDhiYzM0OTc4YjdhNTYyMzNmZmZkNGZhZDRjNDU4ZCJ9"
-        },
-        {
-          "resource": "repo://core/agent/tools/hitl_tools.py#L71-L132",
-          "version": "repo-lines-v1:sha256:a85a797ca5d3fde84b438b894962544aff756c48b026ad298a6484aea46596c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTM0OGQzZDljYTFmODIwMDY4ZGRiZWJhZjc5NjI3NGUxYTczY2FlMDNkZWY1MThhM2RjYTFjYjE5YjdhNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NjUyYzdlOWEzNjRmNGJiYmNhZGQxZmY3NTY3ZWVmODA4OTY1MmQ4NTkzNGJmNTE3MzNiMjY0OGQ5YTJhNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyOWQwYTJiOGYyNmIyNmE0NTZhZjRkNGIzNWNjZThhM2M5NGIzZjZjZmU3MGIwOGUyYjFhOTg2MWU4M2IxNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/tools/hitl_tools.py",
+          "version": "repo-file-v1:sha256:c11c36c012a5b1ec994f92d500aa13d12979b5dbb7901b1b41895f692b5ff2f1"
         }
       ]
     },
@@ -94,7 +90,7 @@
         },
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
-          "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
+          "version": "repo-file-v1:sha256:f6b0e56a9dfff3ba259465c3fc2097f5f67b9e001702e70c10f8597d5ad88236"
         },
         {
           "resource": "repo://core/agent/tools/shell_tools.py",
@@ -111,7 +107,7 @@
           "version": "repo-lines-v1:sha256:70b71ad2b786d883cecf3d7d94d2c1e7b00bb9df05cba0ecd9100b759a872aff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMjllMmYxMWI1ZjFjMmU4MjQwMTAyOThjMjA0OGI0ZWQ1OTNmZjI2OTQ1ZGZhNDg3MzBjN2Q1NTNiNGMxMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ODI1MWI2ZWUzY2Q0MzMwODVjYWExODI1OGQ2MWVjMTkyZGM5ZTMxM2ZmMzdlZmEyNmMwM2NkOWQyNWQ0MDkifQ"
         },
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L128-L157",
+          "resource": "repo://core/procedures/main_agent.ru.md#L130-L159",
           "version": "repo-lines-v1:sha256:695e9d11b4631e7f667fcfadcb801add88a26260609b1de4438c65bdffcdb912:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYmM2ZTY1NmNiNzRhNWJlODRlMTkwY2VkZjE4NmI2NTJmMjY4ZGVjNzQyYWQzNDYyYzFlMDAzZjYzZTkyNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWFjZWQ5ZmM5M2NkYjEzY2VkNTE5NjllMGYxNGZjZjE4YjBiZmQ5NjQ4Y2IxNDZkNzIyYjRjNGRlYWU2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYTQ3MWUwNTAwNDE2NjU4NDIzMWE3MTk5ZDdlNDAyNWMxYjNiM2M1MmMwZDBjODg2ZGYwMTNkOGM0MmM3MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjkyNzhiZTkxM2YyNjc2NTM5NzI0MDEzZjIzMDQ0MjIzNTMyNTc5YzgzYmIyZDhiN2I3ZGE0YTYyNTYxNWYifQ"
         }
       ]
@@ -119,6 +115,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

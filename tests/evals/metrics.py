@@ -98,9 +98,11 @@ def judge() -> OpenAIModel | OpenRouterJudge:
     return OpenRouterJudge(settings)
 
 
-def tool_trajectory() -> ToolCorrectnessMetric:
-    """Expected tools must all be called, in order; extra calls are allowed. No LLM involved."""
-    return ToolCorrectnessMetric(model=judge(), threshold=1.0, should_consider_ordering=True)
+def tool_trajectory(*, exact: bool = False) -> ToolCorrectnessMetric:
+    """Require the expected tools in order. Exact matching also rejects extra calls."""
+    return ToolCorrectnessMetric(
+        model=judge(), threshold=1.0, should_consider_ordering=True, should_exact_match=exact
+    )
 
 
 def argument_correctness() -> ArgumentCorrectnessMetric:
@@ -129,10 +131,11 @@ class WorkspaceStateMetric(BaseMetric):
     Compares the project files on disk. Session resources live outside the working tree.
     """
 
-    def __init__(self, actual: Path, expected: Path) -> None:
+    def __init__(self, actual: Path, expected: Path, *, absent: tuple[str, ...] = ()) -> None:
         self.threshold = 1.0
         self.actual = actual
         self.expected = expected
+        self.absent = absent
 
     @property
     def __name__(self) -> str:  # type: ignore[override]
@@ -147,6 +150,10 @@ class WorkspaceStateMetric(BaseMetric):
             for p in sorted(actual.keys() & expected.keys())
             if actual[p] != expected[p]
         ]
+        for path in self.absent:
+            target = self.actual / path
+            if target.exists() or target.is_symlink():
+                problems.append(f"path still present: {path}")
         self.score = 0.0 if problems else 1.0
         self.reason = "; ".join(problems) or "workspace matches the expected state"
         self.success = not problems

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f106159583bb1e3f0ffaa0c98684c851fad565f3f2c4c934928236dc59ecc5dc",
+  "pageVersion": "sha256:88a756d405a6a423de8e358628e4b6c2bee63d7559f309ab32faa5b8dfb8afa3",
   "claims": [
     {
       "id": "claim_d67f66bbbac6415380fba207f06d47e0",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
+          "version": "repo-file-v1:sha256:3ee59e00e08845cea273da8ef6008517fad1abfadbbeef71f705e3525e68c0cf"
         },
         {
           "resource": "repo://tests/agent/test_bootstrap.py",
@@ -21,54 +21,54 @@
       "statement": "load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.",
       "evidence": [
         {
-          "resource": "repo://core/agent/procedures.py#L8-L13",
+          "resource": "repo://core/agent/procedures.py#L24-L29",
           "version": "repo-lines-v1:sha256:5487ec2e80c73d082fad504376b65db455987694822064f686be69afa9da54c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIwMjgwNDMwYjU1YjRhZWVjMDBkZTMzYmYzNGQ4OWU0NjkxZWYxZjkzNjNiNmYwMzE1MGJkYzExOTM2YzBmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTRjYzJjZjg0OWU3OTc4NjYxYTVlYWQ4ZWE4N2Y0OWU2MTc1YjBmMzEwMzFkNDk1NGUwYTlmOGViYWM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQzZDkwODBiYWZhZGU4NTAxODA4ZjU4ZGRjNmE0OTg1YzAxNzcxNDgwZmY0ODI2MTViYjU2ZGNmZjE0NmQwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
       "id": "claim_702c4c9330b34aa19a549490fdae8b96",
-      "statement": "The main agent always loads main_agent.ru.md, while a subagent of a given type loads agents/<type>/agent.md from the same procedures root.",
+      "statement": "The main agent loads `main_agent.en.md`. A subagent uses `agents/<type>/agent.en.md` and falls back to `agent.md` for older custom agents.",
       "evidence": [
         {
-          "resource": "repo://core/agent/context_assembler.py#L61-L67",
-          "version": "repo-lines-v1:sha256:4ca43d139524760dfe100ee12dbf970c1c45c0c0d3829d0c32541e2fbf8e2172:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcyNzZkNTI3YzNkOTA2YWRjOWE1ZWQ1YmMyMThmNmEwNWM3YTlmODEwOTgwMDhmNTVjYWZjYzNmZmIwNGZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVkNTMyM2Q4YzRiZDI0MThiZTc4ODYwM2QwMDI3ZTg5NzIwN2UwMzgwMmJlZWQzYjBjZjI2MzFmZGNjZDFlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk5NGQ5YmRmOTZiOTRhYWM0ZjYwN2M2M2I2MTQzOTIwZjkyNWEyNThlMzFmMTcwMTc1YmZiOWVlMWFkMDBlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlMzIzMTY4YzE4ZDMxYWI2N2EwNDFkNGU0NmE3ZWQyYzNmOWM0ZWI2ODQ3NWE4M2UyZmIzNjFjM2Q2MzY0NCJ9"
+          "resource": "repo://core/agent/context_assembler.py",
+          "version": "repo-file-v1:sha256:ab1f92195918d9144fe2f2abf1f4ba8f3b11796d94cf128ab3f34a2d8aff7532"
         },
         {
-          "resource": "repo://core/agent/procedures.py#L5-L13",
-          "version": "repo-lines-v1:sha256:8763b2146ba9806323b768f5e8799db9e99d3562e64c07097e47df14e318a14a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBhNTkwNDdlMjg0YzQ3MWU1YzI4M2I1OThiZDdhNzVhOTFiOGFhNWE5YmNlMWU2Y2RmZDViOWI5MmNmMTk0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5YTRjYzJjZjg0OWU3OTc4NjYxYTVlYWQ4ZWE4N2Y0OWU2MTc1YjBmMzEwMzFkNDk1NGUwYTlmOGViYWM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjY2M1ZjE3ZmMxMzczYWNiNThiMzNhNWJjZjk4MzlkOTA2ZDQ1ZWNiMDJmYzFjYjI3OWI1YzA1Mzg3ZmU4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://core/agent/procedures.py",
+          "version": "repo-file-v1:sha256:5f12f7ad9907cf6094bdeacda2567692279cc730ae72221662f535651747199d"
         },
         {
-          "resource": "repo://core/agent/tools/_subagents.py#L22-L25",
-          "version": "repo-lines-v1:sha256:fcfa76c2b94516520e009bd31fec8b84302d714d2eccee2216a070ec098c7311:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU3ZTUyZjQwYzNlZTAyMmM1Njk5ZWI3ZTVlN2MyNDBiNWJiMDdiNjRkODIzYzhkODg5NjUwYzc2NzJlY2M0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY3MTFlNDUzOTVhMGY2NTdjNGZiNWMwMjRkMjEyZWIzZGQ4NThiMjhkZjRmNDI0ZTBjOTY4OWU4NjllNTIwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzEzNmI4YmU2OWY5M2Q0OWM0ZWE1ZTA4ZTk0ODdlNTQ2OWRlYzM0MmIxZTY4MDk3ZWFjNzI3MWY0YzNlYzBhZSJ9"
-        },
-        {
-          "resource": "repo://core/agent/tools/_subagents.py#L66-L70",
-          "version": "repo-lines-v1:sha256:1f76ef35e2bf43357e0d4a4263e1587318c272ffc995979a4c45f3344455ac84:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEwMmJjNzlmYjBhYmQ0NDI2NTNmYThlMjc2YTQ3ZTJiMzA3MWJlMzVlMjExYWE0OWRlMmQzN2JmMGIyNTE1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVhOGI5ZTdmNDk2OTQwY2MwZGI4NzE3YzU1MzJkZDVhMDA1M2NkYzM0NjMzZmEyMjcyYzFhMTllM2RkN2JlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU0OTViMjkzYmI4Y2RiZWU1NGYyY2FmZGU0NmEyNjEyNjEzNWM2YTBiN2ExNzZjOWI0NWZkZDY5NTU1YjFhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI3NjdkNTJjYjU0N2NjNGVkOTdiYWJkZGNmOGQ5YzM1ODU5MGYzZTAyMTBjY2EzNTJiZDA0NGRkZjFjNWFlZCJ9"
+          "resource": "repo://core/agent/tools/_subagents.py#L37-L41",
+          "version": "repo-lines-v1:sha256:5b92e71170020c8cc4233044b2b8abe6efdbbd106797bfda83ec58a51df30700:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYyMjk5ODAxYjM0MzcwY2EyNjM1MTA0MWQzMWM3YTQ2ZDFhYzhiYzFjNjAwODllZjlmZjhhZWFlNjgxNTJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY2OTJhZGQ3NzExMDA1ZGZkNWVmYzE5MGJjNDc5OWI1MjI0Nzc3OTdmNTMxMGI2ZWRlYmUzMDRkZjExMTc3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE1NDBlZWMwN2NhOWI1MTAwM2ZjNTBhYjdlZTZkMjVmYmFhNWJiMDIxZjQwMTU1NTY4ZDcyYTgzZmU1ZTIwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZhYWUwZTgxNzU0ZTkxYWIzNDIzODU4NWE3MmQzMTMyM2NiMmZjMjZjM2M1YjU2NzA5ZDJjM2I0NjVlNjY0NCJ9"
         }
       ]
     },
     {
       "id": "claim_b02cd5d436f54a96803d0472e7043c51",
-      "statement": "Delegating to a subagent type with no agent.md file raises a DelegationError telling the model to use types listed in its prompt.",
+      "statement": "If neither file exists, delegation raises `DelegationError` and directs the model to the types listed in its prompt.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L96-L111",
-          "version": "repo-lines-v1:sha256:75fed9bc8279b1908e0122ce975ebfa430390904458b7f91961b1d19fbb2a859:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjOTQ0ZGMzZjJjMTJlZjY4YWZlMGFlZTMyNDEyNGE5ZjlmZGIxMTBlMmU3ZWQyN2Q4MWM3MDRhZDhkZGUwMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMzE0YTRiYjJjNzdkNTQ0Y2YxZDViMzlkMWI1Y2UwODBhNTg1ZmEyODA5MTI0ZDRmYTUzOWEwN2FkNDZmYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZWI3ZmVkNzZhODc2YzAyYjc5YzViZjA1YTQyMTgyNjVlMWQ0MWY5ZmFhYTZkODIzYmU2OWIzMTNhNWFjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDBlZjQ5ZjZlMTAwMjYxZTMwZTI5ODcyN2U4NTNkZjI5NzVlOTI5MzQ0NmUyZDVhODNiYjQ0YjFmMTdiMmYifQ"
+          "resource": "repo://core/agent/tools/_subagents.py#L37-L41",
+          "version": "repo-lines-v1:sha256:5b92e71170020c8cc4233044b2b8abe6efdbbd106797bfda83ec58a51df30700:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYyMjk5ODAxYjM0MzcwY2EyNjM1MTA0MWQzMWM3YTQ2ZDFhYzhiYzFjNjAwODllZjlmZjhhZWFlNjgxNTJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY2OTJhZGQ3NzExMDA1ZGZkNWVmYzE5MGJjNDc5OWI1MjI0Nzc3OTdmNTMxMGI2ZWRlYmUzMDRkZjExMTc3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE1NDBlZWMwN2NhOWI1MTAwM2ZjNTBhYjdlZTZkMjVmYmFhNWJiMDIxZjQwMTU1NTY4ZDcyYTgzZmU1ZTIwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZhYWUwZTgxNzU0ZTkxYWIzNDIzODU4NWE3MmQzMTMyM2NiMmZjMjZjM2M1YjU2NzA5ZDJjM2I0NjVlNjY0NCJ9"
+        },
+        {
+          "resource": "repo://core/agent/tools/delegation_tools.py#L95-L101",
+          "version": "repo-lines-v1:sha256:a87d44b8ebe8fc02a0fa8049a91fbe92cf7b0a806e12ec8d629684a3025f4e80:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyODE1YzU5MzZiMzJhMjUyYzZhOTUzZDljOTNkOTNjZjM2YmQ0ZGNmY2JkOGQzYjMyZWQ4NDllMDc5ZGIwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDIxNmQ1OTQ0ZDBmOTllMTVmYzI3ZThkYmUyYjg1YjRkMDMwOWM4YTE0NmE3MmE4OTZmYzFlMzE2NGY3ZGQ1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdmYzIyNWNmYzY1ODYxY2U2MTdmZTYzMDc1NzgzM2EyZjA4ZjBjNTE3ZmQzZGU1OGRlNGZhYjY5MDkwZTkwMyJ9"
         }
       ]
     },
     {
       "id": "claim_116f4400f7fd45c88330c50c4ec18be1",
-      "statement": "Both main prompts include project_guidance, constraints and response_style. Only the Russian prompt has a delegation section.",
+      "statement": "Both English and Russian main prompts include sections for delegation, project guidance, constraints and response style.",
       "evidence": [
         {
           "resource": "repo://core/procedures/main_agent.en.md",
-          "version": "repo-file-v1:sha256:0dea1133ebee6ecd1d144269f5b43bd2f1bc5c2f6fbd0fb6584c5db5b15c89f6"
+          "version": "repo-file-v1:sha256:3c195dca1a93470c10c91a0c0ed32d099a40a2446b0c7c80498769bc15c929f8"
         },
         {
           "resource": "repo://core/procedures/main_agent.ru.md",
-          "version": "repo-file-v1:sha256:76ae468eac683cafcfde4ba36d5e9e09142aeb0b6f1629acce67b86938daf803"
+          "version": "repo-file-v1:sha256:d06f9e4cbf933c79b2251efa03102fcbbe25def513331b01b1a50b9b01a998d4"
         }
       ]
     },
@@ -87,8 +87,8 @@
       "statement": "default-subagent's prompt gives it cold context, notes/artifacts folders and read-only main workspace access through file tools, explicitly explains shell's broader access and asks for a short final summary.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/agents/default-subagent/agent.md",
-          "version": "repo-file-v1:sha256:d16ba35827d785f8edaee940bd1fc2738cf3e567c5eab718bbaa033ee6442072"
+          "resource": "repo://core/procedures/agents/default-subagent/agent.en.md",
+          "version": "repo-file-v1:sha256:d279ad3b5c7b75f74ed22bd008a2886b2e4c837b38a30e86fbbd5d60b6d87f9c"
         }
       ]
     },
@@ -97,16 +97,16 @@
       "statement": "Both main prompt copies and the default subagent prompt teach shell actions, task lifecycle, pagination, limits and mode behavior including user task controls in Plan.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/agents/default-subagent/agent.md",
-          "version": "repo-file-v1:sha256:d16ba35827d785f8edaee940bd1fc2738cf3e567c5eab718bbaa033ee6442072"
+          "resource": "repo://core/procedures/agents/default-subagent/agent.en.md",
+          "version": "repo-file-v1:sha256:d279ad3b5c7b75f74ed22bd008a2886b2e4c837b38a30e86fbbd5d60b6d87f9c"
         },
         {
-          "resource": "repo://core/procedures/main_agent.en.md#L63-L82",
-          "version": "repo-lines-v1:sha256:9b30b0213d2968d116f8f136acda57b7b7f73c58647057239174ab905d7ea769:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDYwZTMwOTJkMThhYzhiOTJmNmQ0N2Y5MGVlNmZjMDgwMTJkMTI2ZDA1MGU2ZjlmNDZjODUwMzRlOTg0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NWMyNjA4Y2RmYjcxZGM2OWMyMGZkZGZmNzBiODYwMTM4NWNiZTE1ZGQxZGU2YWY1YjUyMDE3MzU2MDcwMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOTIyYTQ3N2IyMjExYWJlZDFhYWRhN2Y1NTRjZWZlOGU1OWE3MzY4YTBkMDEwMzNhMTA3ODVjMjY2YmY1NmIifQ"
+          "resource": "repo://core/procedures/main_agent.en.md",
+          "version": "repo-file-v1:sha256:3c195dca1a93470c10c91a0c0ed32d099a40a2446b0c7c80498769bc15c929f8"
         },
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L63-L82",
-          "version": "repo-lines-v1:sha256:ebe0cd1bf335f7d259da8e6de1f1077b1c014831df808cc0500f0a4c08d49690:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMzdjN2FmZGEzZjUyMjc2MDE2YWY3YTE4ZTg5MjJkYWQ5ZTMxYzg5ZGVjYzIzZTg1YmNhNGU4ZThkNTdkYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ODdiYzE0YTJiNjY0ZjIyNTkzNzRlZTMzYTdmMTVkY2ViNGM0YTE3YTRjZjNkZGU5M2Y3YTY0MDljOTgxNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZDc1MjE2M2FhYmJkZDI0N2E1MDY1ZjFiN2RiMjgzYzQ5NDljZTk0NzMzOWExMzAzNmMxZjViMzA0MjBjZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3NmZkZjJmM2RhMTM4MTBmZTMzZDk3MmFmY2IwNjU3MzFhOWY5YWM5ZGFiNDU1ZGE5Y2I0NDVmYzhiNWI2ZTcifQ"
+          "resource": "repo://core/procedures/main_agent.ru.md",
+          "version": "repo-file-v1:sha256:d06f9e4cbf933c79b2251efa03102fcbbe25def513331b01b1a50b9b01a998d4"
         }
       ]
     },
@@ -129,7 +129,7 @@
       "statement": "The initialization procedure checks for an existing guide and uses a minimal heading in an empty workspace.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/init_memory.ru.md#L1-L5",
+          "resource": "repo://core/procedures/init_memory.ru.md#L3-L7",
           "version": "repo-lines-v1:sha256:2a96c1c15814a7d46294a3d9b83eeb159ceb6764c0bdde73d436ba279d86534d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYmQyZGVmMTkyYmE2YzNjNDZmODU4NjYyMDQzMWVlYTQyMWEzMDBhNWIwOTJjNjQ5OWI3OWU3MTRhOWVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzOTdmNmE0NjAxOTcxNmEwNGI5NzNlZTEwNTAyZjdjYTVlOTBmMzNiODJkYWY4MWE1MGNjODNjNDlmNTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -139,12 +139,12 @@
       "statement": "The main prompt allows proactive maintenance only for an existing file, requests selective edits and explains that deleting a fact can leave it in conversation history and active context.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L141-L157",
+          "resource": "repo://core/procedures/main_agent.ru.md#L143-L159",
           "version": "repo-lines-v1:sha256:22d549e99899e06f029ee8cf79bc327cb70ade3e1f1035865207c65a5843c326:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWFjZWQ5ZmM5M2NkYjEzY2VkNTE5NjllMGYxNGZjZjE4YjBiZmQ5NjQ4Y2IxNDZkNzIyYjRjNGRlYWU2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYjY5YWMxMDU3OGMzMzk5MTJlYzAxZWY4YjFmZTE0YmZkYTk3NTc2NmRiOTk1Y2I5NjA1NjFmM2RhMTM4ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZjkyNzhiZTkxM2YyNjc2NTM5NzI0MDEzZjIzMDQ0MjIzNTMyNTc5YzgzYmIyZDhiN2I3ZGE0YTYyNTYxNWYifQ"
         },
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L168-L176",
-          "version": "repo-lines-v1:sha256:ee6611e49be6fd6584e354c3ba219dd385a5e2c9e18eea6ced58e18c96b43732:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRiYjRjNmZhZTIyODIwN2M0NWVjOTJhZTcwY2QwMjBjZTJmN2M3NzMyZmYwYjk4ZWJmOTFhOGUyOGY2Yjk3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViYjVjMmFlYzcyNDU5NjM0YTY0OTZlNTNhNzQ1YThlNzBjM2EzZWM0ZTIzNjM1ODY5ZTY5ZmIyYzY1ZDczYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRjODM0ZGJmZTE5OTdkMzIwMGJjNjU4MzZlZWNhNjg2N2RhMGM2MDFiNGIxM2U0MmNkYzc1NjdjNmUwYWQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://core/procedures/main_agent.ru.md#L170-L178",
+          "version": "repo-lines-v1:sha256:58a9bac89eddff2cb9b6479633a3c78d3c2ee86f1646d27c972909dae759055f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRiYjRjNmZhZTIyODIwN2M0NWVjOTJhZTcwY2QwMjBjZTJmN2M3NzMyZmYwYjk4ZWJmOTFhOGUyOGY2Yjk3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViYjVjMmFlYzcyNDU5NjM0YTY0OTZlNTNhNzQ1YThlNzBjM2EzZWM0ZTIzNjM1ODY5ZTY5ZmIyYzY1ZDczYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRjODM0ZGJmZTE5OTdkMzIwMGJjNjU4MzZlZWNhNjg2N2RhMGM2MDFiNGIxM2U0MmNkYzc1NjdjNmUwYWQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -177,20 +177,16 @@
       "statement": "The main agent reuses assembled memory before conversation history. Subagents receive no project prefix, and explicit initialization enters the normal turn path.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L122-L131",
-          "version": "repo-lines-v1:sha256:b0456ab09239f2af8249a34c7746c64ece33646505c20b939ad3858fcc627aa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOGRkNzBlOTVmNWMzYTBkNWYyM2E2MTVlNWU5N2EzZmNiYmJkYmQ1ZTM4ZDliMDBmOGUwMzA4OGYwNWJkOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NmNmNjRhZWYyZjlhOTQwM2Q0NjMxOGI3NGI4M2UwOWFiYmMzZWNkZjhhNTQ1NzMzYmE0YmFhYzlkYTJhYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5OWVlYmQ2ZTkwZWFhZWQ2ZjhhZmI1MDU2YzgwNzdhMmIyODk1NGIyZGVmZWJiMjMzMTQxYzM0ZjllODNjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWU4MjYyYTUyNTE3Nzg0ZjlmMmRhYTk5YTc4ZjFmOWJmOWVkZTYwNzQwMjc3YTE5YWQwNWJkMTA2ODhhMTEifQ"
+          "resource": "repo://cli/app.py#L125-L135",
+          "version": "repo-lines-v1:sha256:a4ba59ff9bc51657e1414d848e3f7da4ba4ac2ef1edfc2208b21cdbbbd89b475:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1N2QxM2U2ZThjNTc1MjMxMTQ4MzNhNjVmN2EzMzk1YjA3ODBkNjc5Y2IxZTUzODc1YjQ4YWJhNjcyZWViZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MmM0NTJhYjRkMzYyNzUxZGYyYjI3MzIwZDdiNjZhMDEwMDdmN2NhMjA2NjY5ZjZhYzg5YWE5MjcyZmNkODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkOWM2ZTBkNWQ0MTQwZWIxYmYwZmVlNTIwMDI2ZjliOGE4MGVhZGYzOWM4YjkxNWIwMjA3ODhhODViZDYxMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzOTMyYTA5OThiZjRiOTQ1YWVlNmQ4Mjc2ODdkNjVmM2NhZWI4MmYzMzJiZGJhNmM1MjNlOGU1MmQzMmUwNjYifQ"
         },
         {
-          "resource": "repo://core/agent/bootstrap.py#L118-L133",
-          "version": "repo-lines-v1:sha256:f4f82d117eb15f3433bc1e9ba3c3df47acbd2a2fba331271d0baf9e941bdd4db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0Mjk3MTJmMzhjYzVmOTA1MTg4ZGNmZDgwOWYwNjFiYzZiOTVkMDI3ZWFmMTczODZlZmMwMGEwNDA5MWYyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzcxNmJkMDNjZjRkYTU0MjI5MzFlN2QzN2Y2MjhlNzM2ZDU0Y2JmYzJjZTA5MWUzZWQ5Yjk1YTVhMDgwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlOTk0YmY5MDkxZDUyMDRjZTY3YWZjMzVmZDYzOTVlYmMzMzI3MmNmMmI4MmQzMTJiY2QwYzY4MzhmOTZkNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MmMxZTVkYjYwYTE4MWFkOGY1ZTlkZDU4MmRkNjQ0Y2I3NDI4NzA5MDY0ZGNkZTc3NDA3NGNiYzc2MDdlZDEifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py#L98-L121",
+          "version": "repo-lines-v1:sha256:083306369cf2f1b8c5b91eeaa55a5a149041da5b2fb34ca2e1ce6d60818ff6ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1M2QxOTNkZmNjZmVmNmUyMDM5ODllZmVlYWU4NTJmOWExOTI2ZDc4OTMzZWY4MjNiODJhZDcxOTkxMGU3ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OTY1OTE3Y2FlZWUyYzM1YzA3MmNiMGZiOWI1OTc5MDRjMjYwZmFiMmU1NTE4ZDYwNDEyM2ZhNWVlNGQyNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L106-L136",
-          "version": "repo-lines-v1:sha256:3613accb203c203cdd633e06586c7751b6c5f597f2436c07133c3156cdfd18ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyODdjODM5YjEyMjEzODM0MmYyN2Q2MzNiYTNiMWQ0YjU1MTc4ZWI2NTYwNWI4YWYxMTc0YjNkNTUyNmNmNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYmQ4OThkMGYwMjAwNjJiZjI5ZWVjYzNiMzUzMzY0YTkwMzU0NmVlMDkzZWY0MDU2ZWE3NzE4NjNjMTUzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://core/agent/tools/_subagents.py#L66-L81",
-          "version": "repo-lines-v1:sha256:2d85fc67057378bcf1cf963ac85db80368df09196e482f3786d3ba667b7d147b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMDJiYzc5ZmIwYWJkNDQyNjUzZmE4ZTI3NmE0N2UyYjMwNzFiZTM1ZTIxMWFhNDlkZTJkMzdiZjBiMjUxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZWE4MGNmZWQ2OTMyMGZlMzkwOGUzYzBiMGEyMGMyY2ZkZGE1YWE3NTFhNWY0OWY2ZTI0ZGIwNTZiZjZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDk1YjI5M2JiOGNkYmVlNTRmMmNhZmRlNDZhMjYxMjYxMzVjNmEwYjdhMTc2YzliNDVmZGQ2OTU1NWIxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YTA1MzJiYjEyZmQ2N2MzN2RkZGI1YmFjYjBiNjdjMWRkOGNmMzI2MGI0NDM1YTJlMjljNGQxYzNjMGFmYjQifQ"
+          "resource": "repo://core/agent/tools/_subagents.py#L63-L81",
+          "version": "repo-lines-v1:sha256:31169c1d9fb029296f995571ab958a4b694989bb54c542052e9fbe0d245467f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlODFhY2E2OWRmZDA2YmQxODEyZTI2YmFlYWQzNjhkMmY0YmM2MjM2MzFjNjhkZDE5MTcyNDI5NjI4ZTg1ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDk1YjI5M2JiOGNkYmVlNTRmMmNhZmRlNDZhMjYxMjYxMzVjNmEwYjdhMTc2YzliNDVmZGQ2OTU1NWIxYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTQwMGExYTU3YmJkZGQ1OWU3N2E0ZWM2NDQ5YmQ0ZTEzZmZlYzdlYWIwNGNiZDI3NjVlZDY5YjE5MzA4YTEifQ"
         }
       ]
     },
@@ -199,7 +195,7 @@
       "statement": "The prompt prioritizes explicit requests and unsaved conversation rules over disk, and requests a fresh read for material conflicts over previously saved defaults.",
       "evidence": [
         {
-          "resource": "repo://core/procedures/main_agent.ru.md#L118-L140",
+          "resource": "repo://core/procedures/main_agent.ru.md#L120-L142",
           "version": "repo-lines-v1:sha256:dc60608082f144fa610951f8379ec761417839a35245b68a2393158d97ec69ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjU2NzI5N2Q3ZDg3YzllNzdmMDk4OTE0NWQxYWYzN2NmYmEwYmEzMjNiZmY2YjZlN2RlMmRhYzg3NzIxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzE2YjQwYTY2Mjg0ZjJlNGU1YzY0ZGNkNjEyN2NkNDYyODU1MDZhNDg0NDIwM2IzZGIwZjJlNjlmNjE0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OTRjYWE2ODgxYTZmMmFmMDA2MmMxNjMxYzU0NzZiYjQ1YjljZjVmNzcxOGMyNmVmNjc3ZjE4MGQ0NDE4ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZjZmMzgyYWMzYWQ5ZjRjN2U1NjhiOTc0MDFmOGIxNTFjMDZiZTk3MTUxYTk2OTczNmY1NGE5NGI3MTlkNjUifQ"
         }
       ]
@@ -235,6 +231,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-26T12:01:20.211Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

@@ -18,8 +18,8 @@ sources:
     resource: repo://core/agent/tools/_subagents.py
   - id: openwiki-source-277976f7cb0a0aa61d455571
     resource: repo://core/agent/tools/delegation_tools.py
-  - id: openwiki-source-8094eb2d8ff4d4977387259c
-    resource: repo://core/procedures/agents/default-subagent/agent.md
+  - id: openwiki-source-fadeee80ae11640b57e4adbf
+    resource: repo://core/procedures/agents/default-subagent/agent.en.md
   - id: openwiki-source-26e0e39b9efec33e7e31fd9a
     resource: repo://core/procedures/init_memory.ru.md
   - id: openwiki-source-16fc89533f62b78bc2b4b9ac
@@ -30,10 +30,10 @@ sources:
     resource: repo://tests/agent/test_bootstrap.py
   - id: openwiki-source-6619c444e5166cf5a5427d6a
     resource: repo://tests/agent/test_context_assembler.py
-generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
+generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # Agent prompts (procedures)
@@ -44,7 +44,7 @@ Procedures hold the persistent instructions that the agent receives before the u
 
 On startup, `init_process` refreshes `<root>/procedures` from `core/procedures`. It skips identical files and replaces changed files atomically without copying read-only installation permissions. Bundled prompt edits take effect on restart. load_agent_prompt reads a prompt from the materialized procedures root and strips YAML front matter before it is used as the system prompt.
 
-The main agent always loads main_agent.ru.md, while a subagent of a given type loads agents/<type>/agent.md from the same procedures root. Delegating to a subagent type with no agent.md file raises a DelegationError telling the model to use types listed in its prompt.
+The main agent loads `main_agent.en.md`. A subagent uses `agents/<type>/agent.en.md` and falls back to `agent.md` for older custom agents. If neither file exists, delegation raises `DelegationError` and directs the model to the types listed in its prompt.
 
 ## Project guidance in LUNA.md
 
@@ -66,7 +66,7 @@ An explicit request for this task takes precedence. A standing instruction whose
 
 ## Working with files
 
-The Russian main prompt is organized in XML sections role, environment, tools, delegation, working_method, project_guidance, constraints and response_style, while the English copy lacks the delegation section.
+Both English and Russian main prompts include sections for delegation, project guidance, constraints and response style.
 
 For reading text, including the tail of a log, the prompts direct the agent to use `read` and follow the indicated offset when output is truncated. Shell is for running a program or an explicitly requested command.
 

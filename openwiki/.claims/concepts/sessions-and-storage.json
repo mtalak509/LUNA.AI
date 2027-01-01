@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7397e600b692c3dc3c3a723038924f0392c67b1d74ad43ab1a6b348799db2cc5",
+  "pageVersion": "sha256:c512fb3b83f1f736f7df1d70a9b69bd56329fe7c8a072c884e9b1e0dbd456ec0",
   "claims": [
     {
       "id": "claim_a116e8426a7243f89aeb629984e07a77",
@@ -40,7 +40,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
+          "version": "repo-file-v1:sha256:3ee59e00e08845cea273da8ef6008517fad1abfadbbeef71f705e3525e68c0cf"
         }
       ]
     },
@@ -93,7 +93,7 @@
       "statement": "After initial setup, Save and start creates a session immediately. An ordinary launch or `/reset` waits for a message or attachment before saving a new conversation. Reset preserves prior history and project files.",
       "evidence": [
         {
-          "resource": "repo://cli/app.py#L73-L87",
+          "resource": "repo://cli/app.py#L74-L88",
           "version": "repo-lines-v1:sha256:66c55443f64146bc48bbba34ab52882a903795006dee12c3007b6da8cd690f70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NjljYjA5MjgwZWUwNzgxOTQ1ZTQ4ZDQwNDFiZDJkZmFhZTY5MWFkMmVhYmY1ZDNjYmEwODQ2YzcyMTZjYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZWExZWY4ZTE2Nzc0ZjhiZGIwNDU5M2FlZGJkM2Y2MjU2NzE4NmYzOTUzMDZmZDQxZjI1ODU1ZjZjMTQzN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2U4NzkyYjdiZmJjYjNmYmE2OGE4MmEzMmNkNTE5Y2Y4YTE1ZWIzNGJiMmMwNTFlYjRhMjczMThlYTAyM2QifQ"
         },
         {
@@ -157,8 +157,8 @@
       "statement": "The active agent retains its assembled guidance on warm switches. A cold start or a changed project binding builds from the bound workspace without persisting the assembled prefix.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L110-L136",
-          "version": "repo-lines-v1:sha256:ce0be8f81f49805c1b73cd476f01a75a87b5c16730111ebe38acc3df8dc4e4bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDMyNTk0NDc3YmZiN2FiNmUzYWQwZWJhYmE2OWMxMDk2YmNjMzc2ZTIyYzc4NGRhZjIwODgxMTk1NmQyNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMzc1NjhmMzcxYzY2NGZhNzM5ZmU2ZGYzNzAyZTc2MjUzZTA3NDMyOGQwMjU2YTRhYWQzZGVkOTlkN2Y4YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py#L98-L121",
+          "version": "repo-lines-v1:sha256:083306369cf2f1b8c5b91eeaa55a5a149041da5b2fb34ca2e1ce6d60818ff6ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1M2QxOTNkZmNjZmVmNmUyMDM5ODllZmVlYWU4NTJmOWExOTI2ZDc4OTMzZWY4MjNiODJhZDcxOTkxMGU3ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OTY1OTE3Y2FlZWUyYzM1YzA3MmNiMGZiOWI1OTc5MDRjMjYwZmFiMmU1NTE4ZDYwNDEyM2ZhNWVlNGQyNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://core/agent/session.py#L376-L396",
@@ -173,6 +173,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

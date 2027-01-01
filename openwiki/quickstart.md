@@ -28,6 +28,8 @@ sources:
     resource: repo://core/agent/tools/files_tools.py
   - id: openwiki-source-6e479670aac673f34064e1c5
     resource: repo://core/agent/tools/shell_tools.py
+  - id: openwiki-source-3c07a15f2fe640e3fd3b1972
+    resource: repo://core/procedures/init_memory.en.md
   - id: openwiki-source-26e0e39b9efec33e7e31fd9a
     resource: repo://core/procedures/init_memory.ru.md
   - id: openwiki-source-05ccef8d4cf1698187f20464
@@ -38,10 +40,10 @@ sources:
     resource: repo://scripts/pack_npm.py
   - id: openwiki-source-d517b58e1fe669cb17cf150c
     resource: repo://tests/agent/test_session_manager.py
-generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
+generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # LUNA quickstart and task map
@@ -84,10 +86,10 @@ On the first interactive launch, choose a provider and a model in the setup wiza
 | change session layout or startup | [sessions and storage](concepts/sessions-and-storage.md) | `core/agent/session.py`, `bootstrap.py`, `core/config.py` |
 | add or change a subagent | [delegation](workflows/delegation-and-subagents.md), [prompts](project/prompts-and-procedures.md) | `delegation_tools.py`, `core/procedures/agents/` |
 | change agent questions / confirmations | [modes and HITL](workflows/modes-and-hitl.md) | `core/agent/tools/_hitl.py`, `hitl_tools.py` |
-| create or change a project guide with `/init` and follow-up requests | [using LUNA.md across conversations](workflows/project-memory.md) | `core/procedures/init_memory.ru.md` |
+| create or change a project guide with `/init` and follow-up requests | [using LUNA.md across conversations](workflows/project-memory.md) | `core/procedures/init_memory.en.md` |
 | understand when an edited guide takes effect | [project guidance](project/prompts-and-procedures.md#project-guidance-in-lunamd) | `core/agent/context_assembler.py`, `core/agent/middleware/context_inject.py` |
 | diagnose a memory regression after resume or compaction | [memory scenarios](testing/tests-and-live-evals.md#project-memory-across-turns) | `tests/evals/luna_md/` |
-| edit the agent's instructions | [prompts and procedures](project/prompts-and-procedures.md) | `core/procedures/main_agent.ru.md` |
+| edit the agent's instructions | [prompts and procedures](project/prompts-and-procedures.md) | `core/procedures/main_agent.en.md` |
 | touch the CLI | [CLI](interfaces/cli.md) | `cli/` |
 | configure a provider and default model | [LLM providers](integrations/llm-providers-and-config.md) | `cli/setup/flow.py`, `core/providers/registry.py` |
 | write tests or a live scenario | [tests and evals](testing/tests-and-live-evals.md) | `tests/`, `tests/evals/` |
@@ -106,7 +108,7 @@ Use `/init` to ask LUNA to create a short [project guide](workflows/project-memo
 
 Keep secrets out of `LUNA.md`. The configured model provider receives up to 32 KiB of the guide in the main agent’s requests.
 
-The main prompt is `main_agent.ru.md`. CLI menus and shell metadata are in English.
+The main prompt is `main_agent.en.md`. CLI menus and shell metadata are in English.
 
 ## Conventions in one breath
 

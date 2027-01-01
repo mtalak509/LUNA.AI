@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:553e49d5ab02bd49ad9f71f5bafab4415958c961ebc1a8cfe5ef01f975b306eb",
+  "pageVersion": "sha256:d694ed044c52a1e7aa2b49e985411f02fdf4c1ab545901738efd16d4d60047ca",
   "claims": [
     {
       "id": "claim_593cface45da43718cd8a5882915ff47",
       "statement": "Every BaseAgent uses the same middleware list in the order ToolErrorMiddleware, PermissionMiddleware, DecisionMiddleware, ContextInjectMiddleware, with ToolErrorMiddleware first so it is outermost in the tool-call chain.",
       "evidence": [
         {
-          "resource": "repo://core/agent/base.py#L166-L173",
-          "version": "repo-lines-v1:sha256:6151a06e538cc32a99f96580115d31670c3b86ea2ae53799af0511ab39c6cda6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5ODNkMzZiYzExNjA5NWViMGVhMzk3ODEzYjY3ZjUyNTNlODRiYjVhZjE5NmExODJjYmZiMDRiMTAzNmI1OCJ9"
+          "resource": "repo://core/agent/base.py#L156-L163",
+          "version": "repo-lines-v1:sha256:9fe019867dd4dffe6ebe90dd20847bee0256e65a8af10885acfb494a2dd04b89:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkYTBiOTZmYzljNjE3YTQyMTRhNDYwMzI0ODUzZTZkZWFmZmM5MjVmYTM3MmQ0OGFjYTVlOTYzYTJkYWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZThhMGNhNzZmOThmN2I3ZGM3OTg0OTUxZDYzZTU3ZGIzYzY0NTU3OWNhNTFiYWQ2YTUzOWQ2MTRlZGJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkzNjM1Njg3YWRhNTFmOWJlZjljNmQxMmJmNTIwYWZhYTE2MDExMjE1NWQ0Yzk0MjcyMjgwZjMzZWY2NDkxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjlmYWYwMzhjOTUxZWU1NDYxYTgyM2U3ZmViYmVlODE1OWM4YjNhMDQzYWI0YzBkNzdlODFhYWYyMTUzNGViMSJ9"
         },
         {
           "resource": "repo://core/agent/middleware/tool_error.py#L18-L29",
@@ -51,8 +51,8 @@
       "statement": "For main requests only, context injection prepends escaped, source-labelled project memory when present and appends available live sections in a working_context message. The override leaves the original messages intact.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L86-L136",
-          "version": "repo-lines-v1:sha256:a14954627bb6ccc4065c5dfa55a63b88bd2c74941102f34e6b906e83450ec4b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTY5NWNkN2FlOWRlOWI0N2I2ODc3MzliMDQzNjA0ZGRhMjViNTU3ODhhMTJiMTg5ZDZkMmFlOTRjOTRhYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlOWU3YjI3MWVhNDliYjhlYzc5ZTRmOWIxZjU0MWI3YWNhZjVkMzRhMDFlOGQ3MDMxMTJkOWNmOTFiMGFjMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py#L69-L121",
+          "version": "repo-lines-v1:sha256:313b4a9b4993c0472fac3a0bdf195efbb66f3b491d3ff403567f96909b837d52:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0ODM0OGI5NmUyNjIzNjY2YTQ4NjcwZjllOTQ3MWJjYzhmMWNlNTg5MTZhMzZkZDQ2MzIyNGVkMzQ5ZDUyMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzc1OWQwNWZmZWUxZWNiYTc4ZDVhNWEwNDQ4YWNhYzczNjU3NjY0Y2E4MjcwYjQ1MTA0MWUyNzdkODBhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmOTgwMWFmY2Q1ZmY2NDcxNmRiNDEyODYwOTQ5YmE1OGIxOGIyNDk1NzhlYmM5ZDMwOWNiMTM5YTRlZDUwOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/middleware/context_inject.py",
-          "version": "repo-file-v1:sha256:25e7d0063a3647512b93a6425d3d0853979d37a3bc4a730eb0157a282bf8c56e"
+          "version": "repo-file-v1:sha256:271a14b2afdebb6ed5c37614a7030d0752bf611b0c25f8344842f035f70ea914"
         }
       ]
     },
@@ -75,8 +75,8 @@
           "version": "repo-lines-v1:sha256:f08cb280004b420280e644e83532c1a18d57c11a4a1fa3af959a01059c8f0f17:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmNhYzcxY2Y0MWQ0MjIzYzBkZmYxMDU1YjNiYTUyZGFlNTdjOWIwNDJiNDkwMmU2NTAyMTMwMjVmNDVjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWE2M2E2MmY5MjFhY2ZlOTFhMTcyMzExMDkyMjljNTkzZGU3ODMxZjAxYWZkYWZkNjA1MWM1MjYxNTRjZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZWRiYjcyZDAwYWQxZGI1NDE0YjEyZDAxNjE2MmMxYjhiYjhmODJmODJmMzc0MDZhZjJkZWUwODBmNzVmNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L140-L164",
-          "version": "repo-lines-v1:sha256:11d3ce8de3bf537357b2379d38c2df9f4a31806584b376606a5f692a47be83d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDIyZTVlNjBlNmMzZWI0YTM2M2FmODAwNzJmNThjN2JkMDkwM2M3ODExYWQ3NGUwMGVjN2EwNzM5OTY3NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWViMTUxNWU4MjE1NGY5MjdkMDlkNzNkNjkzYzUyMjM5MmMzOTFlYzAwMmVhZGI3ZmY0ZGRmNjM1Y2YyZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NTI5NDIwNGZiYTRhNDlmZWQ3ZGZlZjIwYmQ5ZjgzZGFiYWE3MmQyYzlkNDdlNzZkZjdiMDc5NjM4MmM5NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMWVlZmEzNjg2M2VlMDliMGEyZTc3MzAzNGFiNTA3ZmQzZDk1MDkyNWZlMTFmZGNlNjY1MjlkZjhiYWQyMjcifQ"
+          "resource": "repo://core/agent/tools/delegation_tools.py#L125-L141",
+          "version": "repo-lines-v1:sha256:6f09097004cae349879cb495d7c3f7981ef91e661389aab6059f33015b835214:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhM2I1MzUxOWI1NGEwZWMyYjk1MWQwNWUyNzBjYWNiZTZiNGMxN2JlOGY2ODg5OWQ5MjBmY2NmMWJhYjJiMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNzcwMDY5NGYxZTY3NTlhYjVmOWU1MWYzMDdlYzYxY2FjNmU4OTkzNzM4NTlkYTQwNzM4MjY1YTE4Mzg4MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjMjFkYTBjZmYwM2ZjYmE1Yjk3MDBkOWNjN2ZiZjdkYmM3ODEyZWFkMjYxOTI2M2U0MTMxMWU1MmUzNjg2ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MWE2ZTk0ZTYzN2M4MWZmNTc1Njg1ZmNhNWU2M2M4MWU0ZGFhMzQ1ZmIxMjM2MmIzMWM1MjY3ZWI4MWU2Y2MifQ"
         }
       ]
     },
@@ -105,6 +105,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

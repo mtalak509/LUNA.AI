@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3c0ccc4553c756fe2d1feee4e7d9f35c32b418c434e3b3f21630c41f43291aa0",
+  "pageVersion": "sha256:e2d33b6f9c060905d4a84eb47eddf54a3e046bf50a7d0342abac926b0902bdf0",
   "claims": [
     {
       "id": "claim_2cfc0c2c47884ab4bd5be911f38a6ea8",
-      "statement": "delegate_to_subagent raises a self-correctable DelegationError before creating anything when agents/<type>/agent.md is missing.",
+      "statement": "Before creating a working directory, `delegate_to_subagent` checks for `agents/<type>/agent.en.md` or the legacy `agent.md` and raises `DelegationError` if neither exists.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L93-L104",
-          "version": "repo-lines-v1:sha256:6f5c2796a75a4425548fe438d062557da32899aa4978ebad69a68131b71361c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNTkxZWNmOGVhNDM4NThhMDNjMGM1MDY4YTgwZDJhMzJmYWI5MTUxMWUwZTNhN2I1ZGNjZTU1YmYxMzA2OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMjVjNGIxZWQwNmI1ZmYzM2RjMGU5ZjVmMzk1OWMxYmY4MTgxNjRlMTdkYTg1ZjE5YzI0MDE1MGZmOWJhNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOGQ0Njg3ZjAzNGNhNGZkNDI3ZGNhMjM5NzVhYjQwNjBjZmY1OTBmMGVjNjE5ZTNmNjlkODAyN2E3MjQ1ODAifQ"
+          "resource": "repo://core/agent/tools/_subagents.py#L37-L41",
+          "version": "repo-lines-v1:sha256:5b92e71170020c8cc4233044b2b8abe6efdbbd106797bfda83ec58a51df30700:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYyMjk5ODAxYjM0MzcwY2EyNjM1MTA0MWQzMWM3YTQ2ZDFhYzhiYzFjNjAwODllZjlmZjhhZWFlNjgxNTJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY2OTJhZGQ3NzExMDA1ZGZkNWVmYzE5MGJjNDc5OWI1MjI0Nzc3OTdmNTMxMGI2ZWRlYmUzMDRkZjExMTc3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE1NDBlZWMwN2NhOWI1MTAwM2ZjNTBhYjdlZTZkMjVmYmFhNWJiMDIxZjQwMTU1NTY4ZDcyYTgzZmU1ZTIwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZhYWUwZTgxNzU0ZTkxYWIzNDIzODU4NWE3MmQzMTMyM2NiMmZjMjZjM2M1YjU2NzA5ZDJjM2I0NjVlNjY0NCJ9"
         },
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L36-L38",
-          "version": "repo-lines-v1:sha256:454191fadf34e300e2e4d00631d58552944b18bb58a675019fd724c73d7f261b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU3ZmE5ZmJkMWFhNTgyNDhmYmE5MjFiMTE0N2U3NTlkY2I1ZWQ0OTAyYzYyNDVmNDBjODY1MDhiMmFiMzA5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdhM2JmNGYxZWVlNzQxYjFiMTE5OWE1YWQxMTcyNWVkZDk3ZDViZGE5ZmI5ZDgzN2M2OThmY2RjMGIwY2I3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJkNmVjOWZiNzJlMGNhNDJkZDlmZmEyYTQxNDM3NmRmNzY3ZDViZDEwMTZmZWRmOWNmMDc0NGY0MzYzOTkyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYzMzFiNGRmNTRkNWU0M2Q3Zjc1YTJkZDU5ODc2MDk0Y2MzMTY0MWE3MjEwNmVmMjcxYTdlYmYzMzY4NzY2MiJ9"
+          "resource": "repo://core/agent/tools/delegation_tools.py#L95-L108",
+          "version": "repo-lines-v1:sha256:4330525a101aef085a59603f7e80f5f22bece3555e90670db95d881ac94a1997:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MjgxNWM1OTM2YjMyYTI1MmM2YTk1M2Q5YzkzZDkzY2YzNmJkNGRjZmNiZDhkM2IzMmVkODQ5ZTA3OWRiMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOGQ3NzY5Y2MzYTgwMTBiMDI2ZTg4YmYzMDZlYTZmYjA4ZjI2MWM5ZTg2MzI1OGE0ZjhmOTMwZWQ5OTkwNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMTZkNTk0NGQwZjk5ZTE1ZmMyN2U4ZGJlMmI4NWI0ZDAzMDljOGExNDZhNzJhODk2ZmMxZTMxNjRmN2RkNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNjdjOTRhMjZiMWQ3OWNhZDU3YjdlY2Q2OGU5ZjNmM2Y5Njc0NzQ5YTk1NmFhZTgyNjUzY2MxYjIzNzEwNTYifQ"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
-          "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
+          "version": "repo-file-v1:sha256:f6b0e56a9dfff3ba259465c3fc2097f5f67b9e001702e70c10f8597d5ad88236"
         }
       ]
     },
@@ -31,8 +31,8 @@
       "statement": "The subagent inherits the main turn's permission mode, decision mode and session id, and each of its events is forwarded as a subagent_event custom event between namespace_open and namespace_close.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L117-L178",
-          "version": "repo-lines-v1:sha256:b8d49988c634488c8038729d5f5478328a3656468b8055db396bde42ab1dcd4a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3M2NhZjNkM2IwNTc4YTQzZThhY2EyZDE4ZDU4YWFlYjFlODMxZjM5N2JjYWE4ZDQ5YzUzYmRmMzNhYmQzZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0Yzc1MzAwZjEzYzZhYjAzYzcxMDE3MTQzOTYwMWEyMjc4ZDM2NDQ2ODA3MTQ0MDE0ZWFjMjUxZjgyNGRhOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/agent/tools/delegation_tools.py#L113-L174",
+          "version": "repo-lines-v1:sha256:4e2be36fe2dacae5e3d468a8a4500ea7b3eacb276eff074d8f75ac70fc7b416d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3M2NhZjNkM2IwNTc4YTQzZThhY2EyZDE4ZDU4YWFlYjFlODMxZjM5N2JjYWE4ZDQ5YzUzYmRmMzNhYmQzZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0Yzc1MzAwZjEzYzZhYjAzYzcxMDE3MTQzOTYwMWEyMjc4ZDM2NDQ2ODA3MTQ0MDE0ZWFjMjUxZjgyNGRhOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -42,11 +42,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
-          "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
+          "version": "repo-file-v1:sha256:f6b0e56a9dfff3ba259465c3fc2097f5f67b9e001702e70c10f8597d5ad88236"
         },
         {
           "resource": "repo://core/agent/tools/fs_paths.py",
-          "version": "repo-file-v1:sha256:b3e38ef25f6f38025461aa640abb25419449bb17fb146eee944ec1e3f07e1074"
+          "version": "repo-file-v1:sha256:09b2a20664659abfcc6638921a97f5575d6b0f5e9bc5f001e1045ec72cec8980"
         }
       ]
     },
@@ -55,8 +55,8 @@
       "statement": "A subagent exception is caught and returned as a tool result with an error field and empty artifacts, so the main agent's turn continues.",
       "evidence": [
         {
-          "resource": "repo://core/agent/tools/delegation_tools.py#L161-L168",
-          "version": "repo-lines-v1:sha256:0e51749a7d5b8f6c7f4104b0289b1ab5af176ab79598b4fd5344846b5ee33349:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQxMTRhMWUzYTNlZDUwZjI1NGEwM2ZlZTgxNDViMjIxODk3MmI0NWJmZjIxNGUwMTRjZDQ4NTNkOWQ4ZDhiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQyMDRhMGY5Mzg3NjhjNTE5YzRkMjU0ZDFmODMyZjRjYjM4MzdkOTY3OTZmMjBiMWMyY2Y1OWJmNThhM2VjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEzNTllYjBkNzVhNmU5NGJkMWI2Yzk1NWE3NzdjNDJhNmUxNjNhYjU1NDQ5OTMxZGM4ZWZjYjhlNWQ5ODBjOCJ9"
+          "resource": "repo://core/agent/tools/delegation_tools.py#L156-L164",
+          "version": "repo-lines-v1:sha256:0d1c8f385ddbb021ae7d230dcd60655bcec44785e8a277d6cf5d106b344d01e9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDlmMjNiOGY5NzY4YmRlMmZkMjhlMTQ0MzdkZDQ1ZTAzMmY0ZDVmYjcwMTFkMDI5NjI0YjhlYWM1Njg2MzRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA3NTkzYWE1YzYxNjU3MTQ4YjRiNmY4NzJlZGFkODQ0N2I1MzMxMmQ5YmQyZmJmZmQyYTI5YWRhMjk4OWUyZiJ9"
         }
       ]
     },
@@ -66,7 +66,7 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:30e0ad2dce2f796fe2d3aca43551992f2236906ff1452bc7ff9cf0973c8db39c"
+          "version": "repo-file-v1:sha256:c86bd3249d7a398ad7cf458e617fb234a03e72cc4efadbf449fab4a5f0cbc462"
         }
       ]
     },
@@ -96,11 +96,11 @@
       "evidence": [
         {
           "resource": "repo://core/agent/tools/delegation_tools.py",
-          "version": "repo-file-v1:sha256:0a85f2aa8c9034e0a2a656217135b4f5db7ccdf65ecf8f9f31cbfd0ca068d18e"
+          "version": "repo-file-v1:sha256:f6b0e56a9dfff3ba259465c3fc2097f5f67b9e001702e70c10f8597d5ad88236"
         },
         {
-          "resource": "repo://core/procedures/agents/default-subagent/agent.md",
-          "version": "repo-file-v1:sha256:d16ba35827d785f8edaee940bd1fc2738cf3e567c5eab718bbaa033ee6442072"
+          "resource": "repo://core/procedures/agents/default-subagent/agent.en.md",
+          "version": "repo-file-v1:sha256:d279ad3b5c7b75f74ed22bd008a2886b2e4c837b38a30e86fbbd5d60b6d87f9c"
         },
         {
           "resource": "repo://tests/agent/test_shell_integration.py",
@@ -114,15 +114,15 @@
       "evidence": [
         {
           "resource": "repo://core/agent/base.py",
-          "version": "repo-file-v1:sha256:f38855fda15b2ef8395b2a3c5a0ad307c5c7b968baee798fb06e08475cc13723"
+          "version": "repo-file-v1:sha256:cca8d9feb1140ec31de8572f1497548f25421c609a6270732d9eafa3d7b443c1"
         },
         {
           "resource": "repo://core/agent/bootstrap.py",
-          "version": "repo-file-v1:sha256:ca8a86e682cd496d112212a8081f6aaad024f5eb2156970e79e0639bdb4341c9"
+          "version": "repo-file-v1:sha256:3ee59e00e08845cea273da8ef6008517fad1abfadbbeef71f705e3525e68c0cf"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py",
-          "version": "repo-file-v1:sha256:30e0ad2dce2f796fe2d3aca43551992f2236906ff1452bc7ff9cf0973c8db39c"
+          "version": "repo-file-v1:sha256:c86bd3249d7a398ad7cf458e617fb234a03e72cc4efadbf449fab4a5f0cbc462"
         }
       ]
     },
@@ -131,18 +131,18 @@
       "statement": "The subagent factory passes a prompt-only AgentContext, and the request middleware skips project injection for subagents.",
       "evidence": [
         {
-          "resource": "repo://core/agent/middleware/context_inject.py#L106-L119",
-          "version": "repo-lines-v1:sha256:71b70043d3be1f41e5c4104ae91db0a2bef2d1aea5df90e0689882032758fff8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyODdjODM5YjEyMjEzODM0MmYyN2Q2MzNiYTNiMWQ0YjU1MTc4ZWI2NTYwNWI4YWYxMTc0YjNkNTUyNmNmNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NGFkMzg5NTdmZGYzMGVhMDBmYWM1MzkzOGIxMTVkZWZhYTYxZjI0YzhiZWEwN2RmMjVjNTYwMzg3MWI1ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYmQ4OThkMGYwMjAwNjJiZjI5ZWVjYzNiMzUzMzY0YTkwMzU0NmVlMDkzZWY0MDU2ZWE3NzE4NjNjMTUzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNTY0OGNlZTg4YzhmYTNmZjQxZTI3YmEwMzU4Mjg5ZjM1MzU5OWU1ZWZlMGRmNWEzYjgxOTViZGM5YzJjZjUifQ"
+          "resource": "repo://core/agent/middleware/context_inject.py#L98-L112",
+          "version": "repo-lines-v1:sha256:481550017bcf7572db1bbaf7d0970c894be5dccc7d0f49cdb8bb4e085c273bce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1M2QxOTNkZmNjZmVmNmUyMDM5ODllZmVlYWU4NTJmOWExOTI2ZDc4OTMzZWY4MjNiODJhZDcxOTkxMGU3ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiY2YxNmEyOWViMmFhMmRjNjZjMTE5OTlhNTExM2RhYzkxZDgyYjYwMWM5MDVmYzUzMjlmODlmNjBlZGZmOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2OTY1OTE3Y2FlZWUyYzM1YzA3MmNiMGZiOWI1OTc5MDRjMjYwZmFiMmU1NTE4ZDYwNDEyM2ZhNWVlNGQyNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNzY1NTZlZjlmMDc4YmU3YjYzN2ZhZGI1NmZjNmZmNDhjY2FkNDU4M2QwZDVjYTkzZGM4YWE1OGNmZjc4YWMifQ"
         },
         {
           "resource": "repo://core/agent/tools/_subagents.py#L60-L81",
-          "version": "repo-lines-v1:sha256:3c2297ab09589cffad5f426ca1acdb2f2371ef1f685375178cd35f29b66e92fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzEwZTJkYTAwOGQ5MmE2NjgxY2E1ZGYxNjc5Yzk5YTdiNDhiMjI4YzVjOWI4NTQyYmRiYWVlY2M4NTRkYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZWE4MGNmZWQ2OTMyMGZlMzkwOGUzYzBiMGEyMGMyY2ZkZGE1YWE3NTFhNWY0OWY2ZTI0ZGIwNTZiZjZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlY2JmNjllZDUwMzE5NmZiM2NmZDY2MjM4NGExZGVlYjc2YzA0NmY1YmIyODdmYjM1YzJlYWVmNmU1NGMyZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YTA1MzJiYjEyZmQ2N2MzN2RkZGI1YmFjYjBiNjdjMWRkOGNmMzI2MGI0NDM1YTJlMjljNGQxYzNjMGFmYjQifQ"
+          "version": "repo-lines-v1:sha256:77beac10a4317fa36b743e4dbf72f2bdffa5e04074c44b55a73c50d80ad1f652:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNmJmNjA5YjZiNGZiZDkzNDc5N2ZkMjdlNjllZjkxNGMzMDZlNjg4MjcwYjhiYWZlOTRmM2JmMjFhMDkwZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNDgyMzZjNTRkMTgzNzEzMzI0NWUyNjVlYmU2ZjVmODhkZDFhZTQzNTQ2ZGJjYzk1OWI0YjRiZTQ2YTk0ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZTQwMGExYTU3YmJkZGQ1OWU3N2E0ZWM2NDQ5YmQ0ZTEzZmZlYzdlYWIwNGNiZDI3NjVlZDY5YjE5MzA4YTEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-24T21:42:35.851Z"
+    "at": "2026-12-29T20:17:15.842Z"
   }
 }

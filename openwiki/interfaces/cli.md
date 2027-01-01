@@ -32,8 +32,8 @@ sources:
     resource: repo://core/agent/bootstrap.py
   - id: openwiki-source-45f514862bd81591fbe0cc62
     resource: repo://core/agent/context_assembler.py
-  - id: openwiki-source-26e0e39b9efec33e7e31fd9a
-    resource: repo://core/procedures/init_memory.ru.md
+  - id: openwiki-source-3c07a15f2fe640e3fd3b1972
+    resource: repo://core/procedures/init_memory.en.md
   - id: openwiki-source-6c600fa20c0ea362c2739db3
     resource: repo://tests/cli/test_display.py
   - id: openwiki-source-079b7b5ed17b85aa1fc87772
@@ -45,7 +45,7 @@ sources:
 generated: { by: "codex", at: "2026-12-26T12:01:20.211Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-26T12:01:20.211Z
+    at: 2026-12-29T20:17:15.842Z
 ---
 
 # CLI REPL

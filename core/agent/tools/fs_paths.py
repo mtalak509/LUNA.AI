@@ -146,6 +146,15 @@ class PathScope:
             raise FileAccessError("Mutation would affect the LUNA home directory")
         return target
 
+    def resolve_removal(self, rel: str) -> Path:
+        """Remove only the named entry, never a zone root or a redirected target."""
+        target = self.resolve_write(rel)
+        if target == self.zone:
+            raise FileAccessError("Cannot remove the working zone root")
+        if target != self.zone / rel.replace("\\", "/"):
+            raise FileAccessError(f"Cannot remove through a link: {rel!r}")
+        return target
+
     def entries(self, address: str) -> Iterator[Path]:
         """Visible children, ordered with directories first."""
         root = self.resolve_read(address)
