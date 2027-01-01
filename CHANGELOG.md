@@ -11,6 +11,13 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 - Publish `luna-core`, `luna-core-linux-x64` and `luna-core-windows-x64` with npm
   Trusted Publishing (OIDC) from the `Publish to npm` workflow.
+- Check the npm registry for a newer stable CLI at startup so the update hint
+  matches `npm install -g luna-core@latest`.
+
+### Fixed
+
+- Point changelog links for v0.3.0, v0.2.1, v0.2.0, v0.1.1 and v0.1.0 at the
+  tagged source tree. Those versions have git tags and no GitHub Releases.
 
 ## [0.4.3] — 2026-12-26
 
@@ -305,8 +312,8 @@ files.
 [0.4.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.1
 [0.4.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.4.0
 [0.3.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.1
-[0.3.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.3.0
-[0.2.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.1
-[0.2.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.2.0
-[0.1.1]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.1.1
-[0.1.0]: https://github.com/mtalak509/LUNA.AI/releases/tag/v0.1.0
+[0.3.0]: https://github.com/mtalak509/LUNA.AI/tree/v0.3.0
+[0.2.1]: https://github.com/mtalak509/LUNA.AI/tree/v0.2.1
+[0.2.0]: https://github.com/mtalak509/LUNA.AI/tree/v0.2.0
+[0.1.1]: https://github.com/mtalak509/LUNA.AI/tree/v0.1.1
+[0.1.0]: https://github.com/mtalak509/LUNA.AI/tree/v0.1.0

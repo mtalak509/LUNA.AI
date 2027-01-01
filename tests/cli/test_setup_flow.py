@@ -208,7 +208,7 @@ async def test_repair_missing_key_and_confirm_removal(home, monkeypatch, capsys)
     save_settings(home, draft)
     (home / ".env").unlink()
 
-    monkeypatch.setattr("cli.updates._latest", lambda: {"tag_name": "v99.0.0"})
+    monkeypatch.setattr("cli.updates._latest", lambda: {"version": "99.0.0"})
 
     async def key(*args, **kwargs):
         assert capsys.readouterr().out.count("Update available: v99.0.0") == 1

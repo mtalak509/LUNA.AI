@@ -40,8 +40,8 @@ npm installs the launcher and one matching native package, either
 `luna-core-linux-x64` or `luna-core-windows-x64`. Keep optional dependencies
 enabled. Both builds include Python.
 
-At startup LUNA checks GitHub for a newer stable release. It waits up to one
-second and skips the hint when offline. Updates are manual.
+At startup LUNA checks the npm registry for a newer stable release. It waits up
+to one second and skips the hint when offline. Updates are manual.
 
 ### Standalone download
 
