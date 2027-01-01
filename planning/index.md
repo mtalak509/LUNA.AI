@@ -18,3 +18,4 @@
 | 032 | Make CLI setup and long menus easier to navigate | accepted | own |
 | 033 | Launch, list and collect subagent tasks | accepted | own |
 | 034 | Load project memory from LUNA.md | accepted | own |
+| 035 | Make the Windows host shell stop, return clean output, and pass its tests | shaped | own |
