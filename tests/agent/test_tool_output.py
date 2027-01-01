@@ -140,6 +140,7 @@ async def test_head_spill_note_points_to_full_output_in_workspace(zones) -> None
     assert note.startswith("[вывод обрезан: показано 2000 из 3000 строк")
     spill_rel = next(word for word in note.split() if word.startswith("luna://outputs/"))
     assert spill_rel.startswith("luna://outputs/grep-")
+    assert f'read(path="{spill_rel}", offset=3000, limit=1)' in note
     assert (
         zones.workspace.parent / "outputs/main" / spill_rel.removeprefix("luna://outputs/")
     ).read_text(encoding="utf-8") == full

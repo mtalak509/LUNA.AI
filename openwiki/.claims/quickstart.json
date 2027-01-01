@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:519a53a969301dbfa680fb5e2b244b4bcffbc4f0553e0a2605ad95a3c449c96c",
+  "pageVersion": "sha256:c878316912f3b0faf3a9aa5087942798d7d3f3585ecbb0a1d8b91b10f2a7489c",
   "claims": [
     {
       "id": "claim_c81e2bf0d2fd40e4a77df0d51e70109e",
@@ -72,7 +72,7 @@
         },
         {
           "resource": "repo://core/agent/tools/files_tools.py",
-          "version": "repo-file-v1:sha256:2d2351f92e06c2785d221795be126141da30e270325ed7a4266155a597262379"
+          "version": "repo-file-v1:sha256:e15ccb50c63fecaabcecd9023329081d653b3f6727f9acc3afe0d33e23117bec"
         }
       ]
     },
@@ -197,6 +197,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:17:15.842Z"
+    "at": "2026-12-29T20:35:30.319Z"
   }
 }

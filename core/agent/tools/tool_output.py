@@ -114,7 +114,8 @@ def truncate_output(
             cut = truncator.cut(result)
             if cut is None:
                 return result
-            note = f"[вывод обрезан: {_extent(cut)}. {_spill_hint(result, func.__name__)}]"
+            hint = _spill_hint(result, func.__name__, cut.total_lines)
+            note = f"[вывод обрезан: {_extent(cut)}. {hint}]"
             if strategy == "head":
                 return f"{_with_newline(cut.text)}{note}"
             return f"{note}\n{cut.text}"
@@ -159,7 +160,7 @@ def _with_newline(text: str) -> str:
     return text if text.endswith("\n") else f"{text}\n"
 
 
-def _spill_hint(full: str, tool: str) -> str:
+def _spill_hint(full: str, tool: str, total_lines: int) -> str:
     """Save the output under its session owner and return its resource address.
 
     A failed save does not fail the tool: the cut result is still useful.
@@ -173,4 +174,8 @@ def _spill_hint(full: str, tool: str) -> str:
     except OSError as e:
         _logger.warning("truncated output of %s not saved: %s", tool, e)
         return "Полный вывод сохранить не удалось — сузь запрос."
-    return f"Полный вывод: luna://outputs/{name} — читай его через read с offset/limit."
+    address = f"luna://outputs/{name}"
+    hint = f"Полный вывод: {address} — читай его через read с offset/limit."
+    if tool == "grep":
+        hint += f' Последняя строка выдачи: read(path="{address}", offset={total_lines}, limit=1).'
+    return hint

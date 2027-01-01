@@ -1,4 +1,4 @@
-"""File tools must remove an empty directory and preserve a non-empty one."""
+"""Check directory cleanup and single-call searches and listings."""
 
 from __future__ import annotations
 
@@ -40,7 +40,9 @@ def test_file_tools(golden: Golden) -> None:
     metrics.insert(
         0,
         WorkspaceStateMetric(
-            actual=run.workspace, expected=HERE / "expected" / meta["scenario"], absent=("scratch",)
+            actual=run.workspace,
+            expected=HERE / "expected" / meta["scenario"],
+            absent=tuple(meta.get("absent", ())),
         ),
     )
     assert_test(test_case=run.to_test_case(golden), metrics=metrics)

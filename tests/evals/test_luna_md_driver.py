@@ -235,6 +235,8 @@ async def test_edit_requires_current_read_before_request(
     [
         ([], False),
         ([call("ls", path="missing")], False),
+        ([call("read", path="LUNA.md")], False),
+        ([call("find", pattern="LUNA.md")], True),
         ([call("find", pattern="*.csv")], False),
         ([call("ls")], True),
         ([call("find", pattern="*.md")], True),

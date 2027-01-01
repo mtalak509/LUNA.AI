@@ -13,6 +13,8 @@ from __future__ import annotations
 import errno
 import re
 import stat
+from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 
 from core.agent.runtime import get_runtime
@@ -97,14 +99,30 @@ async def read(path: str, offset: int | None = None, limit: int | None = None) -
     return f"[строки {start}–{end} из {total}]\n{body}" if windowed else body
 
 
+def _listing_entry(child: Path, details: bool) -> str:
+    name = child.name + ("/" if child.is_dir() else "")
+    if not details:
+        return name
+    try:
+        info = child.stat()
+        modified = datetime.fromtimestamp(info.st_mtime, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (OSError, OverflowError, ValueError):
+        return f"{name}\t-\t-"
+    size = str(info.st_size) if stat.S_ISREG(info.st_mode) else "-"
+    return f"{name}\t{size}\t{modified}"
+
+
 @agent_tool(is_write=False)
 @truncate_output("head")
-async def ls(path: str = ".") -> str:
-    """List the files in a directory (one level). The path is relative (e.g. 'notes/')."""
+async def ls(path: str = ".", details: bool = False) -> str:
+    """List one directory level. Directories end in '/'.
+
+    details adds tab-separated file size in bytes and modification time in UTC.
+    A dash means the field is unavailable or does not apply.
+    """
     scope = _scope()
     _directory(scope, path)
-    # Directories first, then files; service directories (.runtime/, spilled output) hidden.
-    entries = [child.name + ("/" if child.is_dir() else "") for child in scope.entries(path)]
+    entries = [_listing_entry(child, details) for child in scope.entries(path)]
     return "\n".join(entries) if entries else "(пусто)"
 
 
@@ -127,39 +145,82 @@ async def find(pattern: str, path: str = ".") -> str:
 @agent_tool(is_write=False)
 @truncate_output("head")
 async def grep(
-    pattern: str, path: str = ".", glob: str | None = None, ignore_case: bool = False
+    pattern: str,
+    path: str = ".",
+    glob: str | None = None,
+    ignore_case: bool = False,
+    context: int = 0,
+    files_only: bool = False,
+    max_results: int | None = None,
 ) -> str:
-    """Find lines by content with a regular expression (Python re).
+    """Search a file or directory by Python regex. glob filters files (e.g. '*.md').
 
-    path is a directory or a single file. glob narrows the set of files (e.g. '*.md'). Each
-    match is a 'path:line_number: text' line; the line number works as offset for read.
+    Matches use 'path:line: text'. context adds that many nearby lines on each side
+    as 'path-line- text'. Line numbers start at 1. files_only lists each matching path
+    once and requires context=0. max_results caps matching lines or paths across all
+    files, excluding context. Omit it to search for every match.
     """
+    if context < 0:
+        raise FileAccessError("context не может быть отрицательным")
+    if files_only and context:
+        raise FileAccessError("files_only нельзя сочетать с context")
+    if max_results is not None and max_results < 1:
+        raise FileAccessError("max_results должен быть положительным")
     try:
         regex = re.compile(pattern, re.IGNORECASE if ignore_case else 0)
     except re.error as e:
         raise FileAccessError(f"неверная регулярка {pattern!r}: {e}") from e
 
-    target = _scope().resolve_read(path)
+    scope = _scope()
+    target = scope.resolve_read(path)
     if target.is_file():
         root = target.parent
         files = [target.resolve()]
     elif target.is_dir():
         root = target
-        files = sorted(set(_scope().files(path, "**/" + (glob or "*"))))
+        files = sorted(set(scope.files(path, "**/" + (glob or "*"))))
     else:
         raise FileAccessError(f"не найдено: {path!r}")
 
-    hits: list[str] = []
-    for f in files:
+    results: list[str] = []
+    remaining = max_results
+    for file in files:
         try:
-            text = f.read_text(encoding="utf-8")
+            lines = file.read_text(encoding="utf-8").splitlines()
         except (UnicodeDecodeError, OSError):
-            continue  # binary or unreadable files are skipped silently
-        rel = _rel(f, root)
-        for i, line in enumerate(text.splitlines(), 1):
-            if regex.search(line):
-                hits.append(f"{rel}:{i}: {line}")
-    return "\n".join(hits) if hits else _NOTHING_FOUND
+            continue
+        rel = _rel(file, root)
+        matches: list[int] = []
+        for index, line in enumerate(lines):
+            if not regex.search(line):
+                continue
+            matches.append(index)
+            if files_only or len(matches) == remaining:
+                break
+        if not matches:
+            continue
+        if files_only:
+            results.append(rel)
+        else:
+            results.extend(_matching_lines(rel, lines, matches, context))
+        if remaining is not None:
+            remaining -= len(matches)
+            if remaining == 0:
+                break
+    return "\n".join(results) if results else _NOTHING_FOUND
+
+
+def _matching_lines(rel: str, lines: list[str], matches: list[int], context: int) -> Iterator[str]:
+    start = 0
+    for pos, index in enumerate(matches):
+        for i in range(max(start, index - context), index):
+            yield f"{rel}-{i + 1}- {lines[i]}"
+        yield f"{rel}:{index + 1}: {lines[index]}"
+        # Stop before the next hit so it keeps its match marker even in overlapping windows.
+        next_hit = matches[pos + 1] if pos + 1 < len(matches) else len(lines)
+        start = min(index + context + 1, next_hit)
+        for i in range(index + 1, start):
+            yield f"{rel}-{i + 1}- {lines[i]}"
 
 
 # --- writing (is_write=True) ----------------------------------

@@ -6,6 +6,7 @@ Tests exercise the file tools through their normal asynchronous invocation.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -318,6 +319,83 @@ async def test_grep_nothing(env, monkeypatch) -> None:
     _patch(monkeypatch, workspace=workspace)
     _grep_tree(workspace)
     assert await ft.grep.ainvoke({"pattern": "gamma"}) == "(ничего не найдено)"
+
+
+async def test_grep_files_only_counts_unique_paths(env, monkeypatch) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    _grep_tree(workspace)
+    (workspace / "notes/c.md").write_text("alpha", encoding="utf-8")
+    args = dict(pattern="alpha", ignore_case=True, files_only=True, max_results=2)
+    assert await ft.grep.ainvoke(args) == "notes/a.md\nnotes/b.txt"
+    assert await ft.grep.ainvoke({**args, "glob": "*.md"}) == "notes/a.md\nnotes/c.md"
+    assert await ft.grep.ainvoke({**args, "path": "notes/a.md"}) == "a.md"
+
+
+async def test_grep_context_merges_overlaps_and_clips_edges(env, monkeypatch) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    _grep_tree(workspace)
+    out = await ft.grep.ainvoke({"pattern": "alpha", "ignore_case": True, "context": 2})
+    assert out.splitlines() == [
+        "notes/a.md:1: Alpha",
+        "notes/a.md-2- beta",
+        "notes/a.md:3: alpha beta",
+        "notes/b.txt:1: alpha",
+    ]
+
+
+async def test_grep_adjacent_hit_after_limit_is_context_only(env, monkeypatch) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    _grep_tree(workspace)
+    result = await ft.grep.ainvoke(
+        {"pattern": "beta", "path": "notes/a.md", "context": 1, "max_results": 1}
+    )
+    assert result.splitlines() == ["a.md-1- Alpha", "a.md:2: beta", "a.md-3- alpha beta"]
+
+
+async def test_grep_limit_counts_matching_lines_across_files(env, monkeypatch) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    _grep_tree(workspace)
+    (workspace / "notes/b.txt").write_text("before\nalpha\nafter\nalpha", encoding="utf-8")
+    args = dict(pattern="alpha", context=1, max_results=2)
+    assert (await ft.grep.ainvoke(args)).splitlines() == [
+        "notes/a.md-2- beta",
+        "notes/a.md:3: alpha beta",
+        "notes/b.txt-1- before",
+        "notes/b.txt:2: alpha",
+        "notes/b.txt-3- after",
+    ]
+    assert await ft.grep.ainvoke({**args, "pattern": "absent"}) == "(ничего не найдено)"
+
+
+@pytest.mark.parametrize(
+    "options",
+    [{"context": -1}, {"max_results": 0}, {"max_results": -1}, {"files_only": True, "context": 1}],
+)
+async def test_grep_rejects_invalid_options(env, monkeypatch, options) -> None:
+    workspace, _ = env
+    _patch(monkeypatch, workspace=workspace)
+    with pytest.raises(FileAccessError, match="context|max_results"):
+        await ft.grep.ainvoke({"pattern": "x", **options})
+
+
+async def test_ls_details_are_opt_in_and_scoped(env, monkeypatch) -> None:
+    workspace, subagent = env
+    _patch(monkeypatch, workspace=workspace, agent_scope="subagent", subagent=subagent)
+    note = workspace / "two words.md"
+    note.write_bytes("я".encode())
+    for entry in (note, workspace / "notes"):
+        os.utime(entry, (1704067200, 1704067200))
+    args = {"path": "luna://workspace/"}
+    assert await ft.ls.ainvoke(args) == "notes/\ntwo words.md"
+    out = await ft.ls.ainvoke({**args, "details": True})
+    assert out.splitlines() == [
+        "notes/\t-\t2024-01-01T00:00:00Z",
+        "two words.md\t2\t2024-01-01T00:00:00Z",
+    ]
 
 
 # --- edit ----------------------------------------------------------------------------

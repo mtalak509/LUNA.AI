@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:46642a0f05a93cc9a45bcb20bd34f623d7efe7ae45183b6c268f48253c94fa70",
+  "pageVersion": "sha256:6c61c2df7dbeb0568acaa6d6033dcd5282e4d2a8d6303ce3e2c6a41331a8e639",
   "claims": [
     {
       "id": "claim_479a1ccaf31f4c79bf16ae9d7844595b",
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md",
-          "version": "repo-file-v1:sha256:8d73af5545f0cc1553a5aae64f9e97af8e53c93af338de8329c4b4f4f112c4cb"
+          "version": "repo-file-v1:sha256:d3944efa4b29e79e4be947498bd37145c4295fe551f885cced0bfdcae8fb9405"
         }
       ]
     },
@@ -369,6 +369,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-29T20:17:15.842Z"
+    "at": "2026-12-29T20:35:30.319Z"
   }
 }

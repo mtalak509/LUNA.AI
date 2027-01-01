@@ -1,5 +1,6 @@
 """Opt-in provider reads and a restart across two model defaults."""
 
+import json
 import os
 import shutil
 from collections.abc import Iterator
@@ -85,6 +86,13 @@ def _create(manager: SessionManager, golden: Golden, root: Path) -> str:
     return session_id
 
 
+def _marker_case(case: LLMTestCase) -> LLMTestCase:
+    # GEval appends a space to each rendered field. Quote the original answer losslessly.
+    case.input += "\n\nGrading format: Actual Output is a JSON string. Compare its decoded value."
+    case.actual_output = json.dumps(case.actual_output, ensure_ascii=False)
+    return case
+
+
 def _check(manager: SessionManager, session_id: str, binding: ModelBinding, golden: Golden) -> None:
     entry = manager.catalog.read(session_id)
     assert entry.model_binding == binding
@@ -115,7 +123,7 @@ def _check(manager: SessionManager, session_id: str, binding: ModelBinding, gold
     trajectory.should_exact_match = True
     expected = HERE / "expected" / meta["scenario"]
     assert_test(
-        test_case=run.to_test_case(golden),
+        test_case=_marker_case(run.to_test_case(golden)),
         metrics=[
             WorkspaceStateMetric(run.workspace, expected),
             trajectory,
@@ -172,12 +180,14 @@ def test_judge_rejects_other_session_marker(home: Path) -> None:
     assert RESUME.additional_metadata
     metric = scenario_correctness(RESUME.additional_metadata["judge_criteria"])
     metric.measure(
-        LLMTestCase(
-            input=RESUME.input,
-            actual_output="MINT-3749",
-            tools_called=[
-                ToolCall(name="read", input_parameters={"path": "note.txt"}, output="OAK-6520")
-            ],
+        _marker_case(
+            LLMTestCase(
+                input=RESUME.input,
+                actual_output="MINT-3749",
+                tools_called=[
+                    ToolCall(name="read", input_parameters={"path": "note.txt"}, output="OAK-6520")
+                ],
+            )
         )
     )
     assert not metric.is_successful(), metric.reason

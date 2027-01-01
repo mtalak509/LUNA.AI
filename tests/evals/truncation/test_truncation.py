@@ -8,6 +8,7 @@ import pytest
 from deepeval import assert_test
 from deepeval.dataset import EvaluationDataset, Golden
 
+from core.agent.tools.files_tools import grep, read
 from tests.evals.harness import ScenarioRunner
 from tests.evals.metrics import (
     WorkspaceStateMetric,
@@ -37,6 +38,11 @@ def test_truncation(golden: Golden) -> None:
     ]
     run = runner.run(golden)
     assert not run.errors, run.errors
+
+    # The judge needs the same first-read and pagination contract as the agent.
+    descriptions = {tool.name: tool.description for tool in (grep, read)}
+    for call in run.tool_calls:
+        call.description = descriptions.get(call.name)
 
     metrics.insert(
         0, WorkspaceStateMetric(actual=run.workspace, expected=HERE / "expected" / meta["scenario"])

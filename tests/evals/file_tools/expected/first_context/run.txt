@@ -1,0 +1,6 @@
+start
+batch=71
+ALERT timeout
+retry=15s
+end
+ALERT rejected

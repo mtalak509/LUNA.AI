@@ -10,12 +10,10 @@ sources:
     resource: repo://core/agent/tools/fs_paths.py
   - id: openwiki-source-ab5a4aaa5b635da70e735b12
     resource: repo://core/agent/tools/tool_output.py
-  - id: openwiki-source-ffc19a83e2d6faca523d2337
-    resource: repo://tests/agent/test_tools_files.py
-generated: { by: "codex", at: "2026-12-29T20:17:15.842Z" }
+generated: { by: "codex", at: "2026-12-29T20:43:38.637Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:17:15.842Z
+    at: 2026-12-29T20:43:38.637Z
 ---
 
 # File tools and output truncation
@@ -32,6 +30,12 @@ Directory listings and searches prune hidden or unauthorized entries. Recursive 
 
 `find` returns files only. A directory containing only subdirectories can produce no matches for `*`. Use `ls` to see those subdirectories. Both tools distinguish a missing path from a file supplied as the directory.
 
+Use `ls(details=true)` to compare file sizes and modification times without opening the files. Each row adds two tab-separated fields, bytes and a UTC timestamp. A dash marks an unavailable field, including size for a directory.
+
+For the first error and the lines around it, use `grep(pattern="ERROR", context=1, max_results=1)`. The matching line uses `path:line: text` and neighbours use `path-line- text`. Overlapping windows share lines. The limit counts matching lines across files and excludes context.
+
+For a list of documents, use `grep(pattern="ERROR", files_only=true)`. Each matching path appears once. Here `max_results` limits paths, and `context` must be zero.
+
 ## Editing files
 
 edit requires old_string to occur exactly once unless replace_all is true, and write creates parent directories before overwriting the whole file. `write`, `edit`, and `rm` declare `is_write=True` and resolve their targets through the writable working zone. `read`, `ls`, `find`, and `grep` are read-only.
@@ -43,3 +47,5 @@ edit requires old_string to occur exactly once unless replace_all is true, and w
 Tool output is limited to 2000 lines or 50 KB; OutputTruncator cuts on line boundaries and only byte-cuts a single oversized line without splitting characters. ls, find and grep all declare the head truncation strategy.
 
 When `ls`, `find`, or `grep` exceeds its output budget, the tool writes the complete result under the session-owned, agent-specific output directory and returns a `luna://outputs/<name>` address. A failed spill asks the caller to narrow the query. read does not spill; cut_window cuts the selected lines first and then builds the header and note naming the shown lines and the exact offset to continue from.
+
+For a saved `grep` result, the notice shows a `read` call for its last line. That offset belongs to the saved search output. Use the line numbers printed beside matches to read the original file.

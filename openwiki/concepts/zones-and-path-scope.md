@@ -23,7 +23,7 @@ sources:
 generated: { by: "codex", at: "2026-12-08T16:01:42.415Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-29T20:17:15.842Z
+    at: 2026-12-29T20:43:38.637Z
 ---
 
 # Filesystem zones, PathScope and attachments
